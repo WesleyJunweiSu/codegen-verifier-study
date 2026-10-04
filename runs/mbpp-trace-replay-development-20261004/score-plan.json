@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task_ids": [
+    "Mbpp/137",
+    "Mbpp/777",
+    "Mbpp/801",
+    "Mbpp/103",
+    "Mbpp/126",
+    "Mbpp/235",
+    "Mbpp/251",
+    "Mbpp/278",
+    "Mbpp/310",
+    "Mbpp/419",
+    "Mbpp/439",
+    "Mbpp/450",
+    "Mbpp/468",
+    "Mbpp/735"
+  ],
+  "methods": [
+    "observed_trace",
+    "no_trace",
+    "half_trace",
+    "filler_trace"
+  ],
+  "dataset_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+  "generations_sha256": "b58edc049e08ba3975778e5acdb5a81bb887ad07dad4232e13583dc1d7b07e11",
+  "decisions_sha256": "d220ede2722ba0a340f830c1d242383125c48a7868b7efaf36aff3e6885d002f",
+  "inputs_sha256": "c84b698a8af79544cc623ea729549d4d04ccfe24b99260da4d6d0e7bd3e4f07a",
+  "plan_sha256": "3490abd91c66c3408ea7e7484a4740335e338e2d7cdb88864a562f9b75a52e5a",
+  "decision_order": "Fixed arm indices, no candidate selection; frozen before isolated scoring"
+}
