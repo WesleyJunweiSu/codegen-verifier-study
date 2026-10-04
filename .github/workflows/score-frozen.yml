@@ -8,6 +8,7 @@ on:
         default: mbpp-development40-repair-20260908
         type: choice
         options:
+          - mbpp-trace-replay-development-20261004
           - mbpp-diversity-budget-development-20261001
           - mbpp-matched-budget-development-20260915
           - mbpp-development40-repair-20260908

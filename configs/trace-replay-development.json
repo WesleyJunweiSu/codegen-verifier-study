@@ -1,0 +1,21 @@
+{
+  "run_id": "mbpp-trace-replay-development-20261004",
+  "parent_run": "mbpp-matched-budget-development-20260915",
+  "scope": "All14 previously exposed public-failure development tasks, including8 completed and6 incomplete source traces; no new confirmation/reserve",
+  "arms": ["observed_trace", "no_trace", "half_trace", "filler_trace"],
+  "answer_cap": 512,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_calls": 56,
+  "max_output_tokens": 28672,
+  "max_wall_seconds": 3600,
+  "gpu_minimum_free_mib": 9216,
+  "paid_budget": 0,
+  "seed_rule": "sha256(trace-replay:20261004:{task_id})[:8]; same answer seed across arms, new RNG state, not original source RNG",
+  "intervention": "Reconstruct source tokens before first closing think delimiter; force closure then sample answer. No-trace removes all source tokens, half retains floor(n/2), filler repeats single dot token n times using token IDs directly. Source final answer excluded. Incomplete traces remain observed prefixes, never called completed traces.",
+  "primary": "Paired answer correctness observed_trace minus filler_trace across14 tasks; wins/losses and task-bootstrap uncertainty; source completion strata descriptive",
+  "secondary": "Observed versus no_trace and half_trace; answer parseability, token costs, latency and cap hits. No outcome-dependent selection or retries.",
+  "stopping": "One output per task/arm; checkpoint exact keys. Any unrecorded interrupted call blocks automatic retry. Global3600-second generation deadline includes initialization; no extension. Hard exit terminates only this interpreter.",
+  "limitations": "Adaptive small-n pilot. Replayed textual traces and forced closures differ from original decoding. Same-length filler prefill does not match serial compute or semantic distribution. No causal content percentage, faithfulness proof, new accuracy policy or external replication. Error/paraphrase interventions deferred until validated."
+}

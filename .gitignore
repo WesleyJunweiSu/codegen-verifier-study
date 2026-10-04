@@ -14,3 +14,4 @@ results/raw/
 *.pth
 *.gguf
 runs/mbpp-diversity-budget-development-20261001/execution.lock
+runs/mbpp-trace-replay-development-20261004/execution.lock

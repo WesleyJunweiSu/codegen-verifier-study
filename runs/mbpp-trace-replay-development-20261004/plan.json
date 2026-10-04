@@ -1,0 +1,163 @@
+{
+  "config": {
+    "run_id": "mbpp-trace-replay-development-20261004",
+    "parent_run": "mbpp-matched-budget-development-20260915",
+    "scope": "All14 previously exposed public-failure development tasks, including8 completed and6 incomplete source traces; no new confirmation/reserve",
+    "arms": [
+      "observed_trace",
+      "no_trace",
+      "half_trace",
+      "filler_trace"
+    ],
+    "answer_cap": 512,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_calls": 56,
+    "max_output_tokens": 28672,
+    "max_wall_seconds": 3600,
+    "gpu_minimum_free_mib": 9216,
+    "paid_budget": 0,
+    "seed_rule": "sha256(trace-replay:20261004:{task_id})[:8]; same answer seed across arms, new RNG state, not original source RNG",
+    "intervention": "Reconstruct source tokens before first closing think delimiter; force closure then sample answer. No-trace removes all source tokens, half retains floor(n/2), filler repeats single dot token n times using token IDs directly. Source final answer excluded. Incomplete traces remain observed prefixes, never called completed traces.",
+    "primary": "Paired answer correctness observed_trace minus filler_trace across14 tasks; wins/losses and task-bootstrap uncertainty; source completion strata descriptive",
+    "secondary": "Observed versus no_trace and half_trace; answer parseability, token costs, latency and cap hits. No outcome-dependent selection or retries.",
+    "stopping": "One output per task/arm; checkpoint exact keys. Any unrecorded interrupted call blocks automatic retry. Global3600-second generation deadline includes initialization; no extension. Hard exit terminates only this interpreter.",
+    "limitations": "Adaptive small-n pilot. Replayed textual traces and forced closures differ from original decoding. Same-length filler prefill does not match serial compute or semantic distribution. No causal content percentage, faithfulness proof, new accuracy policy or external replication. Error/paraphrase interventions deferred until validated."
+  },
+  "task_ids": [
+    "Mbpp/137",
+    "Mbpp/777",
+    "Mbpp/801",
+    "Mbpp/103",
+    "Mbpp/126",
+    "Mbpp/235",
+    "Mbpp/251",
+    "Mbpp/278",
+    "Mbpp/310",
+    "Mbpp/419",
+    "Mbpp/439",
+    "Mbpp/450",
+    "Mbpp/468",
+    "Mbpp/735"
+  ],
+  "source_strata": [
+    {
+      "task_id": "Mbpp/137",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 926,
+      "source_output_tokens": 983
+    },
+    {
+      "task_id": "Mbpp/777",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/801",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 887,
+      "source_output_tokens": 941
+    },
+    {
+      "task_id": "Mbpp/103",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/126",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/235",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/251",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 840,
+      "source_output_tokens": 875
+    },
+    {
+      "task_id": "Mbpp/278",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 720,
+      "source_output_tokens": 750
+    },
+    {
+      "task_id": "Mbpp/310",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 339,
+      "source_output_tokens": 355
+    },
+    {
+      "task_id": "Mbpp/419",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 981,
+      "source_output_tokens": 1018
+    },
+    {
+      "task_id": "Mbpp/439",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 568,
+      "source_output_tokens": 590
+    },
+    {
+      "task_id": "Mbpp/450",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 412,
+      "source_output_tokens": 441
+    },
+    {
+      "task_id": "Mbpp/468",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/735",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    }
+  ],
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.13.0",
+    "accelerate": "1.14.0",
+    "tokenizers": "0.22.2"
+  },
+  "dataset_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+  "filler_id": 13,
+  "suffix_ids": [
+    198,
+    151668,
+    271
+  ],
+  "inputs_digest": "2e4b2e199a1b62256c7f98d4e1c10c56d980bb16a3812ba938ae6b369960decd",
+  "parent_code_commit": "b8c5299",
+  "tokenization": "Reconstructed text tokens, not original saved token IDs. Filler IDs passed directly without re-tokenizing.",
+  "source_hashes": {
+    "configs/trace-replay-development.json": "0dfd3297ef9022660c815ee13b6f83c5a747c874cfa3ca7bcd3658f5c746edca",
+    "scripts/trace_replay.py": "4a5f79919a37819f84c052fdee4169e941bb9e795b8b36cd93efc2ba17c13c3a",
+    "src/verifier_study/trace_replay.py": "76ca1cc87f679aa781fc11955245fae9ee52bfb2a3b8d1d7b05a1afac99533f5",
+    "src/verifier_study/generation.py": "639213725d2f28311a93a48c460fe9c6f29f9267ad8fba66a51ee279a9c2edc4",
+    "src/verifier_study/frozen_decisions.py": "0c455248308ac04ac69867316b3299fbf3fcff4862356460e4ea050189891171",
+    "scripts/evaluate_linux.py": "b155bf2521c05f9e562a68a8bdb7ac0a37abb7eb34344ac654afa5763f0ba346",
+    "scripts/generate_matched_budget.py": "ad803a9139ffcd234ca4e3cc10904bb6e62e92b147ce956d26d070a243e2a701",
+    "configs/model-fingerprint.json": "0766a780dbefbb7104882c0a61be9a99d8a94787fac5467420c95d19fd00cbc6",
+    "configs/split-manifest-v2.json": "71b281f2e775aa0cd58c817adfd5f192bb44944c5dc1f8c66d6d4ac821f099e8",
+    "data/prompts/mbpp-v0.2.0.jsonl": "3cf2bdc4478bb3228436e6234e39becadc87c5668ae02d89605b8fc98ea52ce0",
+    "docker/Dockerfile.eval": "36b0309a91d01b3872c6752159807641159a364b97ea785d6b6de57196d539f9",
+    ".github/workflows/score-frozen.yml": "b46d69bc383fde5491309a026c7264c9963c44fdfb5ed31ed7fbe14a0d526cb3",
+    "runs/mbpp-matched-budget-development-20260915/budget-plan.json": "f4839317d449fe101f4e8f088e3ac7f48f09f831cc24af0466ebbb1da7c94216",
+    "runs/mbpp-matched-budget-development-20260915/generations.jsonl": "fb6c0ab126c78ac36c4e3391e513033997d7c5b17b519ef729cfe0f01dca21fb",
+    "runs/mbpp-matched-budget-development-20260915/score-plan.json": "98a19c61d95104ffb95b0c8fc7ce331af3892dafa06b22b00d03abc31a514283"
+  }
+}

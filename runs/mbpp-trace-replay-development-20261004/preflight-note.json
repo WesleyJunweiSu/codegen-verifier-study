@@ -1,0 +1,9 @@
+{
+  "date": "2026-10-04",
+  "stage": "CPU preparation before protocol freeze and model generation",
+  "finding": "Initial assertion caught an incorrect assumption that the local chat template prefills the think opening. Actual fingerprinted template ends at assistant newline; all14 source outputs themselves begin with think opening plus newline.",
+  "repair": "Strip exactly one leading think opening from source, append that same opening after chat template in every replay arm. Reject internal unexpected opening or EOS markers. Added boundary regression fixture before generation.",
+  "new_model_calls": 0,
+  "schema_repair": "Second CPU preparation found dataset digest is stored in parent score-plan.json, not budget-plan.json. Read and hash the correct metadata file before freeze.",
+  "hidden_labels_read": false
+}
