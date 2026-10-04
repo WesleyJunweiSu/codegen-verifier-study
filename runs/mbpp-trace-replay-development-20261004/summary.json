@@ -1,0 +1,117 @@
+{
+  "n": 14,
+  "correct": {
+    "observed_trace": 5,
+    "no_trace": 1,
+    "half_trace": 4,
+    "filler_trace": 1
+  },
+  "contrasts": {
+    "no_trace": {
+      "wins": [
+        "Mbpp/801",
+        "Mbpp/251",
+        "Mbpp/419",
+        "Mbpp/439",
+        "Mbpp/450"
+      ],
+      "losses": [
+        "Mbpp/777"
+      ],
+      "difference_pp": 28.571428571428573,
+      "exploratory_task_bootstrap95_pp": [
+        0.0,
+        57.142857142857146
+      ],
+      "degenerate": false
+    },
+    "half_trace": {
+      "wins": [
+        "Mbpp/251"
+      ],
+      "losses": [],
+      "difference_pp": 7.142857142857143,
+      "exploratory_task_bootstrap95_pp": [
+        0.0,
+        21.428571428571427
+      ],
+      "degenerate": false
+    },
+    "filler_trace": {
+      "wins": [
+        "Mbpp/801",
+        "Mbpp/251",
+        "Mbpp/439",
+        "Mbpp/450"
+      ],
+      "losses": [],
+      "difference_pp": 28.571428571428573,
+      "exploratory_task_bootstrap95_pp": [
+        7.142857142857143,
+        50.0
+      ],
+      "degenerate": false
+    }
+  },
+  "cost": {
+    "observed_trace": {
+      "calls": 14,
+      "input_tokens": 19465,
+      "output_tokens": 637,
+      "model_seconds": 42.27063449990237,
+      "peak_vram_bytes": 9946988544,
+      "parseable": 14,
+      "cap_hits": 0
+    },
+    "no_trace": {
+      "calls": 14,
+      "input_tokens": 1516,
+      "output_tokens": 1236,
+      "model_seconds": 55.88062520016683,
+      "peak_vram_bytes": 8182837760,
+      "parseable": 13,
+      "cap_hits": 1
+    },
+    "half_trace": {
+      "calls": 14,
+      "input_tokens": 10489,
+      "output_tokens": 574,
+      "model_seconds": 28.94739230000414,
+      "peak_vram_bytes": 8713666048,
+      "parseable": 14,
+      "cap_hits": 0
+    },
+    "filler_trace": {
+      "calls": 14,
+      "input_tokens": 19465,
+      "output_tokens": 1170,
+      "model_seconds": 66.01587070006644,
+      "peak_vram_bytes": 9946995200,
+      "parseable": 13,
+      "cap_hits": 1
+    }
+  },
+  "completion_strata": {
+    "True": {
+      "n": 8,
+      "correct": {
+        "observed_trace": 5,
+        "no_trace": 0,
+        "half_trace": 4,
+        "filler_trace": 1
+      }
+    },
+    "False": {
+      "n": 6,
+      "correct": {
+        "observed_trace": 0,
+        "no_trace": 1,
+        "half_trace": 0,
+        "filler_trace": 0
+      }
+    }
+  },
+  "source_cost": "Reused14 traces:18241 output tokens,1446 input tokens,1035.10 recorded model seconds; not free in an end-to-end system.",
+  "limitation": "Adaptive small-n pilot. Replayed textual traces and forced closures differ from original decoding. Same-length filler prefill does not match serial compute or semantic distribution. No causal content percentage, faithfulness proof, new accuracy policy or external replication. Error/paraphrase interventions deferred until validated.",
+  "uncertainty": "Bootstrap is exploratory; a degenerate interval is not evidence of equivalence. No content-share ratio or confirmatory p-value."
+}

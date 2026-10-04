@@ -4,6 +4,8 @@
 
 **Research question:** when does additional serial reasoning contribute useful information beyond additional computation?
 
+**October4 paired context pilot:** on14 already-exposed development tasks, observed-trace replay answers5/14 correctly, half-trace4/14, no-trace and equal-token filler1/14 each. This is preliminary context-dependence evidence, not a system accuracy gain or causal-faithfulness proof. Forced closure makes all6 originally incomplete traces produce parseable answers but rescues0/6. See the [paired matrix, costs and small-n critique](docs/trace-replay-results.md).
+
 Current priorities: external replication with budget-matched sampling controls (P0), paired reasoning-trace interventions (P1), and development-only entropy diagnostics (P2). This is the research agenda, not an established causal-faithfulness or novelty claim. See [direction v3](docs/research-direction-v3.md). Reserve78 is protected for one final confirmation only after external replication and a prospective precision assessment.
 
 This follows [Agreement is not confidence](https://github.com/WesleyJunweiSu/WesleyJunweiSu.github.io/blob/main/app/page.tsx). It is a replication and extension of established test-guided selection work, not a claim of a new state of the art.

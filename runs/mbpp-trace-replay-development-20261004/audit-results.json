@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "scored_rows": 56,
+  "independent_tasks": 14,
+  "source_correct": 5,
+  "observed_replay_outcomes_identical_to_source": 14,
+  "incomplete_source_replay": {
+    "n": 6,
+    "parseable": 6,
+    "correct": 0
+  },
+  "posthoc_union_correct": 6,
+  "posthoc_union_note": "Oracle coverage only; not a frozen deployable selector or system accuracy improvement.",
+  "primary_discordant_pairs": 4,
+  "posthoc_exact_sign_diagnostic_two_sided": 0.125,
+  "uncertainty_note": "Unplanned diagnostic illustrates discreteness at only4 discordant pairs. Frozen bootstrap is exploratory; its positive lower endpoint is not independent confirmation.",
+  "total_new_input_tokens": 50935,
+  "total_new_output_tokens": 3617,
+  "model_seconds": 193.1145227001398,
+  "peak_vram_bytes": 9946995200,
+  "scoring_workflow": {
+    "workflow_id": "37238537511",
+    "source_commit": "416dbd6d9bb1d54503aa2492e839967f98b8512e",
+    "url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/37238537511"
+  }
+}

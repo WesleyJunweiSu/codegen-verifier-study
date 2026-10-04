@@ -1,6 +1,6 @@
 # Paired trace replay: development pilot
 
-2026-10-04. Protocol: `configs/trace-replay-development.json`; exact inputs and hashes: `runs/mbpp-trace-replay-development-20261004/plan.json` and `inputs.json`. Parent: September15 matched-budget experiment. Results are pending until all56 answers have been scored in restricted Linux Docker.
+2026-10-04. Protocol: `configs/trace-replay-development.json`; exact inputs and hashes: `runs/mbpp-trace-replay-development-20261004/plan.json` and `inputs.json`. Parent: September15 matched-budget experiment. All56 answers have now been scored in restricted Linux Docker; see [results and critique](trace-replay-results.md). The design below was frozen before generation.
 
 ## Question and estimand
 
