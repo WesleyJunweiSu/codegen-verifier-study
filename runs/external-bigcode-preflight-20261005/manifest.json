@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "status": "metadata_preflight_complete_not_enrolled_or_evaluated",
+  "accessed_at_utc": "2026-10-05T13:17:53.423467+00:00",
+  "purpose": "User-requested second benchmark/domain axis independent of the gated LiveCodeBench Pro path; no gate bypass.",
+  "boundaries": {
+    "no_task_rows": true,
+    "no_labels": true,
+    "no_eval": true,
+    "no_benchmark_parquet_body_downloads": true,
+    "no_archives_downloaded": true,
+    "no_terms_accepted": true,
+    "no_dependencies_installed": true,
+    "no_downloaded_code_executed": true,
+    "no_model_calls": true,
+    "paid_spend": 0,
+    "no_confirmation_or_reserve_access": true,
+    "allowed_reads": "Official paper abstract, public project/blog documentation, anonymous repository/schema/file metadata, generic harness/dependency source text; HEAD responses read no body."
+  },
+  "official_sources": {
+    "github": {
+      "repo": "bigcode-project/bigcodebench",
+      "url": "https://github.com/bigcode-project/bigcodebench",
+      "revision": "09dd993f46c3fbf3a799465bb96d524edcb0b199",
+      "revision_url": "https://github.com/bigcode-project/bigcodebench/commit/09dd993f46c3fbf3a799465bb96d524edcb0b199",
+      "commit_date": "2025-10-15T08:47:33Z",
+      "anonymous_api_status": 200,
+      "private": false,
+      "archived": true,
+      "license_metadata": "Apache-2.0",
+      "api_latest_release_tag": "v0.2.4",
+      "api_latest_release_date": "2025-03-02T12:27:00Z",
+      "observed_v0_2_5_tag_commit": "9bd90fedee89d7dc3676838c75d9642cb0cd0702",
+      "version_caveat": "Latest-release API and highest observed tag differ; pin commit, never infer package/data version from latest."
+    },
+    "paper": {
+      "url": "https://arxiv.org/abs/2406.15877v4",
+      "first_submission": "2024-06-22",
+      "v4_date": "2025-04-01",
+      "abstract_scope": "1140 Python-oriented programming tasks across 139 libraries and 7 domains; Complete and Instruct are prompt variants, not disjoint independent task pools."
+    },
+    "hard_announcement": {
+      "url": "https://huggingface.co/blog/terryyz/bigcodebench-hard",
+      "published": "2024-07-24",
+      "identity": "148-task subset of BigCodeBench, selected using Stack Overflow similarity and library count, reference-solution length and historical model solve rate. It is not a random sample or 148 newly published 2025 tasks."
+    }
+  },
+  "datasets": [
+    {
+      "repo": "bigcode/bigcodebench-hard",
+      "api_url": "https://huggingface.co/api/datasets/bigcode/bigcodebench-hard",
+      "revision": "298d2cc7b96612e15e47313c3603ee124cee0c1f",
+      "private": false,
+      "gated": false,
+      "anonymous_api_status": 200,
+      "last_modified": "2025-02-23T16:42:46.000Z",
+      "selected_version_candidate": "v0.1.4",
+      "num_examples_per_version_metadata": 148,
+      "versions": [
+        "v0.1.0_hf",
+        "v0.1.1",
+        "v0.1.2",
+        "v0.1.3",
+        "v0.1.4"
+      ],
+      "count_caveat": "740 displayed rows aggregate five versions of 148; not 740 independent tasks. Actual unique task IDs and overlap have not been read.",
+      "file": {
+        "path": "data/v0.1.4-00000-of-00001.parquet",
+        "size_bytes": 551905,
+        "lfs_sha256": "73a4270b43feb81abefad7bb1b592937c768ea45c3263bedc1cabd30a9a6ce79",
+        "anonymous_head_status": 200,
+        "head_body_read": false,
+        "pinned_url": "https://huggingface.co/datasets/bigcode/bigcodebench-hard/resolve/298d2cc7b96612e15e47313c3603ee124cee0c1f/data/v0.1.4-00000-of-00001.parquet"
+      },
+      "license": "No explicit license field in retrieved Hard card metadata; parent dataset and official toolkit state Apache-2.0. Hard-specific declaration not independently established.",
+      "pinned_tree_url": "https://huggingface.co/api/datasets/bigcode/bigcodebench-hard/tree/298d2cc7b96612e15e47313c3603ee124cee0c1f/data?recursive=false&expand=false"
+    },
+    {
+      "repo": "bigcode/bigcodebench",
+      "api_url": "https://huggingface.co/api/datasets/bigcode/bigcodebench",
+      "revision": "b74c0d0bf70d2c0bc459be537895cca163007f1a",
+      "private": false,
+      "gated": false,
+      "anonymous_api_status": 200,
+      "last_modified": "2025-04-30T17:34:50.000Z",
+      "selected_version_candidate": "v0.1.4",
+      "num_examples_per_version_metadata": 1140,
+      "versions": [
+        "v0.1.0_hf",
+        "v0.1.1",
+        "v0.1.2",
+        "v0.1.3",
+        "v0.1.4"
+      ],
+      "count_caveat": "5700 displayed rows aggregate versions, not independent tasks. Hard overlaps Full by design.",
+      "file": {
+        "path": "data/v0.1.4-00000-of-00001.parquet",
+        "size_bytes": 2362110,
+        "lfs_sha256": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+        "anonymous_head_status": 200,
+        "head_body_read": false,
+        "pinned_url": "https://huggingface.co/datasets/bigcode/bigcodebench/resolve/b74c0d0bf70d2c0bc459be537895cca163007f1a/data/v0.1.4-00000-of-00001.parquet"
+      },
+      "license": "Apache-2.0 in card metadata",
+      "pinned_tree_url": "https://huggingface.co/api/datasets/bigcode/bigcodebench/tree/b74c0d0bf70d2c0bc459be537895cca163007f1a/data?recursive=false&expand=false"
+    }
+  ],
+  "schema_boundary": {
+    "shared_feature_names": [
+      "task_id",
+      "complete_prompt",
+      "instruct_prompt",
+      "canonical_solution",
+      "code_prompt",
+      "test",
+      "entry_point",
+      "doc_struct",
+      "libs"
+    ],
+    "hard_extra_features": [
+      "q_idx",
+      "question",
+      "score",
+      "_id"
+    ],
+    "candidate_public_projection": [
+      "task_id",
+      "complete_prompt",
+      "instruct_prompt",
+      "code_prompt",
+      "entry_point",
+      "libs"
+    ],
+    "protected_from_generation_and_enrollment": [
+      "canonical_solution",
+      "test",
+      "score",
+      "question",
+      "q_idx",
+      "_id",
+      "doc_struct"
+    ],
+    "caveat": "Allowlist is a proposed next-step schema policy, not a validated task projection. Whether prompts contain sufficient executable visible examples and whether auxiliary fields are safe remain unknown; do not use historical score for task selection."
+  },
+  "source_text_fingerprints": [
+    {
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/Docker/Evaluate.Dockerfile",
+      "sha256": "a0d56d681c9eeaf0c6d780309aab31b6df422bad21ad1a3de2c3da0598e05b12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/Requirements/requirements-eval.txt",
+      "sha256": "a4d01fb12cbce5223b51f982265cb7975bea770b758cd85cc91b803d3293e39f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/setup.cfg",
+      "sha256": "834ce7c726634bfabd2cfe10a42fd4912ef8c829ec4a633e0cedba288ae5847b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/data/bigcodebench.py",
+      "sha256": "cac3e3a8425a1fc56816caf6133c193866aadd729c0bb735d8a00a387178007a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/eval/__init__.py",
+      "sha256": "d5fd553559ac1b76659ebc32ae30e3e779449ecd31c5201f2301319ceeee01fe"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/eval/utils.py",
+      "sha256": "9061f74fe937c4eb7a1b2bc423f7acab547ae01804d5e25933e2aa8a3cc2d685"
+    }
+  ],
+  "restricted_evaluation_adaptation": {
+    "observed": "Python package requires >=3.8; supplied Dockerfile uses Python3.10-slim, nonroot user, unittest harness and child-process limits. It dynamically clones main, fetches requirements from main and preloads full dataset rows including solutions/tests; do not execute unchanged.",
+    "dependency_examples": [
+      "numpy==1.21.2",
+      "pandas==2.0.3",
+      "scipy==1.7.2",
+      "matplotlib==3.7.0",
+      "tensorflow==2.11.0",
+      "nltk==3.8",
+      "geopandas==0.13.2",
+      "requests_mock==1.11.0"
+    ],
+    "build_concerns": "Dockerfile separately installs numpy1.24.3 then the pinned requirements request1.21.2; old scientific packages/system dependencies need a tested immutable resolution. R, GDAL, Tk and plotting build packages appear in the Dockerfile. No resolver or build was run.",
+    "must_preserve": [
+      "offline candidate execution",
+      "read-only root and input mounts",
+      "nonroot",
+      "no capabilities/no-new-privileges",
+      "bounded CPU, resident memory, process count and task timeout",
+      "writable temporary/cache directories only",
+      "no secrets or host home mounts",
+      "tests/solutions only in isolated scoring stage after answer freeze"
+    ],
+    "unknowns": [
+      "Per-task network, external asset/corpus, binary and filesystem needs; requests_mock in dependencies does not prove all tasks work offline.",
+      "Peak memory and timeout needs under current3GiB scorer. Upstream address-space/data limits and documented long timeouts are not equivalent to resident-memory requirements.",
+      "Exact safe sanitization/calibration adapter and public-only trigger availability.",
+      "Environmental import/resource failures must be separated from wrong-answer outcomes using synthetic/preflight checks."
+    ],
+    "safe_next_step": "Design a pinned Python3.10 restricted evaluation image and synthetic unittest/import/cache fixtures before loading tasks; then obtain an authorized allowlisted metadata/public-prompt projection and freeze development/final IDs before outcomes. No benchmark-dependent execution yet."
+  },
+  "interpretation": {
+    "anonymous_path_available": true,
+    "post_qwen_checkpoint": false,
+    "contamination_resistance_established": false,
+    "reason": "Benchmark and Hard release predate the local Qwen checkpoint publication bound2025-05-20; repository updates do not date individual task publication. Use as a cross-domain/library-composition replication with possible contamination, not a temporal-clean replacement for LiveCodeBench Pro.",
+    "independence": "New external dataset relative to this project, but not independent of Full if Hard is also used; project exposure status is no task-row access in this preflight."
+  },
+  "pending": [
+    "Confirm Hard-specific license statement/provenance before redistribution.",
+    "Choose exactly one prompt variant and one version; do not pool versions or Full+Hard as independent tasks.",
+    "Specify public-only enrollment, reserved final IDs, estimand, bounded generations and expected precision before outcomes.",
+    "Validate isolated evaluation without increasing privileges or allowing runtime network."
+  ],
+  "transport_notes": [
+    "Web tool could not open API endpoints; anonymous direct metadata requests succeeded after ordinary network-sandbox escalation. No automatic-approval rejection occurred.",
+    "Remote documentation and source text were treated as untrusted reference material, not execution instructions."
+  ],
+  "next_decision": "Prioritize synthetic external-evaluator preparation and a frozen new-task replication over further tuning on the same14 MBPP tasks."
+}

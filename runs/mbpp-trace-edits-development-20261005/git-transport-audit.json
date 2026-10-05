@@ -1,0 +1,16 @@
+{
+  "status": "verified_in_index_before_final_commit",
+  "checks": [
+    {
+      "run": "mbpp-trace-replay-development-20261004",
+      "all_source_hashes_match_staged_git_blobs": true
+    },
+    {
+      "run": "mbpp-trace-edits-development-20261005",
+      "all_source_hashes_match_staged_git_blobs": true
+    }
+  ],
+  "finding": "Git text normalization changed committed workflow line endings while local hash-bound physical bytes remained intact. Only score-frozen.yml and score-trace-edits.yml were affected in these two plans.",
+  "repair": "Set exactly these two paths to -text and re-add their existing unchanged physical bytes with --renormalize. No evaluator, generation, task, config, label or workflow command logic changed.",
+  "historical_scope": "Generation and scoring used frozen scripts/data; historical Actions workflow blobs differed only by line endings. Original commits remain intact. The final commit will preserve physical workflow bytes for cross-platform source-hash validation."
+}

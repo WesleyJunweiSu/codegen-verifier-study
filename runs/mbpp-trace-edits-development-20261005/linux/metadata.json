@@ -1,0 +1,22 @@
+{
+  "dataset": "mbpp",
+  "dataset_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+  "generations_sha256": "dcf72c6c8fd1c9fd8f449448c90f82a00ca2437a29ca1022004937d573772eb3",
+  "evalplus": "0.3.1",
+  "python": "3.12.15",
+  "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.41",
+  "implementation": "Official evalplus.eval.untrusted_check and evalplus.gen.util.trusted_exec; custom serial orchestration, not upstream CLI",
+  "fixtures": {
+    "correct": "pass",
+    "wrong": "fail",
+    "exception": "fail",
+    "malformed": "fail",
+    "timeout": "fail"
+  },
+  "samples": 70,
+  "passed": 25,
+  "wall_seconds": 2.216416881999997,
+  "decisions_sha256": "383b2c115c17a5095e4d3d5dad98d99447a9dca00d106936c0147ad3648937ce",
+  "score_plan_sha256": "b3a3d0ebd7ac6a6454904bcf0e8c610eb4225e950976f474a6ef80d447b2b90f",
+  "decision_order": "Externally frozen decisions validated before reference loading; scorer never selects"
+}

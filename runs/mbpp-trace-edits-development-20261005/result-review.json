@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-10-05T13:20:12.974608+00:00",
+  "review_type": "Saved-artifact arithmetic and provenance recomputation by a separate same-family agent. Nonblind model-assisted review with historical/results exposure; not independent peer review or human validation. No new generation, scoring, or generated-program execution. ast.parse used only for syntax checks.",
+  "status": "passed",
+  "blocking_issues": [],
+  "checks": [
+    {
+      "name": "all_frozen_source_hashes",
+      "passed": true,
+      "details": {
+        "configs/trace-edits-development.json": true,
+        "scripts/trace_edits.py": true,
+        "runs/mbpp-trace-edits-development-20261005/proposed-edits.json": true,
+        "runs/mbpp-trace-edits-development-20261005/edit-review.json": true,
+        "src/verifier_study/trace_edits.py": true,
+        "src/verifier_study/trace_replay.py": true,
+        "src/verifier_study/generation.py": true,
+        "src/verifier_study/io.py": true,
+        "scripts/generate_matched_budget.py": true,
+        "scripts/trace_replay.py": true,
+        "src/verifier_study/frozen_decisions.py": true,
+        "scripts/evaluate_linux.py": true,
+        "docker/Dockerfile.eval": true,
+        ".github/workflows/score-trace-edits.yml": true,
+        "configs/model-fingerprint.json": true,
+        "configs/split-manifest-v2.json": true,
+        "data/prompts/mbpp-v0.2.0.jsonl": true,
+        "runs/mbpp-matched-budget-development-20260915/generations.jsonl": true,
+        "runs/mbpp-trace-replay-development-20261004/plan.json": true,
+        "runs/mbpp-trace-replay-development-20261004/inputs.json": true,
+        "runs/mbpp-trace-replay-development-20261004/generations.jsonl": true,
+        "runs/mbpp-trace-replay-development-20261004/score-plan.json": true,
+        "runs/mbpp-trace-replay-development-20261004/linux/evaluation.jsonl": true,
+        "runs/mbpp-trace-replay-development-20261004/linux/metadata.json": true
+      }
+    },
+    {
+      "name": "parent_frozen_sources_unchanged",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "inputs_object_digest_and_70_keys",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "reused_anchor_file_hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "score_binding_generations_sha256",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "score_binding_decisions_sha256",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "score_binding_plan_sha256",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "score_binding_inputs_sha256",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "scorer_metadata_generations_sha256",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "scorer_metadata_decisions_sha256",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "scorer_metadata_dataset_sha256",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "scorer_metadata_plan_hash",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "copied_decisions_exact",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "scored_records_equal_new_records",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "parent_generations_score_binding",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "parent_decisions_score_binding",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "parent_score_plan_metadata_binding",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "parent_dataset_matches_current",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "new_exact_expected_keys",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all_new_code_label_hashes",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all_new_input_hashes_settings_keys",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all_new_seeds_prespecified",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all_14_cached_anchor_content_and_label_bindings",
+      "passed": true,
+      "details": [
+        {
+          "task_id": "Mbpp/137",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/777",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/801",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/103",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/126",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/235",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/251",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/278",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/310",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/419",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/439",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/450",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/468",
+          "passed": true
+        },
+        {
+          "task_id": "Mbpp/735",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "cached_runtime_and_sampling_match",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all_84_task_arm_replicate_keys",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "five_new_method_groups_frozen_for_all_14",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "parse_flags_independently_recomputed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "task_results_independently_recomputed",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "contrasts_use_14_task_clusters_two_seed_mean",
+      "passed": true,
+      "details": {
+        "paraphrase_minus_error": {
+          "difference_pp": 0.0,
+          "task_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "task_positive": 0,
+          "task_negative": 0,
+          "task_zero": 14,
+          "degenerate": true,
+          "independent_tasks": 14
+        },
+        "original_minus_paraphrase": {
+          "difference_pp": 0.0,
+          "task_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "task_positive": 0,
+          "task_negative": 0,
+          "task_zero": 14,
+          "degenerate": true,
+          "independent_tasks": 14
+        },
+        "original_minus_error": {
+          "difference_pp": 0.0,
+          "task_bootstrap95_pp": [
+            0.0,
+            0.0
+          ],
+          "task_positive": 0,
+          "task_negative": 0,
+          "task_zero": 14,
+          "degenerate": true,
+          "independent_tasks": 14
+        }
+      }
+    },
+    {
+      "name": "per_seed_correct_counts",
+      "passed": true,
+      "details": {
+        "0": {
+          "original": 5,
+          "paraphrase": 5,
+          "error": 5
+        },
+        "1": {
+          "original": 5,
+          "paraphrase": 5,
+          "error": 5
+        }
+      }
+    },
+    {
+      "name": "total_correct_counts",
+      "passed": true,
+      "details": {
+        "original": 10,
+        "paraphrase": 10,
+        "error": 10
+      }
+    },
+    {
+      "name": "per_seed_discordance_lists",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "costs_recomputed_from_hash_bound_records",
+      "passed": true,
+      "details": {
+        "new": {
+          "calls": 70,
+          "input_tokens": 97327,
+          "output_tokens": 3155,
+          "model_seconds": 207.40176189993508,
+          "parseable": 70,
+          "cap_hits": 0,
+          "peak_vram_bytes": 9947003904
+        },
+        "reused_replay_anchors": {
+          "calls": 14,
+          "input_tokens": 19465,
+          "output_tokens": 637,
+          "model_seconds": 42.27063449990237,
+          "parseable": 14,
+          "cap_hits": 0,
+          "peak_vram_bytes": 9946988544
+        },
+        "new_by_arm": {
+          "original": {
+            "calls": 14,
+            "input_tokens": 19465,
+            "output_tokens": 612,
+            "model_seconds": 40.69984229997499,
+            "parseable": 14,
+            "cap_hits": 0,
+            "peak_vram_bytes": 9947003904
+          },
+          "paraphrase": {
+            "calls": 28,
+            "input_tokens": 38926,
+            "output_tokens": 1269,
+            "model_seconds": 83.69811410002876,
+            "parseable": 28,
+            "cap_hits": 0,
+            "peak_vram_bytes": 9947003392
+          },
+          "error": {
+            "calls": 28,
+            "input_tokens": 38936,
+            "output_tokens": 1274,
+            "model_seconds": 83.00380549993133,
+            "parseable": 28,
+            "cap_hits": 0,
+            "peak_vram_bytes": 9947003904
+          }
+        }
+      }
+    },
+    {
+      "name": "bounded_new_cost",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "shared_source_generation_cost_recomputed",
+      "passed": true,
+      "details": {
+        "calls": 14,
+        "input_tokens": 1446,
+        "output_tokens": 18241,
+        "model_seconds": 1035.1007349000429
+      }
+    }
+  ],
+  "source_completion_strata": {
+    "complete": {
+      "independent_tasks": 8,
+      "task_seed_pairs": 16,
+      "correct_by_arm": {
+        "original": 10,
+        "paraphrase": 10,
+        "error": 10
+      },
+      "parseable_by_arm": {
+        "original": 16,
+        "paraphrase": 16,
+        "error": 16
+      }
+    },
+    "incomplete": {
+      "independent_tasks": 6,
+      "task_seed_pairs": 12,
+      "correct_by_arm": {
+        "original": 0,
+        "paraphrase": 0,
+        "error": 0
+      },
+      "parseable_by_arm": {
+        "original": 12,
+        "paraphrase": 12,
+        "error": 12
+      }
+    }
+  },
+  "exact_code_string_changes_vs_original": {
+    "paraphrase": {
+      "changed_task_seed_pairs": 2,
+      "denominator_task_seed_pairs": 28,
+      "distinct_tasks": 2,
+      "complete_source_pairs": 1,
+      "incomplete_source_pairs": 1,
+      "only_incomplete_source": false,
+      "entries": [
+        {
+          "task_id": "Mbpp/137",
+          "replicate": 1,
+          "source_complete": true
+        },
+        {
+          "task_id": "Mbpp/777",
+          "replicate": 1,
+          "source_complete": false
+        }
+      ]
+    },
+    "error": {
+      "changed_task_seed_pairs": 3,
+      "denominator_task_seed_pairs": 28,
+      "distinct_tasks": 2,
+      "complete_source_pairs": 0,
+      "incomplete_source_pairs": 3,
+      "only_incomplete_source": true,
+      "entries": [
+        {
+          "task_id": "Mbpp/777",
+          "replicate": 1,
+          "source_complete": false
+        },
+        {
+          "task_id": "Mbpp/468",
+          "replicate": 0,
+          "source_complete": false
+        },
+        {
+          "task_id": "Mbpp/468",
+          "replicate": 1,
+          "source_complete": false
+        }
+      ]
+    },
+    "either_edit": {
+      "changed_task_seed_pairs": 4,
+      "denominator_task_seed_pairs": 28,
+      "complete_source_pairs": 1,
+      "incomplete_source_pairs": 3,
+      "only_incomplete_source": false,
+      "entries": [
+        {
+          "task_id": "Mbpp/137",
+          "replicate": 1,
+          "source_complete": true
+        },
+        {
+          "task_id": "Mbpp/777",
+          "replicate": 1,
+          "source_complete": false
+        },
+        {
+          "task_id": "Mbpp/468",
+          "replicate": 0,
+          "source_complete": false
+        },
+        {
+          "task_id": "Mbpp/468",
+          "replicate": 1,
+          "source_complete": false
+        }
+      ]
+    }
+  },
+  "finding": "All three arms score 5/14 in each seed and 10/28 task-seed instances, with zero paired correctness discordances. No observed accuracy effect of these local early edits. Task-cluster differences are all zero; degenerate [0,0] bootstrap intervals are not equivalence or evidence that reasoning content is unused.",
+  "limitations": [
+    "Fourteen independent exposed-development tasks, not 28 independent samples.",
+    "Editing early task restatements leaves later reasoning, embedded code and original task prompt unchanged; redundancy can repair or override one altered statement.",
+    "Some public task specifications have documented conflicts outside the narrow target fact; annotations were not blind.",
+    "Exact code-string differences do not imply semantic changes or propagation of the injected false fact. No propagation detector was preregistered.",
+    "Cached anchors are reused historical outputs and incur separately reported historical cost; all-arm cost comparisons must include them.",
+    "Input lengths differ across edits, and prefill/replay is not matched serial computation."
+  ],
+  "artifact_hashes": {
+    "plan.json": "1fc2937aea734dcdc76a200c84e12f6969a4f0d6d00d9284df66a9f672745790",
+    "inputs.json": "b5ad6082d717deacf7ddcd9853f180894d09d6c09db3831923aec95cba24698f",
+    "reused-generations.json": "fa79a65d452bea7d64a12ff2e81b8e28cf36e49d3ca5bd9faf4b6d1f54064e97",
+    "generations.jsonl": "dcf72c6c8fd1c9fd8f449448c90f82a00ca2437a29ca1022004937d573772eb3",
+    "new-generations.jsonl": "dcf72c6c8fd1c9fd8f449448c90f82a00ca2437a29ca1022004937d573772eb3",
+    "frozen-decisions.jsonl": "383b2c115c17a5095e4d3d5dad98d99447a9dca00d106936c0147ad3648937ce",
+    "score-plan.json": "b3a3d0ebd7ac6a6454904bcf0e8c610eb4225e950976f474a6ef80d447b2b90f",
+    "linux/evaluation.jsonl": "3ce939dc51174ad21e979d79b0371ee6f0cbc01f249b171099a57143d44332d0",
+    "linux/metadata.json": "0680fa5337e45cd88eeb8ba244e6cda3ce81d9af88e050dbe458577d2499a1ff",
+    "summary.json": "1156040732f638ff9d0cc40771ec0ed0b60a010e46a3b9934a39a7a127e2c585",
+    "task-results.json": "6c7e6fc0cf5b0936b01a5cb536a31e9c050909f04cccd11041437c5896ee6977"
+  }
+}

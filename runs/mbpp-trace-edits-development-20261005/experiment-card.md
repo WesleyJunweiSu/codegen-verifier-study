@@ -28,4 +28,4 @@ If paraphrases preserve outcomes and errors harm them, consider localized semant
 
 [Lanham et al. §2.4 and §2.6](https://arxiv.org/html/2307.13702v1) regenerate the continuation after a changed prefix. This pilot instead retains the source suffix, which may already contain the answer or corrective reasoning. It therefore tests sensitivity to one local contradiction/rewording in a supplied complete-or-observed trace. It is **not** a replication of their mistake/paraphrase faithfulness estimand. A later continuation experiment must separately freeze prefix boundaries, regenerated-reasoning budget, answer budget and all controls; this pilot's null result cannot substitute for it.
 
-Result: pending. No confirmation/reserve/external outcomes are opened by this batch.
+Result (post-scoring update): each arm5/14 at each seed, total10/28; no correctness discordances.70 new calls/3155 output tokens; all parse, no cap hits. Retained suffix prevents a faithfulness conclusion; no further seed sweep. See ../../docs/trace-edits-results.md and result-review.json. No confirmation/reserve/external outcomes were opened by this batch.

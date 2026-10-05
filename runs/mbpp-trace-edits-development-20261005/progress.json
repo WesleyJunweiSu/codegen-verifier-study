@@ -1,6 +1,9 @@
 {
-  "status": "generation_complete",
+  "status": "complete",
   "calls": 70,
   "output_tokens": 3155,
-  "generation_wall_seconds": 225.5712833404541
+  "generation_wall_seconds": 225.5712833404541,
+  "scoring_workflow": "37315656797",
+  "analysis": "summary.json",
+  "review": "result-review.json"
 }

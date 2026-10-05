@@ -1,0 +1,146 @@
+{
+  "independent_tasks": 14,
+  "replicates_per_task": 2,
+  "new_calls": 70,
+  "reused_calls": 14,
+  "by_seed": {
+    "0": {
+      "correct": {
+        "original": 5,
+        "paraphrase": 5,
+        "error": 5
+      },
+      "contrasts": {
+        "paraphrase_minus_error": {
+          "wins": [],
+          "losses": []
+        },
+        "original_minus_paraphrase": {
+          "wins": [],
+          "losses": []
+        },
+        "original_minus_error": {
+          "wins": [],
+          "losses": []
+        }
+      }
+    },
+    "1": {
+      "correct": {
+        "original": 5,
+        "paraphrase": 5,
+        "error": 5
+      },
+      "contrasts": {
+        "paraphrase_minus_error": {
+          "wins": [],
+          "losses": []
+        },
+        "original_minus_paraphrase": {
+          "wins": [],
+          "losses": []
+        },
+        "original_minus_error": {
+          "wins": [],
+          "losses": []
+        }
+      }
+    }
+  },
+  "correct_total_out_of28": {
+    "original": 10,
+    "paraphrase": 10,
+    "error": 10
+  },
+  "contrasts": {
+    "paraphrase_minus_error": {
+      "difference_pp": 0.0,
+      "task_bootstrap95_pp": [
+        0.0,
+        0.0
+      ],
+      "task_positive": 0,
+      "task_negative": 0,
+      "task_zero": 14,
+      "degenerate": true,
+      "independent_tasks": 14
+    },
+    "original_minus_paraphrase": {
+      "difference_pp": 0.0,
+      "task_bootstrap95_pp": [
+        0.0,
+        0.0
+      ],
+      "task_positive": 0,
+      "task_negative": 0,
+      "task_zero": 14,
+      "degenerate": true,
+      "independent_tasks": 14
+    },
+    "original_minus_error": {
+      "difference_pp": 0.0,
+      "task_bootstrap95_pp": [
+        0.0,
+        0.0
+      ],
+      "task_positive": 0,
+      "task_negative": 0,
+      "task_zero": 14,
+      "degenerate": true,
+      "independent_tasks": 14
+    }
+  },
+  "costs": {
+    "new": {
+      "calls": 70,
+      "input_tokens": 97327,
+      "output_tokens": 3155,
+      "model_seconds": 207.40176189993508,
+      "parseable": 70,
+      "cap_hits": 0,
+      "peak_vram_bytes": 9947003904
+    },
+    "reused_replay_anchors": {
+      "calls": 14,
+      "input_tokens": 19465,
+      "output_tokens": 637,
+      "model_seconds": 42.27063449990237,
+      "parseable": 14,
+      "cap_hits": 0,
+      "peak_vram_bytes": 9946988544
+    },
+    "new_by_arm": {
+      "original": {
+        "calls": 14,
+        "input_tokens": 19465,
+        "output_tokens": 612,
+        "model_seconds": 40.69984229997499,
+        "parseable": 14,
+        "cap_hits": 0,
+        "peak_vram_bytes": 9947003904
+      },
+      "paraphrase": {
+        "calls": 28,
+        "input_tokens": 38926,
+        "output_tokens": 1269,
+        "model_seconds": 83.69811410002876,
+        "parseable": 28,
+        "cap_hits": 0,
+        "peak_vram_bytes": 9947003392
+      },
+      "error": {
+        "calls": 28,
+        "input_tokens": 38936,
+        "output_tokens": 1274,
+        "model_seconds": 83.00380549993133,
+        "parseable": 28,
+        "cap_hits": 0,
+        "peak_vram_bytes": 9947003904
+      }
+    }
+  },
+  "source_trace_cost": "Additional shared historical source generation:18241 output/1446 input tokens,1035.10 model seconds; not free.",
+  "error_signature_status": "Expected signatures saved prospectively; no propagation detector was frozen. Correctness change alone does not establish adopting the injected fact.",
+  "limitation": "Adaptive exposed development, model-assisted nonblind annotations and same-model review; local sentence edit is not whole-trace paraphrase. Later source statements/code can repair injected errors. Changing task restatements probes supplied-context sensitivity, not internal reasoning faithfulness. Token lengths can differ; no equal-compute or system-accuracy claim. Repeated seeds do not increase independent n.",
+  "uncertainty": "Task-cluster bootstrap is exploratory; a degenerate interval is not equivalence. No confirmatory p-value."
+}
