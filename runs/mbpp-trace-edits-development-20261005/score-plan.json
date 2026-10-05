@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "task_ids": [
+    "Mbpp/137",
+    "Mbpp/777",
+    "Mbpp/801",
+    "Mbpp/103",
+    "Mbpp/126",
+    "Mbpp/235",
+    "Mbpp/251",
+    "Mbpp/278",
+    "Mbpp/310",
+    "Mbpp/419",
+    "Mbpp/439",
+    "Mbpp/450",
+    "Mbpp/468",
+    "Mbpp/735"
+  ],
+  "methods": [
+    "r0_error",
+    "r0_paraphrase",
+    "r1_error",
+    "r1_original",
+    "r1_paraphrase"
+  ],
+  "dataset_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+  "generations_sha256": "dcf72c6c8fd1c9fd8f449448c90f82a00ca2437a29ca1022004937d573772eb3",
+  "decisions_sha256": "383b2c115c17a5095e4d3d5dad98d99447a9dca00d106936c0147ad3648937ce",
+  "plan_sha256": "1fc2937aea734dcdc76a200c84e12f6969a4f0d6d00d9284df66a9f672745790",
+  "inputs_sha256": "b5ad6082d717deacf7ddcd9853f180894d09d6c09db3831923aec95cba24698f",
+  "decision_order": "Fixed arm/replicate keys; no selection.14 old anchors reused after verification, not rescored."
+}
