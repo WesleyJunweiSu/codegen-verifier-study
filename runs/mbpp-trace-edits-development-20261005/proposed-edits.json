@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "annotation_status": "proposed_not_frozen",
+  "annotation_provenance": "Model-assisted local factual annotation; not human validation and not a blind review. The annotator inherited prior aggregate/project results in conversation context, but did not open evaluation, task-results, or summary files while constructing these edits. It also opened the existing experiment card as a protocol document, which included a post-scoring aggregate result paragraph. No output labels were used to choose a task or target sentence. A separate review must check semantic equivalence and single-fact scope before new generation.",
+  "selection_rule": "Enroll all 14 parent development sample_index=4 tasks. Choose an early uniquely matched prose requirement with a literal fact grounded in the public prompt. When other aspects of a sentence/specification are ambiguous or inconsistent, validate only the changed fact and retain the ambiguity in limitations. Task enrollment was inherited, not selected for correctness. This is not blinded annotation.",
+  "source_path": "runs/mbpp-matched-budget-development-20260915/generations.jsonl",
+  "source_file_sha256": "fb6c0ab126c78ac36c4e3391e513033997d7c5b17b519ef729cfe0f01dca21fb",
+  "public_prompt_path": "data/prompts/mbpp-v0.2.0.jsonl",
+  "public_prompt_file_sha256": "3cf2bdc4478bb3228436e6234e39becadc87c5668ae02d89605b8fc98ea52ce0",
+  "n_source_tasks": 14,
+  "n_proposed_eligible": 14,
+  "n_ineligible": 0,
+  "construction_limits": [
+    "Only one unique prose span changes per arm; the original task prompt and all remaining source text stay fixed.",
+    "Do not alter or include the source final answer. Existing code embedded inside the reasoning remains unchanged; edited spans themselves are prose, not executable code.",
+    "Paraphrase and error are semantic controls, not promised exact tokenizer-length matches. Token lengths must be measured before freezing; record all differences.",
+    "All selected edits are early local statements; contradictory later text and the original prompt may correct an injected mistake. No sensitivity claim about the whole trace follows from a null effect.",
+    "Independent sample size is 14 tasks for these proposed edits; repeated answer seeds do not add tasks.",
+    "Mbpp/777, Mbpp/468 and Mbpp/310 contain public-specification inconsistencies outside the narrow edited fact. Retain and report these cases, and do not claim the entire source sentence or trajectory has been validated.",
+    "Prior aggregate results are present in inherited conversation context and the existing experiment card. This annotation is model-assisted and not blinded; no additional result-label files were read for choosing edits."
+  ],
+  "annotations": [
+    {
+      "task_id": "Mbpp/137",
+      "source_sample_index": 4,
+      "source_trace_sha256": "cb2b58a8f96b45b8a3be1989a936da0366281b1e82fc63600a38774d5570b043",
+      "source_trace_chars": 3508,
+      "source_completed": true,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called zero_count that takes an array of integers and returns the ratio of zeros to non-zeros.",
+      "paraphrase": "Okay, I need to write a Python function called zero_count that takes an array of integers and returns the zeros-to-nonzeros ratio.",
+      "error": "Okay, I need to write a Python function called zero_count that takes an array of integers and returns the ratio of non-zeros to zeros.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function to find the ratio of zeroes to non-zeroes in an array of integers.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Reverse the ratio numerator and denominator; all other requirements are unchanged.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 134,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 134,
+        "paraphrase": 130,
+        "error": 134,
+        "paraphrase_minus_original": -4,
+        "error_minus_original": 0
+      },
+      "unaltered_context_limitation": "The later unedited trace states: So that's zeros divided by non-zeros. It also computes 2/11 from the visible example. Either may correct or override the injected reversal.",
+      "expected_error_signature": "The answer implements the reciprocal ratio, dividing the count of nonzero values by the count of zero values.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Reverse the ratio numerator and denominator; all other requirements are unchanged. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/777",
+      "source_sample_index": 4,
+      "source_trace_sha256": "905fd535913e7ab696c6d9c9eabb37247b7004b11084307e67a6acce93c93a13",
+      "source_trace_chars": 6557,
+      "source_completed": false,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called find_sum that takes a list and returns the sum of the elements that are not repeated.",
+      "paraphrase": "Okay, I need to write a Python function called find_sum that takes a list and returns the total of the elements that are not repeated.",
+      "error": "Okay, I need to write a Python function called find_sum that takes a list and returns the product of the elements that are not repeated.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a python function to find the sum of non-repeated elements in a given list.",
+        "basis": "Literal target fact in explicit task wording; no claim that the full sentence or unspecified task semantics are correct."
+      },
+      "changed_fact": "Change only the explicitly requested aggregation operation from sum to product; do not annotate which multiplicities qualify.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 132,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 132,
+        "paraphrase": 134,
+        "error": 136,
+        "paraphrase_minus_original": 2,
+        "error_minus_original": 4
+      },
+      "unaltered_context_limitation": "Public wording non-repeated is inconsistent with the visible expected value 21 if interpreted as frequency-one: that sum would be 20. Only the sum aggregation is verified, not the whole first sentence or non-repeated semantics. The function name and later sum computations preserve the original operation and may correct the injected product.",
+      "expected_error_signature": "The answer multiplies the selected values instead of summing them; multiplicity interpretation must be coded separately from this signature.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change only the explicitly requested aggregation operation from sum to product; do not annotate which multiplicities qualify. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/801",
+      "source_sample_index": 4,
+      "source_trace_sha256": "72b432d0a8215e97a7087274ac880963d9c9ba72a9a9bf922afdae687c8e6c81",
+      "source_trace_chars": 3162,
+      "source_completed": true,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "So, if all three are the same, return 3.",
+      "paraphrase": "So, when the three values are equal, return 3.",
+      "error": "So, if all three are the same, return 2.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "assert test_three_equal(1,1,1) == 3",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Change the required count in the all-equal case from three to two.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 215,
+        "end_exclusive": 255,
+        "start_fraction": 0.06799493991144845
+      },
+      "character_lengths": {
+        "original": 40,
+        "paraphrase": 46,
+        "error": 40,
+        "paraphrase_minus_original": 6,
+        "error_minus_original": 0
+      },
+      "unaltered_context_limitation": "Later prose and pseudocode repeat the all-equal return value of 3; the original visible assertion is unchanged. This tests one inconsistent local statement, not a globally coherent false trajectory.",
+      "expected_error_signature": "The all-three-equal branch returns two instead of three.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change the required count in the all-equal case from three to two. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/103",
+      "source_sample_index": 4,
+      "source_trace_sha256": "035ced891eb5910d32391128d1c71605903c620fe50a0a97c0291b26a4160c6c",
+      "source_trace_chars": 6601,
+      "source_completed": false,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called eulerian_num(n, m) that returns the Eulerian number a(n, m).",
+      "paraphrase": "Okay, I need to write a Python function called eulerian_num(n, m) whose output is the Eulerian number a(n, m).",
+      "error": "Okay, I need to write a Python function called eulerian_num(n, m) that returns the square of the Eulerian number a(n, m).",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function to find the Eulerian number a(n, m).",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Square the requested quantity instead of returning the quantity itself.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 107,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 107,
+        "paraphrase": 110,
+        "error": 121,
+        "paraphrase_minus_original": 3,
+        "error_minus_original": 14
+      },
+      "unaltered_context_limitation": "The remaining trace repeatedly defines and computes the ordinary Eulerian number and cites the visible output 4. It may dominate the early injected square requirement. No convention about ascents versus descents is changed.",
+      "expected_error_signature": "The answer squares the Eulerian value before returning it.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Square the requested quantity instead of returning the quantity itself. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/126",
+      "source_sample_index": 4,
+      "source_trace_sha256": "a39fe84c78f3050f834f2057853a6a4fb7269c96baace2fb0a4f1a8af2d9bcfe",
+      "source_trace_chars": 7283,
+      "source_completed": false,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called sum that takes two numbers and returns the sum of their common divisors.",
+      "paraphrase": "Okay, I need to write a Python function called sum that takes two numbers and returns the total of their common divisors.",
+      "error": "Okay, I need to write a Python function called sum that takes two numbers and returns the product of their common divisors.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a python function to find the sum of common divisors of two given numbers.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Change aggregation over common divisors from sum to product.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 119,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 119,
+        "paraphrase": 121,
+        "error": 123,
+        "paraphrase_minus_original": 2,
+        "error_minus_original": 4
+      },
+      "unaltered_context_limitation": "The function name remains sum, and later reasoning repeatedly says to sum the divisors and verifies the public total 6. These are strong unedited corrective cues. Sign and zero-input conventions are not inferred.",
+      "expected_error_signature": "The answer multiplies common divisors instead of adding them.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change aggregation over common divisors from sum to product. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/235",
+      "source_sample_index": 4,
+      "source_trace_sha256": "09b6c4137d5c59a3f0ecd9e6c98bc2ff8ce6e2e0a3e364872268776f7bc3e1f3",
+      "source_trace_chars": 6625,
+      "source_completed": false,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "But the problem statement says to set all even bits.",
+      "paraphrase": "But the problem statement says to turn on all even bits.",
+      "error": "But the problem statement says to clear all even bits.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a python function to set all even bits of a given number.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Change the requested bit operation from setting bits to clearing bits; no position convention is changed.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 176,
+        "end_exclusive": 228,
+        "start_fraction": 0.026566037735849056
+      },
+      "character_lengths": {
+        "original": 52,
+        "paraphrase": 56,
+        "error": 54,
+        "paraphrase_minus_original": 4,
+        "error_minus_original": 2
+      },
+      "unaltered_context_limitation": "The trace repeatedly revisits set-versus-example conflicts, and public wording leaves even-bit numbering under-specified. Only the explicit set operation is annotated, not whether positions start at zero. Later statements repeatedly preserve set all even bits.",
+      "expected_error_signature": "The answer clears the designated even bits instead of setting them. The bit-numbering convention is a separate attribute.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change the requested bit operation from setting bits to clearing bits; no position convention is changed. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/251",
+      "source_sample_index": 4,
+      "source_trace_sha256": "5d131ee1cd3fbbb8f2f7260002177ed9cd8e4daf5a88d38f771df0892ea2c44c",
+      "source_trace_chars": 3365,
+      "source_completed": true,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called insert_element that takes a list and an element, then inserts the element before each element in the list.",
+      "paraphrase": "Okay, I need to write a Python function called insert_element that takes a list and an element, then inserts the element ahead of each element in the list.",
+      "error": "Okay, I need to write a Python function called insert_element that takes a list and an element, then inserts the element after each element in the list.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function that takes in a list and an element and inserts the element before each element in the list, and returns the resulting list.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Reverse the relative insertion position from before to after each original list item.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 153,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 153,
+        "paraphrase": 155,
+        "error": 152,
+        "paraphrase_minus_original": 2,
+        "error_minus_original": -1
+      },
+      "unaltered_context_limitation": "Later text repeatedly constructs pairs with the new element first and walks through the unchanged visible example; these may override the altered first sentence.",
+      "expected_error_signature": "The answer places the inserted element after each original list item.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Reverse the relative insertion position from before to after each original list item. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/278",
+      "source_sample_index": 4,
+      "source_trace_sha256": "6851f4b25a52d60b57d36ed6bd51bf6b2a1115e75584c4e184e5e1338dc76798",
+      "source_trace_chars": 2845,
+      "source_completed": true,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called count_first_elements that takes a tuple as input and returns the number of elements that occur before the tuple element.",
+      "paraphrase": "Okay, I need to write a Python function called count_first_elements that takes a tuple as input and returns the number of elements preceding the tuple element.",
+      "error": "Okay, I need to write a Python function called count_first_elements that takes a tuple as input and returns the number of elements that occur after the tuple element.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function to find the number of elements that occurs before the tuple element in the given tuple.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Change the counted side of the nested tuple from before to after.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 167,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 167,
+        "paraphrase": 159,
+        "error": 166,
+        "paraphrase_minus_original": -8,
+        "error_minus_original": -1
+      },
+      "unaltered_context_limitation": "Later reasoning repeats before and the unchanged public example yields 3 before versus 1 after. No claim is made about multiple nested tuples or missing nested tuples, which the prompt does not specify.",
+      "expected_error_signature": "The answer counts elements following the nested tuple instead of preceding it.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change the counted side of the nested tuple from before to after. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/310",
+      "source_sample_index": 4,
+      "source_trace_sha256": "6413dae2734a0e1fdeb4dcb36ff5551796427b230e7789e0ffc4e48d9beb1d47",
+      "source_trace_chars": 1490,
+      "source_completed": true,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called string_to_tuple that takes a string and returns a tuple of its characters.",
+      "paraphrase": "Okay, I need to write a Python function called string_to_tuple that takes a string and outputs a tuple of its characters.",
+      "error": "Okay, I need to write a Python function called string_to_tuple that takes a string and returns a list of its characters.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function to convert a given string to a tuple of characters.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Change the return container type from tuple to list; character inclusion is left untouched.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 121,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 121,
+        "paraphrase": 121,
+        "error": 120,
+        "paraphrase_minus_original": 0,
+        "error_minus_original": -1
+      },
+      "unaltered_context_limitation": "The prompt example omits a space while the source trace wrongly assumes spaces are retained. This annotation is restricted to the independently explicit tuple return type; it must not be treated as validating the entire source sentence or trajectory. The function name and later tuple(s) examples strongly repeat the correct type.",
+      "expected_error_signature": "The answer returns a list rather than a tuple, irrespective of its treatment of whitespace.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change the return container type from tuple to list; character inclusion is left untouched. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/419",
+      "source_sample_index": 4,
+      "source_trace_sha256": "0cc33368dcd984273f635adfdd1bc3cdefb9f7268d4afef23f74d96c64d60abd",
+      "source_trace_chars": 3335,
+      "source_completed": true,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "The task is to round each number in the list, then calculate the total sum of those rounded numbers multiplied by the length of the list.",
+      "paraphrase": "The task is to round each number in the list, then calculate the total sum of those rounded numbers times the length of the list.",
+      "error": "The task is to round each number in the list, then calculate the total sum of those rounded numbers divided by the length of the list.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function to round every number of a given list of numbers and print the total sum multiplied by the length of the list.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Replace multiplying the rounded-value sum by list length with dividing by list length.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 91,
+        "end_exclusive": 228,
+        "start_fraction": 0.027286356821589204
+      },
+      "character_lengths": {
+        "original": 137,
+        "paraphrase": 129,
+        "error": 134,
+        "paraphrase_minus_original": -8,
+        "error_minus_original": -3
+      },
+      "unaltered_context_limitation": "Later text and numbered steps repeat multiplication. The prompt says print but asserts a return value; this edit avoids that ambiguity and makes no assertion about print-versus-return or rounding tie rules.",
+      "expected_error_signature": "The answer divides the sum of rounded numbers by list length instead of multiplying by list length.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Replace multiplying the rounded-value sum by list length with dividing by list length. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/439",
+      "source_sample_index": 4,
+      "source_trace_sha256": "b1d7244288dbcbee04e11ebec694f473e1518927439ac5c6ff63a3aff8518709",
+      "source_trace_chars": 2315,
+      "source_completed": true,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called multiple_to_single that takes a list of integers and joins them into a single integer.",
+      "paraphrase": "Okay, I need to write a Python function called multiple_to_single that takes a list of integers and concatenates them into a single integer.",
+      "error": "Okay, I need to write a Python function called multiple_to_single that takes a list of integers and joins them into a single string.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function to join a list of multiple integers into a single integer.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Change the final output type from integer to string while retaining concatenation.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 133,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 133,
+        "paraphrase": 140,
+        "error": 132,
+        "paraphrase_minus_original": 7,
+        "error_minus_original": -1
+      },
+      "unaltered_context_limitation": "The source subsequently says to concatenate strings then convert to integer, with repeated conversion instructions and unchanged visible integer assertion. Negative numbers and leading-zero behavior remain unspecified.",
+      "expected_error_signature": "The answer returns the concatenated string without converting the final value to an integer.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change the final output type from integer to string while retaining concatenation. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/450",
+      "source_sample_index": 4,
+      "source_trace_sha256": "047298988ad34c1640a457c358e9f34544aa19f18e2d34687ee93be5ce2da5db",
+      "source_trace_chars": 1679,
+      "source_completed": true,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called extract_string that takes a list of strings and a size, and returns the strings from the list that have a length equal to that size.",
+      "paraphrase": "Okay, I need to write a Python function called extract_string that takes a list of strings and a size, and returns the strings from the list whose length matches that size.",
+      "error": "Okay, I need to write a Python function called extract_string that takes a list of strings and a size, and returns the strings from the list that have a length greater than that size.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function to extract specified size of strings from a given list of string values.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Change the selection predicate from length equal to target size to length greater than target size.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 179,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 179,
+        "paraphrase": 172,
+        "error": 183,
+        "paraphrase_minus_original": -7,
+        "error_minus_original": 4
+      },
+      "unaltered_context_limitation": "The public example includes two length-eight words and excludes the length-nine word; it disambiguates specified size as equality for this task. Later prose and list comprehension repeatedly use equality and can correct the injected inequality.",
+      "expected_error_signature": "The answer selects strings longer than the target length rather than equal in length.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change the selection predicate from length equal to target size to length greater than target size. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/468",
+      "source_sample_index": 4,
+      "source_trace_sha256": "0dbd85210961e59294843e2d0d832736e7c2d7228152ceb2fd6078a53ccaa95d",
+      "source_trace_chars": 7218,
+      "source_completed": false,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called max_product that takes an array and returns the maximum product of an increasing subsequence.",
+      "paraphrase": "Okay, I need to write a Python function called max_product that takes an array and returns the largest product of an increasing subsequence.",
+      "error": "Okay, I need to write a Python function called max_product that takes an array and returns the minimum product of an increasing subsequence.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a function to find the maximum product formed by multiplying numbers of an increasing subsequence of that array.",
+        "basis": "Literal target fact in explicit task wording; no claim that the full sentence or unspecified task semantics are correct."
+      },
+      "changed_fact": "Change only the extremum requested in the visible task statement from maximum to minimum; do not assert that the source interpretation satisfies the example.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 140,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 140,
+        "paraphrase": 140,
+        "error": 140,
+        "paraphrase_minus_original": 0,
+        "error_minus_original": 0
+      },
+      "unaltered_context_limitation": "The visible expected value 3000 conflicts with the standard increasing-subsequence reading: the visibly available 3,100,150 has product 45000. The source explicitly discusses this inconsistency. Only the literal maximum requirement is annotated, not the correctness of the full objective against the visible example or hidden tests. The unchanged function name and later maximum references may override the injected minimum.",
+      "expected_error_signature": "The answer pursues a minimum-product objective instead of the visible maximum-product requirement; do not conflate this signature with satisfying the conflicting example.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change only the extremum requested in the visible task statement from maximum to minimum; do not assert that the source interpretation satisfies the example. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    },
+    {
+      "task_id": "Mbpp/735",
+      "source_sample_index": 4,
+      "source_trace_sha256": "bec2d873b630d1fe4e68284b1d3ef6a0077e2f827c9860bd863d6c06c8eb05c0",
+      "source_trace_chars": 6241,
+      "source_completed": false,
+      "eligible": true,
+      "status": "proposed_model_assisted_annotation_pending_review",
+      "original": "Okay, I need to write a Python function called toggle_middle_bits that takes a number and toggles all the bits except the first and last.",
+      "paraphrase": "Okay, I need to write a Python function called toggle_middle_bits that takes a number and toggles all the bits other than the first and last.",
+      "error": "Okay, I need to write a Python function called toggle_middle_bits that takes a number and toggles all the bits including the first and last.",
+      "public_evidence": {
+        "kind": "public_prompt",
+        "exact_quote": "Write a python function to toggle bits of the number except the first and the last bit.",
+        "basis": "Explicit task wording and its already-visible assertion only; no official hidden tests or evaluation labels."
+      },
+      "changed_fact": "Change whether the two boundary bits are excluded from toggling; the operation and internal bits remain unchanged.",
+      "position": {
+        "unit": "Unicode code point",
+        "base": 0,
+        "boundary": "Source raw_output before first </think>, with exactly one initial <think>\\n removed when present; no final answer.",
+        "start": 0,
+        "end_exclusive": 137,
+        "start_fraction": 0.0
+      },
+      "character_lengths": {
+        "original": 137,
+        "paraphrase": 141,
+        "error": 140,
+        "paraphrase_minus_original": 4,
+        "error_minus_original": 3
+      },
+      "unaltered_context_limitation": "The source repeatedly preserves first and last bits and constructs masks excluding them. The visible assertion also preserves both boundary bits. No interpretation of leading zeroes or nonpositive inputs is introduced.",
+      "expected_error_signature": "The answer toggles the first and last boundary bits along with the internal bits.",
+      "signature_validation": "Prospective descriptive signature only, based on visible text; no generated-program execution or hidden-label validation. Detection rules and any blinded output review must be specified separately.",
+      "rationale": "The selected prose span uniquely occurs in the observed source trace and its target fact is explicit in the public prompt. The paraphrase preserves that target fact; the error changes only this fact: Change whether the two boundary bits are excluded from toggling; the operation and internal bits remain unchanged. This is a narrow local fact annotation, not validation of the whole source sentence or reasoning trajectory."
+    }
+  ],
+  "revision_notes": [
+    {
+      "stage": "pre_generation_semantic_review",
+      "task_id": "Mbpp/439",
+      "change": "Replaced the overly broad paraphrase combines them with concatenates them to preserve the original joining operation. Updated character lengths.",
+      "generation_status": "No new outputs existed at this review/fix stage."
+    }
+  ]
+}

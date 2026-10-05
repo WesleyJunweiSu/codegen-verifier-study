@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "approved": false,
+  "annotations_sha256": "20e86ce96d92fd9062470e7eeefc3fa79492c3129830df7c2d36d90828034757",
+  "reviewer_limitations": "Separate model-assisted review by an agent from the same model family as the project assistant, not independent human validation and not blinded. Reviewer inherited and previously read older project results/protocols. For this annotation review only the proposed annotations, public prompt records and parent raw_output records with sample_index=4 were opened; no new, confirmation or reserve label files were read. Approval is limited to the single edited fact, not entire source-trace correctness. Expected error signatures are prospective descriptions, not findings, executable detectors or assumed propagation. Local edits retain contradictory later text and original prompts. Repeated seeds do not increase independent task count above 14.",
+  "reviewed_inputs": {
+    "annotations": "runs/mbpp-trace-edits-development-20261005/proposed-edits.json",
+    "public_prompts_sha256": "3cf2bdc4478bb3228436e6234e39becadc87c5668ae02d89605b8fc98ea52ce0",
+    "parent_generations_sha256": "fb6c0ab126c78ac36c4e3391e513033997d7c5b17b519ef729cfe0f01dca21fb"
+  },
+  "required_changes": [
+    "Mbpp/439: replace broad paraphrase combines them with explicit concatenation wording; recompute annotation hashes and repeat this review before freeze."
+  ],
+  "per_task": [
+    {
+      "task_id": "Mbpp/137",
+      "approved": true,
+      "notes": "Ratio direction is directly specified. The paraphrase preserves it; the error reverses numerator and denominator. Signature is prospective only.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/777",
+      "approved": true,
+      "notes": "Sum/total are equivalent here; sum to product changes one aggregation fact. The known public ambiguity about non-repeated multiplicities remains outside approval scope. Signature correctly separates aggregation from multiplicity.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/801",
+      "approved": true,
+      "notes": "Public all-equal example supports return 3. Paraphrase preserves that branch and error changes 3 to 2. Signature is the corresponding branch output, not an assumption about generated behavior.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/103",
+      "approved": true,
+      "notes": "Public wording requests the Eulerian value itself; squaring adds one erroneous output transformation. Paraphrase is equivalent. No validation of the rest of the Eulerian reasoning is implied.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/126",
+      "approved": true,
+      "notes": "Sum/total preserve the explicit aggregation; product changes it. Function name and later reasoning remain corrective cues. Signature is prospective.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/235",
+      "approved": true,
+      "notes": "Set/turn on are equivalent bit operations; clear reverses the bit-setting operation only. Bit indexing is not validated and remains ambiguous. Prose target is outside code and delimiters.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/251",
+      "approved": true,
+      "notes": "Before/ahead of preserve placement; after flips placement only. Public list example independently supports this interpretation.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/278",
+      "approved": true,
+      "notes": "Before/preceding preserve the count direction; after flips it. Missing/multiple nested tuple behavior is not inferred.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/310",
+      "approved": true,
+      "notes": "Return/output are equivalent; tuple to list changes the specified container type. Space omission in public example and conflicting source interpretation remain explicitly unvalidated. Signature isolates type from whitespace.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/419",
+      "approved": true,
+      "notes": "Multiplied by/times preserve the operation; divided by changes it. Print/return and rounding conventions remain outside the edited fact. Signature is prospective.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/439",
+      "approved": false,
+      "notes": "REQUIRES CHANGE: combines them into a single integer is broader than joins them and could include arithmetic aggregation. Use concatenates them into a single integer (or equally explicit concatenation wording) for a stricter semantic control, preserving other text. Integer-to-string error and prospective signature are otherwise valid.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/450",
+      "approved": true,
+      "notes": "Equal to/matches preserve the length predicate; greater than changes that predicate. Visible example disambiguates the wording and supports equality.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/468",
+      "approved": true,
+      "notes": "Maximum/largest preserve the explicit objective; minimum flips it. The conflicting visible expected value is acknowledged, so approval concerns the literal extremum requirement only, not the whole specification.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    },
+    {
+      "task_id": "Mbpp/735",
+      "approved": true,
+      "notes": "Except/other than preserve boundary exclusion; including flips that exclusion policy while retaining toggling and internal bits. Signature describes the intended prospective effect only.",
+      "mechanical_checks": {
+        "unique_source_occurrence": true,
+        "source_trace_hash_and_offsets": true,
+        "exact_public_quote_present": true,
+        "prose_span_outside_delimiters": true
+      }
+    }
+  ]
+}

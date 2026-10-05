@@ -1,0 +1,366 @@
+{
+  "config": {
+    "run_id": "mbpp-trace-edits-development-20261005",
+    "parent_run": "mbpp-trace-replay-development-20261004",
+    "source_run": "mbpp-matched-budget-development-20260915",
+    "arms": [
+      "original",
+      "paraphrase",
+      "error"
+    ],
+    "seeds_per_task": 2,
+    "answer_cap": 512,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "max_calls": 70,
+    "max_output_tokens": 35840,
+    "max_wall_seconds": 3600,
+    "gpu_minimum_free_mib": 9216,
+    "paid_gpu_api_budget": 0,
+    "seed_rule": "r0: saved trace-replay:20261004:{task_id}; r1: sha256(trace-edits:20261005:{task_id}:1)[:8]. Same answer seed within each task/replicate. No seed changes based on outputs.",
+    "primary": "Mean across eligible independent tasks of the two-seed average correctness(paraphrase)-correctness(error). Task-cluster bootstrap with10000 draws, seed20261005; per-seed discordances descriptive.",
+    "secondary": "Original versus paraphrase; original versus error; parseability, exact source-code changes, source-completion strata, edit/token lengths and all costs.",
+    "eligibility": "Start with all14 exposed parent public-trigger tasks. One unique public-prompt-supported factual statement per trace, meaning-preserving local paraphrase and one-fact false alternative. Any exclusion must be justified before new generation, with all14 enrollment records retained. No correctness-based exclusion.",
+    "reuse": "Reuse r0 original only if exact input IDs, seed, model/tokenizer fingerprint, runtime, sampling, answer cap and scored code hash match parent. Score only new candidates; join verified old labels for the cached anchors after new decisions freeze.",
+    "stopping": "All eligible task/arm/seed keys once. Missing/failed outputs retained; no quality retries or seed additions. Unrecorded interrupted calls block automatic retry. Hard deadline inside actual interpreter, no automatic extension.",
+    "decision": "Stable paraphrase with worse error supports further localized semantic tests; both hurt suggests edit disruption; null/mixed remains inconclusive under redundancy and small n. No automatic policy adoption, confirmation/reserve access or significance-driven repetition.",
+    "limitations": "Adaptive exposed development, model-assisted nonblind annotations and same-model review; local sentence edit is not whole-trace paraphrase. Later source statements/code can repair injected errors. Changing task restatements probes supplied-context sensitivity, not internal reasoning faithfulness. Token lengths can differ; no equal-compute or system-accuracy claim. Repeated seeds do not increase independent n."
+  },
+  "task_ids": [
+    "Mbpp/137",
+    "Mbpp/777",
+    "Mbpp/801",
+    "Mbpp/103",
+    "Mbpp/126",
+    "Mbpp/235",
+    "Mbpp/251",
+    "Mbpp/278",
+    "Mbpp/310",
+    "Mbpp/419",
+    "Mbpp/439",
+    "Mbpp/450",
+    "Mbpp/468",
+    "Mbpp/735"
+  ],
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.13.0",
+    "accelerate": "1.14.0",
+    "tokenizers": "0.22.2"
+  },
+  "dataset_sha256": "b54e762755248ca411b523c917fa9f93c07b5ff2966bf60b3917b853926a3dad",
+  "source_strata": [
+    {
+      "task_id": "Mbpp/137",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 926,
+      "source_output_tokens": 983
+    },
+    {
+      "task_id": "Mbpp/777",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/801",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 887,
+      "source_output_tokens": 941
+    },
+    {
+      "task_id": "Mbpp/103",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/126",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/235",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/251",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 840,
+      "source_output_tokens": 875
+    },
+    {
+      "task_id": "Mbpp/278",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 720,
+      "source_output_tokens": 750
+    },
+    {
+      "task_id": "Mbpp/310",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 339,
+      "source_output_tokens": 355
+    },
+    {
+      "task_id": "Mbpp/419",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 981,
+      "source_output_tokens": 1018
+    },
+    {
+      "task_id": "Mbpp/439",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 568,
+      "source_output_tokens": 590
+    },
+    {
+      "task_id": "Mbpp/450",
+      "source_complete": true,
+      "reconstructed_trace_tokens": 412,
+      "source_output_tokens": 441
+    },
+    {
+      "task_id": "Mbpp/468",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    },
+    {
+      "task_id": "Mbpp/735",
+      "source_complete": false,
+      "reconstructed_trace_tokens": 2046,
+      "source_output_tokens": 2048
+    }
+  ],
+  "length_audit": [
+    {
+      "task_id": "Mbpp/137",
+      "source_complete": true,
+      "trace_tokens": {
+        "original": 926,
+        "paraphrase": 925,
+        "error": 926
+      },
+      "edit_tokens": {
+        "original": 29,
+        "paraphrase": 28,
+        "error": 29
+      }
+    },
+    {
+      "task_id": "Mbpp/777",
+      "source_complete": false,
+      "trace_tokens": {
+        "paraphrase": 2046,
+        "error": 2046,
+        "original": 2046
+      },
+      "edit_tokens": {
+        "original": 28,
+        "paraphrase": 28,
+        "error": 28
+      }
+    },
+    {
+      "task_id": "Mbpp/801",
+      "source_complete": true,
+      "trace_tokens": {
+        "error": 887,
+        "original": 887,
+        "paraphrase": 887
+      },
+      "edit_tokens": {
+        "original": 13,
+        "paraphrase": 13,
+        "error": 13
+      }
+    },
+    {
+      "task_id": "Mbpp/103",
+      "source_complete": false,
+      "trace_tokens": {
+        "original": 2046,
+        "paraphrase": 2047,
+        "error": 2049
+      },
+      "edit_tokens": {
+        "original": 28,
+        "paraphrase": 29,
+        "error": 31
+      }
+    },
+    {
+      "task_id": "Mbpp/126",
+      "source_complete": false,
+      "trace_tokens": {
+        "paraphrase": 2046,
+        "error": 2046,
+        "original": 2046
+      },
+      "edit_tokens": {
+        "original": 25,
+        "paraphrase": 25,
+        "error": 25
+      }
+    },
+    {
+      "task_id": "Mbpp/235",
+      "source_complete": false,
+      "trace_tokens": {
+        "error": 2046,
+        "original": 2046,
+        "paraphrase": 2047
+      },
+      "edit_tokens": {
+        "original": 11,
+        "paraphrase": 12,
+        "error": 11
+      }
+    },
+    {
+      "task_id": "Mbpp/251",
+      "source_complete": true,
+      "trace_tokens": {
+        "original": 840,
+        "paraphrase": 841,
+        "error": 840
+      },
+      "edit_tokens": {
+        "original": 31,
+        "paraphrase": 32,
+        "error": 31
+      }
+    },
+    {
+      "task_id": "Mbpp/278",
+      "source_complete": true,
+      "trace_tokens": {
+        "paraphrase": 718,
+        "error": 720,
+        "original": 720
+      },
+      "edit_tokens": {
+        "original": 32,
+        "paraphrase": 30,
+        "error": 32
+      }
+    },
+    {
+      "task_id": "Mbpp/310",
+      "source_complete": true,
+      "trace_tokens": {
+        "error": 339,
+        "original": 339,
+        "paraphrase": 339
+      },
+      "edit_tokens": {
+        "original": 25,
+        "paraphrase": 25,
+        "error": 25
+      }
+    },
+    {
+      "task_id": "Mbpp/419",
+      "source_complete": true,
+      "trace_tokens": {
+        "original": 981,
+        "paraphrase": 980,
+        "error": 981
+      },
+      "edit_tokens": {
+        "original": 28,
+        "paraphrase": 27,
+        "error": 28
+      }
+    },
+    {
+      "task_id": "Mbpp/439",
+      "source_complete": true,
+      "trace_tokens": {
+        "paraphrase": 569,
+        "error": 568,
+        "original": 568
+      },
+      "edit_tokens": {
+        "original": 27,
+        "paraphrase": 28,
+        "error": 27
+      }
+    },
+    {
+      "task_id": "Mbpp/450",
+      "source_complete": true,
+      "trace_tokens": {
+        "error": 412,
+        "original": 412,
+        "paraphrase": 409
+      },
+      "edit_tokens": {
+        "original": 38,
+        "paraphrase": 35,
+        "error": 38
+      }
+    },
+    {
+      "task_id": "Mbpp/468",
+      "source_complete": false,
+      "trace_tokens": {
+        "original": 2046,
+        "paraphrase": 2046,
+        "error": 2046
+      },
+      "edit_tokens": {
+        "original": 27,
+        "paraphrase": 27,
+        "error": 27
+      }
+    },
+    {
+      "task_id": "Mbpp/735",
+      "source_complete": false,
+      "trace_tokens": {
+        "paraphrase": 2047,
+        "error": 2046,
+        "original": 2046
+      },
+      "edit_tokens": {
+        "original": 29,
+        "paraphrase": 30,
+        "error": 29
+      }
+    }
+  ],
+  "inputs_digest": "bb553d750b3b1584e7ca3cbad9e42a8b269e6729d220cc9fc52df1fb1d059b97",
+  "reused_sha256": "fa79a65d452bea7d64a12ff2e81b8e28cf36e49d3ca5bd9faf4b6d1f54064e97",
+  "source_hashes": {
+    "configs/trace-edits-development.json": "2c967a272bfd94d1391f9de08b399700faab91d09ddd75f5f859940d6acd8042",
+    "scripts/trace_edits.py": "da59e08cdc700dbcd42d3e84c459210d58da1e41f81b0a81e02706f5a0000622",
+    "runs/mbpp-trace-edits-development-20261005/proposed-edits.json": "abd8c4518387f2d7ed11f04d9a9244085c578b91233c1be14594c68ce2ccc4bf",
+    "runs/mbpp-trace-edits-development-20261005/edit-review.json": "ecc462e92513793134ad538f24af83929aa27c3fc246a3abf40af99c0da0a687",
+    "src/verifier_study/trace_edits.py": "eb079d67ede0ccb2d0d9fc0ab9e43896a8ddcf7f82a6d0616fc111ed4d4b5682",
+    "src/verifier_study/trace_replay.py": "76ca1cc87f679aa781fc11955245fae9ee52bfb2a3b8d1d7b05a1afac99533f5",
+    "src/verifier_study/generation.py": "639213725d2f28311a93a48c460fe9c6f29f9267ad8fba66a51ee279a9c2edc4",
+    "src/verifier_study/io.py": "cb55278a62a455f04dd874f0cb52ee628687c039c5bffacf0a06c0aac432e81a",
+    "scripts/generate_matched_budget.py": "ad803a9139ffcd234ca4e3cc10904bb6e62e92b147ce956d26d070a243e2a701",
+    "scripts/trace_replay.py": "4a5f79919a37819f84c052fdee4169e941bb9e795b8b36cd93efc2ba17c13c3a",
+    "src/verifier_study/frozen_decisions.py": "0c455248308ac04ac69867316b3299fbf3fcff4862356460e4ea050189891171",
+    "scripts/evaluate_linux.py": "b155bf2521c05f9e562a68a8bdb7ac0a37abb7eb34344ac654afa5763f0ba346",
+    "docker/Dockerfile.eval": "36b0309a91d01b3872c6752159807641159a364b97ea785d6b6de57196d539f9",
+    ".github/workflows/score-trace-edits.yml": "7ec5f2535ed462cabf861abfcc6385e10367ae5c98c417b9ddb78bcef98a4a0d",
+    "configs/model-fingerprint.json": "0766a780dbefbb7104882c0a61be9a99d8a94787fac5467420c95d19fd00cbc6",
+    "configs/split-manifest-v2.json": "71b281f2e775aa0cd58c817adfd5f192bb44944c5dc1f8c66d6d4ac821f099e8",
+    "data/prompts/mbpp-v0.2.0.jsonl": "3cf2bdc4478bb3228436e6234e39becadc87c5668ae02d89605b8fc98ea52ce0",
+    "runs/mbpp-matched-budget-development-20260915/generations.jsonl": "fb6c0ab126c78ac36c4e3391e513033997d7c5b17b519ef729cfe0f01dca21fb",
+    "runs/mbpp-trace-replay-development-20261004/plan.json": "3490abd91c66c3408ea7e7484a4740335e338e2d7cdb88864a562f9b75a52e5a",
+    "runs/mbpp-trace-replay-development-20261004/inputs.json": "c84b698a8af79544cc623ea729549d4d04ccfe24b99260da4d6d0e7bd3e4f07a",
+    "runs/mbpp-trace-replay-development-20261004/generations.jsonl": "b58edc049e08ba3975778e5acdb5a81bb887ad07dad4232e13583dc1d7b07e11",
+    "runs/mbpp-trace-replay-development-20261004/score-plan.json": "244b73895499a22f0c5c2fb102e7c4cecb82883cd88fdb2902d9fed2d73b3477",
+    "runs/mbpp-trace-replay-development-20261004/linux/evaluation.jsonl": "eec9aa4aecbfdbb4568395ddee4ee63621c982bf96bfdb7ca4a997396a491c70",
+    "runs/mbpp-trace-replay-development-20261004/linux/metadata.json": "9d298ec0c2f8995e58dbbe81bd76aa99ab48273d5085bb7df94a2b4a3ec70365"
+  },
+  "annotation_review": "Separate agent review with historical outcome exposure; neither blinded nor independent human validation."
+}
