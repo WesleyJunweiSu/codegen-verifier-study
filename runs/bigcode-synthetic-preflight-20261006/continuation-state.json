@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "run_id": "bigcode-synthetic-preflight-20261006",
-  "stage": "repair_2_frozen_not_dispatched",
-  "updated_utc": "2026-10-06T13:20:57.103176+00:00",
+  "stage": "complete",
+  "updated_utc": "2026-10-06T13:28:41.573533+00:00",
   "jobs": {
     "attempt_1": {
       "source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
@@ -15,9 +15,15 @@
       "dispatch_pending": false,
       "run_id": "37470085283",
       "conclusion": "failure"
+    },
+    "attempt_3": {
+      "source_commit": "ffda6c939b52b383d0dd756d33de2c530954cd8c",
+      "dispatch_pending": false,
+      "run_id": "37470603852",
+      "conclusion": "success"
     }
   },
-  "next_action": "Commit/push second repair, then dispatch attempt3 once. No further repair allowed under this batch if it fails; save results and specify blocker.",
+  "next_action": "Do not rerun this batch. Project only authorized public fields from fixed BigCodeBench-Hard v0.1.4 with protected payload opaque; inspect library/assets/trigger portability, then freeze external development/final enrollment and real-task scoring protocol before generation.",
   "preflight": {
     "checked_utc": "2026-10-06T13:16:27.249381+00:00",
     "local_python_processes": [],
@@ -28,7 +34,7 @@
     "candidate_execution_on_host": false,
     "transport_check": "Staged source blobs match all frozen hashes; first generic diff --check treated preserved CRLF as trailing whitespace. cr-at-eol check passed excluding unchanged upstream whitespace; no source normalization."
   },
-  "source_commit": "2c027ef70d6486c08ea0b3090187fcd2976912a4",
+  "source_commit": "ffda6c939b52b383d0dd756d33de2c530954cd8c",
   "dispatch_attempts": [
     {
       "timestamp_utc": "2026-10-06T13:17:59.708548+00:00",
@@ -43,5 +49,6 @@
   ],
   "engineering_repairs_used": 2,
   "failure_summary": "Attempt1 dependency conflict resolved. Attempt2 13/14 synthetic contracts: top-level loop raw timeout correct, worker exit0, but inherited pipe EOF hit outer15s deadline; source of surviving FD not yet directly instrumented. Repair2 captures to tmpfs and instruments exact process-group cleanup. No scientific conclusion.",
-  "source_byte_review": "9/9 fixed-revision upstream files independently refetched as raw bytes and match local/SOURCE hashes; two eval files were already CRLF upstream."
+  "source_byte_review": "9/9 fixed-revision upstream files independently refetched as raw bytes and match local/SOURCE hashes; two eval files were already CRLF upstream.",
+  "review": "result-review.json"
 }

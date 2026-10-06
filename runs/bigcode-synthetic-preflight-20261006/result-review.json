@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-10-06T13:27:27.074525+00:00",
+  "approved_for_synthetic_scope": true,
+  "workflow_id": "37470603852",
+  "source_commit": "ffda6c939b52b383d0dd756d33de2c530954cd8c",
+  "no_execution": true,
+  "review_mode": "Saved-artifact and immutable Git-object checks only; no imports of the driver/evaluator and no fixture or candidate execution. Model-assisted separate review by the same agent family; workflow/source preflight reviewer also contributed implementation, so this is not independent human validation.",
+  "source_hash_checks": [
+    {
+      "path": "scripts/bigcode_synthetic_preflight.py",
+      "sha256": "35b57f5c49e609d76a6c7671e8ce936dfa9b98aad7412e262d162fc8fecf5e28",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "tests/test_bigcode_synthetic_preflight.py",
+      "sha256": "7f206da7ca0611ac87830956065788a0bc14017eae64c8a4007244d39724f14b",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "configs/bigcode-synthetic-fixtures.json",
+      "sha256": "1b42b845a2d40a9a20d8697ebdc15749409e13a9d69dc97db08d32a388dd1cbf",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": ".github/workflows/bigcode-synthetic.yml",
+      "sha256": "6d731d11c1c29b3154ed37739fd319d633abb904ded1ef762e495ff96e370784",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "docker/bigcode-synthetic/Dockerfile",
+      "sha256": "93176951eebcb104dea9b5ecfc58e030992535b0b35a3ed46711c0551913090d",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "docker/bigcode-synthetic/requirements.txt",
+      "sha256": "6340ebe4a2422a2fd1e5fd5bf7ce4d4c14904ee7b17d5ca1563954091f40b835",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/SOURCE.json",
+      "sha256": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/LICENSE",
+      "sha256": "a858540b8dfd0c74db6953edaae85bde0b671643a7e2fb04a065f4dfd25fc28c",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/bigcodebench/__init__.py",
+      "sha256": "da556cf4bc44f5922a7b610aaa9e875111f4bb670a7ce8d2755b45fad532c9e0",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/bigcodebench/eval/__init__.py",
+      "sha256": "d5fd553559ac1b76659ebc32ae30e3e779449ecd31c5201f2301319ceeee01fe",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/bigcodebench/eval/utils.py",
+      "sha256": "9061f74fe937c4eb7a1b2bc423f7acab547ae01804d5e25933e2aa8a3cc2d685",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/bigcodebench/eval/_special_oracle.py",
+      "sha256": "0cf930163987d30f455547aec6cbc500a154bc58a2eb109aa247ef4e0962448b",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/Requirements/requirements-eval.txt",
+      "sha256": "a4d01fb12cbce5223b51f982265cb7975bea770b758cd85cc91b803d3293e39f",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/Requirements/requirements.txt",
+      "sha256": "ac7c40cd926e1e949ebe241e4ba2f4ed1928f634d2dce32ac363e14c04cef807",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/setup.cfg",
+      "sha256": "834ce7c726634bfabd2cfe10a42fd4912ef8c829ec4a633e0cedba288ae5847b",
+      "matches_frozen_source_commit": true
+    },
+    {
+      "path": "vendor/bigcodebench/Docker/Evaluate.Dockerfile",
+      "sha256": "a0d56d681c9eeaf0c6d780309aab31b6df422bad21ad1a3de2c3da0598e05b12",
+      "matches_frozen_source_commit": true
+    }
+  ],
+  "case_checks": [
+    {
+      "case_id": "correct_scalar",
+      "verified": true,
+      "raw_status": "pass",
+      "diagnostic": "valid_pass",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "wrong_value",
+      "verified": true,
+      "raw_status": "fail",
+      "diagnostic": "assertion_failure",
+      "counts": {
+        "tests_run": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "runtime_value_error",
+      "verified": true,
+      "raw_status": "fail",
+      "diagnostic": "runtime_error",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "syntax_error",
+      "verified": true,
+      "raw_status": "fail",
+      "diagnostic": "syntax_error",
+      "counts": {}
+    },
+    {
+      "case_id": "missing_module",
+      "verified": true,
+      "raw_status": "fail",
+      "diagnostic": "import_error",
+      "counts": {}
+    },
+    {
+      "case_id": "top_level_loop",
+      "verified": true,
+      "raw_status": "timeout",
+      "diagnostic": "timeout",
+      "counts": {}
+    },
+    {
+      "case_id": "in_test_loop",
+      "verified": true,
+      "raw_status": "fail",
+      "diagnostic": "timeout",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "empty_suite",
+      "verified": true,
+      "raw_status": "pass",
+      "diagnostic": "invalid_empty_suite",
+      "counts": {
+        "tests_run": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "all_skipped",
+      "verified": true,
+      "raw_status": "pass",
+      "diagnostic": "invalid_all_skipped",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "numpy_linear_algebra",
+      "verified": true,
+      "raw_status": "pass",
+      "diagnostic": "valid_pass",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "matplotlib_png_cache",
+      "verified": true,
+      "raw_status": "pass",
+      "diagnostic": "valid_pass",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "temporary_file_roundtrip",
+      "verified": true,
+      "raw_status": "pass",
+      "diagnostic": "valid_pass",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "readonly_filesystem_denial",
+      "verified": true,
+      "raw_status": "pass",
+      "diagnostic": "valid_pass",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    },
+    {
+      "case_id": "network_denial",
+      "verified": true,
+      "raw_status": "pass",
+      "diagnostic": "valid_pass",
+      "counts": {
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "expected_failures": 0,
+        "unexpected_successes": 0
+      }
+    }
+  ],
+  "provenance_checks": {
+    "workflow_and_job_source_match": true,
+    "source_hash_count": 16,
+    "fixture_and_driver_runtime_hash_match": true,
+    "image_and_container_image_id_match": true,
+    "all_14_expected_conditions_verified": true,
+    "all_14_workers_exit_zero": true,
+    "all_14_watchdogs_unfired": true,
+    "all_14_groups_have_no_observed_non_zombie_members_after_cleanup": true,
+    "fixed_requirements_match_freeze_and_pip_check": true,
+    "docker_isolation_matches_protocol": true,
+    "build_run_and_job_exit_success": true,
+    "earlier_attempt_fixture_comparison": [
+      {
+        "attempt": "attempt-1",
+        "source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
+        "fixtures_unchanged": true
+      },
+      {
+        "attempt": "attempt-2",
+        "source_commit": "2c027ef70d6486c08ea0b3090187fcd2976912a4",
+        "fixtures_unchanged": true
+      }
+    ]
+  },
+  "observed_orphan": {
+    "case": "top_level_loop",
+    "before_cleanup": [
+      {
+        "pid": 141,
+        "ppid": 1,
+        "state": "S",
+        "name": "python"
+      }
+    ],
+    "after_cleanup": [],
+    "worker_wall_seconds": 3.147963784000005,
+    "outer_wall_seconds": 3.592507254999994,
+    "interpretation": "A live Python process reparented to PID1 was observed in this worker process group after the worker exited. Cleanup removed all observed non-zombie members of that group. Its identity as the nested Manager is plausible from source inspection but not proven by the saved name/PPID record."
+  },
+  "result": {
+    "contracts_passed": 14,
+    "synthetic_cases": 14,
+    "timeout_environment_probe": "TypeError reproduced and preserved",
+    "wall_seconds": 17.634502273000003,
+    "real_benchmark_tasks": 0,
+    "model_calls": 0,
+    "raw_status_counts": {
+      "pass": 8,
+      "fail": 5,
+      "timeout": 1
+    }
+  },
+  "findings": [],
+  "limitations": [
+    "This validates these fixed synthetic fixtures and the minimal NumPy/Matplotlib environment only, not BigCodeBench-Hard readiness, external replication or model accuracy.",
+    "All outcomes use a documented1-second synthetic timeout constant and TestResult observer; source bytes stay unchanged but this is not canonical native benchmark timing.",
+    "Recorded process-group scans exclude zombies and processes that start another group/session; they do not establish global container-wide absence of leftovers. Docker teardown is the final boundary.",
+    "Per-task real-library, asset, network and evaluation validity are untested because no benchmark rows were acquired.",
+    "The diagnostic labels apply to these synthetic cases, not a validated general-purpose benchmark error classifier.",
+    "Actual GitHub runner billing is not measured as zero; summary zero-cost fields cover no paid model API/GPU calls only."
+  ],
+  "next_gate": "Freeze a public-field projection and task enrollment policy; validate the full required dependency/asset environment and independent final evaluation boundary before model calls or real-task scoring."
+}

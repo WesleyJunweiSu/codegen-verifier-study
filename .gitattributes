@@ -9,3 +9,4 @@
 .github/workflows/bigcode-synthetic.yml -text
 vendor/bigcodebench/** -text
 docker/bigcode-synthetic/** -text
+runs/bigcode-synthetic-preflight-20261006/** -text

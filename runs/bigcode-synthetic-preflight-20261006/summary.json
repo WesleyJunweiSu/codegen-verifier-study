@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "complete_core_synthetic_preflight_passed",
+  "attempts": [
+    {
+      "attempt": 1,
+      "workflow_id": "37469732537",
+      "source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
+      "conclusion": "failure",
+      "job_observed_seconds": 19.0,
+      "build_step_seconds": 14.0,
+      "synthetic_cases": 0,
+      "contracts_passed": 0,
+      "fixture_wall_seconds": 0,
+      "artifact_zip_sha256": "0805e6b9263b0ea02433d4a6b94777179da4965011bc75492dc6c5ca7d232c78"
+    },
+    {
+      "attempt": 2,
+      "workflow_id": "37470085283",
+      "source_commit": "2c027ef70d6486c08ea0b3090187fcd2976912a4",
+      "conclusion": "failure",
+      "job_observed_seconds": 51.0,
+      "build_step_seconds": 17.0,
+      "synthetic_cases": 14,
+      "contracts_passed": 13,
+      "fixture_wall_seconds": 29.099798472000003,
+      "artifact_zip_sha256": "b1131c2da03df59a2e78fe80327c1feed4e408589cff6b9555cd6a5cc7c6f3d7"
+    },
+    {
+      "attempt": 3,
+      "workflow_id": "37470603852",
+      "source_commit": "ffda6c939b52b383d0dd756d33de2c530954cd8c",
+      "conclusion": "success",
+      "job_observed_seconds": 38.0,
+      "build_step_seconds": 17.0,
+      "synthetic_cases": 14,
+      "contracts_passed": 14,
+      "fixture_wall_seconds": 17.634502273000003,
+      "artifact_zip_sha256": "1e4b9e652fc6c39a72f131cb1309b90c105d58bd4a96782473a63cf61eb9ffd3"
+    }
+  ],
+  "unique_synthetic_cases": 14,
+  "final_contracts_passed": 14,
+  "separate_timeout_env_probe_passed": true,
+  "observations": [
+    "Empty/all-skipped suites return raw pass with no executed assertions.",
+    "A timeout inside unittest is raw fail with TimeoutException.",
+    "A top-level timeout leaves an orphan Python process in the worker group; outer cleanup removes it.",
+    "Timeout environment string produces TypeError."
+  ],
+  "model_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "gpu_seconds": 0,
+  "paid_api_cost": 0,
+  "benchmark_tasks_accessed": 0,
+  "total_job_observed_seconds": 108.0,
+  "total_build_step_seconds": 48.0,
+  "total_fixture_wall_seconds": 46.734300745000006,
+  "runner_billing_cost": "not queried; observed duration is not billed duration",
+  "engineering_repairs_used": 2,
+  "no_more_reruns": true,
+  "next_action": "Public-only projection, library/asset and trigger review, then frozen external enrollment/scoring protocol before model calls.",
+  "claim_limit": "Core synthetic adapter only, not model accuracy, complete benchmark readiness or external replication."
+}
