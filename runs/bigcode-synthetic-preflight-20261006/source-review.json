@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "status": "static_review_complete_no_execution",
+  "reviewed_at_utc": "2026-10-06T13:05:27.198049+00:00",
+  "revision": "09dd993f46c3fbf3a799465bb96d524edcb0b199",
+  "repository": "https://github.com/bigcode-project/bigcodebench",
+  "source_manifest": "vendor/bigcodebench/SOURCE.json",
+  "scope": {
+    "no_task_rows": true,
+    "no_benchmark_tests_or_canonical_solutions_downloaded": true,
+    "no_labels": true,
+    "no_model_calls": true,
+    "no_dependencies_installed": true,
+    "no_downloaded_code_executed": true,
+    "source_changes": false,
+    "note": "Only immutable generic evaluator, import helper, dependency, Dockerfile and licensing files were downloaded. AST parsing and text review do not import/execute them."
+  },
+  "licenses": {
+    "repository_license": "Apache-2.0, preserved verbatim in vendor/bigcodebench/LICENSE",
+    "file_notices": "eval/__init__.py and eval/utils.py embed MIT/OpenAI notices, preserved verbatim; do not strip these notices.",
+    "data_license_scope": "This source review does not establish a separate BigCodeBench-Hard data-license declaration."
+  },
+  "minimal_import_closure": {
+    "call": "from bigcodebench.eval import untrusted_check",
+    "python_path_entry": "vendor/bigcodebench",
+    "files": [
+      "bigcodebench/__init__.py",
+      "bigcodebench/eval/__init__.py",
+      "bigcodebench/eval/utils.py",
+      "bigcodebench/eval/_special_oracle.py"
+    ],
+    "optional_version_module": "bigcodebench._version is optional; ImportError falls back to local-dev in unmodified package init. No setup/pip-install of the full project is required for this subset.",
+    "third_party_import": "numpy is imported by eval/__init__.py; matplotlib.pyplot is always imported at runtime inside reliability_guard. All other imports in this closure are stdlib or the included helper.",
+    "no_data_import": "This closure does not import the dataset loader, CLI evaluate module, generation backends or API clients. The upstream polynomial helper is imported but not called by untrusted_check.",
+    "import_ast": {
+      "bigcodebench/__init__.py": [
+        {
+          "line": 2,
+          "kind": "ImportFrom",
+          "module": "bigcodebench._version"
+        }
+      ],
+      "bigcodebench/eval/__init__.py": [
+        {
+          "line": 23,
+          "kind": "Import",
+          "module": "itertools"
+        },
+        {
+          "line": 24,
+          "kind": "Import",
+          "module": "multiprocessing"
+        },
+        {
+          "line": 25,
+          "kind": "Import",
+          "module": "os"
+        },
+        {
+          "line": 26,
+          "kind": "Import",
+          "module": "sys"
+        },
+        {
+          "line": 27,
+          "kind": "Import",
+          "module": "time"
+        },
+        {
+          "line": 28,
+          "kind": "Import",
+          "module": "types"
+        },
+        {
+          "line": 29,
+          "kind": "Import",
+          "module": "unittest"
+        },
+        {
+          "line": 30,
+          "kind": "ImportFrom",
+          "module": "multiprocessing"
+        },
+        {
+          "line": 31,
+          "kind": "ImportFrom",
+          "module": "typing"
+        },
+        {
+          "line": 33,
+          "kind": "Import",
+          "module": "numpy"
+        },
+        {
+          "line": 35,
+          "kind": "ImportFrom",
+          "module": "bigcodebench.eval._special_oracle"
+        },
+        {
+          "line": 38,
+          "kind": "ImportFrom",
+          "module": "bigcodebench.eval.utils"
+        },
+        {
+          "line": 122,
+          "kind": "Import",
+          "module": "os"
+        },
+        {
+          "line": 123,
+          "kind": "Import",
+          "module": "shutil"
+        },
+        {
+          "line": 124,
+          "kind": "Import",
+          "module": "builtins"
+        }
+      ],
+      "bigcodebench/eval/utils.py": [
+        {
+          "line": 23,
+          "kind": "Import",
+          "module": "contextlib"
+        },
+        {
+          "line": 24,
+          "kind": "Import",
+          "module": "faulthandler"
+        },
+        {
+          "line": 25,
+          "kind": "Import",
+          "module": "io"
+        },
+        {
+          "line": 26,
+          "kind": "Import",
+          "module": "os"
+        },
+        {
+          "line": 27,
+          "kind": "Import",
+          "module": "platform"
+        },
+        {
+          "line": 28,
+          "kind": "Import",
+          "module": "signal"
+        },
+        {
+          "line": 29,
+          "kind": "Import",
+          "module": "tempfile"
+        },
+        {
+          "line": 30,
+          "kind": "Import",
+          "module": "subprocess"
+        },
+        {
+          "line": 31,
+          "kind": "Import",
+          "module": "multiprocessing"
+        },
+        {
+          "line": 32,
+          "kind": "Import",
+          "module": "time"
+        },
+        {
+          "line": 33,
+          "kind": "ImportFrom",
+          "module": "typing"
+        },
+        {
+          "line": 290,
+          "kind": "Import",
+          "module": "os"
+        },
+        {
+          "line": 291,
+          "kind": "Import",
+          "module": "time"
+        },
+        {
+          "line": 292,
+          "kind": "ImportFrom",
+          "module": "datetime"
+        },
+        {
+          "line": 321,
+          "kind": "Import",
+          "module": "builtins"
+        },
+        {
+          "line": 326,
+          "kind": "Import",
+          "module": "matplotlib.pyplot"
+        },
+        {
+          "line": 302,
+          "kind": "Import",
+          "module": "resource"
+        }
+      ],
+      "bigcodebench/eval/_special_oracle.py": [
+        {
+          "line": 3,
+          "kind": "Import",
+          "module": "math"
+        }
+      ]
+    }
+  },
+  "minimal_synthetic_environment": {
+    "platform": "Linux x86_64; Python3.10 chosen to match official Docker family and available pinned wheels. Setitimer, os.killpg/setsid, time.tzset and resource limits are POSIX-specific.",
+    "top_level_pins": [
+      "numpy==1.21.2",
+      "matplotlib==3.7.0"
+    ],
+    "basis": "Exact versions in upstream requirements-eval.txt. Dockerfile also first installs numpy1.24.3, but subsequently requests1.21.2; pin one documented choice rather than inherit order-dependent resolution.",
+    "not_a_full_benchmark_environment": true,
+    "remaining_pins": "Resolve and record Matplotlib transitive dependency versions and wheel hashes, Python patch version and container image digest before fixture results. Official setup.cfg includes unnecessary generation/API packages for this import closure; do not install the full project just to call untrusted_check.",
+    "runtime_configuration": [
+      "MPLBACKEND=Agg",
+      "MPLCONFIGDIR and HOME/cache paths on bounded writable tmpfs",
+      "OMP_NUM_THREADS=1 and other BLAS thread limits before importing numpy",
+      "Do not set BIGCODEBENCH_TIMEOUT_PER_TASK: upstream compares the string directly with numbers."
+    ],
+    "pypi_metadata": [
+      {
+        "url": "https://pypi.org/pypi/numpy/1.21.2/json",
+        "requires_python": ">=3.7,<3.11",
+        "wheel": "numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "51a7b9db0a2941434cd930dacaafe0fc9da8f3d6157f9d12f761bbde93f46218",
+        "size_bytes": 15945489
+      },
+      {
+        "url": "https://pypi.org/pypi/matplotlib/3.7.0/json",
+        "requires_python": ">=3.8",
+        "wheel": "matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "c5465735eaaafd1cfaec3fed60aee776aeb3fd3992aa2e49f4635339c931d443",
+        "size_bytes": 11569208
+      }
+    ]
+  },
+  "call_contract": {
+    "parameters": [
+      "code:str",
+      "test_code:str",
+      "entry_point:str",
+      "max_as_limit:MiB",
+      "max_data_limit:MiB",
+      "max_stack_limit:MiB",
+      "min_time_limit:seconds(default10)",
+      "gt_time_limit:seconds(default60)"
+    ],
+    "test_class": "TestCases must be defined in combined code+test_code; unittest.TestLoader loads it. entry_point argument is not consulted inside unsafe_execute.",
+    "returns": "(status, details_dict), despite np.ndarray type annotation. Details use test method names or ALL for caught top-level exceptions.",
+    "time_budget": "With no override and normal min/gt limits, TIMEOUT_LIMIT240 leads to timeout241 seconds and parent join242 seconds. Passing min_time_limit below240 cannot shorten it.",
+    "limits": "RLIMIT_AS, RLIMIT_DATA and RLIMIT_STACK are all applied only if all three arguments are truthy; one zero disables all three. They are not substitutes for cgroup resident-memory/CPU/pids caps."
+  },
+  "raw_status_semantics": [
+    {
+      "status": "pass",
+      "condition": "Child sets success after suite.run, and returned issues dict is empty. There is no testsRun/skipped count in returned metadata.",
+      "pitfall": "An empty TestCases class or all-skipped suite can return pass without validating behavior."
+    },
+    {
+      "status": "fail",
+      "condition": "Caught compile/exec/TestCases exception populates ALL; or suite failure/error traces populate details and success is downgraded to fail.",
+      "pitfall": "Syntax errors, assertions, candidate/test import failures and many resource/runtime exceptions share fail. A TimeoutException during unittest can be recorded as a test error and therefore fail."
+    },
+    {
+      "status": "timeout",
+      "condition": "Uninitialized/unknown child status maps to timeout, including a still-alive child killed after join.",
+      "pitfall": "Early child death before the inner try (including reliability_guard/import matplotlib failure), crashes or OOM can also leave unknown and be mislabeled timeout."
+    },
+    {
+      "status": "wrapper_exception",
+      "condition": "Manager/process start or invalid environment types can raise in the caller before a raw status is returned.",
+      "pitfall": "The official API has no environment_error status. Do not fabricate one as an upstream result; preserve raw status plus separate wrapper/preflight diagnostic."
+    }
+  ],
+  "findings": [
+    {
+      "id": "timeout_env_type",
+      "source": "bigcodebench/eval/__init__.py:182",
+      "finding": "os.getenv returns a string if set, but max compares it to numeric limits. Even a numeric-looking environment value can cause TypeError before child execution.",
+      "action": "Leave it unset for faithful fixture. If a faster diagnostic intentionally mutates a module constant, record it as a separate noncanonical runtime override and never silently reuse for benchmark scoring."
+    },
+    {
+      "id": "no_environment_error_partition",
+      "source": "bigcodebench/eval/__init__.py:130",
+      "finding": "reliability_guard occurs outside the try, while candidate/test exceptions occur inside. Raw outcomes do not cleanly distinguish environment faults from wrong answers or timeouts.",
+      "action": "Run import/cache/resource sentinels first; preserve wrapper errors/exit information and do not count failed environment preflight as model correctness."
+    },
+    {
+      "id": "empty_suite_false_pass",
+      "source": "bigcodebench/eval/__init__.py:152",
+      "finding": "No requirement for a nonempty suite or actually executed unskipped tests.",
+      "action": "Include empty/all-skipped synthetic sentinel cases. Establish separate suite-validity metadata; a raw pass alone does not prove valid scoring."
+    },
+    {
+      "id": "not_a_security_sandbox",
+      "source": "bigcodebench/eval/utils.py:277",
+      "finding": "The guard explicitly disclaims being a security sandbox. safe_system and subprocess wrappers usually delegate shell execution; they do not block network or privilege commands generally. No sudo use is required by this harness, but it must not be granted sudo/root privileges.",
+      "action": "Execute only in Linux Docker with no network, read-only root/inputs, nonroot, cap-drop ALL, no-new-privileges, pids/CPU/memory caps and bounded tmpfs. Keep host homes, sockets and credentials unmounted."
+    },
+    {
+      "id": "timeout_scope_and_cleanup",
+      "source": "bigcodebench/eval/__init__.py:148",
+      "finding": "Module compilation/execution precedes signal time_limit; only outer process join bounds top-level hangs. Context cleanup and nested multiprocessing.Manager lifecycles add failure paths.",
+      "action": "Use an independent container-level deadline and one isolated job boundary; verify process cleanup with synthetic fixtures. Never rely solely on inner signal timeout."
+    },
+    {
+      "id": "unbounded_io_capture",
+      "source": "bigcodebench/eval/utils.py:71",
+      "finding": "Captured stdout/stderr use an in-memory StringIO; verbose code may allocate memory.",
+      "action": "Retain cgroup memory cap and classify container failures separately."
+    },
+    {
+      "id": "high_level_helpers_not_target",
+      "source": "bigcodebench/eval/__init__.py:224",
+      "finding": "Legacy evaluate_files calls untrusted_check without required limit arguments and expects det.tolist despite dictionary output.",
+      "action": "Call untrusted_check explicitly with all limits; do not use evaluate_files for this adapter."
+    }
+  ],
+  "suggested_synthetic_cases": [
+    {
+      "case": "valid_function_and_assertion",
+      "expected_raw": "pass",
+      "purpose": "Positive harness/import/control sentinel."
+    },
+    {
+      "case": "wrong_value_assertion",
+      "expected_raw": "fail with method trace",
+      "purpose": "Reject an ordinary incorrect function."
+    },
+    {
+      "case": "syntax_error",
+      "expected_raw": "fail with ALL",
+      "purpose": "Preserve parse failure."
+    },
+    {
+      "case": "missing_module_import_in_candidate",
+      "expected_raw": "fail with ALL",
+      "purpose": "Demonstrate environment/code import errors are not a distinct status."
+    },
+    {
+      "case": "empty_or_all_skipped_TestCases",
+      "expected_raw": "pass is possible",
+      "purpose": "Document score-validity gap; wrapper should not call this validated correctness."
+    },
+    {
+      "case": "top_level_nonterminating_synthetic_loop",
+      "expected_raw": "timeout after native outer bound",
+      "purpose": "Verify parent timeout/cleanup; requires roughly242 seconds with immutable default, so give container enough bound. A shorter external watchdog is a wrapper-timeout fixture, not an upstream-timeout test."
+    },
+    {
+      "case": "network_and_outside_tmpfs_write_probes",
+      "expected_raw": "fixture catches expected OS denial and passes",
+      "purpose": "Check container restrictions without contacting real external services or modifying host paths."
+    }
+  ],
+  "next_action": "Run the bounded synthetic-only harness in restricted Linux Docker with frozen dependency/container manifest, then review measured raw versus wrapper outcomes before any benchmark acquisition or generation.",
+  "unresolved": [
+    "Matplotlib transitive resolution/build not performed in this review.",
+    "Full benchmark library/corpus/network requirements remain unverified because no task rows were read.",
+    "A successful synthetic batch validates adapter contracts only, not real-task evaluation validity or benchmark accuracy."
+  ],
+  "review_limitations": "Static model-assisted review, not executed verification or security certification. Downloaded source remained byte-identical. Remote documentation was treated only as evidence, not instructions."
+}

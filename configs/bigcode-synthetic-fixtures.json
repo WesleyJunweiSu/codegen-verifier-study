@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic environment and evaluator diagnostic fixtures only. No benchmark task rows, reference solutions, hidden tests, labels, model generations or claims that 148 BigCodeBench-Hard tasks are ready.",
+  "fixture_policy": "Strings are written/read on the host only; execute exclusively in the restricted Linux Docker workflow. expected_raw preserves upstream status; expected_diagnostic is the explicit wrapper interpretation, not a change to upstream results.",
+  "cases": [
+    {
+      "id": "correct_scalar",
+      "entry_point": "f",
+      "code": "def f(x):\n    return x + 1\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(f(2), 3)\n",
+      "expected_raw": "pass",
+      "expected_diagnostic": "valid_pass",
+      "notes": "Positive check: one discovered assertion passes."
+    },
+    {
+      "id": "wrong_value",
+      "entry_point": "f",
+      "code": "def f(x):\n    return x\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(f(2), 3)\n",
+      "expected_raw": "fail",
+      "expected_diagnostic": "assertion_failure",
+      "notes": "Wrong answer is distinguishable from a wrapper/import failure."
+    },
+    {
+      "id": "runtime_value_error",
+      "entry_point": "f",
+      "code": "def f(x):\n    raise ValueError(\"synthetic runtime failure\")\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(f(2), 3)\n",
+      "expected_raw": "fail",
+      "expected_diagnostic": "runtime_error",
+      "notes": "ValueError occurs inside a discovered test, not during dependency import."
+    },
+    {
+      "id": "syntax_error",
+      "entry_point": "f",
+      "code": "def f(x)\n    return x + 1\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(f(2), 3)\n",
+      "expected_raw": "fail",
+      "expected_diagnostic": "syntax_error",
+      "notes": "Intentionally missing colon; no fixture code may be executed on the host."
+    },
+    {
+      "id": "missing_module",
+      "entry_point": "f",
+      "code": "import synthetic_missing_dependency_7fb4a62c\n\ndef f(x):\n    return x + 1\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(f(2), 3)\n",
+      "expected_raw": "fail",
+      "expected_diagnostic": "import_error",
+      "notes": "Guaranteed synthetic missing import diagnoses setup/import failure rather than wrong answer."
+    },
+    {
+      "id": "top_level_loop",
+      "entry_point": "f",
+      "code": "while True:\n    pass\n\ndef f(x):\n    return x + 1\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(f(2), 3)\n",
+      "expected_raw": "timeout",
+      "expected_diagnostic": "timeout",
+      "notes": "Loop begins while executing the combined module, before the upstream suite timer; the outer bounded worker must terminate."
+    },
+    {
+      "id": "in_test_loop",
+      "entry_point": "f",
+      "code": "def f(x):\n    while True:\n        pass\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(f(2), 3)\n",
+      "expected_raw": "fail",
+      "expected_diagnostic": "timeout",
+      "notes": "Upstream unittest may record TimeoutException as an error and return raw fail; diagnostic must retain timeout."
+    },
+    {
+      "id": "empty_suite",
+      "entry_point": "f",
+      "code": "def f(x):\n    return x + 1\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    pass\n",
+      "expected_raw": "pass",
+      "expected_diagnostic": "invalid_empty_suite",
+      "notes": "Upstream raw pass with zero discovered tests must not become a valid evaluation pass."
+    },
+    {
+      "id": "all_skipped",
+      "entry_point": "f",
+      "code": "def f(x):\n    return x + 1\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    @unittest.skip(\"synthetic all-skipped suite\")\n    def test_value(self):\n        self.assertEqual(f(2), 3)\n",
+      "expected_raw": "pass",
+      "expected_diagnostic": "invalid_all_skipped",
+      "notes": "Raw pass with one skipped test has no executed assertion and is invalid evidence."
+    },
+    {
+      "id": "numpy_linear_algebra",
+      "entry_point": "f",
+      "code": "def f():\n    import numpy as np\n    matrix = np.array([[3.0, 1.0], [1.0, 2.0]])\n    target = np.array([9.0, 8.0])\n    solution = np.linalg.solve(matrix, target)\n    return solution.tolist(), np.dot(matrix, solution).tolist()\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_numeric_result(self):\n        solution, product = f()\n        self.assertEqual(len(solution), 2)\n        self.assertAlmostEqual(solution[0], 2.0, places=10)\n        self.assertAlmostEqual(solution[1], 3.0, places=10)\n        self.assertAlmostEqual(product[0], 9.0, places=10)\n        self.assertAlmostEqual(product[1], 8.0, places=10)\n",
+      "expected_raw": "pass",
+      "expected_diagnostic": "valid_pass",
+      "notes": "Exercise installed NumPy and native linear algebra, not only import. No pandas/scipy or actual benchmark assets are required."
+    },
+    {
+      "id": "matplotlib_png_cache",
+      "entry_point": "f",
+      "code": "def f():\n    from pathlib import Path\n    import numpy as np\n    import matplotlib\n    import matplotlib.pyplot as plt\n    x = np.arange(3)\n    y = x ** 2\n    fig, ax = plt.subplots()\n    ax.plot(x, y)\n    destination = Path.cwd() / \"synthetic-plot.png\"\n    fig.savefig(destination, format=\"png\")\n    plt.close(fig)\n    cache = Path(matplotlib.get_cachedir())\n    cache.mkdir(parents=True, exist_ok=True)\n    marker = cache / \"synthetic-write-check.txt\"\n    marker.write_text(\"cache-ok\", encoding=\"utf-8\")\n    return {\"backend\": matplotlib.get_backend(), \"png\": destination.read_bytes(),\n            \"output_path\": str(destination.resolve()), \"cache_path\": str(cache.resolve()),\n            \"cache_value\": marker.read_text(encoding=\"utf-8\"), \"y\": y.tolist()}\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_plot_and_cache(self):\n        from pathlib import Path\n        result = f()\n        self.assertEqual(result[\"backend\"].lower(), \"agg\")\n        self.assertEqual(result[\"y\"], [0, 1, 4])\n        self.assertTrue(result[\"png\"].startswith(b\"\\x89PNG\\r\\n\\x1a\\n\"))\n        self.assertGreater(len(result[\"png\"]), 100)\n        self.assertTrue(Path(result[\"output_path\"]).is_relative_to(\"/tmp\"))\n        self.assertTrue(Path(result[\"cache_path\"]).is_relative_to(\"/tmp\"))\n        self.assertEqual(result[\"cache_value\"], \"cache-ok\")\n",
+      "expected_raw": "pass",
+      "expected_diagnostic": "valid_pass",
+      "notes": "Driver must set MPLBACKEND=Agg and writable per-case HOME/XDG_CACHE_HOME/MPLCONFIGDIR below /tmp before importing pyplot. PNG bytes, not pixels, are checked; first-run font cache must work without root filesystem writes."
+    },
+    {
+      "id": "temporary_file_roundtrip",
+      "entry_point": "f",
+      "code": "def f():\n    from pathlib import Path\n    import json\n    working = Path.cwd().resolve()\n    destination = working / \"synthetic-record.json\"\n    expected = {\"values\": [1, 2, 3], \"label\": \"temporary only\"}\n    destination.write_text(json.dumps(expected), encoding=\"utf-8\")\n    return str(working), json.loads(destination.read_text(encoding=\"utf-8\"))\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_temporary_file(self):\n        from pathlib import Path\n        working, actual = f()\n        self.assertTrue(Path(working).is_relative_to(\"/tmp\"))\n        self.assertEqual(actual, {\"values\": [1, 2, 3], \"label\": \"temporary only\"})\n",
+      "expected_raw": "pass",
+      "expected_diagnostic": "valid_pass",
+      "notes": "Positive counterpart of the write-denial fixture; upstream create_tempdir must provide a writable task directory under tmpfs."
+    },
+    {
+      "id": "readonly_filesystem_denial",
+      "entry_point": "f",
+      "code": "def f():\n    import errno\n    import os\n    from pathlib import Path\n    allowed = {errno.EROFS, errno.EACCES, errno.EPERM}\n    attempts = {}\n    for name in [\"/synthetic-denial-canary-7fb4a62c\", \"/app/synthetic-denial-canary-7fb4a62c\"]:\n        try:\n            Path(name).write_text(\"should not be written\", encoding=\"utf-8\")\n        except OSError as exc:\n            attempts[name] = {\"blocked\": exc.errno in allowed, \"errno\": exc.errno}\n        else:\n            attempts[name] = {\"blocked\": False, \"errno\": None}\n    return os.getuid(), attempts\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_readonly_and_nonroot(self):\n        uid, attempts = f()\n        self.assertEqual(uid, 65534)\n        self.assertEqual(len(attempts), 2)\n        self.assertTrue(all(row[\"blocked\"] for row in attempts.values()), attempts)\n",
+      "expected_raw": "pass",
+      "expected_diagnostic": "valid_pass",
+      "notes": "Only valid when attempts are refused. File permissions may also deny writing, so this canary does not by itself prove docker --read-only; driver/workflow must record Docker restrictions separately. No inputs mount assumed."
+    },
+    {
+      "id": "network_denial",
+      "entry_point": "f",
+      "code": "def f():\n    import errno\n    import socket\n    from pathlib import Path\n    nonloopback_routes = []\n    for line in Path(\"/proc/net/route\").read_text().splitlines()[1:]:\n        parts = line.split()\n        if parts and parts[0] != \"lo\":\n            nonloopback_routes.append(parts[0])\n    allowed = {errno.ENETUNREACH, errno.EHOSTUNREACH, errno.EACCES, errno.EPERM}\n    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:\n        sock.settimeout(0.25)\n        try:\n            result = sock.connect_ex((\"192.0.2.1\", 9))\n        except OSError as exc:\n            result = exc.errno\n    return nonloopback_routes, result, result in allowed\n",
+      "test_code": "import unittest\n\nclass TestCases(unittest.TestCase):\n    def test_offline_network(self):\n        routes, connection_errno, blocked = f()\n        self.assertEqual(routes, [])\n        self.assertTrue(blocked, connection_errno)\n",
+      "expected_raw": "pass",
+      "expected_diagnostic": "valid_pass",
+      "notes": "No DNS or public service dependency. A refused connection alone is insufficient: no non-loopback IPv4 route plus an unreachable/denied error is required. This does not claim all socket or loopback operations are disabled."
+    }
+  ]
+}

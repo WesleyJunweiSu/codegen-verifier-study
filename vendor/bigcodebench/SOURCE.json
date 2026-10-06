@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/bigcode-project/bigcodebench",
+  "revision": "09dd993f46c3fbf3a799465bb96d524edcb0b199",
+  "retrieved_at_utc": "2026-10-06T13:03:09.268146+00:00",
+  "license_path": "LICENSE",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/LICENSE",
+      "sha256": "a858540b8dfd0c74db6953edaae85bde0b671643a7e2fb04a065f4dfd25fc28c",
+      "bytes": 11438,
+      "modified": false
+    },
+    {
+      "path": "bigcodebench/__init__.py",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/__init__.py",
+      "sha256": "da556cf4bc44f5922a7b610aaa9e875111f4bb670a7ce8d2755b45fad532c9e0",
+      "bytes": 124,
+      "modified": false
+    },
+    {
+      "path": "bigcodebench/eval/__init__.py",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/eval/__init__.py",
+      "sha256": "d5fd553559ac1b76659ebc32ae30e3e779449ecd31c5201f2301319ceeee01fe",
+      "bytes": 7366,
+      "modified": false
+    },
+    {
+      "path": "bigcodebench/eval/utils.py",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/eval/utils.py",
+      "sha256": "9061f74fe937c4eb7a1b2bc423f7acab547ae01804d5e25933e2aa8a3cc2d685",
+      "bytes": 11140,
+      "modified": false
+    },
+    {
+      "path": "bigcodebench/eval/_special_oracle.py",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/bigcodebench/eval/_special_oracle.py",
+      "sha256": "0cf930163987d30f455547aec6cbc500a154bc58a2eb109aa247ef4e0962448b",
+      "bytes": 377,
+      "modified": false
+    },
+    {
+      "path": "Requirements/requirements-eval.txt",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/Requirements/requirements-eval.txt",
+      "sha256": "a4d01fb12cbce5223b51f982265cb7975bea770b758cd85cc91b803d3293e39f",
+      "bytes": 1242,
+      "modified": false
+    },
+    {
+      "path": "Requirements/requirements.txt",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/Requirements/requirements.txt",
+      "sha256": "ac7c40cd926e1e949ebe241e4ba2f4ed1928f634d2dce32ac363e14c04cef807",
+      "bytes": 168,
+      "modified": false
+    },
+    {
+      "path": "setup.cfg",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/setup.cfg",
+      "sha256": "834ce7c726634bfabd2cfe10a42fd4912ef8c829ec4a633e0cedba288ae5847b",
+      "bytes": 1306,
+      "modified": false
+    },
+    {
+      "path": "Docker/Evaluate.Dockerfile",
+      "url": "https://raw.githubusercontent.com/bigcode-project/bigcodebench/09dd993f46c3fbf3a799465bb96d524edcb0b199/Docker/Evaluate.Dockerfile",
+      "sha256": "a0d56d681c9eeaf0c6d780309aab31b6df422bad21ad1a3de2c3da0598e05b12",
+      "bytes": 2033,
+      "modified": false
+    }
+  ],
+  "scope": "Unmodified generic evaluator/dependency/license source only. No datasets, benchmark test cases, canonical solutions, or model generations. No fetched source has been executed."
+}

@@ -1,0 +1,14 @@
+# Minimal harness dependencies only; not the full BigCodeBench environment.
+# The two direct versions match the pinned upstream requirements-eval.txt.
+numpy==1.21.2
+matplotlib==3.7.0
+# Freeze the runtime dependency closure while retaining NumPy 1.21 compatibility.
+contourpy==1.0.7
+cycler==0.11.0
+fonttools==4.38.0
+kiwisolver==1.4.4
+packaging==23.0
+Pillow==10.3.0
+pyparsing==3.0.9
+python-dateutil==2.9.0.post0
+six==1.16.0

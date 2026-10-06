@@ -1,0 +1,20 @@
+{
+  "reviewed_utc": "2026-10-06T13:16:06.632106+00:00",
+  "verdict": "no_static_dispatch_blocker",
+  "method": "separate model-assisted read-only driver/fixture review; workflow author review, not blinded independent human review",
+  "reviewed": [
+    "scripts/bigcode_synthetic_preflight.py",
+    "configs/bigcode-synthetic-fixtures.json",
+    "docker/bigcode-synthetic/Dockerfile",
+    ".github/workflows/bigcode-synthetic.yml"
+  ],
+  "execution": false,
+  "known_limitations": [
+    "Cold pyplot/cache setup consumes parent join budget: preserve any in-test raw timeout as timing/measurement failure rather than change labels.",
+    "diagnose is only for this synthetic suite, not a production benchmark classifier.",
+    "Killed child could leave truncated counts JSON; retain failure artifact before repair.",
+    "Observer and shortened runtime constant are explicit synthetic instrumentation."
+  ],
+  "host_tests_passed": 53,
+  "data_access": false
+}

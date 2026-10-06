@@ -6,3 +6,6 @@
 *.pdf -text
 .github/workflows/score-frozen.yml -text
 .github/workflows/score-trace-edits.yml -text
+.github/workflows/bigcode-synthetic.yml -text
+vendor/bigcodebench/** -text
+docker/bigcode-synthetic/** -text

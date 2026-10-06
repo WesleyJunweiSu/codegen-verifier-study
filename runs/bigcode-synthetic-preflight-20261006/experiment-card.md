@@ -1,0 +1,21 @@
+# Synthetic BigCodeBench evaluator preflight
+
+Frozen 2026-10-06, parent: external-bigcode-preflight-20261005. Source commit is recorded by the dispatched workflow and continuation journal. No real benchmark rows are acquired or evaluated.
+
+Question: can the pinned generic evaluator distinguish observed execution conditions under our existing isolation? Hypothesis: correct, incorrect, exception and timeout fixtures behave as expected, but upstream raw pass/fail alone is insufficient for scoring validity. Strongest alternative: a container/import/cache error is mistaken for a model error.
+
+Decision: success admits only the core synthetic adapter to the next preparation stage. Unexpected outcomes stop benchmark use and trigger a separately recorded operational repair. Neither outcome changes model accuracy, benchmark eligibility or research claims. This is necessary before external enrollment and is more informative than another local-edit/temperature sweep on the same exposed14 tasks.
+
+Estimand: deterministic contract agreement across14 synthetic fixtures, plus one timeout-environment API probe. No accuracy estimator, independent research-task count, statistical test or uncertainty interval. No task labels, reference implementations, original benchmark test suites or model calls. Preserve raw upstream statuses and separate diagnostic metadata; invalid empty/all-skipped suites must not count as evaluated passes. NumPy/Matplotlib operations, cache, temporary files, root-write denial and network denial are environment controls, not security certification.
+
+Arms/seeds: fixed synthetic cases, no sampling. One initial workflow; failures retained, at most two documented engineering repairs. All14 cases remain in the denominator. Per-case worker watchdog15 seconds, container180 seconds, Docker build600 seconds, GitHub job15 minutes. Runtime2CPU/3GiB RAM/no swap/pids128/tmpfs512MiB/nonroot65534/network none/read-only root/cap-drop ALL/no-new-privileges. No GPU, API or paid rental; hosted-runner duration reported separately, not assumed free.
+
+Dependencies: Python3.10 Linux amd64 base by digest; exact core package pins and installation wheel hashes in pip report. NumPy1.21.2 and Matplotlib3.7.0 match upstream requirements; this is only the minimal generic import closure, not its full139-library benchmark environment. Downloaded generic sources remain byte-identical and notices retained. Do not execute the upstream Dockerfile, which downloads additional mutable code/data.
+
+Explicit diagnostic deviations: unmodified evaluator's imported TIMEOUT_LIMIT is set to1.0 seconds inside each synthetic worker (native240; resulting signal2/process join3 seconds). unittest.TestResult is subclassed to record testsRun/errors/failures/skips without changing superclass behavior. An in-container AST parse records syntax errors because upstream drops their type. Environment-variable timeout probe intentionally demonstrates the upstream string/numeric TypeError. These are not the final benchmark scoring protocol or an upstream reproduction at native defaults.
+
+Freeze boundary: protocol.json hashes driver, fixtures, Dockerfile, package pins, workflow, diagnostic tests and all vendored sources before dispatch. CI checks these hashes. Output includes all statuses/details/counts, worker failures, elapsed times, image/container configuration, Python/packages/install hashes and job revision. No result-dependent fixture editing or silent retries.
+
+Limitations: short synthetic timeouts differ from native defaults; diagnostic observer may itself perturb execution; stdout capture is bounded only by container memory; temporary-process cleanup relies ultimately on container teardown. Root-write/network probes test a narrow contract. Core dependency success does not establish every external task's libraries/assets, public-trigger portability, test validity or data license. Reserve78 and completed confirmation remain untouched.
+
+Next after measured success: public-field-only external projection with protected fields kept opaque; freeze metadata-based development/final enrollment and precision/trigger policy before model calls. Real benchmark scoring still requires a separate frozen configuration and environment-validity gates. Result is filled in summary.json and PROGRESS.md after the batch.
