@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "bigcode-synthetic-preflight-20261006",
-  "frozen_at_utc": "2026-10-06T13:20:52.012550+00:00",
+  "frozen_at_utc": "2026-10-06T13:24:48.922159+00:00",
   "parent_commit": "ee3aaa999f315e4034c29c3fc8323370480aea4d",
   "parent_run": "external-bigcode-preflight-20261005",
   "status": "frozen_before_dispatch",
@@ -17,7 +17,7 @@
     "upstream_docker_library_revision": "31a6d5e069fd199a791d183071ef75d3c17e3cd3"
   },
   "source_sha256": {
-    "scripts/bigcode_synthetic_preflight.py": "b8b14cf399736954a6ea614a8d342ec21b17936b746f44f0f80f5a277da2868b",
+    "scripts/bigcode_synthetic_preflight.py": "35b57f5c49e609d76a6c7671e8ce936dfa9b98aad7412e262d162fc8fecf5e28",
     "tests/test_bigcode_synthetic_preflight.py": "7f206da7ca0611ac87830956065788a0bc14017eae64c8a4007244d39724f14b",
     "configs/bigcode-synthetic-fixtures.json": "1b42b845a2d40a9a20d8697ebdc15749409e13a9d69dc97db08d32a388dd1cbf",
     ".github/workflows/bigcode-synthetic.yml": "6d731d11c1c29b3154ed37739fd319d633abb904ded1ef762e495ff96e370784",
@@ -57,11 +57,11 @@
   "protected_data_access": false,
   "core_environment_only": true,
   "amendment": {
-    "number": 1,
-    "reason": "pip check detected base wheel0.46.3 requires packaging>=24.0 but direct pin23.0. Move only packaging to24.2. No fixture, evaluator, expected outcome or isolation change.",
-    "parent_protocol_sha256": "c716fc3cabcc1faedfcde8179778fcedfd7910c02ba3365599cd65f2f8c9b396",
-    "parent_source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
-    "failure_artifacts": "attempt-1",
-    "failed_workflow_id": 37469732537
+    "number": 2,
+    "reason": "Attempt2 top-level timeout returned raw timeout at3.148s with worker exit0, but inherited pipe EOF caused outer15s watchdog. Capture to bounded tmpfs files, wait for worker, clean its exact process group, record live group members before/after and fail if any remain. No upstream/fixtures/expected status/time/resource changes.",
+    "parent_protocol_sha256": "157376c5f8501a368b7922a3208b969a14428a6ce28b9a06dbe7a0dd5493d031",
+    "parent_source_commit": "2c027ef70d6486c08ea0b3090187fcd2976912a4",
+    "failed_workflow_id": 37470085283,
+    "failure_artifacts": "attempt-2"
   }
 }

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-synthetic-preflight-20261006",
+  "frozen_at_utc": "2026-10-06T13:20:52.012550+00:00",
+  "parent_commit": "ee3aaa999f315e4034c29c3fc8323370480aea4d",
+  "parent_run": "external-bigcode-preflight-20261005",
+  "status": "frozen_before_dispatch",
+  "scope": "14 synthetic fixtures + 1 API environment probe only; zero real tasks or labels",
+  "upstream_revision": "09dd993f46c3fbf3a799465bb96d524edcb0b199",
+  "image": {
+    "tag": "python:3.10-slim-bookworm",
+    "platform": "linux/amd64",
+    "manifest_digest": "sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8",
+    "index_digest": "sha256:5be5aaecb962a41567bc8041f1e9e3432cb085b037fe057f9a562630b2e4b370",
+    "version": "3.10.22-slim-bookworm",
+    "registry_metadata_observed_utc": "2026-10-06",
+    "upstream_docker_library_revision": "31a6d5e069fd199a791d183071ef75d3c17e3cd3"
+  },
+  "source_sha256": {
+    "scripts/bigcode_synthetic_preflight.py": "b8b14cf399736954a6ea614a8d342ec21b17936b746f44f0f80f5a277da2868b",
+    "tests/test_bigcode_synthetic_preflight.py": "7f206da7ca0611ac87830956065788a0bc14017eae64c8a4007244d39724f14b",
+    "configs/bigcode-synthetic-fixtures.json": "1b42b845a2d40a9a20d8697ebdc15749409e13a9d69dc97db08d32a388dd1cbf",
+    ".github/workflows/bigcode-synthetic.yml": "6d731d11c1c29b3154ed37739fd319d633abb904ded1ef762e495ff96e370784",
+    "docker/bigcode-synthetic/Dockerfile": "93176951eebcb104dea9b5ecfc58e030992535b0b35a3ed46711c0551913090d",
+    "docker/bigcode-synthetic/requirements.txt": "6340ebe4a2422a2fd1e5fd5bf7ce4d4c14904ee7b17d5ca1563954091f40b835",
+    "vendor/bigcodebench/SOURCE.json": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416",
+    "vendor/bigcodebench/LICENSE": "a858540b8dfd0c74db6953edaae85bde0b671643a7e2fb04a065f4dfd25fc28c",
+    "vendor/bigcodebench/bigcodebench/__init__.py": "da556cf4bc44f5922a7b610aaa9e875111f4bb670a7ce8d2755b45fad532c9e0",
+    "vendor/bigcodebench/bigcodebench/eval/__init__.py": "d5fd553559ac1b76659ebc32ae30e3e779449ecd31c5201f2301319ceeee01fe",
+    "vendor/bigcodebench/bigcodebench/eval/utils.py": "9061f74fe937c4eb7a1b2bc423f7acab547ae01804d5e25933e2aa8a3cc2d685",
+    "vendor/bigcodebench/bigcodebench/eval/_special_oracle.py": "0cf930163987d30f455547aec6cbc500a154bc58a2eb109aa247ef4e0962448b",
+    "vendor/bigcodebench/Requirements/requirements-eval.txt": "a4d01fb12cbce5223b51f982265cb7975bea770b758cd85cc91b803d3293e39f",
+    "vendor/bigcodebench/Requirements/requirements.txt": "ac7c40cd926e1e949ebe241e4ba2f4ed1928f634d2dce32ac363e14c04cef807",
+    "vendor/bigcodebench/setup.cfg": "834ce7c726634bfabd2cfe10a42fd4912ef8c829ec4a633e0cedba288ae5847b",
+    "vendor/bigcodebench/Docker/Evaluate.Dockerfile": "a0d56d681c9eeaf0c6d780309aab31b6df422bad21ad1a3de2c3da0598e05b12"
+  },
+  "runtime_overrides": {
+    "TIMEOUT_LIMIT_seconds": 1.0,
+    "native_TIMEOUT_LIMIT_seconds": 240.0,
+    "TestResult": "count observer subclass, base callbacks preserved",
+    "syntax_diagnostic": "in-container AST parse preserves upstream raw details"
+  },
+  "limits": {
+    "cases": 14,
+    "worker_watchdog_seconds": 15,
+    "container_seconds": 180,
+    "build_seconds": 600,
+    "job_minutes": 15,
+    "cpu": 2,
+    "memory_bytes": 3221225472,
+    "pids": 128,
+    "tmpfs_bytes": 536870912,
+    "GPU_calls": 0,
+    "API_calls": 0,
+    "max_documented_engineering_repairs": 2
+  },
+  "protected_data_access": false,
+  "core_environment_only": true,
+  "amendment": {
+    "number": 1,
+    "reason": "pip check detected base wheel0.46.3 requires packaging>=24.0 but direct pin23.0. Move only packaging to24.2. No fixture, evaluator, expected outcome or isolation change.",
+    "parent_protocol_sha256": "c716fc3cabcc1faedfcde8179778fcedfd7910c02ba3365599cd65f2f8c9b396",
+    "parent_source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
+    "failure_artifacts": "attempt-1",
+    "failed_workflow_id": 37469732537
+  }
+}

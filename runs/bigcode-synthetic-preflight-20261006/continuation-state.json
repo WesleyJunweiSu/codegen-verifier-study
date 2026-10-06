@@ -1,17 +1,23 @@
 {
   "schema_version": 1,
   "run_id": "bigcode-synthetic-preflight-20261006",
-  "stage": "repair_1_frozen_not_dispatched",
-  "updated_utc": "2026-10-06T13:18:34.426743+00:00",
+  "stage": "repair_2_frozen_not_dispatched",
+  "updated_utc": "2026-10-06T13:20:57.103176+00:00",
   "jobs": {
     "attempt_1": {
       "source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
       "dispatch_pending": false,
       "run_id": "37469732537",
       "conclusion": "failure"
+    },
+    "attempt_2": {
+      "source_commit": "2c027ef70d6486c08ea0b3090187fcd2976912a4",
+      "dispatch_pending": false,
+      "run_id": "37470085283",
+      "conclusion": "failure"
     }
   },
-  "next_action": "Commit and push frozen inputs, then dispatch bigcode-synthetic.yml exactly once; inspect actual run identity before any retry.",
+  "next_action": "Commit/push second repair, then dispatch attempt3 once. No further repair allowed under this batch if it fails; save results and specify blocker.",
   "preflight": {
     "checked_utc": "2026-10-06T13:16:27.249381+00:00",
     "local_python_processes": [],
@@ -22,7 +28,7 @@
     "candidate_execution_on_host": false,
     "transport_check": "Staged source blobs match all frozen hashes; first generic diff --check treated preserved CRLF as trailing whitespace. cr-at-eol check passed excluding unchanged upstream whitespace; no source normalization."
   },
-  "source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
+  "source_commit": "2c027ef70d6486c08ea0b3090187fcd2976912a4",
   "dispatch_attempts": [
     {
       "timestamp_utc": "2026-10-06T13:17:59.708548+00:00",
@@ -35,7 +41,7 @@
       "outcome": "registered active; no run at frozen commit before retry"
     }
   ],
-  "engineering_repairs_used": 1,
-  "failure_summary": "Attempt1: build failed pip check; zero fixtures executed; packaging23.0 incompatible with base wheel0.46.3 requirement>=24.0. Preserve logs; only packaging pin changed to24.2.",
+  "engineering_repairs_used": 2,
+  "failure_summary": "Attempt1 dependency conflict resolved. Attempt2 13/14 synthetic contracts: top-level loop raw timeout correct, worker exit0, but inherited pipe EOF hit outer15s deadline; source of surviving FD not yet directly instrumented. Repair2 captures to tmpfs and instruments exact process-group cleanup. No scientific conclusion.",
   "source_byte_review": "9/9 fixed-revision upstream files independently refetched as raw bytes and match local/SOURCE hashes; two eval files were already CRLF upstream."
 }

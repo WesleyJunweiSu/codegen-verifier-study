@@ -67,6 +67,22 @@ def observed_counts_path():
     return Path(os.environ["SYNTHETIC_COUNTS_PATH"])
 
 
+def live_group_members(group_id):
+    members = []
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            stat = (entry / "stat").read_text()
+            fields = stat[stat.rfind(")") + 2:].split()
+            if int(fields[2]) == group_id and fields[0] != "Z":
+                members.append({"pid": int(entry.name), "ppid": int(fields[1]),
+                                "state": fields[0], "name": stat[stat.find("(") + 1:stat.rfind(")")]})
+        except (FileNotFoundError, ProcessLookupError):
+            pass
+    return sorted(members, key=lambda row: row["pid"])
+
+
 def worker(case):
     require_container()
     import unittest
@@ -130,28 +146,39 @@ def run_case(case):
                    SYNTHETIC_RESULT_PATH=str(result_path))
         env.pop("BIGCODEBENCH_TIMEOUT_PER_TASK", None)
         start = time.monotonic()
-        proc = subprocess.Popen([sys.executable, __file__, "--worker-case", str(case_path)],
-                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                                cwd=directory, env=env, start_new_session=True)
         timed_out = False
-        try:
-            stdout, stderr = proc.communicate(timeout=15)
-        except subprocess.TimeoutExpired:
-            timed_out = True
-            os.killpg(proc.pid, signal.SIGKILL)
-            stdout, stderr = proc.communicate(timeout=5)
-        finally:
-            # Also clean any surviving members of this worker's session. Docker
-            # remains the final boundary for subprocesses creating new sessions.
+        # Capture controlled fixture logs to bounded tmpfs files: waiting for
+        # PIPE EOF can hang after worker exit if an orphan inherits the pipe.
+        with (base / "stdout.log").open("wb") as out, (base / "stderr.log").open("wb") as err:
+            proc = subprocess.Popen([sys.executable, __file__, "--worker-case", str(case_path)],
+                                    stdout=out, stderr=err, cwd=directory, env=env, start_new_session=True)
             try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+                proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                timed_out = True
+            finally:
+                before_cleanup = live_group_members(proc.pid)
+                # This exact worker group belongs to this case. Docker remains
+                # the final boundary for subprocesses creating new sessions.
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait(timeout=5)
+            after_cleanup = live_group_members(proc.pid)
+            for _ in range(50):
+                if not after_cleanup:
+                    break
+                time.sleep(0.02)
+                after_cleanup = live_group_members(proc.pid)
+        stdout = (base / "stdout.log").read_text(errors="replace")
+        stderr = (base / "stderr.log").read_text(errors="replace")
         counts = json.loads(counts_path.read_text()) if counts_path.exists() else {}
         result = json.loads(result_path.read_text()) if result_path.exists() else {
             "raw_status": "wrapper_exception", "raw_details": {"ALL": "outer_watchdog_timeout" if timed_out else "worker_produced_no_result"}}
         result.update(case_id=case["id"], suite_counts=counts, outer_wall_seconds=time.monotonic() - start,
                       worker_exit_code=proc.returncode, outer_watchdog_fired=timed_out,
+                      live_group_before_cleanup=before_cleanup, live_group_after_cleanup=after_cleanup,
                       worker_stdout=stdout, worker_stderr=stderr,
                       code_sha256=hashlib.sha256(case["code"].encode()).hexdigest(),
                       test_code_sha256=hashlib.sha256(case["test_code"].encode()).hexdigest())
@@ -161,7 +188,7 @@ def run_case(case):
         result["expected_raw"], result["expected_diagnostic"] = case["expected_raw"], case["expected_diagnostic"]
         result["contract_passed"] = (result["raw_status"] == case["expected_raw"]
                                       and result["diagnostic"] == case["expected_diagnostic"]
-                                      and proc.returncode == 0 and not timed_out)
+                                      and proc.returncode == 0 and not timed_out and not after_cleanup)
         return result
 
 

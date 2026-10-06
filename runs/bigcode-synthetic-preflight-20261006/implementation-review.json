@@ -16,5 +16,11 @@
     "Observer and shortened runtime constant are explicit synthetic instrumentation."
   ],
   "host_tests_passed": 53,
-  "data_access": false
+  "data_access": false,
+  "repair_2_review": {
+    "verdict": "reasonable bounded operational fix",
+    "evidence": "Separate raw result at3.148 seconds and worker exit0 from pipe EOF deadline at15.019 seconds. File capture avoids wait+PIPE deadlock; exact process group cleanup does not certify all sessions.",
+    "host_tests_passed": 53,
+    "review_type": "same-family model-assisted static review, not candidate execution"
+  }
 }

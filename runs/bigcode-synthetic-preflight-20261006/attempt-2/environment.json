@@ -1,0 +1,17 @@
+{
+  "python": "3.10.22 (main, Oct  6 2026, 02:06:23) [GCC 12.2.0]",
+  "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.36",
+  "isolation": {
+    "uid": 65534,
+    "cap_effective": "0000000000000000",
+    "no_new_privileges": "1"
+  },
+  "fixtures_sha256": "1b42b845a2d40a9a20d8697ebdc15749409e13a9d69dc97db08d32a388dd1cbf",
+  "driver_sha256": "b8b14cf399736954a6ea614a8d342ec21b17936b746f44f0f80f5a277da2868b",
+  "routes": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \n",
+  "runtime_overrides": {
+    "TIMEOUT_LIMIT": 1.0,
+    "unittest.TestResult": "subclass recording counts; base callbacks unchanged"
+  },
+  "scope": "synthetic only; not the full benchmark environment or a model evaluation"
+}

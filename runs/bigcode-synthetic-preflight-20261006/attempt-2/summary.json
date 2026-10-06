@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "synthetic_cases": 14,
+  "contracts_passed": 13,
+  "failed_contracts": [
+    "top_level_loop"
+  ],
+  "timeout_environment_probe": {
+    "exception_type": "TypeError",
+    "message": "'>' not supported between instances of 'float' and 'str'",
+    "contract_passed": true
+  },
+  "fixtures_unchanged": true,
+  "fixture_wall_seconds": 29.099798472000003,
+  "model_calls": 0,
+  "model_tokens": 0,
+  "benchmark_tasks_read": 0,
+  "gpu_seconds": 0,
+  "paid_api_cost": 0,
+  "cost_caveat": "GitHub runner/build duration recorded separately; no claim that hosted runner billing is zero",
+  "scope": "engineering fixture contracts, not accuracy or external replication"
+}

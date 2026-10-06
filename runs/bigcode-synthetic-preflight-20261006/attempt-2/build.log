@@ -1,0 +1,121 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.44kB done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#2 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 62.73kB done
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#6 resolve docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8 done
+#6 sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8 1.75kB / 1.75kB done
+#6 sha256:fbff8a8ef46816a3d6872b3f98c4548892422e6686c0b38703575149dfa0b38a 5.50kB / 5.50kB done
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0B / 28.25MB 0.1s
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0B / 3.34MB 0.1s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 0B / 17.76MB 0.1s
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 2.10MB / 28.25MB 0.3s
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 3.34MB / 3.34MB 0.2s done
+#6 sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 250B / 250B 0.3s
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 15.73MB / 28.25MB 0.4s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 7.34MB / 17.76MB 0.4s
+#6 sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 250B / 250B 0.3s done
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 28.25MB / 28.25MB 0.4s done
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 17.76MB / 17.76MB 0.5s done
+#6 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0.1s
+#6 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 1.1s done
+#6 extracting sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0.1s
+#6 extracting sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0.1s done
+#6 extracting sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94
+#6 extracting sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 0.9s done
+#6 extracting sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237
+#6 extracting sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 done
+#6 DONE 2.9s
+
+#7 [2/7] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [3/7] COPY docker/bigcode-synthetic/requirements.txt /app/requirements.txt
+#8 DONE 0.0s
+
+#9 [4/7] RUN python -m pip install --no-cache-dir --only-binary=:all: pip==24.3.1 > /app/pip-bootstrap.txt 2>&1 &&     python -m pip --version >> /app/pip-bootstrap.txt &&     python -m pip install --no-cache-dir --only-binary=:all: --report /app/pip-install-report.json -r /app/requirements.txt &&     python -m pip freeze --all > /app/pip-freeze.txt &&     python -m pip check > /app/pip-check.txt
+#9 4.390 Collecting numpy==1.21.2 (from -r /app/requirements.txt (line 3))
+#9 4.480   Downloading numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+#9 4.666 Collecting matplotlib==3.7.0 (from -r /app/requirements.txt (line 4))
+#9 4.687   Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+#9 4.798 Collecting contourpy==1.0.7 (from -r /app/requirements.txt (line 6))
+#9 4.819   Downloading contourpy-1.0.7-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+#9 4.843 Collecting cycler==0.11.0 (from -r /app/requirements.txt (line 7))
+#9 4.865   Downloading cycler-0.11.0-py3-none-any.whl.metadata (785 bytes)
+#9 5.084 Collecting fonttools==4.38.0 (from -r /app/requirements.txt (line 8))
+#9 5.106   Downloading fonttools-4.38.0-py3-none-any.whl.metadata (138 kB)
+#9 5.254 Collecting kiwisolver==1.4.4 (from -r /app/requirements.txt (line 9))
+#9 5.276   Downloading kiwisolver-1.4.4-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (6.3 kB)
+#9 5.310 Collecting packaging==24.2 (from -r /app/requirements.txt (line 10))
+#9 5.330   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+#9 5.591 Collecting Pillow==10.3.0 (from -r /app/requirements.txt (line 11))
+#9 5.612   Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+#9 5.658 Collecting pyparsing==3.0.9 (from -r /app/requirements.txt (line 12))
+#9 5.678   Downloading pyparsing-3.0.9-py3-none-any.whl.metadata (4.2 kB)
+#9 5.705 Collecting python-dateutil==2.9.0.post0 (from -r /app/requirements.txt (line 13))
+#9 5.725   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#9 5.750 Collecting six==1.16.0 (from -r /app/requirements.txt (line 14))
+#9 5.770   Downloading six-1.16.0-py2.py3-none-any.whl.metadata (1.8 kB)
+#9 5.819 Downloading numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (15.9 MB)
+#9 6.029    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.9/15.9 MB 84.5 MB/s eta 0:00:00
+#9 6.051 Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+#9 6.107    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 216.5 MB/s eta 0:00:00
+#9 6.128 Downloading contourpy-1.0.7-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (300 kB)
+#9 6.150 Downloading cycler-0.11.0-py3-none-any.whl (6.4 kB)
+#9 6.171 Downloading fonttools-4.38.0-py3-none-any.whl (965 kB)
+#9 6.175    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 965.4/965.4 kB 820.8 MB/s eta 0:00:00
+#9 6.196 Downloading kiwisolver-1.4.4-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#9 6.200    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 648.1 MB/s eta 0:00:00
+#9 6.220 Downloading packaging-24.2-py3-none-any.whl (65 kB)
+#9 6.242 Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_x86_64.whl (4.5 MB)
+#9 6.263    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 251.9 MB/s eta 0:00:00
+#9 6.283 Downloading pyparsing-3.0.9-py3-none-any.whl (98 kB)
+#9 6.303 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#9 6.323 Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+#9 6.440 Installing collected packages: six, pyparsing, Pillow, packaging, numpy, kiwisolver, fonttools, cycler, python-dateutil, contourpy, matplotlib
+#9 6.724   Attempting uninstall: packaging
+#9 6.725     Found existing installation: packaging 26.3
+#9 6.728     Uninstalling packaging-26.3:
+#9 6.730       Successfully uninstalled packaging-26.3
+#9 9.871 Successfully installed Pillow-10.3.0 contourpy-1.0.7 cycler-0.11.0 fonttools-4.38.0 kiwisolver-1.4.4 matplotlib-3.7.0 numpy-1.21.2 packaging-24.2 pyparsing-3.0.9 python-dateutil-2.9.0.post0 six-1.16.0
+#9 9.871 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 DONE 11.3s
+
+#10 [5/7] COPY vendor/bigcodebench /app/vendor/bigcodebench
+#10 DONE 0.0s
+
+#11 [6/7] COPY scripts/bigcode_synthetic_preflight.py /app/preflight.py
+#11 DONE 0.0s
+
+#12 [7/7] COPY configs/bigcode-synthetic-fixtures.json /app/fixtures.json
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 1.3s done
+#13 writing image sha256:7dd122b81cf39d293554870658ac94261edbac2027371155d690053b58443593 done
+#13 naming to docker.io/library/bigcode-synthetic:37470085283-1 done
+#13 DONE 1.3s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
