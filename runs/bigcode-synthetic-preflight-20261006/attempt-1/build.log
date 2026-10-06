@@ -1,0 +1,124 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.44kB done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 62.73kB 0.0s done
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#6 resolve docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8 done
+#6 sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8 1.75kB / 1.75kB done
+#6 sha256:fbff8a8ef46816a3d6872b3f98c4548892422e6686c0b38703575149dfa0b38a 5.50kB / 5.50kB done
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0B / 28.25MB 0.1s
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0B / 3.34MB 0.1s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 0B / 17.76MB 0.1s
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 28.25MB / 28.25MB 0.3s done
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 3.34MB / 3.34MB 0.1s done
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 17.76MB / 17.76MB 0.3s done
+#6 sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 250B / 250B 0.2s done
+#6 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0.1s
+#6 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 1.1s done
+#6 extracting sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0.1s
+#6 extracting sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0.1s done
+#6 extracting sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94
+#6 extracting sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 1.0s done
+#6 extracting sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237
+#6 extracting sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 done
+#6 DONE 2.8s
+
+#7 [2/7] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [3/7] COPY docker/bigcode-synthetic/requirements.txt /app/requirements.txt
+#8 DONE 0.0s
+
+#9 [4/7] RUN python -m pip install --no-cache-dir --only-binary=:all: pip==24.3.1 > /app/pip-bootstrap.txt 2>&1 &&     python -m pip --version >> /app/pip-bootstrap.txt &&     python -m pip install --no-cache-dir --only-binary=:all: --report /app/pip-install-report.json -r /app/requirements.txt &&     python -m pip freeze --all > /app/pip-freeze.txt &&     python -m pip check > /app/pip-check.txt
+#9 4.250 Collecting numpy==1.21.2 (from -r /app/requirements.txt (line 3))
+#9 4.311   Downloading numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+#9 4.500 Collecting matplotlib==3.7.0 (from -r /app/requirements.txt (line 4))
+#9 4.512   Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+#9 4.619 Collecting contourpy==1.0.7 (from -r /app/requirements.txt (line 6))
+#9 4.630   Downloading contourpy-1.0.7-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+#9 4.646 Collecting cycler==0.11.0 (from -r /app/requirements.txt (line 7))
+#9 4.656   Downloading cycler-0.11.0-py3-none-any.whl.metadata (785 bytes)
+#9 4.879 Collecting fonttools==4.38.0 (from -r /app/requirements.txt (line 8))
+#9 4.891   Downloading fonttools-4.38.0-py3-none-any.whl.metadata (138 kB)
+#9 5.014 Collecting kiwisolver==1.4.4 (from -r /app/requirements.txt (line 9))
+#9 5.026   Downloading kiwisolver-1.4.4-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (6.3 kB)
+#9 5.050 Collecting packaging==23.0 (from -r /app/requirements.txt (line 10))
+#9 5.060   Downloading packaging-23.0-py3-none-any.whl.metadata (3.1 kB)
+#9 5.329 Collecting Pillow==10.3.0 (from -r /app/requirements.txt (line 11))
+#9 5.340   Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+#9 5.377 Collecting pyparsing==3.0.9 (from -r /app/requirements.txt (line 12))
+#9 5.387   Downloading pyparsing-3.0.9-py3-none-any.whl.metadata (4.2 kB)
+#9 5.405 Collecting python-dateutil==2.9.0.post0 (from -r /app/requirements.txt (line 13))
+#9 5.416   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#9 5.432 Collecting six==1.16.0 (from -r /app/requirements.txt (line 14))
+#9 5.442   Downloading six-1.16.0-py2.py3-none-any.whl.metadata (1.8 kB)
+#9 5.484 Downloading numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (15.9 MB)
+#9 5.598    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.9/15.9 MB 153.7 MB/s eta 0:00:00
+#9 5.610 Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+#9 5.657    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 256.2 MB/s eta 0:00:00
+#9 5.669 Downloading contourpy-1.0.7-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (300 kB)
+#9 5.680 Downloading cycler-0.11.0-py3-none-any.whl (6.4 kB)
+#9 5.691 Downloading fonttools-4.38.0-py3-none-any.whl (965 kB)
+#9 5.694    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 965.4/965.4 kB 837.4 MB/s eta 0:00:00
+#9 5.708 Downloading kiwisolver-1.4.4-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#9 5.715    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 299.1 MB/s eta 0:00:00
+#9 5.726 Downloading packaging-23.0-py3-none-any.whl (42 kB)
+#9 5.738 Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_x86_64.whl (4.5 MB)
+#9 5.750    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 418.9 MB/s eta 0:00:00
+#9 5.762 Downloading pyparsing-3.0.9-py3-none-any.whl (98 kB)
+#9 5.772 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#9 5.784 Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+#9 5.901 Installing collected packages: six, pyparsing, Pillow, packaging, numpy, kiwisolver, fonttools, cycler, python-dateutil, contourpy, matplotlib
+#9 6.187   Attempting uninstall: packaging
+#9 6.188     Found existing installation: packaging 26.3
+#9 6.191     Uninstalling packaging-26.3:
+#9 6.193       Successfully uninstalled packaging-26.3
+#9 9.315 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+#9 9.315 wheel 0.46.3 requires packaging>=24.0, but you have packaging 23.0 which is incompatible.
+#9 9.315 Successfully installed Pillow-10.3.0 contourpy-1.0.7 cycler-0.11.0 fonttools-4.38.0 kiwisolver-1.4.4 matplotlib-3.7.0 numpy-1.21.2 packaging-23.0 pyparsing-3.0.9 python-dateutil-2.9.0.post0 six-1.16.0
+#9 9.315 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 ERROR: process "/bin/sh -c python -m pip install --no-cache-dir --only-binary=:all: pip==24.3.1 > /app/pip-bootstrap.txt 2>&1 &&     python -m pip --version >> /app/pip-bootstrap.txt &&     python -m pip install --no-cache-dir --only-binary=:all: --report /app/pip-install-report.json -r /app/requirements.txt &&     python -m pip freeze --all > /app/pip-freeze.txt &&     python -m pip check > /app/pip-check.txt" did not complete successfully: exit code: 1
+------
+ > [4/7] RUN python -m pip install --no-cache-dir --only-binary=:all: pip==24.3.1 > /app/pip-bootstrap.txt 2>&1 &&     python -m pip --version >> /app/pip-bootstrap.txt &&     python -m pip install --no-cache-dir --only-binary=:all: --report /app/pip-install-report.json -r /app/requirements.txt &&     python -m pip freeze --all > /app/pip-freeze.txt &&     python -m pip check > /app/pip-check.txt:
+5.784 Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+5.901 Installing collected packages: six, pyparsing, Pillow, packaging, numpy, kiwisolver, fonttools, cycler, python-dateutil, contourpy, matplotlib
+6.187   Attempting uninstall: packaging
+6.188     Found existing installation: packaging 26.3
+6.191     Uninstalling packaging-26.3:
+6.193       Successfully uninstalled packaging-26.3
+9.315 ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+9.315 wheel 0.46.3 requires packaging>=24.0, but you have packaging 23.0 which is incompatible.
+9.315 Successfully installed Pillow-10.3.0 contourpy-1.0.7 cycler-0.11.0 fonttools-4.38.0 kiwisolver-1.4.4 matplotlib-3.7.0 numpy-1.21.2 packaging-23.0 pyparsing-3.0.9 python-dateutil-2.9.0.post0 six-1.16.0
+9.315 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+------
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+Dockerfile:18
+--------------------
+  17 |     COPY docker/bigcode-synthetic/requirements.txt /app/requirements.txt
+  18 | >>> RUN python -m pip install --no-cache-dir --only-binary=:all: pip==24.3.1 > /app/pip-bootstrap.txt 2>&1 && \
+  19 | >>>     python -m pip --version >> /app/pip-bootstrap.txt && \
+  20 | >>>     python -m pip install --no-cache-dir --only-binary=:all: --report /app/pip-install-report.json -r /app/requirements.txt && \
+  21 | >>>     python -m pip freeze --all > /app/pip-freeze.txt && \
+  22 | >>>     python -m pip check > /app/pip-check.txt
+  23 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c python -m pip install --no-cache-dir --only-binary=:all: pip==24.3.1 > /app/pip-bootstrap.txt 2>&1 &&     python -m pip --version >> /app/pip-bootstrap.txt &&     python -m pip install --no-cache-dir --only-binary=:all: --report /app/pip-install-report.json -r /app/requirements.txt &&     python -m pip freeze --all > /app/pip-freeze.txt &&     python -m pip check > /app/pip-check.txt" did not complete successfully: exit code: 1

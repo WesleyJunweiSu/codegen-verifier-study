@@ -1,9 +1,16 @@
 {
   "schema_version": 1,
   "run_id": "bigcode-synthetic-preflight-20261006",
-  "stage": "frozen_not_dispatched",
-  "updated_utc": "2026-10-06T13:13:53.438527+00:00",
-  "jobs": {},
+  "stage": "repair_1_frozen_not_dispatched",
+  "updated_utc": "2026-10-06T13:18:34.426743+00:00",
+  "jobs": {
+    "attempt_1": {
+      "source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
+      "dispatch_pending": false,
+      "run_id": "37469732537",
+      "conclusion": "failure"
+    }
+  },
   "next_action": "Commit and push frozen inputs, then dispatch bigcode-synthetic.yml exactly once; inspect actual run identity before any retry.",
   "preflight": {
     "checked_utc": "2026-10-06T13:16:27.249381+00:00",
@@ -14,5 +21,21 @@
     "host_tests": 53,
     "candidate_execution_on_host": false,
     "transport_check": "Staged source blobs match all frozen hashes; first generic diff --check treated preserved CRLF as trailing whitespace. cr-at-eol check passed excluding unchanged upstream whitespace; no source normalization."
-  }
+  },
+  "source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
+  "dispatch_attempts": [
+    {
+      "timestamp_utc": "2026-10-06T13:17:59.708548+00:00",
+      "http_status": 404,
+      "outcome": "workflow dispatch endpoint not found immediately after first push; inspect before retry"
+    },
+    {
+      "timestamp_utc": "2026-10-06T13:18:13.982847+00:00",
+      "workflow_id": 376427273,
+      "outcome": "registered active; no run at frozen commit before retry"
+    }
+  ],
+  "engineering_repairs_used": 1,
+  "failure_summary": "Attempt1: build failed pip check; zero fixtures executed; packaging23.0 incompatible with base wheel0.46.3 requirement>=24.0. Preserve logs; only packaging pin changed to24.2.",
+  "source_byte_review": "9/9 fixed-revision upstream files independently refetched as raw bytes and match local/SOURCE hashes; two eval files were already CRLF upstream."
 }

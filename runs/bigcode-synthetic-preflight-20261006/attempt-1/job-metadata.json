@@ -1,0 +1,18 @@
+{
+  "GITHUB_REPOSITORY": "WesleyJunweiSu/codegen-verifier-study",
+  "GITHUB_SHA": "80d2d599cb7a933717b870de9d960ef627376b05",
+  "GITHUB_REF": "refs/heads/main",
+  "GITHUB_WORKFLOW_REF": "WesleyJunweiSu/codegen-verifier-study/.github/workflows/bigcode-synthetic.yml@refs/heads/main",
+  "GITHUB_RUN_ID": "37469732537",
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_JOB": "synthetic",
+  "RUNNER_OS": "Linux",
+  "RUNNER_ARCH": "X64",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20260927.320.1",
+  "INPUT_RUN": "bigcode-synthetic-preflight-20261006",
+  "BCB_IMAGE": "bigcode-synthetic:37469732537-1",
+  "BCB_CONTAINER": "bigcode-synthetic-37469732537-1",
+  "scope": "synthetic fixtures only; no benchmark dataset or model calls",
+  "vendor_manifest_sha256": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416"
+}

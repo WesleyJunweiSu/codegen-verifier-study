@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "run_id": "bigcode-synthetic-preflight-20261006",
-  "frozen_at_utc": "2026-10-06T13:13:53.436106+00:00",
+  "frozen_at_utc": "2026-10-06T13:20:52.012550+00:00",
   "parent_commit": "ee3aaa999f315e4034c29c3fc8323370480aea4d",
   "parent_run": "external-bigcode-preflight-20261005",
   "status": "frozen_before_dispatch",
@@ -22,7 +22,7 @@
     "configs/bigcode-synthetic-fixtures.json": "1b42b845a2d40a9a20d8697ebdc15749409e13a9d69dc97db08d32a388dd1cbf",
     ".github/workflows/bigcode-synthetic.yml": "6d731d11c1c29b3154ed37739fd319d633abb904ded1ef762e495ff96e370784",
     "docker/bigcode-synthetic/Dockerfile": "93176951eebcb104dea9b5ecfc58e030992535b0b35a3ed46711c0551913090d",
-    "docker/bigcode-synthetic/requirements.txt": "e60ffdf0e9e68c6fc4643132dfbec35908d232350c10806e39294912a24ba791",
+    "docker/bigcode-synthetic/requirements.txt": "6340ebe4a2422a2fd1e5fd5bf7ce4d4c14904ee7b17d5ca1563954091f40b835",
     "vendor/bigcodebench/SOURCE.json": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416",
     "vendor/bigcodebench/LICENSE": "a858540b8dfd0c74db6953edaae85bde0b671643a7e2fb04a065f4dfd25fc28c",
     "vendor/bigcodebench/bigcodebench/__init__.py": "da556cf4bc44f5922a7b610aaa9e875111f4bb670a7ce8d2755b45fad532c9e0",
@@ -55,5 +55,13 @@
     "max_documented_engineering_repairs": 2
   },
   "protected_data_access": false,
-  "core_environment_only": true
+  "core_environment_only": true,
+  "amendment": {
+    "number": 1,
+    "reason": "pip check detected base wheel0.46.3 requires packaging>=24.0 but direct pin23.0. Move only packaging to24.2. No fixture, evaluator, expected outcome or isolation change.",
+    "parent_protocol_sha256": "c716fc3cabcc1faedfcde8179778fcedfd7910c02ba3365599cd65f2f8c9b396",
+    "parent_source_commit": "80d2d599cb7a933717b870de9d960ef627376b05",
+    "failure_artifacts": "attempt-1",
+    "failed_workflow_id": 37469732537
+  }
 }
