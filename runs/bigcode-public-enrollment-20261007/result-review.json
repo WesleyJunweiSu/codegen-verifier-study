@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-10-07T13:19:38.591985+00:00",
+  "approved_for_public_enrollment": true,
+  "source_commit": "004303b2c3d7849ab2118cf2f055f7e39014a5bf",
+  "scope": "Saved public enrollment artifacts and frozen generic source only; no task execution, raw Parquet, cached prompts or hidden data read.",
+  "checks": {
+    "frozen_source:configs/bigcode-public-enrollment.json": true,
+    "frozen_source:scripts/bigcode_public.py": true,
+    "frozen_source:scripts/enroll_bigcode_public.py": true,
+    "frozen_source:tests/test_bigcode_public.py": true,
+    "frozen_source:.dockerignore": true,
+    "artifact_hashes": true,
+    "config_hash": true,
+    "148_unique_ids": true,
+    "metadata_only_id_libs": true,
+    "exact_frozen_rank": true,
+    "partition_48_100": true,
+    "audit_development_only": true,
+    "summary_audit_match": true,
+    "all_library_census": true,
+    "dev_library_census": true,
+    "dataset_identity": true,
+    "zero_evaluation": true,
+    "declared_read_boundary": true,
+    "cache_ignored": true,
+    "freeze_predates_run": true
+  },
+  "counts": {
+    "enrolled": 148,
+    "development": 48,
+    "final": 100,
+    "development_tasks_with_doctest_text": 48,
+    "development_tasks_with_nonempty_want": 41,
+    "development_tasks_without_nonempty_want": 7,
+    "parsed_doctest_fragments": 168,
+    "fragments_with_nonempty_want": 69
+  },
+  "frozen_source_sha256": {
+    "configs/bigcode-public-enrollment.json": "67e404b6254482585a828f4a1b1ba5118ff04c6eb9443d689383508c3e2da1c8",
+    "scripts/bigcode_public.py": "1b9075721279a291a07ef50ac562dd32dc6f4ddba6475d36b73f11506af1504c",
+    "scripts/enroll_bigcode_public.py": "24e68aefb354d9bb2eb0250e80630f945a096e7a24984aa9a9c9f7d74e8750e8",
+    "tests/test_bigcode_public.py": "78480478da1bdc503fd270d027c7219c577e3e5dc40e3bd29295f7e1f5d3b030",
+    ".dockerignore": "6357fcdd30b77a3140d84533f7c73047b3651d7cf720e9990bc0c558e7fc8439"
+  },
+  "artifact_sha256": {
+    "enrollment.json": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a",
+    "development-public-audit.json": "761a964eb3e32368cad6f02029d75c1396f633e9faa015335b71c81611a9adc9",
+    "summary.json": "01b738d5bcea19d4b63feff5f74c7c3e6d1ddbcc92c2fcf920d4fc7ed2447da3"
+  },
+  "raw_source_sha256_crosschecked_with_config": "73a4270b43feb81abefad7bb1b592937c768ea45c3263bedc1cabd30a9a6ce79",
+  "independently_rehashed_raw_or_development_cache": false,
+  "findings": [],
+  "denominator_conclusions": [
+    "Retain all 48 development and all 100 final tasks; enrollment is not a model evaluation.",
+    "41 means tasks with syntactically nonempty doctest want text, not valid tests or evaluable tasks; 7 without want are not necessarily unevaluable (assert statements or side effects may carry checks).",
+    "168 parsed fragments and 69 nonempty-want fragments are static text counts, not passed, sound or executable tests.",
+    "Environment or asset failures must remain visible with coverage and missing-outcome bounds, not be silently excluded from task denominators.",
+    "48/100 allocates development versus final resources; it does not establish adequate power for a modest accuracy difference. Freeze the task-paired policy contrast and cost budget before final generation."
+  ],
+  "limitations": [
+    "Same-family model-assisted review, non-blind, not an independent human verification; reviewer previously contributed project design and synthetic preflight reviews.",
+    "All 148 means all unique IDs in the saved metadata projection, whose declared source hash and count match frozen config; this review intentionally does not re-open raw dataset bytes to independently establish source completeness.",
+    "Static source and saved manifests support read-boundary claims; no forensic proof about all process memory. Arrow may transiently decode final public prompt columns before its development-row filter; final prompts are not converted to Python, displayed or saved. Protected columns are not selected.",
+    "Core source is verified against immutable Git freeze; public result artifacts were saved but still uncommitted when reviewed.",
+    "No real benchmark candidate execution, dependency/assets readiness, trigger validity, accuracy improvement or contamination-resistance established; synthetic readiness is insufficient for benchmark readiness."
+  ],
+  "next_gate": "Use only the 48 enrolled development tasks for bounded isolated public-adapter/dependency checks; preserve IDs and publish eligibility/failure accounting before fixing generation, routing and final scoring."
+}

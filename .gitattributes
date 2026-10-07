@@ -10,3 +10,5 @@
 vendor/bigcodebench/** -text
 docker/bigcode-synthetic/** -text
 runs/bigcode-synthetic-preflight-20261006/** -text
+.dockerignore -text
+runs/bigcode-public-enrollment-20261007/** -text

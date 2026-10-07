@@ -1,0 +1,1182 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-07",
+  "review_kind": "Model-assisted static public-example portability review; same-family nonblind review, not human validation, independent peer review, or runtime validation.",
+  "source_public_cache": {
+    "path": "data/private/bigcodebench-hard/298d2cc7b96612e15e47313c3603ee124cee0c1f/development-complete-48.jsonl",
+    "sha256": "bf19d6f83afb6b12ff8fc7a837f0cf2ab3e29971a3c353a449803ef8fd164491",
+    "row_count": 48,
+    "allowed_fields": [
+      "task_id",
+      "libs",
+      "complete_prompt",
+      "code_prompt",
+      "entry_point"
+    ]
+  },
+  "enrollment": {
+    "path": "runs/bigcode-public-enrollment-20261007/enrollment.json",
+    "sha256": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a",
+    "development_ids_match": true
+  },
+  "boundaries": {
+    "read_development_public_only": true,
+    "raw_parquet_or_final_prompts_or_hidden_payloads_read": false,
+    "candidate_or_example_programs_executed": false,
+    "model_generations_requested": 0,
+    "tasks_removed": 0,
+    "static_concerns_are_error_labels": false,
+    "public_example_adapters_implemented": false,
+    "full_48_or_148_task_evaluation_readiness_established": false
+  },
+  "method": "Read the 48 authorized complete prompts and example blocks. Parse Python/docstrings and doctest fragments without execution; inspect module/example names in sequential example context. Evidence is short public-source text, not hidden-test material. Namespace review is a conservative static check, not a complete Python data-flow proof. Categories overlap and are not rankings of difficulty or model outcomes.",
+  "summary": {
+    "independent_development_tasks": 48,
+    "parseable_complete_prompts": 48,
+    "doctest_fragments": 168,
+    "want_bearing_examples": 69,
+    "tasks_with_at_least_one_want": 41,
+    "tasks_without_want": [
+      "BigCodeBench/1039",
+      "BigCodeBench/108",
+      "BigCodeBench/1129",
+      "BigCodeBench/267",
+      "BigCodeBench/618",
+      "BigCodeBench/657",
+      "BigCodeBench/765"
+    ],
+    "tasks_with_missing_example_names": [
+      "BigCodeBench/1039",
+      "BigCodeBench/374",
+      "BigCodeBench/409",
+      "BigCodeBench/417",
+      "BigCodeBench/509",
+      "BigCodeBench/579"
+    ],
+    "category_counts": {
+      "blocking_service_setup": 1,
+      "dependency_sensitive": 3,
+      "environment_defaults": 1,
+      "exact_float_output": 3,
+      "example_coverage_gap": 1,
+      "explicit_generated_file": 1,
+      "explicit_temporary_file_fixture": 1,
+      "external_binary_dependency": 1,
+      "external_corpus_asset": 2,
+      "external_network_or_service": 7,
+      "factory_only_no_service_needed": 3,
+      "illustrative_want": 6,
+      "mixed_portability": 1,
+      "no_expected_output": 7,
+      "numeric_scalar_check": 1,
+      "object_class_repr": 6,
+      "output_format_sensitivity": 8,
+      "output_order_or_path": 3,
+      "platform_specific_external_program": 1,
+      "public_contract_ambiguity": 2,
+      "randomness_contract": 4,
+      "runtime_download_side_effect": 1,
+      "seeded_randomness": 5,
+      "self_contained_inputs": 4,
+      "structural_plot_check": 5,
+      "structural_type_check": 8,
+      "time_or_filesystem_metadata": 3,
+      "training_dependency": 3,
+      "undefined_example_name": 6,
+      "unspecified_filesystem_fixture": 13
+    },
+    "category_task_ids": {
+      "blocking_service_setup": [
+        "BigCodeBench/1039"
+      ],
+      "dependency_sensitive": [
+        "BigCodeBench/302",
+        "BigCodeBench/401",
+        "BigCodeBench/445"
+      ],
+      "environment_defaults": [
+        "BigCodeBench/401"
+      ],
+      "exact_float_output": [
+        "BigCodeBench/752",
+        "BigCodeBench/845",
+        "BigCodeBench/945"
+      ],
+      "example_coverage_gap": [
+        "BigCodeBench/870"
+      ],
+      "explicit_generated_file": [
+        "BigCodeBench/592"
+      ],
+      "explicit_temporary_file_fixture": [
+        "BigCodeBench/374"
+      ],
+      "external_binary_dependency": [
+        "BigCodeBench/1019"
+      ],
+      "external_corpus_asset": [
+        "BigCodeBench/655",
+        "BigCodeBench/657"
+      ],
+      "external_network_or_service": [
+        "BigCodeBench/1003",
+        "BigCodeBench/1013",
+        "BigCodeBench/1039",
+        "BigCodeBench/1124",
+        "BigCodeBench/1129",
+        "BigCodeBench/723",
+        "BigCodeBench/999"
+      ],
+      "factory_only_no_service_needed": [
+        "BigCodeBench/274",
+        "BigCodeBench/401",
+        "BigCodeBench/82"
+      ],
+      "illustrative_want": [
+        "BigCodeBench/1003",
+        "BigCodeBench/1019",
+        "BigCodeBench/526",
+        "BigCodeBench/655",
+        "BigCodeBench/971",
+        "BigCodeBench/999"
+      ],
+      "mixed_portability": [
+        "BigCodeBench/1124"
+      ],
+      "no_expected_output": [
+        "BigCodeBench/1039",
+        "BigCodeBench/108",
+        "BigCodeBench/1129",
+        "BigCodeBench/267",
+        "BigCodeBench/618",
+        "BigCodeBench/657",
+        "BigCodeBench/765"
+      ],
+      "numeric_scalar_check": [
+        "BigCodeBench/302"
+      ],
+      "object_class_repr": [
+        "BigCodeBench/341",
+        "BigCodeBench/399",
+        "BigCodeBench/443",
+        "BigCodeBench/445",
+        "BigCodeBench/528",
+        "BigCodeBench/530"
+      ],
+      "output_format_sensitivity": [
+        "BigCodeBench/1003",
+        "BigCodeBench/199",
+        "BigCodeBench/409",
+        "BigCodeBench/458",
+        "BigCodeBench/509",
+        "BigCodeBench/760",
+        "BigCodeBench/870",
+        "BigCodeBench/942"
+      ],
+      "output_order_or_path": [
+        "BigCodeBench/857",
+        "BigCodeBench/928",
+        "BigCodeBench/963"
+      ],
+      "platform_specific_external_program": [
+        "BigCodeBench/324"
+      ],
+      "public_contract_ambiguity": [
+        "BigCodeBench/458",
+        "BigCodeBench/592"
+      ],
+      "randomness_contract": [
+        "BigCodeBench/443",
+        "BigCodeBench/618",
+        "BigCodeBench/655",
+        "BigCodeBench/942"
+      ],
+      "runtime_download_side_effect": [
+        "BigCodeBench/655"
+      ],
+      "seeded_randomness": [
+        "BigCodeBench/199",
+        "BigCodeBench/445",
+        "BigCodeBench/752",
+        "BigCodeBench/760",
+        "BigCodeBench/945"
+      ],
+      "self_contained_inputs": [
+        "BigCodeBench/530",
+        "BigCodeBench/82",
+        "BigCodeBench/916",
+        "BigCodeBench/928"
+      ],
+      "structural_plot_check": [
+        "BigCodeBench/100",
+        "BigCodeBench/108",
+        "BigCodeBench/341",
+        "BigCodeBench/399",
+        "BigCodeBench/916"
+      ],
+      "structural_type_check": [
+        "BigCodeBench/19",
+        "BigCodeBench/274",
+        "BigCodeBench/417",
+        "BigCodeBench/443",
+        "BigCodeBench/579",
+        "BigCodeBench/654",
+        "BigCodeBench/723",
+        "BigCodeBench/963"
+      ],
+      "time_or_filesystem_metadata": [
+        "BigCodeBench/1129",
+        "BigCodeBench/592",
+        "BigCodeBench/971"
+      ],
+      "training_dependency": [
+        "BigCodeBench/417",
+        "BigCodeBench/654",
+        "BigCodeBench/657"
+      ],
+      "undefined_example_name": [
+        "BigCodeBench/1039",
+        "BigCodeBench/374",
+        "BigCodeBench/409",
+        "BigCodeBench/417",
+        "BigCodeBench/509",
+        "BigCodeBench/579"
+      ],
+      "unspecified_filesystem_fixture": [
+        "BigCodeBench/1019",
+        "BigCodeBench/1039",
+        "BigCodeBench/19",
+        "BigCodeBench/324",
+        "BigCodeBench/409",
+        "BigCodeBench/509",
+        "BigCodeBench/526",
+        "BigCodeBench/528",
+        "BigCodeBench/579",
+        "BigCodeBench/765",
+        "BigCodeBench/857",
+        "BigCodeBench/963",
+        "BigCodeBench/971"
+      ]
+    },
+    "task_retention": "All 48 remain enrolled. No task removal, hidden-label access, candidate generation or correctness evaluation follows from this review.",
+    "repr_note": "Observed object repr concerns are explicit class/module names (Figure, Axes, Voronoi, DataFrame), not a finding that arbitrary memory-address repr occurs.",
+    "dependency_scope": "Yesterday core NumPy/Matplotlib synthetic environment is not the final BigCodeBench environment. This review does not resolve the larger declared dependency/asset set."
+  },
+  "missing_example_names": {
+    "BigCodeBench/1039": [
+      "socket"
+    ],
+    "BigCodeBench/374": [
+      "Workbook"
+    ],
+    "BigCodeBench/409": [
+      "create_dummy_file"
+    ],
+    "BigCodeBench/417": [
+      "np"
+    ],
+    "BigCodeBench/509": [
+      "create_dummy_test_files",
+      "os"
+    ],
+    "BigCodeBench/579": [
+      "create_dummy_csv_file",
+      "os"
+    ]
+  },
+  "interpretation": [
+    "A want-bearing doctest fragment is not automatically a valid oracle: setup, assets, output rendering and public specification can be incomplete.",
+    "No-want examples can exercise calls but do not provide an explicit expected-output correctness reference. Even no-exception success is not a full functional pass.",
+    "Factory examples in 274, 401 and 82 do not themselves send mail, serve HTTP or render templates. Named services/assets are not enough to declare these examples nonportable.",
+    "Documented randomness is distinct from uncontrolled randomness. Preserve existing seeds and sequential RNG state; type/label-only wants may not depend on sampled values.",
+    "Failures from example namespace, offline assets, package availability or invalid oracle formatting must not automatically become public failure triggers or generated-code error labels."
+  ],
+  "next_decision": {
+    "recommendation": "Prefer a prospectively frozen unconditional paired reasoning versus output-budget-matched independent-sampling development contrast before making public-example routing a scientific treatment. Handle public adapters as a separate validated engineering change.",
+    "reason": "A conditional policy using current raw doctests would mix answer quality with missing helpers/assets, weak or absent wants, and rendering/contract ambiguity. Removing the router from the initial contrast makes the allocation comparison easier to interpret while all 48 tasks remain enrolled.",
+    "estimand_change": "The proposed contrast estimates the effect of two generation-budget allocations across the whole 48-task development cohort, paired by task under a fixed analysis/selection protocol. It is a new development estimand, not a replication of MBPP conditional +6.11 percentage points or a confirmation on the untouched external final cohort.",
+    "must_freeze_first": [
+      "Complete dependencies/assets and restricted scorer validity, including import-error attribution and deadlines.",
+      "Model and prompts; task IDs and seeds; reasoning and IID allocation; a final-answer selection rule that does not use hidden tests.",
+      "Realized input/output tokens, calls, runtime and cached costs; output-token matching is not complete compute matching.",
+      "All task outcomes, failures/missing outputs and any oracle best-of-N diagnostic separately from executable-system accuracy.",
+      "No final prompts or labels used for adaptations; no paid resources without an approved cap."
+    ],
+    "generation_authorized_by_this_review": false
+  },
+  "adapter_recommendations": [
+    "Keep public-oracle validity and candidate correctness as separate fields. Invalid setup or uncovered examples must not silently route like a genuine assertion failure.",
+    "Allow only prospectively documented public imports/helpers/assets. Never reconstruct fixtures from protected solutions/tests or pick adapters using model outcomes.",
+    "Keep network disabled, nonroot/read-only isolation, bounded subprocesses and writable temporary-space limits. Stage necessary corpus/binary assets offline with hashes rather than loosening the sandbox.",
+    "Choose literal doctest versus structured/numeric/type comparison before candidates; preserve original public text and record every adapter mapping.",
+    "Execute each example block in its intended sequential namespace/RNG order inside the restricted evaluator only after synthetic contract checks. Import-time nltk.download is a separate side-effect-policy issue.",
+    "Report public-check coverage and reasons for noncoverage for all 48 retained tasks. Do not create a smaller easier benchmark by deleting difficult-to-adapt examples/tasks."
+  ],
+  "per_task": [
+    {
+      "task_id": "BigCodeBench/100",
+      "retained": true,
+      "complete_prompt_sha256": "364051bb58f1fce27629fa65c511dff09463558cc0acc8acdac2a33489a5dfd6",
+      "example_fragments": 4,
+      "want_bearing_examples": 3,
+      "categories": [
+        "structural_plot_check"
+      ],
+      "rationale": "Examples inspect title and axis labels; they do not assert random values or the current date. No task-specific fixture gap identified statically.",
+      "public_evidence": [
+        ">>> ax.get_title()",
+        ">>> ax.get_xlabel()"
+      ],
+      "adaptation_note": "Pin plotting dependencies/backend; do not demand reproducibility of unasserted random time-series values.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/1003",
+      "retained": true,
+      "complete_prompt_sha256": "62c0d0d79f1be75726e03d8a0370643e3b43800d4c8e738d99cb0593056e3b76",
+      "example_fragments": 3,
+      "want_bearing_examples": 2,
+      "categories": [
+        "external_network_or_service",
+        "output_format_sensitivity",
+        "illustrative_want"
+      ],
+      "rationale": "Examples need unspecified XML HTTP resources. The invalid-structure want is an exception message without normal doctest traceback syntax; the table depends on DataFrame rendering.",
+      "public_evidence": [
+        ">>> df = task_func('http://example.com/sample_data.xml')",
+        "ValueError: XML structure does not match expected format."
+      ],
+      "adaptation_note": "Freeze offline XML fixtures and exception-check semantics prospectively. Do not enable live HTTP or silently treat illustrative exception text as an ordinary returned value.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/1013",
+      "retained": true,
+      "complete_prompt_sha256": "5c1933ea6ad70995147e5b3f3f6c545242fc4d06923f88b3769a43a82c8d56e9",
+      "example_fragments": 2,
+      "want_bearing_examples": 2,
+      "categories": [
+        "external_network_or_service"
+      ],
+      "rationale": "Expected scraped-link counts depend on unspecified remote HTML for relative URLs and a supplied alternate domain.",
+      "public_evidence": [
+        ">>> task_func('/mywebpage')",
+        ">>> task_func('/anotherpage', base_url='https://www.different.com', csv_file='other_links.csv')"
+      ],
+      "adaptation_note": "Public HTML/mock resources and URL-resolution semantics need a prospective contract; live website content is not a stable oracle.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/1019",
+      "retained": true,
+      "complete_prompt_sha256": "b1dfb7c50d9405bba48c7f5849ad4a3cee305755fe5613d55b52542632e77fd7",
+      "example_fragments": 2,
+      "want_bearing_examples": 1,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "external_binary_dependency",
+        "illustrative_want"
+      ],
+      "rationale": "The OCR image is not created by examples, and pytesseract needs the Tesseract executable. Printed text has a quoted/commented illustrative want.",
+      "public_evidence": [
+        ">>> text = task_func('image.png', 'cp1251', 'utf8')",
+        "'Привет мир'  # This output is the utf-8 encoded version of the extracted text."
+      ],
+      "adaptation_note": "Provide documented offline image and OCR binary/assets before use. Review print-versus-display semantics without seeing candidate outcomes.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/1039",
+      "retained": true,
+      "complete_prompt_sha256": "ef6b9f065169554df1570268330939d3eb115ee2073621a46f91bd192c9ae4e3",
+      "example_fragments": 9,
+      "want_bearing_examples": 0,
+      "categories": [
+        "undefined_example_name",
+        "external_network_or_service",
+        "unspecified_filesystem_fixture",
+        "no_expected_output",
+        "blocking_service_setup"
+      ],
+      "rationale": "The example uses socket without importing it, then binds/listens/accepts a TLS client using placeholder certificate/key paths. No expected output is supplied.",
+      "public_evidence": [
+        ">>> server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)",
+        ">>> client_socket, addr = server_socket.accept()"
+      ],
+      "adaptation_note": "Do not start this service, bind privileged ports or weaken network isolation. Any synthetic socket/certificate arrangement requires a separately frozen public adapter; no-want calls do not establish correctness.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/108",
+      "retained": true,
+      "complete_prompt_sha256": "0f47c790ef66176262654f67d3afc75b8d6ae860c2db18f93cd73872180936ac",
+      "example_fragments": 3,
+      "want_bearing_examples": 0,
+      "categories": [
+        "no_expected_output",
+        "structural_plot_check"
+      ],
+      "rationale": "The example constructs its input and plots a decomposition, but supplies no expected-output text.",
+      "public_evidence": [
+        ">>> plt.show()  # This will display the plot with title 'Time Series Decomposition' and y-axis labeled 'Value'"
+      ],
+      "adaptation_note": "Retain task; mark public correctness coverage absent unless a prospective, public-only oracle is separately approved.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "retained": true,
+      "complete_prompt_sha256": "0ba8c57874af51aee052890dcadc173436683ad2aab8167250063c7a11970bad",
+      "example_fragments": 3,
+      "want_bearing_examples": 3,
+      "categories": [
+        "external_network_or_service",
+        "mixed_portability"
+      ],
+      "rationale": "URL/title and broken-URL examples require network behavior. The no-URL branch is self-contained and has a literal expected message.",
+      "public_evidence": [
+        "- \"No valid URL found in the provided string.\"",
+        ">>> task_func('Check this out: https://www.google.com')"
+      ],
+      "adaptation_note": "Track per-example validity. A frozen no-URL-only check may offer partial coverage, but do not conflate it with validation of remote title extraction.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/1129",
+      "retained": true,
+      "complete_prompt_sha256": "6f7a5d0725f49aa13cb3cb26ffb7980f300416177544ade5c43a4666a6c219bc",
+      "example_fragments": 3,
+      "want_bearing_examples": 0,
+      "categories": [
+        "external_network_or_service",
+        "no_expected_output",
+        "time_or_filesystem_metadata"
+      ],
+      "rationale": "The example downloads a URL to a timestamped path and prints a value without a want.",
+      "public_evidence": [
+        ">>> json_str = '{\"unknown\": \"https://example.com/file.txt\"}'"
+      ],
+      "adaptation_note": "Freeze offline content/time/path policy before attempting public checks; a successful call is not an explicit correctness oracle.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/19",
+      "retained": true,
+      "complete_prompt_sha256": "5bd1e039d8eca2fecd827146dc31bbc305e7bc0284d39ac53d6ccbbd39ae2288",
+      "example_fragments": 2,
+      "want_bearing_examples": 1,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "structural_type_check"
+      ],
+      "rationale": "The input directory is a placeholder and no files are created; the sole want only checks the returned type.",
+      "public_evidence": [
+        ">>> path = task_func('/path/to/files')",
+        ">>> isinstance(path, str)"
+      ],
+      "adaptation_note": "Map a documented public fixture into writable temporary space; report the limited string-type coverage.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/199",
+      "retained": true,
+      "complete_prompt_sha256": "c9fcc3bf94deebe66bee90d6925991fa2a0bf4184d61ccde9a779e26b36ad3c6",
+      "example_fragments": 3,
+      "want_bearing_examples": 1,
+      "categories": [
+        "seeded_randomness",
+        "output_format_sensitivity"
+      ],
+      "rationale": "Input time and the documented default seed fix part of the context; the want nevertheless depends on exact weather values, timezone representation and DataFrame display.",
+      "public_evidence": [
+        ">>> utc_time = datetime(2023, 1, 1, 12, 0, 0, tzinfo=pytz.UTC)",
+        ">>> print(report)"
+      ],
+      "adaptation_note": "Preserve declared seeding and timezone data, and freeze rendering or structured comparison before outputs are observed.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/267",
+      "retained": true,
+      "complete_prompt_sha256": "eb59766d1739b26b5c156222babb800d13516683b00de5bb01a57ccf3da39332",
+      "example_fragments": 2,
+      "want_bearing_examples": 0,
+      "categories": [
+        "no_expected_output"
+      ],
+      "rationale": "The dictionary input is explicit, but the FFT/plot call has no expected-output text.",
+      "public_evidence": [
+        ">>> data = {'key1': 1, 'key2': 2, 'key3': 3}",
+        ">>> fft, ax = task_func(data)"
+      ],
+      "adaptation_note": "Keep it as uncovered by a correctness-bearing public example, not a failing candidate.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/274",
+      "retained": true,
+      "complete_prompt_sha256": "80a359d35bd8855c149a302af8ac7401c70ef50c9b0d68ccf3a9f24f59001e68",
+      "example_fragments": 3,
+      "want_bearing_examples": 2,
+      "categories": [
+        "factory_only_no_service_needed",
+        "structural_type_check"
+      ],
+      "rationale": "Although SMTP credentials appear, the examples only construct a handler class and inspect its type/subclass. They do not invoke a request or send email.",
+      "public_evidence": [
+        ">>> handler = task_func('smtp.example.com', 587, 'user@example.com', 'password')",
+        ">>> issubclass(handler, http.server.BaseHTTPRequestHandler)"
+      ],
+      "adaptation_note": "Keep network disabled. Do not require or simulate SMTP solely because it is named in factory configuration.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/302",
+      "retained": true,
+      "complete_prompt_sha256": "70f83abac255f0123e31b82792f008dd38f4708016d5efd04aa8d14a710307b1",
+      "example_fragments": 3,
+      "want_bearing_examples": 1,
+      "categories": [
+        "numeric_scalar_check",
+        "dependency_sensitive"
+      ],
+      "rationale": "Examples construct the DataFrame and assert one correlation scalar; no external input fixture is referenced.",
+      "public_evidence": [
+        ">>> print(corr_df[0][0])"
+      ],
+      "adaptation_note": "Use pinned pandas/numerical dependencies; do not infer successful runtime or full functional coverage from this static finding.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "retained": true,
+      "complete_prompt_sha256": "b33b52b41e807eae69b01952e28cd3f067ad0726a67819c21d0e9dae8863d935",
+      "example_fragments": 1,
+      "want_bearing_examples": 1,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "platform_specific_external_program"
+      ],
+      "rationale": "The example names two .bat files that are not supplied or created; batch scripts are also platform-specific relative to the Linux scorer.",
+      "public_evidence": [
+        ">>> task_func([\"task_func_data/file1.bat\", \"task_func_data/file2.bat\"])"
+      ],
+      "adaptation_note": "Resolve public script assets and Linux semantics explicitly, under existing process/time limits. Never execute these scripts on the host.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/341",
+      "retained": true,
+      "complete_prompt_sha256": "a5c122cd57fa6022ccacbd7094090c19aa1fda985f572eabe14f2d0fccf5f970",
+      "example_fragments": 9,
+      "want_bearing_examples": 3,
+      "categories": [
+        "object_class_repr",
+        "structural_plot_check"
+      ],
+      "rationale": "Examples construct their input, check Figure class representation/axis count and close plots. Class module strings are package-version sensitive, unlike memory-address repr.",
+      "public_evidence": [
+        ">>> type(fig)",
+        ">>> len(fig.axes)"
+      ],
+      "adaptation_note": "Preserve sequential setup and pin class/type comparison policy; no missing external fixture identified.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/374",
+      "retained": true,
+      "complete_prompt_sha256": "b9f0d31076138954fdd0583a869c4c065ae5d8659051028fb5e8793ccf265fda",
+      "example_fragments": 7,
+      "want_bearing_examples": 1,
+      "categories": [
+        "undefined_example_name",
+        "explicit_temporary_file_fixture"
+      ],
+      "rationale": "The example constructs its workbook/file in a temporary directory, but Workbook is not imported by the public module or example (only load_workbook is available).",
+      "public_evidence": [
+        ">>> workbook = Workbook()",
+        "from openpyxl import load_workbook"
+      ],
+      "adaptation_note": "A public-only Workbook import bridge could be specified prospectively. Do not treat this example namespace failure as generated-code failure.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/399",
+      "retained": true,
+      "complete_prompt_sha256": "9203afb819e053139eae22262ea3e714e259d066836e42aad4a51b98c72f9d19",
+      "example_fragments": 3,
+      "want_bearing_examples": 2,
+      "categories": [
+        "object_class_repr",
+        "structural_plot_check"
+      ],
+      "rationale": "Inputs are explicit; wants check Figure/Axes class representations rather than numerical waveform output.",
+      "public_evidence": [
+        "<class 'matplotlib.figure.Figure'>",
+        "<class 'matplotlib.axes._axes.Axes'>"
+      ],
+      "adaptation_note": "Freeze class comparison policy and dependencies; class path formatting alone should not silently determine scientific correctness.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/401",
+      "retained": true,
+      "complete_prompt_sha256": "b438114e2264d10c346d957ff88c0e4bbd9c7b7deeb5c46ef57cbe8c99c8efec",
+      "example_fragments": 2,
+      "want_bearing_examples": 1,
+      "categories": [
+        "factory_only_no_service_needed",
+        "environment_defaults",
+        "dependency_sensitive"
+      ],
+      "rationale": "The example inspects a Flask-Mail factory object application name; it does not send mail. Environment-derived configuration and Flask-Mail API versions may affect setup.",
+      "public_evidence": [
+        ">>> print(mail.__getattribute__(\"app\").name)",
+        "- 'MAIL_SERVER': 'localhost'"
+      ],
+      "adaptation_note": "Do not demand an SMTP server. Freeze environment defaults and API dependency versions before evaluation.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/409",
+      "retained": true,
+      "complete_prompt_sha256": "25c14c3e24e4fff1255717d8590700230b187a719e6144608aef56730abba9e0",
+      "example_fragments": 6,
+      "want_bearing_examples": 1,
+      "categories": [
+        "undefined_example_name",
+        "unspecified_filesystem_fixture",
+        "output_format_sensitivity"
+      ],
+      "rationale": "create_dummy_file is not defined/imported, and the exact Excel input content is unspecified. Expected statistics also depend on numeric representation and Excel engine support.",
+      "public_evidence": [
+        ">>> create_dummy_file(data_dir, file_name)",
+        ">>> data_dir, file_name = './data/', 'excel_file1.xls'"
+      ],
+      "adaptation_note": "Do not invent a helper/data table merely to reproduce the want or source it from hidden tests. Resolve a public fixture contract separately.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/417",
+      "retained": true,
+      "complete_prompt_sha256": "2f3df55db3d28e6c65bb3666ebd35009995a32ba5b2cd85823e5d4a654daf684",
+      "example_fragments": 5,
+      "want_bearing_examples": 2,
+      "categories": [
+        "undefined_example_name",
+        "training_dependency",
+        "structural_type_check"
+      ],
+      "rationale": "Examples call np.array without a public numpy alias. The task trains a Keras model, while the wants only check model and plot types.",
+      "public_evidence": [
+        ">>> X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])",
+        ">>> isinstance(model, Sequential)"
+      ],
+      "adaptation_note": "Specify any numpy namespace bridge and training dependencies/budget before use; do not assume exact model weights must match the type-only oracle.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/443",
+      "retained": true,
+      "complete_prompt_sha256": "9ab882052d7ad92ec8199a42d09362a3fe0f7b467c80f49472bdc012ed85564e",
+      "example_fragments": 5,
+      "want_bearing_examples": 2,
+      "categories": [
+        "randomness_contract",
+        "object_class_repr",
+        "structural_type_check"
+      ],
+      "rationale": "The input tensor is generated by unseeded np.random.rand, even though KMeans settings specify random_state. Wants only check ndarray/Axes types.",
+      "public_evidence": [
+        ">>> T = np.random.rand(3, 3, 3)",
+        ">>> cluster_result, ax = task_func(P, T, n_clusters=3, random_state=0, n_init=10)"
+      ],
+      "adaptation_note": "Preserve or prospectively fix example RNG state without changing the scientific seed protocol; do not misdescribe these wants as checking cluster assignments.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/445",
+      "retained": true,
+      "complete_prompt_sha256": "b939d4a4c653cb0a6ffb3c80c7009f5b0686efdbcdfc65dfa15ab5214dd17b20",
+      "example_fragments": 4,
+      "want_bearing_examples": 2,
+      "categories": [
+        "seeded_randomness",
+        "object_class_repr",
+        "dependency_sensitive"
+      ],
+      "rationale": "The public setup supplies corner points and a jitter seed, but expects a SciPy Voronoi class path that can differ across versions.",
+      "public_evidence": [
+        "<class 'scipy.spatial.qhull.Voronoi'>"
+      ],
+      "adaptation_note": "Pin SciPy and decide type-versus-literal-repr comparison in advance; do not reinterpret a module-path mismatch after seeing results.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/458",
+      "retained": true,
+      "complete_prompt_sha256": "cb246ce59a59029914b30733be940c07ad340580c455f8ffa548fd06b5d2188f",
+      "example_fragments": 4,
+      "want_bearing_examples": 2,
+      "categories": [
+        "output_format_sensitivity",
+        "public_contract_ambiguity"
+      ],
+      "rationale": "The description says numeric values are stored as floats, while the displayed DataFrame has integer-looking columns. This is a public dtype/display ambiguity, not an observed candidate error.",
+      "public_evidence": [
+        "floats and other types left as-is, or an empty DataFrame if the input JSON string is empty or",
+        ">>> print(df)"
+      ],
+      "adaptation_note": "Clarify prospective structured/dtype or rendering checks using only public specification; do not infer intended output from protected reference code.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/509",
+      "retained": true,
+      "complete_prompt_sha256": "3e7c1a10368f9c9d10d11791ee2758abe6c09f46f92ac8fba3c32ac91890854d",
+      "example_fragments": 5,
+      "want_bearing_examples": 1,
+      "categories": [
+        "undefined_example_name",
+        "unspecified_filesystem_fixture",
+        "output_format_sensitivity"
+      ],
+      "rationale": "create_dummy_test_files and os used in examples lack public definitions/imports. CSV content and DataFrame rendering are also needed for the displayed difference table.",
+      "public_evidence": [
+        ">>> create_dummy_test_files()",
+        ">>> os.remove('file1.csv')"
+      ],
+      "adaptation_note": "Public-only helpers/imports/assets require a frozen adapter; an example setup exception must remain distinct from candidate failure.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/526",
+      "retained": true,
+      "complete_prompt_sha256": "fec85c2701c00585e86df0db2d09965f9969588f22aabfb8a4100236665802da",
+      "example_fragments": 1,
+      "want_bearing_examples": 1,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "illustrative_want"
+      ],
+      "rationale": "The JSON file is unspecified. A displayed table is attached to an assignment statement, which does not itself echo the returned DataFrame; printing behavior is not established by that example.",
+      "public_evidence": [
+        ">>> df = task_func('data_1.json')"
+      ],
+      "adaptation_note": "Resolve file data and assignment-versus-display semantics before creating a literal doctest oracle.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "retained": true,
+      "complete_prompt_sha256": "5d08fb270a991434899c28293dab9a5eb0d1b2217348779a981839cbe8460784",
+      "example_fragments": 3,
+      "want_bearing_examples": 2,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "object_class_repr"
+      ],
+      "rationale": "The sample CSV is not constructed, yet expected duplicate counts depend on its contents. The second want checks an Axes class path.",
+      "public_evidence": [
+        ">>> duplicates, ax = task_func(\"sample_data.csv\")"
+      ],
+      "adaptation_note": "Freeze a public CSV asset rather than fabricating one from desired counts; pin plot/type comparison semantics.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/530",
+      "retained": true,
+      "complete_prompt_sha256": "e0cb1454c0bfccda8f40597e6e59aedd13c6430d9bdc4958a213c871ec5609a9",
+      "example_fragments": 4,
+      "want_bearing_examples": 2,
+      "categories": [
+        "object_class_repr",
+        "self_contained_inputs"
+      ],
+      "rationale": "The examples provide their DataFrame and check a Counter plus an Axes class representation; no external asset/helper gap identified statically.",
+      "public_evidence": [
+        "Counter({25: 2})",
+        "<class 'matplotlib.axes._axes.Axes'>"
+      ],
+      "adaptation_note": "Preserve Counter/order and class comparison semantics under pinned dependencies.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/579",
+      "retained": true,
+      "complete_prompt_sha256": "eafa67ca43400313960796129cbb598cd33e6e31fab374e1265302699affd5b8",
+      "example_fragments": 5,
+      "want_bearing_examples": 2,
+      "categories": [
+        "undefined_example_name",
+        "unspecified_filesystem_fixture",
+        "structural_type_check"
+      ],
+      "rationale": "create_dummy_csv_file and os lack public definitions/imports. The CSV is otherwise unspecified; wants only inspect plot/list types.",
+      "public_evidence": [
+        ">>> create_dummy_csv_file('dummy.csv')",
+        ">>> os.remove('dummy.csv')"
+      ],
+      "adaptation_note": "Do not infer a missing helper from hidden tests; resolve setup prospectively and retain the limited type-only coverage.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/592",
+      "retained": true,
+      "complete_prompt_sha256": "7718e19fb3312178a9e9439b031fa7a046bc0bf7a9276e173be7d16a1636841a",
+      "example_fragments": 4,
+      "want_bearing_examples": 3,
+      "categories": [
+        "public_contract_ambiguity",
+        "time_or_filesystem_metadata",
+        "explicit_generated_file"
+      ],
+      "rationale": "The Returns section says hours/int while the examples treat the return as a file path. Examples inspect existence/type/basename, not random sensor values or timestamps.",
+      "public_evidence": [
+        "- hours (int): Number of hours to generate data for.",
+        ">>> isinstance(file_path, str)"
+      ],
+      "adaptation_note": "Resolve the public return-contract ambiguity before an oracle is fixed. Place generated output in temporary writable space; no external source file is implied.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/618",
+      "retained": true,
+      "complete_prompt_sha256": "a36d578d6694b168e8bd9758d04f1d28bd5de51d3545aee474f4c66a809a3ec6",
+      "example_fragments": 1,
+      "want_bearing_examples": 0,
+      "categories": [
+        "no_expected_output",
+        "randomness_contract"
+      ],
+      "rationale": "The examples call a random-data/plot function without explicit seed or expected-output text.",
+      "public_evidence": [
+        ">>> df, plots = task_func(5, 3)"
+      ],
+      "adaptation_note": "Keep task and report absent correctness-bearing public coverage, rather than filling in an invented want.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/654",
+      "retained": true,
+      "complete_prompt_sha256": "08df4917cb4c11e08815d9121e1a5898a7c4bf4bd0d6b242407a5cf6ac4aff49",
+      "example_fragments": 5,
+      "want_bearing_examples": 1,
+      "categories": [
+        "training_dependency",
+        "structural_type_check"
+      ],
+      "rationale": "The supplied arrays and target are self-contained; the sole want checks fitted parameter count, not optimizer correctness or convergence.",
+      "public_evidence": [
+        ">>> len(params)"
+      ],
+      "adaptation_note": "Pin numerical dependencies and deadlines; a shape check has limited coverage and is not proof optimization succeeds.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/655",
+      "retained": true,
+      "complete_prompt_sha256": "228bccc7a77c8c4b923c14aa0e074d41faec1091da2f22edaaeb2bf3987d3a13",
+      "example_fragments": 3,
+      "want_bearing_examples": 1,
+      "categories": [
+        "runtime_download_side_effect",
+        "external_corpus_asset",
+        "randomness_contract",
+        "illustrative_want"
+      ],
+      "rationale": "The public scaffold calls nltk.download at module scope and uses the stopwords corpus. Its note explicitly says exact topics may vary with TF-IDF/NMF initialization, despite a literal topic-list want.",
+      "public_evidence": [
+        "nltk.download('stopwords')",
+        "Note: The exact output may vary depending on the TF-IDF vectorization and NMF initialization."
+      ],
+      "adaptation_note": "Stage/hash approved corpus assets offline; never enable network to make imports pass. Resolve import-time download policy and illustrative-topic oracle separately.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/657",
+      "retained": true,
+      "complete_prompt_sha256": "54d4564d2c01b141da3817fea43cd33f9a35471683bec4de5df1405317be1ea5",
+      "example_fragments": 3,
+      "want_bearing_examples": 0,
+      "categories": [
+        "external_corpus_asset",
+        "training_dependency",
+        "no_expected_output"
+      ],
+      "rationale": "Default stopwords require an NLTK corpus and Word2Vec training, but examples only assign a model/vector with no expected output.",
+      "public_evidence": [
+        ">>> vector = model.wv['python']",
+        "def task_func(texts, stopwords=None):"
+      ],
+      "adaptation_note": "Offline corpus and training-budget setup are separate from absent public correctness coverage.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "retained": true,
+      "complete_prompt_sha256": "792e29d65fe1b6bff44938f9a84e17f237abe772522594ec4bddc7f4cdaf5ea8",
+      "example_fragments": 1,
+      "want_bearing_examples": 1,
+      "categories": [
+        "external_network_or_service",
+        "structural_type_check"
+      ],
+      "rationale": "The HTML source is an unspecified remote website; the want checks an output filename rather than scraped content.",
+      "public_evidence": [
+        ">>> task_func('http://www.example.com/')",
+        "CSV_FILE_PATH = 'scraped_data.csv'"
+      ],
+      "adaptation_note": "Freeze an offline HTML fixture if used; keep network disabled and report limited filename-only coverage.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/752",
+      "retained": true,
+      "complete_prompt_sha256": "8d1aba8cf4736c752c9326ff28c7936bea7377f96d333c7941ed0e5d00248f7e",
+      "example_fragments": 8,
+      "want_bearing_examples": 2,
+      "categories": [
+        "seeded_randomness",
+        "exact_float_output"
+      ],
+      "rationale": "Examples explicitly create a seed-42 RNG and fix split seeds, but one regression score is asserted as an exact floating-point string.",
+      "public_evidence": [
+        ">>> rng = np.random.default_rng(seed=42)",
+        "-0.25486317198996633"
+      ],
+      "adaptation_note": "Preserve sequential RNG consumption and decide numeric tolerance/version policy before candidates.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/760",
+      "retained": true,
+      "complete_prompt_sha256": "77a80d6c23250b48f58185d0f79a2d37359b92a0c3bda5fa685a59b00293421d",
+      "example_fragments": 4,
+      "want_bearing_examples": 2,
+      "categories": [
+        "seeded_randomness",
+        "output_format_sensitivity"
+      ],
+      "rationale": "The function calls supply rng_seed values; wants are long rendered DataFrames, including blank lines and ancient dates with potentially different dtype/display behavior.",
+      "public_evidence": [
+        ">>> df = task_func(rng_seed=1)",
+        "<BLANKLINE>"
+      ],
+      "adaptation_note": "Freeze pandas display options and date/rendering semantics or a public-only structured comparison; do not call this uncontrolled randomness.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/765",
+      "retained": true,
+      "complete_prompt_sha256": "a856eed0a8bf7d868fb3217798a8f05ad54bbb211ca78c45d15e376ec2cfa6e7",
+      "example_fragments": 4,
+      "want_bearing_examples": 0,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "no_expected_output"
+      ],
+      "rationale": "A mapping with placeholder absolute file paths does not create those files. The move/copy calls have no expected-output text.",
+      "public_evidence": [
+        ">>> files = {'/path/to/file1.txt': 'Hello', '/path/to/file2.txt': None, '/path/to/file3.txt': 'World'}"
+      ],
+      "adaptation_note": "Use documented temporary-space fixtures if an oracle is later defined; retain as uncovered now, not candidate-incorrect.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/82",
+      "retained": true,
+      "complete_prompt_sha256": "2b5d230dcf9f2347659584364518b261abb471ce6031f2f9fd08cf86fa0c8d5c",
+      "example_fragments": 3,
+      "want_bearing_examples": 2,
+      "categories": [
+        "factory_only_no_service_needed",
+        "self_contained_inputs"
+      ],
+      "rationale": "The complete public module defines LoginForm and related setup. Examples only inspect a login route and secret-key configuration; they do not render the named templates directory.",
+      "public_evidence": [
+        ">>> app.config['SECRET_KEY'] == 'mysecretkey'",
+        "template_folder (str): The path to the directory containing Flask templates."
+      ],
+      "adaptation_note": "Do not infer a missing template asset or require a live web server from these factory checks. Pin web dependencies and keep isolation unchanged.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/845",
+      "retained": true,
+      "complete_prompt_sha256": "3998b798b3682a2f1ea3ce785b90cab26e1975320f4aea141291d6e3d5b6a302",
+      "example_fragments": 1,
+      "want_bearing_examples": 1,
+      "categories": [
+        "exact_float_output"
+      ],
+      "rationale": "The supplied strings are self-contained but similarity scores are asserted with exact floating-point representation.",
+      "public_evidence": [
+        "(0.9999999999999998, 0.9565217391304348)"
+      ],
+      "adaptation_note": "Prespecify numeric comparison tolerance and text-normalization semantics; no execution-based error conclusion is made here.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "retained": true,
+      "complete_prompt_sha256": "505c746228ff6e1528f8afb376471418dbbf6745b7359db2cea44bda8f77ee74",
+      "example_fragments": 2,
+      "want_bearing_examples": 2,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "output_order_or_path"
+      ],
+      "rationale": "Source/destination directories and file contents are not created. Expected names depend on the source fixture and returned ordering.",
+      "public_evidence": [
+        "['file1.txt', 'file2.csv']"
+      ],
+      "adaptation_note": "Freeze a public directory tree under writable temporary space and preserve the stated ordering contract.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/870",
+      "retained": true,
+      "complete_prompt_sha256": "c505722b150d78afd78db10ba17f2ab53319d3e031470b98ec2bc66fe26ceaa8",
+      "example_fragments": 5,
+      "want_bearing_examples": 2,
+      "categories": [
+        "example_coverage_gap",
+        "output_format_sensitivity"
+      ],
+      "rationale": "After constructing alternate data, the next example still calls task_func() without passing it; that call repeats the default-input case. Wants also rely on NaN/DataFrame rendering.",
+      "public_evidence": [
+        ">>> df = task_func()",
+        "Position 0         NaN"
+      ],
+      "adaptation_note": "Do not silently change the second call to task_func(data), which would alter the published example; report default-case-only coverage.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "retained": true,
+      "complete_prompt_sha256": "a40e0a04fbd3c09940f21eb6982e2ba2841de87f3efd0493fb5d78ad166a66fa",
+      "example_fragments": 4,
+      "want_bearing_examples": 2,
+      "categories": [
+        "structural_plot_check",
+        "self_contained_inputs"
+      ],
+      "rationale": "Inputs are constructed in the example and expected outputs are plot titles. No task-specific missing helper/asset identified statically.",
+      "public_evidence": [
+        "Box Plot of Closing Prices",
+        "Histogram of Closing Prices"
+      ],
+      "adaptation_note": "Use pinned plotting dependencies/Agg and preserve sequential example setup.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/928",
+      "retained": true,
+      "complete_prompt_sha256": "0d5541874fe9072083e18d73443933fcad7249138d6c33ffc246c74daedb873d",
+      "example_fragments": 1,
+      "want_bearing_examples": 1,
+      "categories": [
+        "output_order_or_path",
+        "self_contained_inputs"
+      ],
+      "rationale": "Explicit input and the first five dictionary items form a self-contained order-sensitive public check.",
+      "public_evidence": [
+        ">>> list(task_func('abcdef').items())[:5]"
+      ],
+      "adaptation_note": "Preserve insertion/order semantics; static review is not an execution pass.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "retained": true,
+      "complete_prompt_sha256": "6828067fea29326e6e872ea8ccff97dcbef5c4ae0fc3c9fb724b6b968933c8fb",
+      "example_fragments": 2,
+      "want_bearing_examples": 1,
+      "categories": [
+        "randomness_contract",
+        "output_format_sensitivity"
+      ],
+      "rationale": "The want contains exact generated Sales values, but the exposed function/example does not supply a seed or generation rule grounding those values. This does not establish that any implementation necessarily uses randomness.",
+      "public_evidence": [
+        "- Returns a DataFrame containing the sales data with the following columns: 'Date', 'Category', 'Sales'.",
+        ">>> df, ax = ..."
+      ],
+      "adaptation_note": "Resolve the public generated-data contract and comparison before use; do not derive a seed or table from hidden solutions.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/945",
+      "retained": true,
+      "complete_prompt_sha256": "d1fd938cf0f01e6231e4eb28aefa7757b4c9739264f95709f9b2c5634408c12e",
+      "example_fragments": 3,
+      "want_bearing_examples": 2,
+      "categories": [
+        "seeded_randomness",
+        "exact_float_output"
+      ],
+      "rationale": "The examples explicitly seed numpy and assert exact forecast arrays; sequential global RNG state, regression versions and numeric rendering can matter.",
+      "public_evidence": [
+        ">>> np.random.seed(42)  # For consistent random data generation in examples",
+        "array([313.65384615, 318.56043956, 323.46703297, 328.37362637,"
+      ],
+      "adaptation_note": "Preserve the whole example block and freeze numeric comparison policy; do not assess forecast correctness via speculative calculation.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/963",
+      "retained": true,
+      "complete_prompt_sha256": "6dc446eba8c247d78c71604fc77680056e3f8bae950c2c313d9dcddf85e4a8f0",
+      "example_fragments": 3,
+      "want_bearing_examples": 2,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "output_order_or_path",
+        "structural_type_check"
+      ],
+      "rationale": "Input/output directories are placeholders and are not created. Wants inspect a string type and an absolute archive path.",
+      "public_evidence": [
+        "- str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".",
+        "<class 'str'>"
+      ],
+      "adaptation_note": "A temporary path adapter changes literal path wants; declare that mapping prospectively rather than rewriting outputs after execution.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/971",
+      "retained": true,
+      "complete_prompt_sha256": "b80d8bfebcbb889b4259a4e2b20ba9aa2bd5ef1688c105ec408599798c23d297",
+      "example_fragments": 4,
+      "want_bearing_examples": 2,
+      "categories": [
+        "unspecified_filesystem_fixture",
+        "time_or_filesystem_metadata",
+        "illustrative_want"
+      ],
+      "rationale": "Expected file sizes and creation/modification timestamps require unspecified fixture metadata; the displayed list uses literal ellipsis and is not a complete concrete listing.",
+      "public_evidence": [
+        "[('example.txt', 1024, '2023-04-01T14:30:00Z', '2023-04-02T15:00:00Z'), ...]"
+      ],
+      "adaptation_note": "Freeze platform-aware file metadata fixtures and ellipsis semantics in advance, or classify public oracle unavailable. Do not broaden filesystem access.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    },
+    {
+      "task_id": "BigCodeBench/999",
+      "retained": true,
+      "complete_prompt_sha256": "13bbae33eb7927fb3c14964a05ee3259c68ecde3b236a15a457d9ed1ff3cbaf5",
+      "example_fragments": 1,
+      "want_bearing_examples": 1,
+      "categories": [
+        "external_network_or_service",
+        "illustrative_want"
+      ],
+      "rationale": "The remote CSV is unspecified and the want explicitly calls itself hypothetical and dependent on that CSV.",
+      "public_evidence": [
+        ">>> task_func('http://example.com/data.csv', 'category', 'downloaded_data.csv')",
+        "# This is a hypothetical output; the actual output will depend on the CSV data."
+      ],
+      "adaptation_note": "Do not treat a hypothetical display as executable ground truth or fetch mutable web content. Keep task while resolving a public fixture/oracle contract separately.",
+      "status": "static_review_not_candidate_correctness_or_execution_validation"
+    }
+  ]
+}

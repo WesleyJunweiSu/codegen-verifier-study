@@ -1,5 +1,29 @@
 {
-  "stage": "frozen_not_executed",
+  "schema_version": 1,
   "run_id": "bigcode-public-enrollment-20261007",
-  "next_action": "Commit frozen source then execute scripts/enroll_bigcode_public.py --execute using techblog Python3.12.14 with PyArrow24.0.0. Inspect any failure manifest before retry; never read protected columns."
+  "stage": "complete",
+  "updated_utc": "2026-10-07T13:20:47.289297+00:00",
+  "source_commit_before_projection": "004303b2c3d7849ab2118cf2f055f7e39014a5bf",
+  "status": "public projection, ID enrollment and static portability review completed; no generation/scoring",
+  "enrollment_sha256": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a",
+  "development_tasks": 48,
+  "final_tasks": 100,
+  "final_prompt_review": false,
+  "protected_columns_requested": false,
+  "model_calls": 0,
+  "gpu_seconds": 0,
+  "paid_api_calls": 0,
+  "review_files": [
+    "result-review.json",
+    "public-portability-review.json"
+  ],
+  "next_action": "Do not rerun census or synthetic preflight. Freeze a bounded all48-development unconditional reasoning-versus-budgeted-iid comparison: choose non-oracle selector, validate complete dependency/assets in restricted Docker, freeze budgets/scoring/missingness/analysis, then generate locally with existing memory guard. All-task treatment changes original conditional estimand. Final100 generation/scoring remains pending a separate frozen protocol.",
+  "resume_inputs": [
+    "configs/bigcode-public-enrollment.json",
+    "runs/bigcode-public-enrollment-20261007/enrollment.json",
+    "runs/bigcode-public-enrollment-20261007/analysis.json",
+    "runs/bigcode-public-enrollment-20261007/public-portability-review.json",
+    "docs/bigcode-public-enrollment.md"
+  ],
+  "private_cache_note": "Source parquet contains opaque protected bytes. Only the dev public cache may be read. Do not open raw parquet via a full-table loader or inspect protected/final payloads."
 }

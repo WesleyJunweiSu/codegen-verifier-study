@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "started_utc": "2026-10-07T13:09:13.403040+00:00",
+  "source_commit": "004303b2c3d7849ab2118cf2f055f7e39014a5bf",
+  "config_sha256": "67e404b6254482585a828f4a1b1ba5118ff04c6eb9443d689383508c3e2da1c8",
+  "python": "3.12.14",
+  "pyarrow": "24.0.0",
+  "dataset_revision": "298d2cc7b96612e15e47313c3603ee124cee0c1f",
+  "data_version": "v0.1.4",
+  "requested_column_sets": [
+    [
+      "task_id",
+      "libs"
+    ],
+    [
+      "task_id",
+      "libs",
+      "complete_prompt",
+      "code_prompt",
+      "entry_point"
+    ]
+  ],
+  "protected_columns_requested": false,
+  "protected_columns_materialized": false,
+  "raw_cache_contains_opaque_protected_bytes": true,
+  "final_prompts_reviewed": false,
+  "task_code_executed": false,
+  "model_calls": 0,
+  "gpu_seconds": 0,
+  "paid_api_calls": 0,
+  "downloaded_bytes": 551905,
+  "raw_cache": "data/private/bigcodebench-hard/298d2cc7b96612e15e47313c3603ee124cee0c1f/v0.1.4.parquet",
+  "development_cache": "data/private/bigcodebench-hard/298d2cc7b96612e15e47313c3603ee124cee0c1f/development-complete-48.jsonl",
+  "source_bytes": 551905,
+  "source_sha256": "73a4270b43feb81abefad7bb1b592937c768ea45c3263bedc1cabd30a9a6ce79",
+  "development_projection_sha256": "bf19d6f83afb6b12ff8fc7a837f0cf2ab3e29971a3c353a449803ef8fd164491",
+  "artifact_sha256": {
+    "enrollment.json": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a",
+    "development-public-audit.json": "761a964eb3e32368cad6f02029d75c1396f633e9faa015335b71c81611a9adc9",
+    "summary.json": "01b738d5bcea19d4b63feff5f74c7c3e6d1ddbcc92c2fcf920d4fc7ed2447da3"
+  },
+  "wall_seconds": 0.9529999999940628
+}

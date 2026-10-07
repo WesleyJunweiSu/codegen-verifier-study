@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "status": "static_public_audit_only",
+  "tasks": 148,
+  "development": 48,
+  "final": 100,
+  "development_example_text": {
+    "all_parseable": 48,
+    "with_doctest_fragments": 48,
+    "total_fragments": 168,
+    "with_nonempty_expected_text": 41,
+    "expected_text_fragments": 69,
+    "without_nonempty_expected_text": [
+      "BigCodeBench/1039",
+      "BigCodeBench/108",
+      "BigCodeBench/1129",
+      "BigCodeBench/267",
+      "BigCodeBench/618",
+      "BigCodeBench/657",
+      "BigCodeBench/765"
+    ]
+  },
+  "library_inventory": {
+    "all_distinct_declared_modules": 83,
+    "development_distinct_declared_modules": 53,
+    "runtime_core_basis": "yesterday core environment explicitly includes numpy,matplotlib,PIL; stdlib classification uses host3.12 names as a static hint only, not evidence of Linux3.10 compatibility",
+    "development_no_additional_declared_modules": [
+      "BigCodeBench/1039",
+      "BigCodeBench/19",
+      "BigCodeBench/274",
+      "BigCodeBench/324",
+      "BigCodeBench/399",
+      "BigCodeBench/579",
+      "BigCodeBench/592",
+      "BigCodeBench/765",
+      "BigCodeBench/857",
+      "BigCodeBench/928",
+      "BigCodeBench/963",
+      "BigCodeBench/971",
+      "BigCodeBench/999"
+    ],
+    "development_module_gaps": [
+      {
+        "task_id": "BigCodeBench/100",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/1003",
+        "additional_declared_modules": [
+          "lxml",
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/1013",
+        "additional_declared_modules": [
+          "bs4",
+          "requests"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/1019",
+        "additional_declared_modules": [
+          "pytesseract"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/1039",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/108",
+        "additional_declared_modules": [
+          "pandas",
+          "statsmodels"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/1124",
+        "additional_declared_modules": [
+          "bs4",
+          "requests"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/1129",
+        "additional_declared_modules": [
+          "requests"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/19",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/199",
+        "additional_declared_modules": [
+          "pandas",
+          "pytz"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/267",
+        "additional_declared_modules": [
+          "scipy"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/274",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/302",
+        "additional_declared_modules": [
+          "pandas",
+          "seaborn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/324",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/341",
+        "additional_declared_modules": [
+          "pandas",
+          "seaborn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/374",
+        "additional_declared_modules": [
+          "openpyxl",
+          "regex"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/399",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/401",
+        "additional_declared_modules": [
+          "flask",
+          "flask_mail"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/409",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/417",
+        "additional_declared_modules": [
+          "keras",
+          "sklearn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/443",
+        "additional_declared_modules": [
+          "sklearn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/445",
+        "additional_declared_modules": [
+          "scipy"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/458",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/509",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/526",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/528",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/530",
+        "additional_declared_modules": [
+          "pandas",
+          "seaborn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/579",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/592",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/618",
+        "additional_declared_modules": [
+          "pandas",
+          "seaborn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/654",
+        "additional_declared_modules": [
+          "scipy"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/655",
+        "additional_declared_modules": [
+          "nltk",
+          "sklearn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/657",
+        "additional_declared_modules": [
+          "gensim",
+          "nltk"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/723",
+        "additional_declared_modules": [
+          "bs4"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/752",
+        "additional_declared_modules": [
+          "pandas",
+          "sklearn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/760",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/765",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/82",
+        "additional_declared_modules": [
+          "flask",
+          "flask_login",
+          "flask_wtf",
+          "werkzeug",
+          "wtforms"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/845",
+        "additional_declared_modules": [
+          "Levenshtein"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/857",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/870",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/916",
+        "additional_declared_modules": [
+          "pandas",
+          "seaborn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/928",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/942",
+        "additional_declared_modules": [
+          "pandas"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/945",
+        "additional_declared_modules": [
+          "pandas",
+          "sklearn"
+        ]
+      },
+      {
+        "task_id": "BigCodeBench/963",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/971",
+        "additional_declared_modules": []
+      },
+      {
+        "task_id": "BigCodeBench/999",
+        "additional_declared_modules": []
+      }
+    ],
+    "runtime_readiness_established": false
+  },
+  "precision": {
+    "basis": "prospective hypothetical task-IID planning; no BigCodeBench model outcomes observed",
+    "final_n": 100,
+    "paired_95_halfwidth_pp_near_zero": {
+      "0.1": 6.198064213930023,
+      "0.2": 8.765386471799177,
+      "0.3": 10.735362127101256
+    },
+    "single_arm_wilson_halfwidth_pp_at_half": {
+      "48": 13.610901067962233,
+      "100": 9.617017140985284
+    },
+    "adequate_power_claim": false
+  },
+  "decision": "Do not treat raw doctest counts as valid public tests or use hidden test column to fill gaps. All148 remain enrolled. Design external policy/visible admissibility and library/asset environment on dev before generation/scoring final100.",
+  "cost": {
+    "downloaded_bytes": 551905,
+    "projection_wall_seconds": 0.9529999999940628,
+    "new_model_calls": 0,
+    "gpu_seconds": 0,
+    "paid_api_calls": 0
+  },
+  "source_parse_warnings": "Projection emitted9 SyntaxWarnings about a public string escape \\W; static parsing only, no task execution, output/status preserved.",
+  "accuracy_change": "not measured"
+}

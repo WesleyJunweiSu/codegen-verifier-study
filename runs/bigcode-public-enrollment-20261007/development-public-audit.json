@@ -1,0 +1,1136 @@
+[
+  {
+    "task_id": "BigCodeBench/100",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 3,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1129,
+      "code_prompt": 120,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "364051bb58f1fce27629fa65c511dff09463558cc0acc8acdac2a33489a5dfd6",
+    "code_prompt_sha256": "3b045b0c9daeeb9e671fdde6dff640289a4b73fec01701fbb64bfde099a6d101",
+    "code_prompt_imports": [
+      "datetime",
+      "matplotlib.pyplot",
+      "pandas",
+      "random"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/1003",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1251,
+      "code_prompt": 85,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "62c0d0d79f1be75726e03d8a0370643e3b43800d4c8e738d99cb0593056e3b76",
+    "code_prompt_sha256": "1a1f9b1ccb133d301fc8bf35665bae1ef1b76dbd90b0cb1a670a0786cd47b050",
+    "code_prompt_imports": [
+      "lxml",
+      "pandas",
+      "urllib.request"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/1013",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 2,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1008,
+      "code_prompt": 216,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "5c1933ea6ad70995147e5b3f3f6c545242fc4d06923f88b3769a43a82c8d56e9",
+    "code_prompt_sha256": "934afd7e720b733599593546846e9979b0b77d4af418edf0ca284fde00217b2c",
+    "code_prompt_imports": [
+      "bs4",
+      "csv",
+      "requests",
+      "urllib.parse"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/1019",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 2,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1408,
+      "code_prompt": 160,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "b1dfb7c50d9405bba48c7f5849ad4a3cee305755fe5613d55b52542632e77fd7",
+    "code_prompt_sha256": "c630d6a09fce489394366053236918fec3860eb96a1f549bb5907e694e2ceed2",
+    "code_prompt_imports": [
+      "PIL",
+      "codecs",
+      "pytesseract"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/1039",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 9,
+    "want_bearing_examples": 0,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1826,
+      "code_prompt": 105,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "ef6b9f065169554df1570268330939d3eb115ee2073621a46f91bd192c9ae4e3",
+    "code_prompt_sha256": "87d1dd411f142adf0769ba67ae8e6029c7b47c229d429191bfcea7c6af854d10",
+    "code_prompt_imports": [
+      "hashlib",
+      "os",
+      "ssl"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/108",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 0,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1800,
+      "code_prompt": 175,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "0f47c790ef66176262654f67d3afc75b8d6ae860c2db18f93cd73872180936ac",
+    "code_prompt_sha256": "fef5f1067fe3e5e7c92b195936f2741bc4728b44f28a1d8e880a7f6f2f43e9c7",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "pandas",
+      "statsmodels.tsa.seasonal"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/1124",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 3,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1155,
+      "code_prompt": 115,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "0ba8c57874af51aee052890dcadc173436683ad2aab8167250063c7a11970bad",
+    "code_prompt_sha256": "7ecb1a515a054e9eaf19f3f38048bcd45ba21ecb18781ccbf2c7b4b05ca80d65",
+    "code_prompt_imports": [
+      "bs4",
+      "re",
+      "requests",
+      "urllib.parse"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/1129",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 0,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1309,
+      "code_prompt": 122,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "6f7a5d0725f49aa13cb3cb26ffb7980f300416177544ade5c43a4666a6c219bc",
+    "code_prompt_sha256": "76a557a4369169a98ce88211db1fbd0082804e4ad4be541a84eed25caf3b7f41",
+    "code_prompt_imports": [
+      "datetime",
+      "json",
+      "os",
+      "requests"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/19",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 2,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 716,
+      "code_prompt": 63,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "5bd1e039d8eca2fecd827146dc31bbc305e7bc0284d39ac53d6ccbbd39ae2288",
+    "code_prompt_sha256": "c9ee2b57ac9e01827c2fc11a1d1ff8934f09ba4228139531c80fccda16d64676",
+    "code_prompt_imports": [
+      "glob",
+      "os",
+      "zipfile"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/199",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 2323,
+      "code_prompt": 494,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "c9fcc3bf94deebe66bee90d6925991fa2a0bf4184d61ccde9a779e26b36ad3c6",
+    "code_prompt_sha256": "5fc9b014f53e0fa4af164313b63a4a42e7d8984fd0b7bff1a6adf73a1812f80b",
+    "code_prompt_imports": [
+      "datetime",
+      "pandas",
+      "pytz",
+      "random"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/267",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 2,
+    "want_bearing_examples": 0,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 834,
+      "code_prompt": 116,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "eb59766d1739b26b5c156222babb800d13516683b00de5bb01a57ccf3da39332",
+    "code_prompt_sha256": "30332b30db5a990f046218b086fcc96cf43934e159504866a7abc46337251155",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "numpy",
+      "scipy"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/274",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1622,
+      "code_prompt": 163,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "80a359d35bd8855c149a302af8ac7401c70ef50c9b0d68ccf3a9f24f59001e68",
+    "code_prompt_sha256": "6dc01e11e26392eca7cf063bffc0cb7390d9589a07146f77eb0786b15c5946fb",
+    "code_prompt_imports": [
+      "cgi",
+      "email.mime.text",
+      "http.server",
+      "json",
+      "smtplib"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/302",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1400,
+      "code_prompt": 145,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "70f83abac255f0123e31b82792f008dd38f4708016d5efd04aa8d14a710307b1",
+    "code_prompt_sha256": "34978d999ea27c42dd95d1ae8dc9c8fe769d81aed32eac73aaf39d478ccdcb83",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "pandas",
+      "seaborn"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/324",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 1,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 461,
+      "code_prompt": 73,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "b33b52b41e807eae69b01952e28cd3f067ad0726a67819c21d0e9dae8863d935",
+    "code_prompt_sha256": "c844aa6f6a4fc429bbdf0343edb7362d563fd8e2d3db63b2d72fadc00f303729",
+    "code_prompt_imports": [
+      "subprocess",
+      "threading",
+      "time"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/341",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 9,
+    "want_bearing_examples": 3,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1431,
+      "code_prompt": 98,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "a5c122cd57fa6022ccacbd7094090c19aa1fda985f572eabe14f2d0fccf5f970",
+    "code_prompt_sha256": "8b19850e83d78913b6a919d91669d1ee0bca3e136e3dbcae08b26cc12b267953",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "pandas",
+      "seaborn"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/374",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 7,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 845,
+      "code_prompt": 123,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "b9f0d31076138954fdd0583a869c4c065ae5d8659051028fb5e8793ccf265fda",
+    "code_prompt_sha256": "1f6bca2d7b215591f25cdedbc84c0f00b30e6c8978a76f833154fa823aae1c2a",
+    "code_prompt_imports": [
+      "glob",
+      "openpyxl",
+      "os",
+      "regex"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/399",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1008,
+      "code_prompt": 108,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "9203afb819e053139eae22262ea3e714e259d066836e42aad4a51b98c72f9d19",
+    "code_prompt_sha256": "3d3d0a0e9bb46c1723b76b4d40a4954c837e698567b29e9d05c5970f56170f2b",
+    "code_prompt_imports": [
+      "math",
+      "matplotlib.pyplot",
+      "numpy"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/401",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 2,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 880,
+      "code_prompt": 87,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "b438114e2264d10c346d957ff88c0e4bbd9c7b7deeb5c46ef57cbe8c99c8efec",
+    "code_prompt_sha256": "78caf734b7cacd0f767fde7a6f64f5c6be0e0ae53a628335f0ac683a104b8992",
+    "code_prompt_imports": [
+      "flask",
+      "flask_mail",
+      "os"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/409",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 6,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1079,
+      "code_prompt": 105,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "25c14c3e24e4fff1255717d8590700230b187a719e6144608aef56730abba9e0",
+    "code_prompt_sha256": "d4671bacbe5c6d28cbe929ec185278b48ecc7c80634dc741d1eac3feb5950d5d",
+    "code_prompt_imports": [
+      "numpy",
+      "os",
+      "pandas"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/417",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 5,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1951,
+      "code_prompt": 206,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "2f3df55db3d28e6c65bb3666ebd35009995a32ba5b2cd85823e5d4a654daf684",
+    "code_prompt_sha256": "48455b539ccb56ca883a02fae54daabf35d85cd2411372c6aa4351ffc77f77e5",
+    "code_prompt_imports": [
+      "keras.layers",
+      "keras.models",
+      "keras.optimizers",
+      "matplotlib.pyplot",
+      "sklearn.model_selection"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/443",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 5,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1404,
+      "code_prompt": 242,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "9ab882052d7ad92ec8199a42d09362a3fe0f7b467c80f49472bdc012ed85564e",
+    "code_prompt_sha256": "514aa2c730caf8d5afc4557ce266ede67be78848785c1c4bf9fd030e31d43d87",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "numpy",
+      "sklearn.cluster"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/445",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1056,
+      "code_prompt": 133,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "b939d4a4c653cb0a6ffb3c80c7009f5b0686efdbcdfc65dfa15ab5214dd17b20",
+    "code_prompt_sha256": "89410cb33b7f24ccd92e0ea1babfc675356b760912c1c9cac1a84904214b8189",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "numpy",
+      "scipy.spatial"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/458",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1541,
+      "code_prompt": 67,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "cb246ce59a59029914b30733be940c07ad340580c455f8ffa548fd06b5d2188f",
+    "code_prompt_sha256": "a10ba0c50137f5fd105a1a44287d13ce2f7de5b9b6f4813eafa1ddd5379c1e15",
+    "code_prompt_imports": [
+      "json",
+      "pandas",
+      "re"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/509",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 5,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1999,
+      "code_prompt": 126,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "3e7c1a10368f9c9d10d11791ee2758abe6c09f46f92ac8fba3c32ac91890854d",
+    "code_prompt_sha256": "20a3dce8868186aa289edb0b278dff16215b0d93ea0794437108ffe7623c9cbe",
+    "code_prompt_imports": [
+      "csv",
+      "difflib",
+      "pandas"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/526",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 1,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1279,
+      "code_prompt": 126,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "fec85c2701c00585e86df0db2d09965f9969588f22aabfb8a4100236665802da",
+    "code_prompt_sha256": "bc2eea6968d9e6eb2acaef922eee3c4a66b1fa0f68a841f882b2689dfa334b36",
+    "code_prompt_imports": [
+      "collections",
+      "json",
+      "numpy",
+      "pandas"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/528",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 948,
+      "code_prompt": 121,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "5d08fb270a991434899c28293dab9a5eb0d1b2217348779a981839cbe8460784",
+    "code_prompt_sha256": "9a3c05f01b6fb1e31726f25b5db1e1fa31eda51eed96433fe48f70148bdf003a",
+    "code_prompt_imports": [
+      "collections",
+      "csv",
+      "matplotlib.pyplot",
+      "pandas"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/530",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1734,
+      "code_prompt": 181,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "e0cb1454c0bfccda8f40597e6e59aedd13c6430d9bdc4958a213c871ec5609a9",
+    "code_prompt_sha256": "fb512fb15b4dc6c794393dd1c2deae58dd41d9656102c613fef3acbb999952cc",
+    "code_prompt_imports": [
+      "collections",
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas",
+      "seaborn"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/579",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 5,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1159,
+      "code_prompt": 119,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "eafa67ca43400313960796129cbb598cd33e6e31fab374e1265302699affd5b8",
+    "code_prompt_sha256": "d7cef7548a148fa2067a3c5ba3f9c5c826cdd6e7397232f611f5885a624e6a52",
+    "code_prompt_imports": [
+      "collections",
+      "csv",
+      "matplotlib.pyplot",
+      "unicodedata"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/592",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 3,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1000,
+      "code_prompt": 209,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "7718e19fb3312178a9e9439b031fa7a046bc0bf7a9276e173be7d16a1636841a",
+    "code_prompt_sha256": "fe4708fe5f12d929740f9b0099ec31e13c14f52d3c6953626fe006bb946cd3d8",
+    "code_prompt_imports": [
+      "csv",
+      "datetime",
+      "os",
+      "random"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/618",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 1,
+    "want_bearing_examples": 0,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 954,
+      "code_prompt": 239,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "a36d578d6694b168e8bd9758d04f1d28bd5de51d3545aee474f4c66a809a3ec6",
+    "code_prompt_sha256": "f1e5acba7e5b1a0259c129d6743c992b45d1557c50d8d4ccb732039eb7134a48",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "pandas",
+      "random",
+      "seaborn"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/654",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 5,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 871,
+      "code_prompt": 121,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "08df4917cb4c11e08815d9121e1a5898a7c4bf4bd0d6b242407a5cf6ac4aff49",
+    "code_prompt_sha256": "20a6186fa9baa26301e1bdf4f5c5bb64d7fe721d7355768066228798ce73dfe3",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "numpy",
+      "scipy.optimize"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/655",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1682,
+      "code_prompt": 321,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "228bccc7a77c8c4b923c14aa0e074d41faec1091da2f22edaaeb2bf3987d3a13",
+    "code_prompt_sha256": "5d302a07de9f2f7aa820d1fcf92083699c1cb2b4508f0aae715bdfa0f80bb4c6",
+    "code_prompt_imports": [
+      "nltk",
+      "re",
+      "sklearn.decomposition",
+      "sklearn.feature_extraction.text"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/657",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 0,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 868,
+      "code_prompt": 143,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "54d4564d2c01b141da3817fea43cd33f9a35471683bec4de5df1405317be1ea5",
+    "code_prompt_sha256": "10ad5ae61b3a25ae7ba4d021d009f1e9a3f2db9ec202f87894c1ffdf546ca069",
+    "code_prompt_imports": [
+      "gensim.models",
+      "nltk",
+      "re"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/723",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 1,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 537,
+      "code_prompt": 140,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "792e29d65fe1b6bff44938f9a84e17f237abe772522594ec4bddc7f4cdaf5ea8",
+    "code_prompt_sha256": "4a4dae6823cfd2431df2a5411dbd2335e58b858358310136e69f0a47d2741d50",
+    "code_prompt_imports": [
+      "bs4",
+      "csv",
+      "os",
+      "urllib.request"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/752",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 8,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1834,
+      "code_prompt": 220,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "8d1aba8cf4736c752c9326ff28c7936bea7377f96d333c7941ed0e5d00248f7e",
+    "code_prompt_sha256": "c6da99e2dac8f751b9d2c5769e727b16d903e83e85b8a846b5cdace3e2a7bd80",
+    "code_prompt_imports": [
+      "numpy",
+      "pandas",
+      "sklearn.linear_model",
+      "sklearn.model_selection"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/760",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 3455,
+      "code_prompt": 329,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "77a80d6c23250b48f58185d0f79a2d37359b92a0c3bda5fa685a59b00293421d",
+    "code_prompt_sha256": "646b5c45b35181211e6d2b48b096739ffd00a9e3d298dfc11dac1867e691fa6c",
+    "code_prompt_imports": [
+      "codecs",
+      "datetime",
+      "numpy",
+      "pandas",
+      "re"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/765",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 0,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 910,
+      "code_prompt": 101,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "a856eed0a8bf7d868fb3217798a8f05ad54bbb211ca78c45d15e376ec2cfa6e7",
+    "code_prompt_sha256": "e784ffa897ca7dc5fb8be04377c1fde957cea3dd6833cefb5c5fc059f57a9a70",
+    "code_prompt_imports": [
+      "os",
+      "pathlib",
+      "shutil"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/82",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1675,
+      "code_prompt": 703,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "2b5d230dcf9f2347659584364518b261abb471ce6031f2f9fd08cf86fa0c8d5c",
+    "code_prompt_sha256": "03eb06ee8316038e913cd0b1062d7cd0f12a3619d4adcd96530f57b9feba9b31",
+    "code_prompt_imports": [
+      "flask",
+      "flask_login",
+      "flask_wtf",
+      "werkzeug.security",
+      "wtforms",
+      "wtforms.validators"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/845",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 1,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1410,
+      "code_prompt": 168,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "3998b798b3682a2f1ea3ce785b90cab26e1975320f4aea141291d6e3d5b6a302",
+    "code_prompt_sha256": "2e19dee87f07d2d57e795bdf5577eee5b7cdd02c6e82b122512e2185bdf6e1c2",
+    "code_prompt_imports": [
+      "Levenshtein",
+      "collections",
+      "numpy",
+      "re"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/857",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 2,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1068,
+      "code_prompt": 113,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "505c746228ff6e1528f8afb376471418dbbf6745b7359db2cea44bda8f77ee74",
+    "code_prompt_sha256": "15363f2e6a094c8b86faf80a5f7bcce68305197346a67020a373a5f6d9bb0db6",
+    "code_prompt_imports": [
+      "glob",
+      "os",
+      "shutil",
+      "time",
+      "warnings"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/870",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 5,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1489,
+      "code_prompt": 158,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "c505722b150d78afd78db10ba17f2ab53319d3e031470b98ec2bc66fe26ceaa8",
+    "code_prompt_sha256": "f62cd95b3362c14ab2abe2ec244afcb54e1af95a1b17b3750bc4c451ffa6b455",
+    "code_prompt_imports": [
+      "itertools",
+      "numpy",
+      "pandas"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/916",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1222,
+      "code_prompt": 116,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "a40e0a04fbd3c09940f21eb6982e2ba2841de87f3efd0493fb5d78ad166a66fa",
+    "code_prompt_sha256": "cbb3af6f46e03297138a31b31ba75b7335d230a158ed7241f8d6e4096bba9716",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "pandas",
+      "seaborn"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/928",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 1,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1135,
+      "code_prompt": 97,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "0d5541874fe9072083e18d73443933fcad7249138d6c33ffc246c74daedb873d",
+    "code_prompt_sha256": "ac2683d2c989db0e88bed93e2921c3b3958b76573225c254d77d94a7fe45938a",
+    "code_prompt_imports": [
+      "collections",
+      "itertools",
+      "string"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/942",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 2,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1666,
+      "code_prompt": 311,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "6828067fea29326e6e872ea8ccff97dcbef5c4ae0fc3c9fb724b6b968933c8fb",
+    "code_prompt_sha256": "8257eade6f4fc1a3d40653684100357c70a73354355bf122280f4ef09154706f",
+    "code_prompt_imports": [
+      "matplotlib.pyplot",
+      "numpy",
+      "pandas"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/945",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1551,
+      "code_prompt": 175,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "d1fd938cf0f01e6231e4eb28aefa7757b4c9739264f95709f9b2c5634408c12e",
+    "code_prompt_sha256": "6268ccfe9b45d88dec7e8eed524c50ab837399fa04dfc3a44a8e86164934cbe3",
+    "code_prompt_imports": [
+      "numpy",
+      "pandas",
+      "sklearn.linear_model"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/963",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 3,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1193,
+      "code_prompt": 123,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "6dc446eba8c247d78c71604fc77680056e3f8bae950c2c313d9dcddf85e4a8f0",
+    "code_prompt_sha256": "7e6191c5369dd560e78045581b9e5888a39966162744875289344aeca7c10b89",
+    "code_prompt_imports": [
+      "glob",
+      "os",
+      "pathlib",
+      "zipfile"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/971",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 4,
+    "want_bearing_examples": 2,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1383,
+      "code_prompt": 111,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "b80d8bfebcbb889b4259a4e2b20ba9aa2bd5ef1688c105ec408599798c23d297",
+    "code_prompt_sha256": "da1b22bf882b98f6c996e2e872d2f25d58f58ad41214f7483feee73b1002a0c5",
+    "code_prompt_imports": [
+      "datetime",
+      "os",
+      "pathlib"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  },
+  {
+    "task_id": "BigCodeBench/999",
+    "parse_status": "ok",
+    "parse_error_type": null,
+    "doctest_examples": 1,
+    "want_bearing_examples": 1,
+    "doctest_status": "ok",
+    "doctest_error_type": null,
+    "characters": {
+      "complete_prompt": 1717,
+      "code_prompt": 110,
+      "entry_point": 9
+    },
+    "complete_prompt_sha256": "13bbae33eb7927fb3c14964a05ee3259c68ecde3b236a15a457d9ed1ff3cbaf5",
+    "code_prompt_sha256": "5d6c14915fb787ebb06bcff9648f6cb3e59a26a146784a36e91bf801b2b504f4",
+    "code_prompt_imports": [
+      "collections",
+      "csv",
+      "os",
+      "urllib.request"
+    ],
+    "code_prompt_imports_status": "recovered_with_pass",
+    "code_prompt_parse_error_type": "IndentationError"
+  }
+]
