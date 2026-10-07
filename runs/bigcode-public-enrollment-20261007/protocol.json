@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "frozen_at_utc": "2026-10-07T13:08:54.845043+00:00",
+  "run_id": "bigcode-public-enrollment-20261007",
+  "parent_commit": "a3b8627db2ae52c7e7b16315ed9960b68e17570a",
+  "source_sha256": {
+    "configs/bigcode-public-enrollment.json": "67e404b6254482585a828f4a1b1ba5118ff04c6eb9443d689383508c3e2da1c8",
+    "scripts/bigcode_public.py": "1b9075721279a291a07ef50ac562dd32dc6f4ddba6475d36b73f11506af1504c",
+    "scripts/enroll_bigcode_public.py": "24e68aefb354d9bb2eb0250e80630f945a096e7a24984aa9a9c9f7d74e8750e8",
+    "tests/test_bigcode_public.py": "78480478da1bdc503fd270d027c7219c577e3e5dc40e3bd29295f7e1f5d3b030",
+    ".dockerignore": "6357fcdd30b77a3140d84533f7c73047b3651d7cf720e9990bc0c558e7fc8439"
+  },
+  "scope": "ID enrollment and public development projection only; zero generation/scoring",
+  "preflight": {
+    "active_local_python": [],
+    "recent_actions_all_completed": true,
+    "gpu_free_mib": 11944,
+    "host_tests_passed": 59,
+    "python": "3.12.14",
+    "pyarrow": "24.0.0"
+  },
+  "design_review": {
+    "type": "same-family model-assisted read-only review; no task access",
+    "decision": "48/100 acceptable resource allocation, not sufficient power; exact salt/newline ranking, no rebalancing, final full-policy paired denominator; public trigger portability unresolved."
+  },
+  "read_boundary": "Read task_id/libs across148; public Complete prompt/scaffold/entrypoint converted to Python only on first48 fixed development IDs. Protected columns never requested/materialized; whole Parquet bytes remain ignored opaque cache.",
+  "raw_file_redistribution": false,
+  "model_calls": 0
+}

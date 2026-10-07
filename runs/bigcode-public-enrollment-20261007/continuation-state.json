@@ -1,0 +1,5 @@
+{
+  "stage": "frozen_not_executed",
+  "run_id": "bigcode-public-enrollment-20261007",
+  "next_action": "Commit frozen source then execute scripts/enroll_bigcode_public.py --execute using techblog Python3.12.14 with PyArrow24.0.0. Inspect any failure manifest before retry; never read protected columns."
+}

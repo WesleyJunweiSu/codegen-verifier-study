@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+.venv
+.analysis-packages
+.aws
+.codex
+**/__pycache__
+data/private
+cache
+models
+results/raw
+*.safetensors
+*.pt
+*.pth
+*.gguf
