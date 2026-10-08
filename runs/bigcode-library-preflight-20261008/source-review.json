@@ -1,0 +1,35 @@
+{
+  "review_scope": "pre-dispatch protocol/source review, no outcomes",
+  "reviewers": "separate same-family agents; not independent peer review",
+  "blocking_findings_resolved": [
+    {
+      "finding": "worst-case stage limits exceeded15min job, jeopardizing evidence upload",
+      "before": "build600/container240",
+      "after": "build540/container210, driver180 unchanged,80s remaining after worst-case terminations/cleanup"
+    }
+  ],
+  "checks": {
+    "source_and_dependency_scope_reviewed": true,
+    "no_dataset_COPY": true,
+    "runtime_isolation_preserved": true,
+    "all36_fixed_ids_kept": true,
+    "assets_separately_blocked": true,
+    "all_tasks_ready_false": true,
+    "first_valid_weak_baseline_explicit": true,
+    "unknown_full_denominator_bounds": true
+  },
+  "host_contract_tests": {
+    "command": "PYTHONPATH=src;scripts python -B -X utf8 -m unittest discover -s tests -v",
+    "tests": 66,
+    "passed": 66,
+    "wall_seconds_reported": 1.863,
+    "generated_or_synthetic_programs_executed_on_host": false
+  },
+  "known_limitations": [
+    "No real-task evaluator validity established",
+    "Transitive version compatibility still requires resolver and container checks",
+    "Known assets remain absent",
+    "First-valid is not strong best-of-N",
+    "GPU below9216MiB guard"
+  ]
+}

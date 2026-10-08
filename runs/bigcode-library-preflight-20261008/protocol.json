@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-library-preflight-20261008",
+  "parent_run": "bigcode-public-enrollment-20261007",
+  "parent_commit": "ec4366ae19a32acd1df5b056ce00c3b688ebf6f8",
+  "frozen_at_utc": "2026-10-08T13:20:31.003383+00:00",
+  "status": "frozen_before_dispatch",
+  "scope": "36 synthetic library/API/asset checks; no real benchmark program, label, model call or final prompt",
+  "source_sha256": {
+    "scripts/bigcode_library_preflight.py": "172f4783c640db68c0ebcb1ab2d1537c03a8a70ffcfd23fc85682770c02cf94e",
+    "tests/test_bigcode_library_preflight.py": "1fde32451802d6cd4463eb33a96b47e13ebadbaad25340fc4987d6f596ddd738",
+    "configs/bigcode-library-probes.json": "2f9ce66d854c86f697f1de4d1211f5ae1cec3a246bc81fa4fbe69d350e3c85ce",
+    ".github/workflows/bigcode-libraries.yml": "bbe34e677300268511a157779ef1e40c2f8981687e8be013505c10c1fb7c300b",
+    "docker/bigcode-libraries/Dockerfile": "6f178e15746db61110a1542fb0db35b686b945e4bb8fb361424da348c459564f",
+    "docker/bigcode-libraries/requirements.txt": "33c432562efe14e0177be0678bc904a5a49668f9e759bdddfff2505319d1cc5d",
+    "docker/bigcode-libraries/constraints.txt": "eaec342123b04d20af217ba9771534b99a60f9f6d5920419139fd6d4ee002f14",
+    ".dockerignore": "6357fcdd30b77a3140d84533f7c73047b3651d7cf720e9990bc0c558e7fc8439",
+    "vendor/bigcodebench/SOURCE.json": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416",
+    "runs/bigcode-public-enrollment-20261007/enrollment.json": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a"
+  },
+  "limits": {
+    "imports": 26,
+    "operations": 8,
+    "asset_checks": 2,
+    "driver_seconds": 180,
+    "ordinary_seconds": 30,
+    "heavy_seconds": 90,
+    "build_seconds": 540,
+    "container_seconds": 210,
+    "job_minutes": 15,
+    "cpu": 2,
+    "memory_bytes": 3221225472,
+    "tmpfs_bytes": 536870912,
+    "pids": 128,
+    "max_documented_engineering_repairs": 2,
+    "model_calls": 0,
+    "paid_api_calls": 0
+  },
+  "model_version": "not_applicable_no_model_calls",
+  "data_revision": "298d2cc7b96612e15e47313c3603ee124cee0c1f (prior public metadata only; no data input to probes)",
+  "upstream_revision": "09dd993f46c3fbf3a799465bb96d524edcb0b199 (requirements reference only)",
+  "expected_asset_gaps": [
+    "nltk_stopwords",
+    "tesseract_binary"
+  ],
+  "benchmark_ready_claim_permitted": false,
+  "deviations": [
+    "tensorflow-cpu2.11.0 instead of upstream tensorflow2.11.0",
+    "regex explicitly pinned2023.12.25",
+    "fixed transitive closure",
+    "one hash-verified Flask-Mail0.9.1 sdist-to-wheel build",
+    "no corpora/OCR installed"
+  ]
+}

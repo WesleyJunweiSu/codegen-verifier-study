@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-library-preflight-20261008",
+  "stage": "frozen_not_dispatched",
+  "updated_utc": "2026-10-08T13:13:59.523387+00:00",
+  "status": "dependency-library synthetic batch in preparation; no generation or dispatch yet",
+  "model_calls": 0,
+  "paid_api_calls": 0,
+  "gpu_free_mib_observed": [
+    8967,
+    8901
+  ],
+  "gpu_start_guard_mib": 9216,
+  "next_action": "Push frozen source commit; dispatch bigcode-libraries.yml once; record run ID; import all artifacts including failures."
+}
