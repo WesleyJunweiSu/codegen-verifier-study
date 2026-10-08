@@ -1,0 +1,38 @@
+{
+  "scope": "synthetic engineering evidence only; zero benchmark outcomes",
+  "counts": {
+    "import": {
+      "pass": 26
+    },
+    "operation": {
+      "pass": 8
+    },
+    "asset": {
+      "blocked_asset": 2
+    }
+  },
+  "installed_distributions": 82,
+  "image_id": "sha256:4b0e98391f4a1f3f4e0d57a64aa6f993366eb1a86091fd2260611c5f4f6f1861",
+  "image_bytes": 1665568925,
+  "cost": {
+    "build_step_seconds": 57.0,
+    "runtime_step_seconds_rounded": 19.0,
+    "driver_wall_seconds": 19.423697652,
+    "summed_probe_wall_seconds": 19.366044868000017,
+    "github_job_span_seconds": 80.0,
+    "model_calls": 0,
+    "output_tokens": 0,
+    "gpu_seconds": 0,
+    "paid_api_calls": 0,
+    "github_currency_charge": "not_queried; do not claim zero hosted-runner billing"
+  },
+  "attempts": 1,
+  "repairs_after_execution": 0,
+  "blocked_assets": [
+    "asset/nltk_stopwords",
+    "asset/tesseract_binary"
+  ],
+  "benchmark_ready": false,
+  "accuracy_measured": false,
+  "next_decision": "Pin and provision only required assets; define offline download behavior and real-task scorer validity/missingness. Freeze all48 generation policy before model calls; final100/reserve78 remain sealed."
+}

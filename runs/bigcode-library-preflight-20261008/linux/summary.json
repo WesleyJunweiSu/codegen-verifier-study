@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic imports/API/assets only; does not establish that any of the 48 development or 100 final benchmark tasks can be evaluated correctly.",
+  "probe_count": 36,
+  "status_counts": {
+    "pass": 34,
+    "blocked_asset": 2
+  },
+  "by_kind": {
+    "import": {
+      "pass": 26
+    },
+    "operation": {
+      "pass": 8
+    },
+    "asset": {
+      "blocked_asset": 2
+    }
+  },
+  "expected_asset_gaps": [
+    "asset/nltk_stopwords",
+    "asset/tesseract_binary"
+  ],
+  "blocked_assets": [
+    "asset/nltk_stopwords",
+    "asset/tesseract_binary"
+  ],
+  "unexpected_probe_failures": [],
+  "all_requested_probe_checks_passed": false,
+  "benchmark_ready": false,
+  "all_tasks_ready": false,
+  "model_accuracy_measured": false,
+  "wall_seconds": 19.423697652,
+  "summed_probe_wall_seconds": 19.366044868000017,
+  "started_subprocesses": 36,
+  "model_calls": 0,
+  "output_tokens": 0,
+  "gpu_seconds": 0,
+  "paid_api_calls": 0,
+  "hosted_runner_cost": "not_queried",
+  "exit_policy": "Known absent assets are recorded blocked_asset; other failures return nonzero."
+}

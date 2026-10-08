@@ -27,3 +27,8 @@ This repository is an ongoing research and engineering project. When starting or
 - Separate mechanism from measurement artifacts, observed association from intervention, output-token matching from compute matching, and completed-subgroup cost from all-attempt cost. Kaplan-Meier cannot identify the unobserved tail beyond a common cap. Filler prefill is not serial decoding. Mechanistic claims still need protection against adaptive overfitting.
 - Audit cohort differences without outcome-driven reshuffling. Preserve all historical splits and report any adaptive changes. Do not presume benchmark contamination, model cutoffs, novelty or objective-test completeness without evidence.
 - Keep this phase in the existing repository: no new serving framework,27B,multimodal work,repository-level repair or new repository. The90-day roadmap is a planning horizon; advance as soon as quality and resources permit. No paid compute without an approved spending cap.
+
+
+## 2026-10-08 external library batch complete
+
+Read docs/bigcode-library-preflight.md and runs/bigcode-library-preflight-20261008/continuation-state.json.26 imports/8 synthetic API operations pass; stopwords/Tesseract remain blocked assets. No benchmark score or model calls. Next bounded asset-only follow-up must pin official resources and offline behavior, then freeze real-task validity and the all48 comparison in docs/bigcode-development-design.md. Do not rerun completed library/core/enrollment or MBPP edit/temperature batches. GPU guard9216MiB unchanged.

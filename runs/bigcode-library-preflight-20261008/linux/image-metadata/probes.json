@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "imports": [
+    "bs4",
+    "flask",
+    "flask_login",
+    "flask_wtf",
+    "flask_mail",
+    "gensim",
+    "keras",
+    "Levenshtein",
+    "lxml",
+    "matplotlib",
+    "nltk",
+    "numpy",
+    "openpyxl",
+    "pandas",
+    "PIL",
+    "pytesseract",
+    "pytz",
+    "requests",
+    "sklearn",
+    "scipy",
+    "seaborn",
+    "statsmodels",
+    "werkzeug",
+    "wtforms",
+    "regex",
+    "tensorflow"
+  ],
+  "operations": [
+    "scipy_sklearn_statsmodels",
+    "pandas_csv_groupby",
+    "seaborn_agg_png",
+    "keras_dense_train",
+    "gensim_nltk_tokenizer",
+    "html_requests_prepare",
+    "flask_extensions_context",
+    "image_text_workbook_roundtrip"
+  ],
+  "assets": [
+    "nltk_stopwords",
+    "tesseract_binary"
+  ],
+  "limits": {
+    "ordinary_seconds": 30,
+    "heavy_seconds": 90,
+    "total_seconds": 180
+  }
+}

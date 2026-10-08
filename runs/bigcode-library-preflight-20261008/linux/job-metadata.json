@@ -1,0 +1,18 @@
+{
+  "GITHUB_REPOSITORY": "WesleyJunweiSu/codegen-verifier-study",
+  "GITHUB_SHA": "9a49292d5f55146a3dec560e3050acf3357ae2de",
+  "GITHUB_REF": "refs/heads/main",
+  "GITHUB_WORKFLOW_REF": "WesleyJunweiSu/codegen-verifier-study/.github/workflows/bigcode-libraries.yml@refs/heads/main",
+  "GITHUB_RUN_ID": "37783663806",
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_JOB": "library",
+  "RUNNER_OS": "Linux",
+  "RUNNER_ARCH": "X64",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261004.327.1",
+  "INPUT_RUN": "bigcode-library-preflight-20261008",
+  "BCB_IMAGE": "bigcode-libraries:37783663806-1",
+  "BCB_CONTAINER": "bigcode-libraries-37783663806-1",
+  "scope": "library probes only; no benchmark dataset or model calls",
+  "vendor_manifest_sha256": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416"
+}

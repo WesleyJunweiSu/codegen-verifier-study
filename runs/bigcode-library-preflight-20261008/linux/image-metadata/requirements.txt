@@ -1,0 +1,33 @@
+# Development-only third-party import coverage; not the full benchmark scorer.
+# These 24 direct versions match vendor/bigcodebench/Requirements/requirements-eval.txt.
+beautifulsoup4==4.8.2
+Flask==3.0.3
+Flask-Login==0.6.3
+Flask-Mail==0.9.1
+Flask-WTF==1.2.1
+gensim==4.3.2
+keras==2.11.0
+Levenshtein==0.25.0
+lxml==4.9.3
+matplotlib==3.7.0
+nltk==3.8
+numpy==1.21.2
+openpyxl==3.1.2
+pandas==2.0.3
+Pillow==10.3.0
+pytesseract==0.3.10
+pytz==2023.3.post1
+requests==2.31.0
+scikit-learn==1.3.1
+scipy==1.7.2
+seaborn==0.13.2
+statsmodels==0.14.0
+Werkzeug==3.0.1
+WTForms==3.1.2
+# Newly explicit pin: declared regex module has no fixed upstream direct pin.
+regex==2023.12.25
+# Explicit CPU-scoring distribution substitution for upstream tensorflow==2.11.0.
+# Do not install tensorflow alongside tensorflow-cpu or claim byte-identical upstream runtime.
+tensorflow-cpu==2.11.0
+# Flask-Mail is supplied as a locally built wheel from one verified, fixed sdist.
+# All other runtime distributions must be binary wheels; no source fallback.

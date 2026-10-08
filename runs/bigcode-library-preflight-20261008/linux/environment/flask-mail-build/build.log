@@ -1,0 +1,9 @@
+Processing ./flask-mail-build/Flask-Mail-0.9.1.tar.gz
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Building wheels for collected packages: Flask-Mail
+  Building wheel for Flask-Mail (setup.py): started
+  Building wheel for Flask-Mail (setup.py): finished with status 'done'
+  Created wheel for Flask-Mail: filename=Flask_Mail-0.9.1-py3-none-any.whl size=7577 sha256=db4ebb2b28ba2c5247e0e23236a2bc1affc61c8c0e672413101196fcb256840f
+  Stored in directory: /tmp/pip-ephem-wheel-cache-qw3txs2i/wheels/ff/f2/ba/5d5425f678e3178e8866094cf604b1eb07bdaaf0e48f50d639
+Successfully built Flask-Mail

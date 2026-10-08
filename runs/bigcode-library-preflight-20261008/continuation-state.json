@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "run_id": "bigcode-library-preflight-20261008",
-  "stage": "frozen_not_dispatched",
-  "updated_utc": "2026-10-08T13:13:59.523387+00:00",
-  "status": "dependency-library synthetic batch in preparation; no generation or dispatch yet",
+  "stage": "complete",
+  "updated_utc": "2026-10-08T13:28:29.629263+00:00",
+  "status": "26 library imports+8 synthetic API operations passed;2 known assets blocked; no model generation/scoring",
   "model_calls": 0,
   "paid_api_calls": 0,
   "gpu_free_mib_observed": [
@@ -11,5 +11,28 @@
     8901
   ],
   "gpu_start_guard_mib": 9216,
-  "next_action": "Push frozen source commit; dispatch bigcode-libraries.yml once; record run ID; import all artifacts including failures."
+  "next_action": "Do not redispatch library preflight or re-enroll IDs. Freeze a bounded asset-only repair using the validated pins: inspect official stopwords and Tesseract metadata, pin URLs/digests/versions before acquiring; test only synthetic assets under offline Docker. Account for existing public task655 top-level nltk.download explicitly, without silently rewriting candidate code. Then freeze real-task scorer/generation rules for all48 development before any model calls or hidden scoring.",
+  "source_commit": "9a49292d5f55146a3dec560e3050acf3357ae2de",
+  "workflow_id": 37783663806,
+  "workflow_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/37783663806",
+  "workflow_conclusion": "success",
+  "audit_checks_passed": 126,
+  "host_tests_passed": 66,
+  "completed_attempts": 1,
+  "remaining_unresolved": [
+    "NLTK stopwords corpus and explicit offline nltk.download behavior",
+    "Tesseract binary/language assets and any required fixed OCR resources",
+    "real-task test validity/failure attribution/timeouts and numerical tolerance",
+    "exact all48 generation budgets/prompts/seeds/selector freeze",
+    "local GPU9216MiB free-memory guard"
+  ],
+  "resume_inputs": [
+    "protocol.json",
+    "analysis.json",
+    "result-review.json",
+    "../bigcode-public-enrollment-20261007/public-portability-review.json",
+    "../../docs/bigcode-development-design.md"
+  ],
+  "reserve78_used": false,
+  "external_final100_used": false
 }

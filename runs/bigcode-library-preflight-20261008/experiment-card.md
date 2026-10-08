@@ -19,3 +19,5 @@ Freeze source hashes before dispatch; save image identity, pip reports/wheel has
 Decision: package failures lead to bounded documented environment repairs; successful API probes plus absent assets lead to an explicit asset/scoring validity freeze before real generation. Preserve non-oracle selection, all-task denominators and missing-outcome bounds in the next scientific protocol. Stop after the completed reviewed batch or exhausted repair budget. No reserve78/final100/confirmation consumption.
 
 Result: pending.
+
+Completed result (2026-10-08): first workflow37783663806 succeeded with26/26 imports,8/8 operations and2/2 blocked_asset checks; no repairs after execution.82 fixed distributions and pip check verified. Build57s, driver19.4237s, job span80s.126 saved-artifact checks plus same-family critique pass. No benchmark accuracy/readiness claim. See analysis.json and result-review.json; source freeze9a49292 precedes dispatch.

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic imports/API/assets only; does not establish that any of the 48 development or 100 final benchmark tasks can be evaluated correctly.",
+  "isolation": {
+    "system": "Linux",
+    "dockerenv": true,
+    "uid": 65534,
+    "no_new_privileges": "1",
+    "cap_effective": 0,
+    "isolated_run": "1"
+  },
+  "python": "3.10.22 (main, Oct  6 2026, 02:06:23) [GCC 12.2.0]",
+  "platform": "Linux-6.17.0-1022-azure-x86_64-with-glibc2.36",
+  "limits": {
+    "ordinary_seconds": 30,
+    "heavy_seconds": 90,
+    "total_seconds": 180
+  },
+  "driver_sha256": "172f4783c640db68c0ebcb1ab2d1537c03a8a70ffcfd23fc85682770c02cf94e",
+  "config_sha256": "2f9ce66d854c86f697f1de4d1211f5ae1cec3a246bc81fa4fbe69d350e3c85ce",
+  "image_metadata": [
+    {
+      "file": "constraints.txt",
+      "bytes": 1374,
+      "sha256": "eaec342123b04d20af217ba9771534b99a60f9f6d5920419139fd6d4ee002f14"
+    },
+    {
+      "file": "pin-audit.json",
+      "bytes": 2303,
+      "sha256": "33128b2e9227348640647232d14ac433d56336503ef5b6f37c48614228a70189"
+    },
+    {
+      "file": "pip-bootstrap.txt",
+      "bytes": 74,
+      "sha256": "23e410049535830e1d0b81108ca5c1a512112c21c49d60ebc5afb12a4c499a91"
+    },
+    {
+      "file": "pip-build-tools-report.json",
+      "bytes": 10766,
+      "sha256": "08a495841f86b996ec57a7dec615b08f6cd1aea9e32bc09ed38d954851a3b0ff"
+    },
+    {
+      "file": "pip-check.txt",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "file": "pip-freeze.txt",
+      "bytes": 1449,
+      "sha256": "d7d51ce854f0f311d53e733fc2063b03fd1112cfe99779c354c1cc2439f4971d"
+    },
+    {
+      "file": "pip-install-report.json",
+      "bytes": 741015,
+      "sha256": "7bdd490f171f46182d95657c232c36a5d51ccaa43d6058decdcd0f7365085118"
+    },
+    {
+      "file": "probes.json",
+      "bytes": 853,
+      "sha256": "2f9ce66d854c86f697f1de4d1211f5ae1cec3a246bc81fa4fbe69d350e3c85ce"
+    },
+    {
+      "file": "requirements.txt",
+      "bytes": 1015,
+      "sha256": "33c432562efe14e0177be0678bc904a5a49668f9e759bdddfff2505319d1cc5d"
+    },
+    {
+      "file": "flask-mail-build/source.json",
+      "bytes": 331,
+      "sha256": "7988e5be7034cbf328bcc636ce3dcf2a4d531c73eed901224e94df555874c186"
+    },
+    {
+      "file": "flask-mail-build/wheel.json",
+      "bytes": 341,
+      "sha256": "ad99f619c7d389a6ebbf73d93b03bee1d4b7838a9d4e44d7d30052dd4c09e519"
+    },
+    {
+      "file": "flask-mail-build/build.log",
+      "bytes": 644,
+      "sha256": "258dcd783e39a28469d0b2cacb72240aced3cd01a06e36f3385d7d7fca3af9b6"
+    }
+  ],
+  "planned_probes": 36,
+  "model_calls": 0,
+  "output_tokens": 0,
+  "gpu_seconds": 0,
+  "paid_api_calls": 0,
+  "dataset_rows_read": 0,
+  "benchmark_tasks_executed": 0,
+  "hosted_runner_cost": "not_queried"
+}

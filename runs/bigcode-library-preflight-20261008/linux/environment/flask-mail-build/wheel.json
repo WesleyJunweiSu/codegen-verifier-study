@@ -1,0 +1,13 @@
+{
+  "filename": "Flask_Mail-0.9.1-py3-none-any.whl",
+  "bytes": 7577,
+  "sha256": "db4ebb2b28ba2c5247e0e23236a2bc1affc61c8c0e672413101196fcb256840f",
+  "source_manifest": "source.json",
+  "build_tools": {
+    "setuptools": "68.2.2",
+    "wheel": "0.41.2",
+    "pip": "24.3.1"
+  },
+  "build_isolation": false,
+  "dependencies_built": false
+}

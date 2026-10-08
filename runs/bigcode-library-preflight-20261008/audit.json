@@ -1,0 +1,511 @@
+{
+  "scope": "saved files only, no programs executed",
+  "checks": [
+    {
+      "name": "frozen-source:scripts/bigcode_library_preflight.py",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:tests/test_bigcode_library_preflight.py",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:configs/bigcode-library-probes.json",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:.github/workflows/bigcode-libraries.yml",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:docker/bigcode-libraries/Dockerfile",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:docker/bigcode-libraries/requirements.txt",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:docker/bigcode-libraries/constraints.txt",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:.dockerignore",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:vendor/bigcodebench/SOURCE.json",
+      "passed": true
+    },
+    {
+      "name": "frozen-source:runs/bigcode-public-enrollment-20261007/enrollment.json",
+      "passed": true
+    },
+    {
+      "name": "all36-unique-fixed-probes-in-order",
+      "passed": true
+    },
+    {
+      "name": "all26-imports-pass",
+      "passed": true
+    },
+    {
+      "name": "all8-api-operations-pass",
+      "passed": true
+    },
+    {
+      "name": "two-assets-blocked",
+      "passed": true
+    },
+    {
+      "name": "summary-counts-match",
+      "passed": true
+    },
+    {
+      "name": "started-all36",
+      "passed": true
+    },
+    {
+      "name": "no-unexpected-or-timeout",
+      "passed": true
+    },
+    {
+      "name": "no-live-child-groups",
+      "passed": true
+    },
+    {
+      "name": "cost-sums-match",
+      "passed": true
+    },
+    {
+      "name": "driver-within-bound",
+      "passed": true
+    },
+    {
+      "name": "no-model-cost",
+      "passed": true
+    },
+    {
+      "name": "no-dataset-execution",
+      "passed": true
+    },
+    {
+      "name": "no-task-readiness-claim",
+      "passed": true
+    },
+    {
+      "name": "same-driver",
+      "passed": true
+    },
+    {
+      "name": "same-config",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-bs4.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-bs4.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-flask.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-flask.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-flask_login.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-flask_login.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-flask_wtf.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-flask_wtf.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-flask_mail.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-flask_mail.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-gensim.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-gensim.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-keras.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-keras.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-Levenshtein.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-Levenshtein.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-lxml.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-lxml.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-matplotlib.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-matplotlib.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-nltk.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-nltk.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-numpy.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-numpy.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-openpyxl.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-openpyxl.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-pandas.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-pandas.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-PIL.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-PIL.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-pytesseract.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-pytesseract.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-pytz.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-pytz.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-requests.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-requests.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-sklearn.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-sklearn.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-scipy.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-scipy.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-seaborn.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-seaborn.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-statsmodels.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-statsmodels.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-werkzeug.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-werkzeug.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-wtforms.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-wtforms.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-regex.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-regex.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-tensorflow.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:import-tensorflow.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-scipy_sklearn_statsmodels.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-scipy_sklearn_statsmodels.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-pandas_csv_groupby.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-pandas_csv_groupby.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-seaborn_agg_png.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-seaborn_agg_png.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-keras_dense_train.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-keras_dense_train.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-gensim_nltk_tokenizer.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-gensim_nltk_tokenizer.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-html_requests_prepare.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-html_requests_prepare.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-flask_extensions_context.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-flask_extensions_context.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-image_text_workbook_roundtrip.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:operation-image_text_workbook_roundtrip.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:asset-nltk_stopwords.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:asset-nltk_stopwords.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:asset-tesseract_binary.stdout.log",
+      "passed": true
+    },
+    {
+      "name": "probe-log:asset-tesseract_binary.stderr.log",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:constraints.txt",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:pin-audit.json",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:pip-bootstrap.txt",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:pip-build-tools-report.json",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:pip-check.txt",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:pip-freeze.txt",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:pip-install-report.json",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:probes.json",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:requirements.txt",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:flask-mail-build/source.json",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:flask-mail-build/wheel.json",
+      "passed": true
+    },
+    {
+      "name": "image-metadata:flask-mail-build/build.log",
+      "passed": true
+    },
+    {
+      "name": "image-requirements",
+      "passed": true
+    },
+    {
+      "name": "image-constraints",
+      "passed": true
+    },
+    {
+      "name": "82-fixed-distributions",
+      "passed": true
+    },
+    {
+      "name": "cpu-tensorflow-only",
+      "passed": true
+    },
+    {
+      "name": "flask-mail-preserved",
+      "passed": true
+    },
+    {
+      "name": "pip-check-pass",
+      "passed": true
+    },
+    {
+      "name": "flask-source-identity",
+      "passed": true
+    },
+    {
+      "name": "installed-flask-wheel-identity",
+      "passed": true
+    },
+    {
+      "name": "correct-image",
+      "passed": true
+    },
+    {
+      "name": "offline-readonly-unprivileged",
+      "passed": true
+    },
+    {
+      "name": "nonroot-init",
+      "passed": true
+    },
+    {
+      "name": "resource-limits",
+      "passed": true
+    },
+    {
+      "name": "only-output-host-bind",
+      "passed": true
+    },
+    {
+      "name": "clean-container-exit",
+      "passed": true
+    },
+    {
+      "name": "workflow-source",
+      "passed": true
+    },
+    {
+      "name": "workflow-id",
+      "passed": true
+    },
+    {
+      "name": "job-success",
+      "passed": true
+    }
+  ],
+  "passed": 126,
+  "failed": 0
+}
