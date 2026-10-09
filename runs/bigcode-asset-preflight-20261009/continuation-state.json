@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "run_id": "bigcode-asset-preflight-20261009",
-  "stage": "completed_reviewed_local_commit_pending_push_authorization",
-  "updated_utc": "2026-10-09T13:40:05.940847+00:00",
+  "stage": "completed_reviewed_pushed",
+  "updated_utc": "2026-10-09T16:57:40.871356+00:00",
   "gpu_free_mib": 8850,
   "gpu_guard_mib": 9216,
   "local_python_workers": 0,
   "active_recent_actions": 0,
   "model_calls": 0,
   "paid_api_calls": 0,
-  "next_action": "Local reviewed result ready to commit; push only after explicit user authorization to publish this batch publicly or verified private visibility. Then freeze actual all48 scorer and generation protocol.",
+  "next_action": "Freeze actual all48 development scorer and generation protocol; prior publication gate resolved by explicit user request and verified private visibility. Do not rerun completed asset batch.",
   "source_commit": "722b5c502982dc206de7d752a96cc1051b489689",
   "workflow_conclusion": "success",
   "probe_cases_executed": 6,
@@ -26,7 +26,8 @@
   "resource_status": "8850MiB free below unchanged9216MiB guard; no generation started",
   "analysis": "analysis.json",
   "audit": "audit.json",
-  "push_status": "held_remote_is_public_private_target_expected",
-  "remote_visibility_evidence": "remote-visibility.json",
-  "result_review": "result-review.json"
+  "push_status": "result_commit_verified_on_private_remote_main",
+  "remote_visibility_evidence": "remote-visibility-restored.json",
+  "result_review": "result-review.json",
+  "published_result_commit": "1ed15766e3dd395ecf17434961a55982ebbd085e"
 }

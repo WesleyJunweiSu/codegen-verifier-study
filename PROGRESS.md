@@ -299,3 +299,7 @@ Current batch complete. Next freeze the actual development scorer and all48 reas
 Publication boundary: two fresh GitHub API checks at finalization report private=false for the existing repository, unlike the heartbeat's private-target instruction. Source freeze722b5c5 was already pushed earlier; this final result batch has not been pushed. Save/commit locally, then obtain explicit public-publication authorization or verify restored private visibility before pushing. No visibility change was made. Evidence: remote-visibility.json.
 
 Final saved-artifact critique found no blocking discrepancy; reviewer is same-family/nonblind and previously implemented builder, so partly self-review, not independent peer validation. All70 raw files across3 attempts were checked byte-identical in Git index. Batch is reviewed and retained locally pending the publication authorization above.
+
+### 2026-10-09 private visibility restored and results pushed
+
+User explicitly requested restoring private visibility and pushing recent content. GitHub PATCH private=true and a separate GET confirmed the existing repository is private. Result commit1ed15766e3dd395ecf17434961a55982ebbd085e was then pushed normally to main; ls-remote matched local HEAD. Publication blocker resolved; original public-state record retained, new evidence in remote-visibility-restored.json. This follow-up changes repository visibility and continuation records only; no experiments, model calls or protected-set access.
