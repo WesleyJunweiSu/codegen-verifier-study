@@ -1,0 +1,203 @@
+{
+  "scope": "Synthetic asset/API readiness only; no model score and no claim that 48 benchmark tasks are ready.",
+  "isolation": {
+    "system": "Linux",
+    "dockerenv": true,
+    "uid": 65534,
+    "no_new_privileges": "1",
+    "cap_effective": 0,
+    "isolated_run": "1"
+  },
+  "driver_sha256": "55b30c56bceeb94bd92430e403d4b80996d13afaa19daa16ca1bc9eaaad7b472",
+  "helper_sha256": "172f4783c640db68c0ebcb1ab2d1537c03a8a70ffcfd23fc85682770c02cf94e",
+  "assets_sha256": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3",
+  "cases": [
+    "stopwords_read",
+    "native_download_offline",
+    "local_index_download",
+    "unknown_corpus_rejected",
+    "tesseract_version_languages",
+    "ocr_fixed_text"
+  ],
+  "case_seconds": 20,
+  "total_seconds": 120,
+  "environment": [
+    {
+      "file": "asset-metadata/InRelease",
+      "bytes": 151074,
+      "sha256": "43aa39b1719427e47f5b0d3e9cc9575520fc5b18f9967498b5e2d924c0535827"
+    },
+    {
+      "file": "asset-metadata/apt-download.json",
+      "bytes": 924,
+      "sha256": "283eefea28de1310c366b6eea4534a9815c51aaabd90d7011b4c3523b06ed696"
+    },
+    {
+      "file": "asset-metadata/apt-download.stderr.log",
+      "bytes": 219,
+      "sha256": "dd92553f69d63f0cd212de3a7b803d7f04d7c24c115f28902349a3857e49c9dc"
+    },
+    {
+      "file": "asset-metadata/apt-download.stdout.log",
+      "bytes": 9163,
+      "sha256": "6aa39ae02490167f72e193ce746c73382bfd5b3d4fbdf4999a197bcc493f7dc5"
+    },
+    {
+      "file": "asset-metadata/apt-install.json",
+      "bytes": 921,
+      "sha256": "29ec94bc4ab5359ad971708de45608f794cfdd0d66fb2dfc09cf8c4277ab30ff"
+    },
+    {
+      "file": "asset-metadata/apt-install.stderr.log",
+      "bytes": 74,
+      "sha256": "f77216c41aadf6c667ac1a602069951966cea350daab793ffe11ae0de1225ddc"
+    },
+    {
+      "file": "asset-metadata/apt-install.stdout.log",
+      "bytes": 14365,
+      "sha256": "bae982b0fc5e86c3168776fbcd24cdbf42cb30788a251fa7e395f2506c4be5a7"
+    },
+    {
+      "file": "asset-metadata/apt-list-hashes.json",
+      "bytes": 508,
+      "sha256": "22dd80231670b612c20ce4c427051cb47fcb5a6f5f53c3914c45ab600844e244"
+    },
+    {
+      "file": "asset-metadata/apt-update.json",
+      "bytes": 673,
+      "sha256": "69dadcfcf3ceb3f339bc6880b756741872847a8b3237dbf9ec539204f1db0e6b"
+    },
+    {
+      "file": "asset-metadata/apt-update.stderr.log",
+      "bytes": 257,
+      "sha256": "cf3b8394fe47d4c9691594096891d893518a2fe91594712100c030b66ce5d158"
+    },
+    {
+      "file": "asset-metadata/apt-update.stdout.log",
+      "bytes": 258,
+      "sha256": "efff399a1b522e182eaad3953a97bddce929d018d1425f6b0965bdee3b6595c7"
+    },
+    {
+      "file": "asset-metadata/build-input.json",
+      "bytes": 587,
+      "sha256": "a1e452bcf3bc7c44c373ac07fb5964aedfbb588ddeda8329eb77a04c94cf6639"
+    },
+    {
+      "file": "asset-metadata/build-summary.json",
+      "bytes": 485,
+      "sha256": "8f0804b1d293adb246577319525b93a13e27f8efd9480028c5c3b4144f296da2"
+    },
+    {
+      "file": "asset-metadata/debian-assets.list",
+      "bytes": 170,
+      "sha256": "3c1d53507166fc93582c4e640ec0fbf06997c4db30f23c046745406bdf0d101c"
+    },
+    {
+      "file": "asset-metadata/debian-indexes.json",
+      "bytes": 2732,
+      "sha256": "7a66b37b5c70e5b94fe52d81db0aab1fb1d08b580e69ada3b826703a9f625ca5"
+    },
+    {
+      "file": "asset-metadata/debian-roots-installed.json",
+      "bytes": 334,
+      "sha256": "19c87844578eb3039d1d75f7b0d4ce9ab11894ad5e38f03ab70e8613cc5798b4"
+    },
+    {
+      "file": "asset-metadata/downloaded-debs.json",
+      "bytes": 20023,
+      "sha256": "e63064ab64a049ea1a7aacd7ee435598dc1361e1434c9629ce5afe50725cd8f5"
+    },
+    {
+      "file": "asset-metadata/dpkg-after.json",
+      "bytes": 214,
+      "sha256": "de7b4e9199cec9149037bc59fe27ffc50df40de409b1e96340f024037ddfd230"
+    },
+    {
+      "file": "asset-metadata/dpkg-after.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "asset-metadata/dpkg-after.stdout.log",
+      "bytes": 6071,
+      "sha256": "e9f429494c8482576dc9fa4ddf13f5fd1029c96bd89820a68f67c6ef6c74c0d4"
+    },
+    {
+      "file": "asset-metadata/dpkg-before.json",
+      "bytes": 214,
+      "sha256": "f1a95e56f8b51be0a1665ff0401880889d413bcc5774259132c7f4d814454904"
+    },
+    {
+      "file": "asset-metadata/dpkg-before.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "asset-metadata/dpkg-before.stdout.log",
+      "bytes": 3819,
+      "sha256": "ad2b33dcf1da833976a78a45b86f7b202446019bbde7520cc88d1cf06126b41c"
+    },
+    {
+      "file": "asset-metadata/nltk-assets.json",
+      "bytes": 6557,
+      "sha256": "f8a83a0ba09f76983405f01425d72e127da368ddddd4f3779cb3588d055747d5"
+    },
+    {
+      "file": "asset-metadata/ocr-asset-files.json",
+      "bytes": 715,
+      "sha256": "14b53b4b255d337933607a0dc7f4ea3d36234a286c029aa99acd267c5e2caaf2"
+    },
+    {
+      "file": "asset-metadata/pip-after.json",
+      "bytes": 3514,
+      "sha256": "ab873e574bda7be3e5f831abf8f5d9fc1da2d0a9de657f0e8f12ed3ab25c9be3"
+    },
+    {
+      "file": "asset-metadata/pip-before.json",
+      "bytes": 3493,
+      "sha256": "3c4cf734918124ae254ce6723dfd13f19619b6e522831b3926268c9d3e257df1"
+    },
+    {
+      "file": "asset-metadata/stopwords-README.txt",
+      "bytes": 909,
+      "sha256": "e0365fde880eadb522f844cba2774529969b66b7406db7643cf260dcd77d6541"
+    },
+    {
+      "file": "assets.json",
+      "bytes": 5450,
+      "sha256": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3"
+    },
+    {
+      "file": "pin-audit.json",
+      "bytes": 2303,
+      "sha256": "33128b2e9227348640647232d14ac433d56336503ef5b6f37c48614228a70189"
+    },
+    {
+      "file": "pip-bootstrap.txt",
+      "bytes": 74,
+      "sha256": "23e410049535830e1d0b81108ca5c1a512112c21c49d60ebc5afb12a4c499a91"
+    },
+    {
+      "file": "pip-build-tools-report.json",
+      "bytes": 10766,
+      "sha256": "08a495841f86b996ec57a7dec615b08f6cd1aea9e32bc09ed38d954851a3b0ff"
+    },
+    {
+      "file": "pip-check.txt",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "file": "pip-freeze.txt",
+      "bytes": 1449,
+      "sha256": "d7d51ce854f0f311d53e733fc2063b03fd1112cfe99779c354c1cc2439f4971d"
+    },
+    {
+      "file": "pip-install-report.json",
+      "bytes": 741015,
+      "sha256": "7ccce478d02e18587febe5c66fe0eca9d4bf0c95b5cb61488852005c83b2902c"
+    }
+  ],
+  "model_calls": 0,
+  "dataset_rows_read": 0
+}

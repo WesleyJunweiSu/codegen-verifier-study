@@ -1,0 +1,4 @@
+Get:1 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm InRelease [151 kB]
+Get:2 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 Packages [8793 kB]
+Fetched 8944 kB in 1s (9672 kB/s)
+Reading package lists...

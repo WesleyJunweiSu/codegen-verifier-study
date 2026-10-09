@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-asset-preflight-20261009",
+  "analyzed_at_utc": "2026-10-09T13:36:32.304745+00:00",
+  "status": "completed_asset_contracts_only",
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_commit": "21475d85a294e443d8813313d513a032f3185c41",
+      "workflow_id": 37935433099,
+      "conclusion": "failure",
+      "failure_stage": "asset_build_entry_guard",
+      "probes_executed": 0,
+      "cost": {
+        "build_step_seconds": 65,
+        "github_job_span_seconds": 68,
+        "gpu_seconds": 0,
+        "paid_api_calls": 0,
+        "github_currency_charge": "not_queried"
+      }
+    },
+    {
+      "attempt": 2,
+      "source_commit": "5185520bd17efcece910c95463a34dd89aa7cb79",
+      "workflow_id": 37936028204,
+      "conclusion": "failure",
+      "failure_stage": "apt_dependency_resolution_before_installation",
+      "probes_executed": 0,
+      "cost": {
+        "build_step_seconds": 68,
+        "github_job_span_seconds": 71,
+        "gpu_seconds": 0,
+        "paid_api_calls": 0,
+        "github_currency_charge": "not_queried"
+      }
+    },
+    {
+      "attempt": 3,
+      "source_commit": "722b5c502982dc206de7d752a96cc1051b489689",
+      "workflow_id": 37936827034,
+      "conclusion": "success",
+      "probes_executed": 6,
+      "cost": {
+        "build_step_seconds": 76.0,
+        "github_job_span_seconds": 84.0,
+        "asset_builder_seconds_nested_in_build": 16.125628708000008,
+        "driver_seconds_nested_in_job": 3.7058853340000013,
+        "summed_probe_seconds_nested_in_driver": 3.6958932030000113,
+        "gpu_seconds": 0,
+        "paid_api_calls": 0,
+        "github_currency_charge": "not_queried"
+      }
+    }
+  ],
+  "cost": {
+    "all_attempt_build_step_seconds": 209.0,
+    "all_attempt_github_job_span_seconds": 223.0,
+    "successful_driver_seconds": 3.7058853340000013,
+    "nested_durations_must_not_be_added_to_job_spans": true,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "gpu_seconds": 0,
+    "paid_api_calls": 0,
+    "hosted_runner_currency": "not_queried"
+  },
+  "result": {
+    "fixed_cases": 6,
+    "passed": 6,
+    "remaining_known_asset_blocks": 0,
+    "benchmark_tasks_executed": 0,
+    "model_accuracy_measured": false,
+    "all48_scorer_readiness_established": false
+  },
+  "asset_observations": {
+    "stopwords_english_entries": 198,
+    "native_offline_download": false,
+    "configured_native_local_download": true,
+    "unknown_corpus_rejected": true,
+    "tesseract": "5.3.0",
+    "languages_present": [
+      "eng",
+      "osd",
+      "rus"
+    ],
+    "fixed_english_ocr": "TEST 123",
+    "russian_and_osd_recognition_tested": false,
+    "new_debian_packages": 57,
+    "deb_bytes": 31628256,
+    "existing_dpkg_versions_changed": 0,
+    "pip_distributions_unchanged": 82
+  },
+  "audit_check_count": 199,
+  "host_contract_tests": 72,
+  "limitations": [
+    "Engineering asset result only; no new model accuracy, causal content effect or external replication.",
+    "2026 pinned corpus is not the original2024 benchmark corpus.",
+    "Russian/OSD file presence only; Latin synthetic OCR is not task1019 validation.",
+    "Build uses root inside frozen BuildKit; APT _apt permission warning and apt-utils warning retained. Runtime remains nonroot/network-none.",
+    "Prior library Dockerfile/pins reused and rebuilt, not yesterday's identical image. Flask-Mail same pinned sdist/version yields a different wheel hash across builds; exact cause unestablished without both wheel payloads.",
+    "Saved audit compares records; archived deb/corpus payloads and image itself are not retained in Git. Rebuilds can still have byte differences.",
+    "Second-model/generalization and budgeted iid comparisons remain pending."
+  ],
+  "protected_sets": {
+    "new_confirmation_access": false,
+    "reserve78_used": false,
+    "external_final100_exposed": false
+  },
+  "next": "Freeze real development scorer and all48 output-budget comparison, with explicit cumulative generation/scoring ceilings and non-oracle decisions frozen before hidden scoring; do not rerun this asset batch.",
+  "result_review": {
+    "file": "result-review.json",
+    "status": "pass_with_recorded_limitations",
+    "blocking_issues": [],
+    "independence": "Same-family nonblind reviewer previously implemented builder; partly self-review, not external peer validation."
+  }
+}

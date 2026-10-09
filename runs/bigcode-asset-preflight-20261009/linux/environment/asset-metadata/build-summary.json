@@ -1,0 +1,19 @@
+{
+  "status": "assets_installed_not_probed",
+  "wall_seconds": 16.125628708000008,
+  "pip_distributions_unchanged": 82,
+  "benchmark_ready": false,
+  "benchmark_programs_executed": 0,
+  "synthetic_probes_executed_during_build": 0,
+  "model_calls": 0,
+  "dataset_rows_read": 0,
+  "build_entry_guard": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "uid": 0,
+    "__file__": "/app/asset-build.py",
+    "envflag": "1",
+    "dockerenv": false,
+    "parent_pin_presence": true
+  }
+}

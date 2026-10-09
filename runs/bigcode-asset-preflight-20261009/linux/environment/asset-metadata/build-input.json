@@ -1,0 +1,19 @@
+{
+  "config": {
+    "file": "/app/assets.json",
+    "bytes": 5450,
+    "sha256": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3"
+  },
+  "python": "3.10.22 (main, Oct  6 2026, 02:06:23) [GCC 12.2.0]",
+  "scope": "Asset-only synthetic environment preflight; no benchmark programs, tests, solutions, labels or final prompts.",
+  "benchmark_programs_executed": 0,
+  "build_entry_guard": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "uid": 0,
+    "__file__": "/app/asset-build.py",
+    "envflag": "1",
+    "dockerenv": false,
+    "parent_pin_presence": true
+  }
+}

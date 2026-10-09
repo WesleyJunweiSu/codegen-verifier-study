@@ -1,0 +1,1 @@
+W: Download is performed unsandboxed as root as file '/tmp/bigcode-asset-apt-okz3la5l/archives/partial/libexpat1_2.5.0-1+deb12u1_amd64.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)

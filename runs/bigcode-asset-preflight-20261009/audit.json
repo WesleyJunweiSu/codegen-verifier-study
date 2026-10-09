@@ -1,0 +1,807 @@
+{
+  "checked_at_utc": "2026-10-09T13:34:40.067025+00:00",
+  "check_count": 199,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "local-source:scripts/bigcode_asset_build.py",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:scripts/bigcode_asset_build.py",
+      "passed": true
+    },
+    {
+      "check": "local-source:scripts/bigcode_asset_preflight.py",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:scripts/bigcode_asset_preflight.py",
+      "passed": true
+    },
+    {
+      "check": "local-source:tests/test_bigcode_asset_preflight.py",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:tests/test_bigcode_asset_preflight.py",
+      "passed": true
+    },
+    {
+      "check": "local-source:configs/bigcode-assets.json",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:configs/bigcode-assets.json",
+      "passed": true
+    },
+    {
+      "check": "local-source:docker/bigcode-assets/Dockerfile",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:docker/bigcode-assets/Dockerfile",
+      "passed": true
+    },
+    {
+      "check": "local-source:.github/workflows/bigcode-assets.yml",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:.github/workflows/bigcode-assets.yml",
+      "passed": true
+    },
+    {
+      "check": "local-source:docker/bigcode-libraries/Dockerfile",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:docker/bigcode-libraries/Dockerfile",
+      "passed": true
+    },
+    {
+      "check": "local-source:docker/bigcode-libraries/requirements.txt",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:docker/bigcode-libraries/requirements.txt",
+      "passed": true
+    },
+    {
+      "check": "local-source:docker/bigcode-libraries/constraints.txt",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:docker/bigcode-libraries/constraints.txt",
+      "passed": true
+    },
+    {
+      "check": "local-source:scripts/bigcode_library_preflight.py",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:scripts/bigcode_library_preflight.py",
+      "passed": true
+    },
+    {
+      "check": "local-source:configs/bigcode-library-probes.json",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:configs/bigcode-library-probes.json",
+      "passed": true
+    },
+    {
+      "check": "local-source:.dockerignore",
+      "passed": true
+    },
+    {
+      "check": "frozen-git-source:.dockerignore",
+      "passed": true
+    },
+    {
+      "check": "driver_sha256",
+      "passed": true
+    },
+    {
+      "check": "helper_sha256",
+      "passed": true
+    },
+    {
+      "check": "assets_sha256",
+      "passed": true
+    },
+    {
+      "check": "case-order",
+      "passed": true
+    },
+    {
+      "check": "six-pass",
+      "passed": true
+    },
+    {
+      "check": "outcome:stopwords_read",
+      "passed": true
+    },
+    {
+      "check": "log:stopwords_read.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "log:stopwords_read.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "outcome:native_download_offline",
+      "passed": true
+    },
+    {
+      "check": "log:native_download_offline.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "log:native_download_offline.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "outcome:local_index_download",
+      "passed": true
+    },
+    {
+      "check": "log:local_index_download.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "log:local_index_download.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "outcome:unknown_corpus_rejected",
+      "passed": true
+    },
+    {
+      "check": "log:unknown_corpus_rejected.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "log:unknown_corpus_rejected.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "outcome:tesseract_version_languages",
+      "passed": true
+    },
+    {
+      "check": "log:tesseract_version_languages.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "log:tesseract_version_languages.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "outcome:ocr_fixed_text",
+      "passed": true
+    },
+    {
+      "check": "log:ocr_fixed_text.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "log:ocr_fixed_text.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/InRelease",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-download.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-download.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-download.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-install.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-install.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-install.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-list-hashes.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-update.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-update.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/apt-update.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/build-input.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/build-summary.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/debian-assets.list",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/debian-indexes.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/debian-roots-installed.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/downloaded-debs.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/dpkg-after.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/dpkg-after.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/dpkg-after.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/dpkg-before.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/dpkg-before.stderr.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/dpkg-before.stdout.log",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/nltk-assets.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/ocr-asset-files.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/pip-after.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/pip-before.json",
+      "passed": true
+    },
+    {
+      "check": "environment:asset-metadata/stopwords-README.txt",
+      "passed": true
+    },
+    {
+      "check": "environment:assets.json",
+      "passed": true
+    },
+    {
+      "check": "environment:pin-audit.json",
+      "passed": true
+    },
+    {
+      "check": "environment:pip-bootstrap.txt",
+      "passed": true
+    },
+    {
+      "check": "environment:pip-build-tools-report.json",
+      "passed": true
+    },
+    {
+      "check": "environment:pip-check.txt",
+      "passed": true
+    },
+    {
+      "check": "environment:pip-freeze.txt",
+      "passed": true
+    },
+    {
+      "check": "environment:pip-install-report.json",
+      "passed": true
+    },
+    {
+      "check": "198-stopwords",
+      "passed": true
+    },
+    {
+      "check": "native-negative-control",
+      "passed": true
+    },
+    {
+      "check": "original-api-local-success",
+      "passed": true
+    },
+    {
+      "check": "unknown-rejected",
+      "passed": true
+    },
+    {
+      "check": "fixed-ocr",
+      "passed": true
+    },
+    {
+      "check": "languages",
+      "passed": true
+    },
+    {
+      "check": "ocr-file:DejaVuSans.ttf",
+      "passed": true
+    },
+    {
+      "check": "ocr-file:eng.traineddata",
+      "passed": true
+    },
+    {
+      "check": "ocr-file:osd.traineddata",
+      "passed": true
+    },
+    {
+      "check": "ocr-file:rus.traineddata",
+      "passed": true
+    },
+    {
+      "check": "82-pip-unchanged",
+      "passed": true
+    },
+    {
+      "check": "parent-files-unchanged",
+      "passed": true
+    },
+    {
+      "check": "parent-file:pip-install-report.json",
+      "passed": true
+    },
+    {
+      "check": "parent-file:pip-build-tools-report.json",
+      "passed": true
+    },
+    {
+      "check": "parent-file:pip-freeze.txt",
+      "passed": true
+    },
+    {
+      "check": "parent-file:pip-check.txt",
+      "passed": true
+    },
+    {
+      "check": "parent-file:pip-bootstrap.txt",
+      "passed": true
+    },
+    {
+      "check": "parent-file:pin-audit.json",
+      "passed": true
+    },
+    {
+      "check": "parent-file:requirements.txt",
+      "passed": true
+    },
+    {
+      "check": "parent-file:constraints.txt",
+      "passed": true
+    },
+    {
+      "check": "snapshot",
+      "passed": true
+    },
+    {
+      "check": "archive:inrelease",
+      "passed": true
+    },
+    {
+      "check": "archive:packages_xz",
+      "passed": true
+    },
+    {
+      "check": "expanded-index",
+      "passed": true
+    },
+    {
+      "check": "fixed-root-records",
+      "passed": true
+    },
+    {
+      "check": "debs-count-cost",
+      "passed": true
+    },
+    {
+      "check": "pinned-deb:tesseract-ocr",
+      "passed": true
+    },
+    {
+      "check": "pinned-deb:tesseract-ocr-eng",
+      "passed": true
+    },
+    {
+      "check": "pinned-deb:tesseract-ocr-osd",
+      "passed": true
+    },
+    {
+      "check": "pinned-deb:fonts-dejavu-core",
+      "passed": true
+    },
+    {
+      "check": "pinned-deb:tesseract-ocr-rus",
+      "passed": true
+    },
+    {
+      "check": "pinned-deb:libtesseract5",
+      "passed": true
+    },
+    {
+      "check": "base-packages-unchanged",
+      "passed": true
+    },
+    {
+      "check": "gcc-compatible",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:fontconfig-config",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:fontconfig",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:fonts-dejavu-core",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libarchive13",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libbrotli1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libbsd0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libcairo2",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libcurl4",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libdatrie1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libdeflate0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libexpat1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libfontconfig1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libfreetype6",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libfribidi0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libgif7",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libglib2.0-0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libgomp1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libgraphite2-3",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libharfbuzz0b",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libicu72",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libjbig0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libjpeg62-turbo",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libldap-2.5-0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:liblept5",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:liblerc4",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libnghttp2-14",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libopenjp2-7",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libpango-1.0-0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libpangocairo-1.0-0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libpangoft2-1.0-0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libpixman-1-0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libpng16-16",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libpsl5",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:librtmp1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libsasl2-2",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libsasl2-modules-db",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libssh2-1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libtesseract5",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libthai-data",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libthai0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libtiff6",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libwebp7",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libwebpmux3",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libx11-6",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libx11-data",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libxau6",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libxcb-render0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libxcb-shm0",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libxcb1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libxdmcp6",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libxext6",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libxml2",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:libxrender1",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:tesseract-ocr-eng",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:tesseract-ocr-osd",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:tesseract-ocr-rus",
+      "passed": true
+    },
+    {
+      "check": "installed-deb:tesseract-ocr",
+      "passed": true
+    },
+    {
+      "check": "apt-update-success",
+      "passed": true
+    },
+    {
+      "check": "apt-download-success",
+      "passed": true
+    },
+    {
+      "check": "apt-install-success",
+      "passed": true
+    },
+    {
+      "check": "nltk-source",
+      "passed": true
+    },
+    {
+      "check": "nltk-expanded",
+      "passed": true
+    },
+    {
+      "check": "nltk-English",
+      "passed": true
+    },
+    {
+      "check": "image-identity",
+      "passed": true
+    },
+    {
+      "check": "container:NetworkMode",
+      "passed": true
+    },
+    {
+      "check": "container:ReadonlyRootfs",
+      "passed": true
+    },
+    {
+      "check": "container:CapDrop",
+      "passed": true
+    },
+    {
+      "check": "container:Privileged",
+      "passed": true
+    },
+    {
+      "check": "container:Init",
+      "passed": true
+    },
+    {
+      "check": "container:Memory",
+      "passed": true
+    },
+    {
+      "check": "container:MemorySwap",
+      "passed": true
+    },
+    {
+      "check": "container:NanoCpus",
+      "passed": true
+    },
+    {
+      "check": "container:PidsLimit",
+      "passed": true
+    },
+    {
+      "check": "container:Tmpfs",
+      "passed": true
+    },
+    {
+      "check": "nonroot",
+      "passed": true
+    },
+    {
+      "check": "no-new-privileges",
+      "passed": true
+    },
+    {
+      "check": "only-output-bind",
+      "passed": true
+    },
+    {
+      "check": "container-clean-exit",
+      "passed": true
+    },
+    {
+      "check": "workflow-identity",
+      "passed": true
+    },
+    {
+      "check": "no-benchmark-claims",
+      "passed": true
+    },
+    {
+      "check": "zero-model-cost",
+      "passed": true
+    },
+    {
+      "check": "duration-sum",
+      "passed": true
+    },
+    {
+      "check": "original-confirmation-hashes",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Saved-only consistency audit; archived deb/corpus/index payload bytes are not bundled and are not downloaded/rehashed here. Runtime builder logs/metadata plus frozen code provide their acquisition checks.",
+    "No benchmark execution, hidden-label access, independence or task-readiness claim."
+  ]
+}

@@ -1,0 +1,1 @@
+deb [arch=amd64 signed-by=/usr/share/keyrings/debian-archive-keyring.gpg check-valid-until=no] https://snapshot.debian.org/archive/debian/20250901T000000Z/ bookworm main

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "review_type": "Saved-artifact model-assisted review; same model family and nonblind. Reviewer previously implemented the asset builder. This is not independent peer review or human validation.",
+  "status": "pass_with_recorded_limitations",
+  "blocking_issues": [],
+  "scope": "Only saved synthetic preflight evidence, configuration and protocol were inspected. No probe, model, benchmark program, benchmark prompt, hidden test or dataset payload was executed or accessed; no new download occurred.",
+  "source_commit": "722b5c502982dc206de7d752a96cc1051b489689",
+  "github_run_id": 37936827034,
+  "checks": [
+    {
+      "name": "Frozen protocol, source and config binding",
+      "passed": true,
+      "evidence": "Source file SHA-256 records match current files; copied assets config agrees with protocol and manifest. Six case IDs and fixed case/total budgets agree."
+    },
+    {
+      "name": "Six raw cases and saved logs",
+      "passed": true,
+      "evidence": "Six unique ordered cases started and passed with exit 0, no timeout and empty cleanup lists. All 12 stdout/stderr log byte counts and SHA-256 values match their raw rows."
+    },
+    {
+      "name": "Saved environment integrity",
+      "passed": true,
+      "evidence": "All environment files listed in manifest match saved byte lengths and SHA-256 values; image-inspect identity matches container Image."
+    },
+    {
+      "name": "Runtime isolation and completion",
+      "passed": true,
+      "evidence": "Saved inspect: user 65534:65534, network none, read-only root, all capabilities dropped, no-new-privileges, 2 CPUs, 3 GiB RAM/swap cap, 128 PIDs, 512 MiB /tmp, sole output bind. Exit 0, not OOM-killed. Runtime manifest agrees."
+    },
+    {
+      "name": "Build guard and preserved Python environment",
+      "passed": true,
+      "evidence": "Logged BuildKit entry is Linux/x86_64/root at /app/asset-build.py with explicit flag and parent pin audit present; dockerenv false is allowed only for this build entry. Same-build before/after installed maps contain the same 82 versions, parent pip metadata stays unchanged, pip check passes."
+    },
+    {
+      "name": "APT snapshot and protected package records",
+      "passed": true,
+      "evidence": "20250901T000000Z signed snapshot metadata and InRelease hash match saved config. Five roots plus libtesseract5 identities are unchanged from the frozen protected package records. Recorded 57 downloaded debs total 31,628,256 bytes; build checks each against verified index metadata. Dpkg evidence shows 57 additions, no removals or changes to existing package versions."
+    },
+    {
+      "name": "NLTK archive, extraction and local index provenance",
+      "passed": true,
+      "evidence": "Fixed nltk_data commit 550b6625bcef1f2abff2ff770a5a0d272c9c6b2a; recorded archive 37,733 bytes, SHA-256 48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b. Manifest records 34 extracted files totaling 89,446 bytes and per-file hashes. Saved index and README hashes match; source attribution is preserved."
+    },
+    {
+      "name": "OCR asset and renderer provenance",
+      "passed": true,
+      "evidence": "Tesseract 5.3.0 reports eng/osd/rus; traineddata/font hashes are saved. Fixed English TEST 123 image yields TEST 123 under frozen config. Saved 4,671-byte PNG matches its SHA-256; Pillow 10.3.0 and FreeType 2.13.2 are recorded."
+    }
+  ],
+  "case_interpretations": [
+    {
+      "id": "stopwords_read",
+      "result": "198 English stopwords; contains_the true."
+    },
+    {
+      "id": "native_download_offline",
+      "result": "Native download returned false with expected DNS failure; preinstalled stopwords stayed readable. This is a negative control, not a successful offline download."
+    },
+    {
+      "id": "local_index_download",
+      "result": "Original NLTK download method retained; explicit local file index returned true because preinstalled stopwords were already up-to-date. Fresh missing-corpus installation was not tested."
+    },
+    {
+      "id": "unknown_corpus_rejected",
+      "result": "Unknown corpus returned false; raise_on_error path rejected it. Package-not-found stderr is expected."
+    },
+    {
+      "id": "tesseract_version_languages",
+      "result": "eng, osd and rus asset presence verified; Russian recognition and OSD recognition were not executed."
+    },
+    {
+      "id": "ocr_fixed_text",
+      "result": "One frozen synthetic English image recognized as TEST 123; this is an API/asset check, not an OCR accuracy estimate."
+    }
+  ],
+  "nonblocking_observations": [
+    {
+      "kind": "APT build warning",
+      "detail": "APT update/download warn that acquisition ran unsandboxed as root because _apt could not access the custom temporary directory. Installation is intentionally in the build layer; signature/hash validation remains enabled and runtime is nonroot/network-disabled. Do not claim the APT acquisition sandbox was used."
+    },
+    {
+      "kind": "APT informational warning",
+      "detail": "apt-utils is absent, so debconf delays package configuration; installation nevertheless exited 0."
+    },
+    {
+      "kind": "Cross-build Flask-Mail wheel bytes differ",
+      "detail": "The newly rebuilt parent library image retains the 82 installed versions but its Flask-Mail wheel hash differs from Oct 8: db4ebb2b28ba2c5247e0e23236a2bc1affc61c8c0e672413101196fcb256840f versus 7e8d4665049d78d2f843b3cf28ee002183ce9ea513a6830e8bc1c78aa7f0a811. Package metadata and declared source/build pins agree. The cause is unestablished because both wheel payloads were not retained. This is not byte-identical historical image reuse."
+    }
+  ],
+  "costs": {
+    "attempt_build_seconds": [
+      65,
+      68,
+      76
+    ],
+    "total_build_seconds": 209,
+    "attempt_job_step_span_seconds": [
+      68,
+      71,
+      84
+    ],
+    "total_recorded_job_step_span_seconds": 223,
+    "successful_driver_wall_seconds": 3.7058853340000013,
+    "successful_cases_wall_seconds_sum": 3.6958932030000113,
+    "model_calls": 0,
+    "generated_tokens": 0,
+    "gpu_work": false,
+    "paid_api_calls": 0,
+    "limitations": "Recorded job spans are not billing amounts or queue-inclusive wall time; hosted-runner currency cost was not queried. Both failed attempts remain part of the cost record."
+  },
+  "limitations": [
+    "This validates six synthetic asset/API contracts only. It does not establish that all 48 development tasks or the benchmark scorer are ready and provides no benchmark correctness or accuracy result.",
+    "The 2026 stopwords source is a fixed available asset, not a restoration of the original 2024 benchmark corpus. Only this corpus is installed; unknown corpus failure is intentional.",
+    "Russian/OSD traineddata presence does not establish recognition performance. The OCR positive has one fixed English rendering.",
+    "Raw deb archives, compressed full Packages and the complete corpus payload were not retained in the imported artifact. Their byte hashes and signature acceptance are build-time evidence; this review cannot independently recompute those payloads or repeat GPG verification.",
+    "Successful completed-command logs are saved, but earlier watchdog termination could lose an unfinished command log. No claim is made that every failure path preserves complete logs.",
+    "This review is nonblind, same-family and partly self-review. A separate audit procedure does not make the reviewer an independent external peer."
+  ],
+  "recommendation": "No blocking discrepancy found. Continue with a separately frozen scorer-validity and generation/selection design; do not label this as benchmark readiness or a scientific accuracy gain.",
+  "review_input_sha256": {
+    "runs/bigcode-asset-preflight-20261009/protocol.json": "9925aabc6d5699924b4d8f0e97eb118e3b35b11d8df2b9f3a8ae2c5d7c91c63a",
+    "runs/bigcode-asset-preflight-20261009/linux/case-results.json": "a963b2e06337c7b619d18ebb7446b7c45349d7099546ce38f16a323af95f82a0",
+    "runs/bigcode-asset-preflight-20261009/linux/manifest.json": "4ffc79f4bbd1ab05015b7982ce35070d579cca723605915c7e9798b7d856be42",
+    "runs/bigcode-asset-preflight-20261009/linux/environment/assets.json": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3"
+  }
+}

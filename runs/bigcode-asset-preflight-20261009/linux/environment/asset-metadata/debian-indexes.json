@@ -1,0 +1,68 @@
+{
+  "snapshot": "20250901T000000Z",
+  "inrelease": {
+    "url": "https://snapshot.debian.org/archive/debian/20250901T000000Z/dists/bookworm/InRelease",
+    "resolved_url": "https://snapshot.debian.org/file/067cec8b40b56b3bebc74565a996c0b641397dfd/InRelease",
+    "bytes": 151074,
+    "sha256": "43aa39b1719427e47f5b0d3e9cc9575520fc5b18f9967498b5e2d924c0535827"
+  },
+  "packages_xz": {
+    "url": "https://snapshot.debian.org/archive/debian/20250901T000000Z/dists/bookworm/main/binary-amd64/Packages.xz",
+    "resolved_url": "https://snapshot.debian.org/file/99f49c9ca2fd9849abbf1a9dd40e20a15f9f50ad/c9bb33f1dc3e679fead4b8c53cac7a1ef99a26b06f48f56ba84510b9c4bc6625",
+    "bytes": 8792976,
+    "sha256": "c9bb33f1dc3e679fead4b8c53cac7a1ef99a26b06f48f56ba84510b9c4bc6625"
+  },
+  "expanded_bytes": 50057470,
+  "expanded_sha256": "57b5e84b2561c7d19b31036429b5e98de99153cf45c2483a98d1bc30d087a7ea",
+  "fixed_records": [
+    {
+      "name": "tesseract-ocr",
+      "version": "5.3.0-2",
+      "architecture": "amd64",
+      "filename": "pool/main/t/tesseract/tesseract-ocr_5.3.0-2_amd64.deb",
+      "bytes": 402216,
+      "sha256": "311fed91c7311cfee54c28a0f21d700377b8131a9d114628d36d2563f99e1730"
+    },
+    {
+      "name": "tesseract-ocr-eng",
+      "version": "1:4.1.0-2",
+      "architecture": "all",
+      "filename": "pool/main/t/tesseract-lang/tesseract-ocr-eng_4.1.0-2_all.deb",
+      "bytes": 1593640,
+      "sha256": "9242d054563262398f8cf41fbd96fcc72f9dde70db16de18539882a6cff74f9d"
+    },
+    {
+      "name": "tesseract-ocr-osd",
+      "version": "1:4.1.0-2",
+      "architecture": "all",
+      "filename": "pool/main/t/tesseract-lang/tesseract-ocr-osd_4.1.0-2_all.deb",
+      "bytes": 2992152,
+      "sha256": "72cc0ba5a04e4d38e5d7901ae2f0319f4941fddaa4a77d1a86110909c036bacb"
+    },
+    {
+      "name": "fonts-dejavu-core",
+      "version": "2.37-6",
+      "architecture": "all",
+      "filename": "pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-6_all.deb",
+      "bytes": 1067728,
+      "sha256": "8892669e51aab4dc56682c8e39d8ddb7d70fad83c369344e1e240bf3ca22bb76"
+    },
+    {
+      "name": "tesseract-ocr-rus",
+      "version": "1:4.1.0-2",
+      "architecture": "all",
+      "filename": "pool/main/t/tesseract-lang/tesseract-ocr-rus_4.1.0-2_all.deb",
+      "bytes": 1273728,
+      "sha256": "115f30363bacd85ba48f1e4d038f3d942e6d2afe271198ea3204bbf67ab2d3f1"
+    },
+    {
+      "name": "libtesseract5",
+      "version": "5.3.0-2",
+      "architecture": "amd64",
+      "filename": "pool/main/t/tesseract/libtesseract5_5.3.0-2_amd64.deb",
+      "bytes": 1278876,
+      "sha256": "19b1719f30235eaf209866b219d4dbdd4dddd813758a8d5b9715c78c40702ff1"
+    }
+  ],
+  "signature_verification": "performed_by_apt_update_separately"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "/tmp/bigcode-asset-apt-okz3la5l/lists/snapshot.debian.org_archive_debian_20250901T000000Z_dists_bookworm_InRelease",
+    "bytes": 151074,
+    "sha256": "43aa39b1719427e47f5b0d3e9cc9575520fc5b18f9967498b5e2d924c0535827"
+  },
+  {
+    "file": "/tmp/bigcode-asset-apt-okz3la5l/lists/snapshot.debian.org_archive_debian_20250901T000000Z_dists_bookworm_main_binary-amd64_Packages.lz4",
+    "bytes": 18845359,
+    "sha256": "8a8ed74358a53c8de9f79a9ef852c0cd70a07826194a7e4d4f053bb18df2b136"
+  }
+]

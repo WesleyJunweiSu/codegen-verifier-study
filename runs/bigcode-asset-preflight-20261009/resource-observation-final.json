@@ -1,0 +1,10 @@
+{
+  "observed_at_utc": "2026-10-09T13:36:32.304745+00:00",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "gpu_free_mib": 8850,
+  "gpu_total_mib": 12227,
+  "guard_mib": 9216,
+  "python_processes": [],
+  "recent_actions_running": 0,
+  "recent_actions_evidence": "github-runs-final.json"
+}

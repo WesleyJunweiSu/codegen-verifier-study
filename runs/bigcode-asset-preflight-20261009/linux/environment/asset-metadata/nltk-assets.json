@@ -1,0 +1,194 @@
+{
+  "source": {
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/stopwords.zip",
+    "resolved_url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/stopwords.zip",
+    "bytes": 37733,
+    "sha256": "48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b"
+  },
+  "revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+  "md5_for_nltk_index": "16da2726eaacf9c9982f68b054445604",
+  "expanded_bytes": 89446,
+  "files": [
+    {
+      "relative_path": "stopwords/albanian",
+      "bytes": 1274,
+      "sha256": "859d62fe39637d302674ebe782cf7c69c5aaa07dd281fe4c7421f7e436d89776"
+    },
+    {
+      "relative_path": "stopwords/dutch",
+      "bytes": 453,
+      "sha256": "e5a2a7c390fe3ad0c0a132586ed11492b635d66a1f426cd89677f80b07bc76a6"
+    },
+    {
+      "relative_path": "stopwords/catalan",
+      "bytes": 1558,
+      "sha256": "4749664544c92acea8dbb9db108830effcb2863e1b7761ae366ffb7683d96c07"
+    },
+    {
+      "relative_path": "stopwords/german",
+      "bytes": 1362,
+      "sha256": "f0c25acd7ec02a31f6679d9664ec5222ca846fdbc58db96160f4e7c0ddb0f7ea"
+    },
+    {
+      "relative_path": "stopwords/slovene",
+      "bytes": 15980,
+      "sha256": "65d95c97bdddaf5c719c8069eb242cccdf135826ad2e676038ade33835b50042"
+    },
+    {
+      "relative_path": "stopwords/hinglish",
+      "bytes": 5958,
+      "sha256": "0c88c0952998450c27270ea9c9a55f3f0d1fa787236212ce69a8fcc7bae1389d"
+    },
+    {
+      "relative_path": "stopwords/hungarian",
+      "bytes": 1227,
+      "sha256": "64a68b5ebaa616b25bd976ac915c326f2ea8cce8b59a0ac8c5728b980ae4fb0c"
+    },
+    {
+      "relative_path": "stopwords/romanian",
+      "bytes": 1910,
+      "sha256": "0ab53d21cbde00c6bf367706a0243c646140ba564cce7e83ac33d80f8923e957"
+    },
+    {
+      "relative_path": "stopwords/uzbek",
+      "bytes": 2358,
+      "sha256": "23b042a68c64545ef94bbd016cbf20d6d1e042cfe77ec13960d9dd49c8fb30d9"
+    },
+    {
+      "relative_path": "stopwords/kazakh",
+      "bytes": 3880,
+      "sha256": "a74c693991e04a54eec6a03dbc4338080fecb62ca2a087d62659fed71bbb6410"
+    },
+    {
+      "relative_path": "stopwords/turkish",
+      "bytes": 260,
+      "sha256": "f2c7f0c2bd3dba42da700776266831853a3b5f1207fada5c15207334109abb57"
+    },
+    {
+      "relative_path": "stopwords/russian",
+      "bytes": 1235,
+      "sha256": "1743191192b4a4f77fcc216499455dc00c1b8626fdd407076a8deefff80e3d59"
+    },
+    {
+      "relative_path": "stopwords/README",
+      "bytes": 909,
+      "sha256": "e0365fde880eadb522f844cba2774529969b66b7406db7643cf260dcd77d6541"
+    },
+    {
+      "relative_path": "stopwords/italian",
+      "bytes": 1654,
+      "sha256": "293d7841f198e4012f49e8e5653c3bfd073a58cea1259fa2c0fcec894167b628"
+    },
+    {
+      "relative_path": "stopwords/english",
+      "bytes": 1048,
+      "sha256": "f6d005956f407dbc6ea32e5ff0c7e8e6f71488d3239b9023efdc7fc139d6375b"
+    },
+    {
+      "relative_path": "stopwords/greek",
+      "bytes": 2167,
+      "sha256": "7a97c6dc81144f7e8fcfe976025954ca3731f78a75d1fd86aa87f261fd195dae"
+    },
+    {
+      "relative_path": "stopwords/tajik",
+      "bytes": 1818,
+      "sha256": "9fb8e95452b1ca28f77d4779e0705eccd681dc6e51e5216002a42129cd9a4238"
+    },
+    {
+      "relative_path": "stopwords/norwegian",
+      "bytes": 851,
+      "sha256": "f7e5b42208ccf1b1f282f9e0f8570e464272762bda5718b6b26750f510a688dc"
+    },
+    {
+      "relative_path": "stopwords/portuguese",
+      "bytes": 1286,
+      "sha256": "6e7b98378c6b728266a83ebf035d927abf16b9e0d815d6204d81d90d896bcc9b"
+    },
+    {
+      "relative_path": "stopwords/hebrew",
+      "bytes": 1836,
+      "sha256": "aa52b26f09363630dba725eceb6a8348bea30c05be69a084ec2b58d79bab3c5a"
+    },
+    {
+      "relative_path": "stopwords/finnish",
+      "bytes": 1579,
+      "sha256": "952af766edc9b8e7ddc877fc464cbd94b91754b5621fdfdd7020568fd4813fcd"
+    },
+    {
+      "relative_path": "stopwords/danish",
+      "bytes": 424,
+      "sha256": "1bedc9cf5a8830dacf8c4ee0d8b301f0801861756ad0d504431d01047f961b0c"
+    },
+    {
+      "relative_path": "stopwords/french",
+      "bytes": 813,
+      "sha256": "58ac7f7c074b70dc0fc86f6fcf40b2c227e9f95627e90e57971d5cce1e30e2e9"
+    },
+    {
+      "relative_path": "stopwords/swedish",
+      "bytes": 559,
+      "sha256": "2a9d9d756bc4257d49329994f805c712cd5ab6746162e2082752238766c1c0c8"
+    },
+    {
+      "relative_path": "stopwords/belarusian",
+      "bytes": 2332,
+      "sha256": "aae410578a8dc24917613e26b155161cc307f7f5ab68f8833f1f21fa73f5fbaa"
+    },
+    {
+      "relative_path": "stopwords/azerbaijani",
+      "bytes": 967,
+      "sha256": "79fa359ae8c021f86c6fe6e56853396da7be9c8c7a30de45cda311ed199b26ae"
+    },
+    {
+      "relative_path": "stopwords/spanish",
+      "bytes": 2176,
+      "sha256": "6125eadf28ba664a60bf4296147bcbd40b80be93670056fdb229960ac15e2310"
+    },
+    {
+      "relative_path": "stopwords/tamil",
+      "bytes": 1963,
+      "sha256": "0b66d268cb5258577466d56db8de387e5651f7c603a52774fbae0da646bc97e9"
+    },
+    {
+      "relative_path": "stopwords/chinese",
+      "bytes": 5560,
+      "sha256": "1d4460e24f29b27460a845ead1652bac94d10c4fc2d26926e615e6a715f177ce"
+    },
+    {
+      "relative_path": "stopwords/indonesian",
+      "bytes": 6446,
+      "sha256": "127b5c39ef7456965b15905277e49a8936e39b3c0d67ceda1b7757ea4d913b57"
+    },
+    {
+      "relative_path": "stopwords/arabic",
+      "bytes": 6348,
+      "sha256": "0df01c0a184d8c15077c6f0ee70e25e0c0308d827b92b14a19f5f819a0c465d0"
+    },
+    {
+      "relative_path": "stopwords/nepali",
+      "bytes": 3610,
+      "sha256": "866321e2fe1bcf7d34814464e25eaf365e70b0de40aebee98d761b78b7936b3d"
+    },
+    {
+      "relative_path": "stopwords/bengali",
+      "bytes": 5443,
+      "sha256": "98b5906451961ef0118dcf9d99e6e7351266126bcc36789b17070decd394591b"
+    },
+    {
+      "relative_path": "stopwords/basque",
+      "bytes": 2202,
+      "sha256": "6285e4424de3fd2791dbbe2bc3ff23ed009bac3bfced3ea4b927b5b63d246bf0"
+    }
+  ],
+  "index": {
+    "file": "/opt/nltk_data/index.xml",
+    "bytes": 394,
+    "sha256": "cd064e70db2235591ab513b01646a3bbed60dae97839aace8ebfda0a8b1175d6"
+  },
+  "readme": {
+    "file": "/opt/nltk_data/corpora/stopwords/README",
+    "bytes": 909,
+    "sha256": "e0365fde880eadb522f844cba2774529969b66b7406db7643cf260dcd77d6541"
+  },
+  "scope_note": "Pinned 2026 corpus snapshot, not a restoration of the original 2024 benchmark environment. The local index requires explicit Downloader configuration; no global startup patch."
+}

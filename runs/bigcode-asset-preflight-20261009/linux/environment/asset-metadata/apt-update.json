@@ -1,0 +1,29 @@
+{
+  "command": [
+    "apt-get",
+    "-o",
+    "Dir::Etc::sourcelist=/app/asset-metadata/debian-assets.list",
+    "-o",
+    "Dir::Etc::sourceparts=-",
+    "-o",
+    "Dir::State::lists=/tmp/bigcode-asset-apt-okz3la5l/lists",
+    "-o",
+    "Dir::Cache::archives=/tmp/bigcode-asset-apt-okz3la5l/archives",
+    "-o",
+    "Acquire::Languages=none",
+    "-o",
+    "Acquire::Retries=1",
+    "-o",
+    "Acquire::https::Timeout=30",
+    "-o",
+    "APT::Keep-Downloaded-Packages=true",
+    "-o",
+    "Binary::apt::APT::Keep-Downloaded-Packages=true",
+    "-o",
+    "Dpkg::Use-Pty=0",
+    "update"
+  ],
+  "name": "apt-update",
+  "returncode": 0,
+  "wall_seconds": 1.2668906960000044
+}

@@ -1,0 +1,253 @@
+[
+    {
+        "Id": "7efe1e1ad3ef3c2619a699c67a40a989464360d847b50d0417380cc1695bfd1f",
+        "Created": "2026-10-09T13:27:38.670730999Z",
+        "Path": "python",
+        "Args": [
+            "/app/asset-preflight.py",
+            "--assets",
+            "/app/assets.json",
+            "--output",
+            "/output"
+        ],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-10-09T13:27:38.696415801Z",
+            "FinishedAt": "2026-10-09T13:27:42.622336764Z"
+        },
+        "Image": "sha256:cd3028470cad38b433b12296bac4690147bfde2b6f0aecb60ca2c10c32a2872f",
+        "ResolvConfPath": "/var/lib/docker/containers/7efe1e1ad3ef3c2619a699c67a40a989464360d847b50d0417380cc1695bfd1f/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/7efe1e1ad3ef3c2619a699c67a40a989464360d847b50d0417380cc1695bfd1f/hostname",
+        "HostsPath": "/var/lib/docker/containers/7efe1e1ad3ef3c2619a699c67a40a989464360d847b50d0417380cc1695bfd1f/hosts",
+        "LogPath": "/var/lib/docker/containers/7efe1e1ad3ef3c2619a699c67a40a989464360d847b50d0417380cc1695bfd1f/7efe1e1ad3ef3c2619a699c67a40a989464360d847b50d0417380cc1695bfd1f-json.log",
+        "Name": "/bigcode-assets-37936827034-1",
+        "RestartCount": 0,
+        "Driver": "overlay2",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/runner/work/codegen-verifier-study/codegen-verifier-study/bigcode-output:/output:rw"
+            ],
+            "ContainerIDFile": "/home/runner/work/codegen-verifier-study/codegen-verifier-study/bigcode-output/container-id.txt",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges"
+            ],
+            "Tmpfs": {
+                "/tmp": "rw,nosuid,nodev,size=512m"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 3221225472,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 3221225472,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": [],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ],
+            "Init": true
+        },
+        "GraphDriver": {
+            "Data": {
+                "ID": "7efe1e1ad3ef3c2619a699c67a40a989464360d847b50d0417380cc1695bfd1f",
+                "LowerDir": "/var/lib/docker/overlay2/2a29fe13fb8d15acf94f7617c46d7410ee168f4cd642202af8bef88f6d52fbb5-init/diff:/var/lib/docker/overlay2/js92hx78uzlovvw6urz6ylu6y/diff:/var/lib/docker/overlay2/wd0c12hdl7uifp945e5gc9cte/diff:/var/lib/docker/overlay2/lkfa8kaj1p6ybx2gycecbgdxa/diff:/var/lib/docker/overlay2/ch5k9drr3lo8mexdmdpzlsqn6/diff:/var/lib/docker/overlay2/efywxfa1qpm9i7ldcf0gca30d/diff:/var/lib/docker/overlay2/4ql0nevtw59zxoows32313vwi/diff:/var/lib/docker/overlay2/8dgscgtyeyt9gpr3eowkgskuz/diff:/var/lib/docker/overlay2/w5jufe5qqgw8s6jybyjadinkz/diff:/var/lib/docker/overlay2/x43e2cqj1waqw1eis71zd5b6y/diff:/var/lib/docker/overlay2/wzngzs5gno5p05ou4djs1n0ug/diff:/var/lib/docker/overlay2/klddx6cipk0j2pfo0neqj5sh2/diff:/var/lib/docker/overlay2/pmdj4uwfx41kj3e1todpb3jb1/diff:/var/lib/docker/overlay2/u9gddqjkpq193rdmfl5muhxan/diff:/var/lib/docker/overlay2/y2rvyvitg3xkdzoyxx1btjtb3/diff:/var/lib/docker/overlay2/b44cde98a0d48e72785de512c46d52e83328386d5613efcd1d91445d2ee26d7a/diff:/var/lib/docker/overlay2/5e00c784f8d3fec352def5bdbbdf35013ea54f89b23fc76433ba995f449ce723/diff:/var/lib/docker/overlay2/7711e9ce0fb6104bf321751574acf024feacd5cb3192653bc832e35595fbfdac/diff:/var/lib/docker/overlay2/38be0dd319a137f764e0eceec718ec3379be3035b657aeec3265263fbb8e2648/diff",
+                "MergedDir": "/var/lib/docker/overlay2/2a29fe13fb8d15acf94f7617c46d7410ee168f4cd642202af8bef88f6d52fbb5/merged",
+                "UpperDir": "/var/lib/docker/overlay2/2a29fe13fb8d15acf94f7617c46d7410ee168f4cd642202af8bef88f6d52fbb5/diff",
+                "WorkDir": "/var/lib/docker/overlay2/2a29fe13fb8d15acf94f7617c46d7410ee168f4cd642202af8bef88f6d52fbb5/work"
+            },
+            "Name": "overlay2"
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/home/runner/work/codegen-verifier-study/codegen-verifier-study/bigcode-output",
+                "Destination": "/output",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "7efe1e1ad3ef",
+            "Domainname": "",
+            "User": "65534:65534",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "VERIFIER_ISOLATED_RUN=1",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.10.22",
+                "PYTHON_SHA256=c61fe9b1a1a7ec2a0b0388e664187c378a5325a89e3606d220abf5bdfccb2543",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PIP_DISABLE_PIP_VERSION_CHECK=1",
+                "PIP_DEFAULT_TIMEOUT=30",
+                "PIP_RETRIES=1",
+                "OPENBLAS_NUM_THREADS=1",
+                "OMP_NUM_THREADS=1",
+                "MKL_NUM_THREADS=1",
+                "NUMEXPR_NUM_THREADS=1",
+                "TF_NUM_INTRAOP_THREADS=1",
+                "TF_NUM_INTEROP_THREADS=1",
+                "CUDA_VISIBLE_DEVICES=-1",
+                "MPLBACKEND=Agg",
+                "HOME=/tmp/home",
+                "XDG_CACHE_HOME=/tmp/cache",
+                "MPLCONFIGDIR=/tmp/matplotlib",
+                "KERAS_HOME=/tmp/keras",
+                "NLTK_DATA=/opt/nltk_data",
+                "TESSDATA_PREFIX=/usr/share/tesseract-ocr/5/tessdata"
+            ],
+            "Cmd": [
+                "python",
+                "/app/asset-preflight.py",
+                "--assets",
+                "/app/assets.json",
+                "--output",
+                "/output"
+            ],
+            "Image": "bigcode-assets:37936827034-1",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "OnBuild": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "Bridge": "",
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "HairpinMode": false,
+            "LinkLocalIPv6Address": "",
+            "LinkLocalIPv6PrefixLen": 0,
+            "SecondaryIPAddresses": null,
+            "SecondaryIPv6Addresses": null,
+            "EndpointID": "",
+            "Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "MacAddress": "",
+            "Networks": {
+                "none": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "MacAddress": "",
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "970808d014ab7f69dcf39e1b3bc9ceaa5b02b8a264fea188751318bee1a1d8f9",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        }
+    }
+]

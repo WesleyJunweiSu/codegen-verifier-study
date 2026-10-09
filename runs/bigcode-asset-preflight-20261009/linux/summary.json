@@ -1,0 +1,19 @@
+{
+  "scope": "Synthetic asset/API readiness only; no model score and no claim that 48 benchmark tasks are ready.",
+  "case_count": 6,
+  "status_counts": {
+    "pass": 6
+  },
+  "all_synthetic_checks_passed": true,
+  "benchmark_ready": false,
+  "all_tasks_ready": false,
+  "model_accuracy_measured": false,
+  "wall_seconds": 3.7058853340000013,
+  "summed_case_wall_seconds": 3.6958932030000113,
+  "model_calls": 0,
+  "output_tokens": 0,
+  "gpu_seconds": 0,
+  "paid_api_calls": 0,
+  "benchmark_tasks_executed": 0,
+  "hosted_runner_cost": "not_queried"
+}

@@ -286,3 +286,16 @@ Asset attempt2 (37936028204, freeze5185520) confirmed BuildKit dockerenv=false w
 
 
 Asset amendment2 statically verifies official20250901 snapshot has compatiblelibgomp1 while all5root asset records andlibtesseract5 retain identical version/arch/path/bytes/SHA. Only fixed-index metadata changes; no base/GCC downgrade or driver/probe/pip/corpus change. This consumes the last allowed repair; attempt3 will be preserved and ends this bounded batch regardless of success. Actual apt solve not yet established.
+
+
+### 2026-10-09 offline asset batch completed
+
+Final source722b5c5/workflow37936827034 passes6/6 fixed synthetic contracts. Native offline stopwords download returnsFalse; explicit local-index configuration returnsTrue with original API; unknown corpus remains rejected. English corpus198 words; Tesseract5.3.0 fixed Latin OCR TEST123 passes. eng/rus/osd hashes/presence verified, not Russian/OSD recognition. Both known missing assets addressed; no benchmark task, model score, final100, confirmation or reserve execution.
+
+57 additional Debian packages, no existing dpkg changes/removals;82pip versions and same-build parent files unchanged. Parent Docker/pins were rebuilt, not reused as yesterday's identical image: Flask-Mail0.9.1 wheel hash differs across builds with the same source/build pins, cause unestablished. BuildKit root/_apt warnings retained; runtime remains restricted nonroot/network-none/read-only. Two failed attempts and their source/protocol/logs retained; no further retry. Total builds209s/job spans223s; final driver3.7059s nested within final84s job.0 model/GPU/API; Actions charge not queried.72 host contracts/199 saved-only audit checks pass; see analysis.json and docs/bigcode-library-preflight.md. Saved audit checks evidence consistency, not re-downloaded asset payloads.
+
+Current batch complete. Next freeze the actual development scorer and all48 reasoning-versus-budgeted-iid generation, including exact prompt assembly, candidate gate, cumulative budgets/resume,240s official scoring timeout and unknown-outcome bounds; same-family design recommendations are saved but not a runnable protocol. Set upstream numerical env before TF import; October8 oneDNN1 probe is not scorer equivalence. Do not rerun library/core/assets/enrollment or old MBPP sweeps. Final snapshot:0 Python workers/0 running recent Actions, GPU8850MiB below9216 guard. This is preparation progress, not a new accuracy increase or external replication.
+
+Publication boundary: two fresh GitHub API checks at finalization report private=false for the existing repository, unlike the heartbeat's private-target instruction. Source freeze722b5c5 was already pushed earlier; this final result batch has not been pushed. Save/commit locally, then obtain explicit public-publication authorization or verify restored private visibility before pushing. No visibility change was made. Evidence: remote-visibility.json.
+
+Final saved-artifact critique found no blocking discrepancy; reviewer is same-family/nonblind and previously implemented builder, so partly self-review, not independent peer validation. All70 raw files across3 attempts were checked byte-identical in Git index. Batch is reviewed and retained locally pending the publication authorization above.

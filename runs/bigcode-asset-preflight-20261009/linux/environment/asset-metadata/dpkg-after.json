@@ -1,0 +1,10 @@
+{
+  "command": [
+    "dpkg-query",
+    "-W",
+    "-f=${binary:Package}\t${Version}\t${Architecture}\t${db:Status-Abbrev}\n"
+  ],
+  "name": "dpkg-after",
+  "returncode": 0,
+  "wall_seconds": 0.0039048790000038025
+}

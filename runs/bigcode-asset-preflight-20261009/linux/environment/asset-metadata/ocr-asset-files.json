@@ -1,0 +1,22 @@
+[
+  {
+    "file": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "bytes": 759720,
+    "sha256": "abdc775b21b1bc470d50c97e790d276f2054b7504e56e5bd3e64f48d68582322"
+  },
+  {
+    "file": "/usr/share/tesseract-ocr/5/tessdata/eng.traineddata",
+    "bytes": 4113088,
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  {
+    "file": "/usr/share/tesseract-ocr/5/tessdata/osd.traineddata",
+    "bytes": 10562727,
+    "sha256": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff"
+  },
+  {
+    "file": "/usr/share/tesseract-ocr/5/tessdata/rus.traineddata",
+    "bytes": 3861738,
+    "sha256": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225"
+  }
+]

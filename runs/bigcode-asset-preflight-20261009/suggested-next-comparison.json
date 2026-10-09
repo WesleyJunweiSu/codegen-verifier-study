@@ -1,0 +1,56 @@
+{
+  "status": "design_review_recommendation_only_not_frozen_or_executable",
+  "reason": "Avoid another broad infrastructure round; next scientific action should be the fixed48 development comparison after minimal scorer/generation contracts and resource checks.",
+  "source": "same-family design review on current public/code context, no task outcomes",
+  "cohort": "all48 previously enrolled development; no final100/reserve78",
+  "model": "existing Qwen3-4B BF16 with verified local fingerprint/runtime",
+  "budget_recommendation": {
+    "output_tokens_per_task_per_arm": 4096,
+    "reasoning_calls_per_task": 1,
+    "iid_per_call_max_tokens": "min(4096,remaining)",
+    "iid_max_calls_per_task": 32,
+    "max_total_calls": 1584,
+    "max_total_output_tokens": 393216,
+    "cumulative_generation_seconds": 7200,
+    "free_vram_guard_mib": 9216,
+    "paid_api_or_gpu_cap": 0
+  },
+  "sampling_recommendation": {
+    "both_arms": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "caveat": "Equal presets reduce this extra confound; this differs from historical MBPP mode-specific presets and is not a direct replication or pure content mechanism claim.",
+    "vocabulary_scores_logits_entropy_retained": false
+  },
+  "seed_recommendation": "uint32 big-endian SHA256('bigcode-hard-v0.1.4/dev-v1|{task_id}|{arm}|{call_index}')[:4]; deterministic separate hash for per-task arm order",
+  "selection_recommendation": "Freeze exact first-fence extraction; reasoning answer only after closing delimiter. Prepend the unchanged public code_prompt prefix before target def; accept only nonempty parseable module with top-level entry-point definition, no guessed body completion or repaired imports. Select first generation-order eligible iid; generate planned pool regardless of selection.",
+  "minimal_host_contracts": [
+    "tokenizer template/length checks without prompt truncation",
+    "public prefix and full-function assembly",
+    "empty/bad-entry/unclosed-thinking rejection",
+    "budget,seed,resume identities and interrupted-call accounting"
+  ],
+  "scorer_recommendation": [
+    "Freeze all generation and non-oracle selections before any hidden scoring.",
+    "Only isolated development scorer may then use official reference/suite for per-task validity; do not expose source to generator/selection.",
+    "Reference failure,empty/all-skipped/incomplete suite or unresolved environment makes outcome unknown; keep48 denominator and bounds.",
+    "Candidate-created bad imports/assertion failures under a validated suite are candidate errors, not automatically unknown.",
+    "Keep official TIMEOUT_LIMIT240; do not copy synthetic1s override or set the broken string environment timeout.",
+    "Set upstream TZ=UTC,OMP_NUM_THREADS1,TF_ENABLE_ONEDNN_OPTS0 before first TF/Keras import; yesterday standalone oneDNN1 probe is not scorer equivalence.",
+    "Score selected answers first; oracle pool is secondary and needs full frozen-pool coverage or explicit bounds."
+  ],
+  "remaining_freeze_requirements": [
+    "actual feasible scorer total budget and batches; no unbounded all-pool scoring",
+    "exact prompt/template/token boundaries and empty-output/EOS accounting",
+    "cumulative budget and partial-call resume implementation",
+    "all source/model/data hashes plus concrete run card and final method review",
+    "successful asset/scorer dependency boundary and GPU headroom"
+  ],
+  "not_authorized_by_this_file": [
+    "new generation before full protocol freeze",
+    "hidden/final/reserve inspection",
+    "new trial or another asset retry beyond existing batch allowance"
+  ]
+}

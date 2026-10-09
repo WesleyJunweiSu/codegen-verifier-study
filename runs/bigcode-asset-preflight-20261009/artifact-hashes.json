@@ -1,0 +1,356 @@
+{
+  "scope": "raw saved artifacts from all three attempts; Git index byte preservation verified",
+  "file_count": 70,
+  "files": [
+    {
+      "file": "linux/build-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "linux/build.log",
+      "bytes": 80589,
+      "sha256": "f0e5e3e9170ba54ea8188718ac639433c8862a1d5b9937471596b27857d98dc5"
+    },
+    {
+      "file": "linux/case-results.json",
+      "bytes": 6428,
+      "sha256": "a963b2e06337c7b619d18ebb7446b7c45349d7099546ce38f16a323af95f82a0"
+    },
+    {
+      "file": "linux/cleanup.log",
+      "bytes": 29,
+      "sha256": "8a700c99c276f23a4481e6d0a6eb4890fb74fc3c1919878be423d4fc8f97beb7"
+    },
+    {
+      "file": "linux/container-id.txt",
+      "bytes": 64,
+      "sha256": "f3795265b4faa39c1d5d45e40e5b99682ab26de3da768cf3cdc4760c8cfd8b71"
+    },
+    {
+      "file": "linux/container-inspect.json",
+      "bytes": 10481,
+      "sha256": "7c434e6e361bde35c6e01809dc805fc173dd9e3daf10731da74db5102cbc71e6"
+    },
+    {
+      "file": "linux/container-inspect.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-download.json",
+      "bytes": 924,
+      "sha256": "283eefea28de1310c366b6eea4534a9815c51aaabd90d7011b4c3523b06ed696"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-download.stderr.log",
+      "bytes": 219,
+      "sha256": "dd92553f69d63f0cd212de3a7b803d7f04d7c24c115f28902349a3857e49c9dc"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-download.stdout.log",
+      "bytes": 9163,
+      "sha256": "6aa39ae02490167f72e193ce746c73382bfd5b3d4fbdf4999a197bcc493f7dc5"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-install.json",
+      "bytes": 921,
+      "sha256": "29ec94bc4ab5359ad971708de45608f794cfdd0d66fb2dfc09cf8c4277ab30ff"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-install.stderr.log",
+      "bytes": 74,
+      "sha256": "f77216c41aadf6c667ac1a602069951966cea350daab793ffe11ae0de1225ddc"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-install.stdout.log",
+      "bytes": 14365,
+      "sha256": "bae982b0fc5e86c3168776fbcd24cdbf42cb30788a251fa7e395f2506c4be5a7"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-list-hashes.json",
+      "bytes": 508,
+      "sha256": "22dd80231670b612c20ce4c427051cb47fcb5a6f5f53c3914c45ab600844e244"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-update.json",
+      "bytes": 673,
+      "sha256": "69dadcfcf3ceb3f339bc6880b756741872847a8b3237dbf9ec539204f1db0e6b"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-update.stderr.log",
+      "bytes": 257,
+      "sha256": "cf3b8394fe47d4c9691594096891d893518a2fe91594712100c030b66ce5d158"
+    },
+    {
+      "file": "linux/environment/asset-metadata/apt-update.stdout.log",
+      "bytes": 258,
+      "sha256": "efff399a1b522e182eaad3953a97bddce929d018d1425f6b0965bdee3b6595c7"
+    },
+    {
+      "file": "linux/environment/asset-metadata/build-input.json",
+      "bytes": 587,
+      "sha256": "a1e452bcf3bc7c44c373ac07fb5964aedfbb588ddeda8329eb77a04c94cf6639"
+    },
+    {
+      "file": "linux/environment/asset-metadata/build-summary.json",
+      "bytes": 485,
+      "sha256": "8f0804b1d293adb246577319525b93a13e27f8efd9480028c5c3b4144f296da2"
+    },
+    {
+      "file": "linux/environment/asset-metadata/debian-assets.list",
+      "bytes": 170,
+      "sha256": "3c1d53507166fc93582c4e640ec0fbf06997c4db30f23c046745406bdf0d101c"
+    },
+    {
+      "file": "linux/environment/asset-metadata/debian-indexes.json",
+      "bytes": 2732,
+      "sha256": "7a66b37b5c70e5b94fe52d81db0aab1fb1d08b580e69ada3b826703a9f625ca5"
+    },
+    {
+      "file": "linux/environment/asset-metadata/debian-roots-installed.json",
+      "bytes": 334,
+      "sha256": "19c87844578eb3039d1d75f7b0d4ce9ab11894ad5e38f03ab70e8613cc5798b4"
+    },
+    {
+      "file": "linux/environment/asset-metadata/downloaded-debs.json",
+      "bytes": 20023,
+      "sha256": "e63064ab64a049ea1a7aacd7ee435598dc1361e1434c9629ce5afe50725cd8f5"
+    },
+    {
+      "file": "linux/environment/asset-metadata/dpkg-after.json",
+      "bytes": 214,
+      "sha256": "de7b4e9199cec9149037bc59fe27ffc50df40de409b1e96340f024037ddfd230"
+    },
+    {
+      "file": "linux/environment/asset-metadata/dpkg-after.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "linux/environment/asset-metadata/dpkg-after.stdout.log",
+      "bytes": 6071,
+      "sha256": "e9f429494c8482576dc9fa4ddf13f5fd1029c96bd89820a68f67c6ef6c74c0d4"
+    },
+    {
+      "file": "linux/environment/asset-metadata/dpkg-before.json",
+      "bytes": 214,
+      "sha256": "f1a95e56f8b51be0a1665ff0401880889d413bcc5774259132c7f4d814454904"
+    },
+    {
+      "file": "linux/environment/asset-metadata/dpkg-before.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "linux/environment/asset-metadata/dpkg-before.stdout.log",
+      "bytes": 3819,
+      "sha256": "ad2b33dcf1da833976a78a45b86f7b202446019bbde7520cc88d1cf06126b41c"
+    },
+    {
+      "file": "linux/environment/asset-metadata/InRelease",
+      "bytes": 151074,
+      "sha256": "43aa39b1719427e47f5b0d3e9cc9575520fc5b18f9967498b5e2d924c0535827"
+    },
+    {
+      "file": "linux/environment/asset-metadata/nltk-assets.json",
+      "bytes": 6557,
+      "sha256": "f8a83a0ba09f76983405f01425d72e127da368ddddd4f3779cb3588d055747d5"
+    },
+    {
+      "file": "linux/environment/asset-metadata/ocr-asset-files.json",
+      "bytes": 715,
+      "sha256": "14b53b4b255d337933607a0dc7f4ea3d36234a286c029aa99acd267c5e2caaf2"
+    },
+    {
+      "file": "linux/environment/asset-metadata/pip-after.json",
+      "bytes": 3514,
+      "sha256": "ab873e574bda7be3e5f831abf8f5d9fc1da2d0a9de657f0e8f12ed3ab25c9be3"
+    },
+    {
+      "file": "linux/environment/asset-metadata/pip-before.json",
+      "bytes": 3493,
+      "sha256": "3c4cf734918124ae254ce6723dfd13f19619b6e522831b3926268c9d3e257df1"
+    },
+    {
+      "file": "linux/environment/asset-metadata/stopwords-README.txt",
+      "bytes": 909,
+      "sha256": "e0365fde880eadb522f844cba2774529969b66b7406db7643cf260dcd77d6541"
+    },
+    {
+      "file": "linux/environment/assets.json",
+      "bytes": 5450,
+      "sha256": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3"
+    },
+    {
+      "file": "linux/environment/pin-audit.json",
+      "bytes": 2303,
+      "sha256": "33128b2e9227348640647232d14ac433d56336503ef5b6f37c48614228a70189"
+    },
+    {
+      "file": "linux/environment/pip-bootstrap.txt",
+      "bytes": 74,
+      "sha256": "23e410049535830e1d0b81108ca5c1a512112c21c49d60ebc5afb12a4c499a91"
+    },
+    {
+      "file": "linux/environment/pip-build-tools-report.json",
+      "bytes": 10766,
+      "sha256": "08a495841f86b996ec57a7dec615b08f6cd1aea9e32bc09ed38d954851a3b0ff"
+    },
+    {
+      "file": "linux/environment/pip-check.txt",
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    {
+      "file": "linux/environment/pip-freeze.txt",
+      "bytes": 1449,
+      "sha256": "d7d51ce854f0f311d53e733fc2063b03fd1112cfe99779c354c1cc2439f4971d"
+    },
+    {
+      "file": "linux/environment/pip-install-report.json",
+      "bytes": 741015,
+      "sha256": "7ccce478d02e18587febe5c66fe0eca9d4bf0c95b5cb61488852005c83b2902c"
+    },
+    {
+      "file": "linux/image-inspect.json",
+      "bytes": 5735,
+      "sha256": "8a720faef15d0eeef017d4909646882a1feb17fb2791ece2dcd28fd9fea278d2"
+    },
+    {
+      "file": "linux/job-metadata.json",
+      "bytes": 843,
+      "sha256": "a38b3ef095dc589ce1084640f9563215514fa744238bad075804aabbb24bd1dd"
+    },
+    {
+      "file": "linux/local_index_download.stderr.log",
+      "bytes": 118,
+      "sha256": "97eeda3973aff64e0e1d746d795451f1fcd03aa9a7f20ad293a6d537982b335f"
+    },
+    {
+      "file": "linux/local_index_download.stdout.log",
+      "bytes": 158,
+      "sha256": "dd1f4885632b06df2af8759ad54c868c2c33f2c35ec687d5e2f50ba9a4f2a161"
+    },
+    {
+      "file": "linux/manifest.json",
+      "bytes": 6615,
+      "sha256": "4ffc79f4bbd1ab05015b7982ce35070d579cca723605915c7e9798b7d856be42"
+    },
+    {
+      "file": "linux/native_download_offline.stderr.log",
+      "bytes": 117,
+      "sha256": "7fd430f3e8e3a506d6c1a69d6200f17fc48deb18ca17918cd5203d7be0ffce86"
+    },
+    {
+      "file": "linux/native_download_offline.stdout.log",
+      "bytes": 90,
+      "sha256": "8e7194746e416bf21e823eb5f2761b214b20b74ebe9efd6a24c29421830c53bd"
+    },
+    {
+      "file": "linux/ocr_fixed_text.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "linux/ocr_fixed_text.stdout.log",
+      "bytes": 426,
+      "sha256": "bdf00d8632de496ea02ae10852a321c896dc216c964892fe80767e95412e400a"
+    },
+    {
+      "file": "linux/run-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "file": "linux/run.log",
+      "bytes": 511,
+      "sha256": "0c4e6ac3046193a7ee0e61f56c6c8f613a956778945130de3de8660238a492f9"
+    },
+    {
+      "file": "linux/stopwords_read.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "linux/stopwords_read.stdout.log",
+      "bytes": 45,
+      "sha256": "f8554ccbccffc423257c2955f6b9f5730cc87b8b54b02c2ff13bf5157de2b55a"
+    },
+    {
+      "file": "linux/summary.json",
+      "bytes": 551,
+      "sha256": "294904664079215f9f84f15691446073eb2161c11c9fd2a0b6fed7dee431252b"
+    },
+    {
+      "file": "linux/synthetic-ocr.png",
+      "bytes": 4671,
+      "sha256": "af46bcd688b40a98d0dbbf9627a6f7f2655ffefee3e8a6e38c18ee415d970aca"
+    },
+    {
+      "file": "linux/tesseract_version_languages.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "linux/tesseract_version_languages.stdout.log",
+      "bytes": 929,
+      "sha256": "b56ffe6c0b2dff571691f6c249f63016b78f3b5f1c6c1058692687ec079de19c"
+    },
+    {
+      "file": "linux/unknown_corpus_rejected.stderr.log",
+      "bytes": 388,
+      "sha256": "2c0dfde2738b42993ccc980fb7815579137c2c27bb41b2d9f5f8d4a84cd38680"
+    },
+    {
+      "file": "linux/unknown_corpus_rejected.stdout.log",
+      "bytes": 68,
+      "sha256": "2e828f9224a2befca679e71628f1b8c8bd10917dbfbc39cc16c3e1e062e9c45f"
+    },
+    {
+      "file": "linux/workflow.json",
+      "bytes": 197,
+      "sha256": "b40990b4069d99ee0df822fa694949d1d771ef64e131b64d090304af36cf48e5"
+    },
+    {
+      "file": "attempt-1/linux/build-exit-code.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "attempt-1/linux/build.log",
+      "bytes": 41285,
+      "sha256": "d0b0e050e8c459a07d63ad886c0435aaa2479b274dc99edf184f6115d974e49c"
+    },
+    {
+      "file": "attempt-1/linux/job-metadata.json",
+      "bytes": 843,
+      "sha256": "8c17f9d76cfa956ffdb1240c3456bbfe04551ffbaa19e7f3b9c316ec12dc1b88"
+    },
+    {
+      "file": "attempt-1/linux/workflow.json",
+      "bytes": 197,
+      "sha256": "0d8fe86925a50ab8f1c52dc1d9a14d8f38430fe0e9df6fbec66ff795c187ae30"
+    },
+    {
+      "file": "attempt-2/linux/build-exit-code.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "file": "attempt-2/linux/build.log",
+      "bytes": 47719,
+      "sha256": "97404e5826514e0c968dbc426eaf0b69ca9dafc480f8e3ed1c0721bf9e270e37"
+    },
+    {
+      "file": "attempt-2/linux/job-metadata.json",
+      "bytes": 843,
+      "sha256": "ca6603a827402f1bc3510f02e330a8f11d1bc8cbf7fb619cfb3d4b3ce353a524"
+    },
+    {
+      "file": "attempt-2/linux/workflow.json",
+      "bytes": 197,
+      "sha256": "3176110e847ff0b6573cee379b8e27ab12877a29542729f46cfb5d154893ea30"
+    }
+  ]
+}

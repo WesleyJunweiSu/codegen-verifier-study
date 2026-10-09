@@ -1,0 +1,146 @@
+[
+  {
+    "case_id": "stopwords_read",
+    "status": "pass",
+    "started": true,
+    "exit_code": 0,
+    "wall_seconds": 0.766321738000002,
+    "stdout": "{\"english_count\": 198, \"contains_the\": true}\n",
+    "stderr": "",
+    "before_cleanup": [],
+    "after_cleanup": [],
+    "timeout_seconds": 20,
+    "pid": 8,
+    "stdout_log": {
+      "file": "stopwords_read.stdout.log",
+      "bytes": 45,
+      "sha256": "f8554ccbccffc423257c2955f6b9f5730cc87b8b54b02c2ff13bf5157de2b55a"
+    },
+    "stderr_log": {
+      "file": "stopwords_read.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false
+  },
+  {
+    "case_id": "native_download_offline",
+    "status": "pass",
+    "started": true,
+    "exit_code": 0,
+    "wall_seconds": 0.7663057110000011,
+    "stdout": "{\"download_return\": false, \"contains_the\": true, \"expected_native_network_failure\": true}\n",
+    "stderr": "[nltk_data] Error loading stopwords: <urlopen error [Errno -3]\n[nltk_data]     Temporary failure in name resolution>\n",
+    "before_cleanup": [],
+    "after_cleanup": [],
+    "timeout_seconds": 20,
+    "pid": 9,
+    "stdout_log": {
+      "file": "native_download_offline.stdout.log",
+      "bytes": 90,
+      "sha256": "8e7194746e416bf21e823eb5f2761b214b20b74ebe9efd6a24c29421830c53bd"
+    },
+    "stderr_log": {
+      "file": "native_download_offline.stderr.log",
+      "bytes": 117,
+      "sha256": "7fd430f3e8e3a506d6c1a69d6200f17fc48deb18ca17918cd5203d7be0ffce86"
+    },
+    "timed_out": false
+  },
+  {
+    "case_id": "local_index_download",
+    "status": "pass",
+    "started": true,
+    "exit_code": 0,
+    "wall_seconds": 0.7663253620000035,
+    "stdout": "{\"download_return\": true, \"contains_the\": true, \"url\": \"file:///opt/nltk_data/index.xml\", \"download_dir\": \"/opt/nltk_data\", \"original_method_retained\": true}\n",
+    "stderr": "[nltk_data] Downloading package stopwords to /opt/nltk_data...\n[nltk_data]   Package stopwords is already up-to-date!\n",
+    "before_cleanup": [],
+    "after_cleanup": [],
+    "timeout_seconds": 20,
+    "pid": 10,
+    "stdout_log": {
+      "file": "local_index_download.stdout.log",
+      "bytes": 158,
+      "sha256": "dd1f4885632b06df2af8759ad54c868c2c33f2c35ec687d5e2f50ba9a4f2a161"
+    },
+    "stderr_log": {
+      "file": "local_index_download.stderr.log",
+      "bytes": 118,
+      "sha256": "97eeda3973aff64e0e1d746d795451f1fcd03aa9a7f20ad293a6d537982b335f"
+    },
+    "timed_out": false
+  },
+  {
+    "case_id": "unknown_corpus_rejected",
+    "status": "pass",
+    "started": true,
+    "exit_code": 0,
+    "wall_seconds": 0.7161867570000027,
+    "stdout": "{\"unknown_download_return\": false, \"raise_on_error_rejected\": true}\n",
+    "stderr": "[nltk_data] Error loading\n[nltk_data]     codegen_verifier_nonexistent_corpus_20261009: Package\n[nltk_data]     'codegen_verifier_nonexistent_corpus_20261009' not\n[nltk_data]     found in index\n[nltk_data] Error loading\n[nltk_data]     codegen_verifier_nonexistent_corpus_20261009: Package\n[nltk_data]     'codegen_verifier_nonexistent_corpus_20261009' not\n[nltk_data]     found in index\n",
+    "before_cleanup": [],
+    "after_cleanup": [],
+    "timeout_seconds": 20,
+    "pid": 11,
+    "stdout_log": {
+      "file": "unknown_corpus_rejected.stdout.log",
+      "bytes": 68,
+      "sha256": "2e828f9224a2befca679e71628f1b8c8bd10917dbfbc39cc16c3e1e062e9c45f"
+    },
+    "stderr_log": {
+      "file": "unknown_corpus_rejected.stderr.log",
+      "bytes": 388,
+      "sha256": "2c0dfde2738b42993ccc980fb7815579137c2c27bb41b2d9f5f8d4a84cd38680"
+    },
+    "timed_out": false
+  },
+  {
+    "case_id": "tesseract_version_languages",
+    "status": "pass",
+    "started": true,
+    "exit_code": 0,
+    "wall_seconds": 0.16491310400000714,
+    "stdout": "{\"version\": \"tesseract 5.3.0\\n leptonica-1.82.0\\n  libgif 5.2.1 : libjpeg 6b (libjpeg-turbo 2.1.2) : libpng 1.6.39 : libtiff 4.5.0 : zlib 1.2.13 : libwebp 1.2.4 : libopenjp2 2.5.0\\n Found AVX512BW\\n Found AVX512F\\n Found AVX512VNNI\\n Found AVX2\\n Found AVX\\n Found FMA\\n Found SSE4.1\\n Found OpenMP 201511\\n Found libarchive 3.6.2 zlib/1.2.13 liblzma/5.4.1 bz2lib/1.0.8 liblz4/1.9.4 libzstd/1.5.4\\n Found libcurl/7.88.1 OpenSSL/3.0.22 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 nghttp2/1.52.0 librtmp/2.3 OpenLDAP/2.5.13\\n\", \"languages\": [\"eng\", \"osd\", \"rus\"], \"traineddata_sha256\": {\"eng\": \"7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2\", \"osd\": \"9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff\", \"rus\": \"e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225\"}, \"osd_recognition_executed\": false, \"russian_ocr_executed\": false}\n",
+    "stderr": "",
+    "before_cleanup": [],
+    "after_cleanup": [],
+    "timeout_seconds": 20,
+    "pid": 12,
+    "stdout_log": {
+      "file": "tesseract_version_languages.stdout.log",
+      "bytes": 929,
+      "sha256": "b56ffe6c0b2dff571691f6c249f63016b78f3b5f1c6c1058692687ec079de19c"
+    },
+    "stderr_log": {
+      "file": "tesseract_version_languages.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false
+  },
+  {
+    "case_id": "ocr_fixed_text",
+    "status": "pass",
+    "started": true,
+    "exit_code": 0,
+    "wall_seconds": 0.5158405309999949,
+    "stdout": "{\"raw_ocr\": \"TEST 123\\n\", \"raw_ocr_repr\": \"'TEST 123\\\\n'\", \"normalized_ocr\": \"TEST 123\", \"expected\": \"TEST 123\", \"config\": \"--oem 1 --psm 7 --dpi 300 --tessdata-dir /usr/share/tesseract-ocr/5/tessdata\", \"pillow_version\": \"10.3.0\", \"freetype_version\": \"2.13.2\", \"font_sha256\": \"abdc775b21b1bc470d50c97e790d276f2054b7504e56e5bd3e64f48d68582322\", \"png_sha256\": \"af46bcd688b40a98d0dbbf9627a6f7f2655ffefee3e8a6e38c18ee415d970aca\"}\n",
+    "stderr": "",
+    "before_cleanup": [],
+    "after_cleanup": [],
+    "timeout_seconds": 20,
+    "pid": 15,
+    "stdout_log": {
+      "file": "ocr_fixed_text.stdout.log",
+      "bytes": 426,
+      "sha256": "bdf00d8632de496ea02ae10852a321c896dc216c964892fe80767e95412e400a"
+    },
+    "stderr_log": {
+      "file": "ocr_fixed_text.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false
+  }
+]
