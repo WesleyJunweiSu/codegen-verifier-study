@@ -1,0 +1,72 @@
+[
+  {
+    "id": 113838197113,
+    "conclusion": "failure",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-10-09T13:19:37Z",
+        "completed_at": "2026-10-09T13:19:37Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-10-09T13:19:37Z",
+        "completed_at": "2026-10-09T13:19:38Z"
+      },
+      {
+        "name": "Validate fixed protocol and record job metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-10-09T13:19:38Z",
+        "completed_at": "2026-10-09T13:19:39Z"
+      },
+      {
+        "name": "Build fixed asset evaluator and preserve build outcome",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 4,
+        "started_at": "2026-10-09T13:19:39Z",
+        "completed_at": "2026-10-09T13:20:47Z"
+      },
+      {
+        "name": "Run asset probes in restricted Docker",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 5,
+        "started_at": "2026-10-09T13:20:47Z",
+        "completed_at": "2026-10-09T13:20:47Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-10-09T13:20:47Z",
+        "completed_at": "2026-10-09T13:20:47Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-10-09T13:20:47Z",
+        "completed_at": "2026-10-09T13:20:48Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-10-09T13:20:48Z",
+        "completed_at": "2026-10-09T13:20:48Z"
+      }
+    ]
+  }
+]

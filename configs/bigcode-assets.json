@@ -2,22 +2,22 @@
   "schema_version": 1,
   "scope": "Asset-only synthetic environment preflight; no benchmark programs, tests, solutions, labels or final prompts.",
   "debian": {
-    "snapshot": "20240601T000000Z",
+    "snapshot": "20250901T000000Z",
     "suite": "bookworm",
     "component": "main",
     "architecture": "amd64",
-    "base_url": "https://snapshot.debian.org/archive/debian/20240601T000000Z/",
+    "base_url": "https://snapshot.debian.org/archive/debian/20250901T000000Z/",
     "inrelease": {
-      "url": "https://snapshot.debian.org/archive/debian/20240601T000000Z/dists/bookworm/InRelease",
-      "bytes": 151082,
-      "sha256": "b2b450d6968ab46ae26de8c3e926f3b4a78818833daec583daccf8cee2f9ee88"
+      "url": "https://snapshot.debian.org/archive/debian/20250901T000000Z/dists/bookworm/InRelease",
+      "bytes": 151074,
+      "sha256": "43aa39b1719427e47f5b0d3e9cc9575520fc5b18f9967498b5e2d924c0535827"
     },
     "packages_xz": {
-      "url": "https://snapshot.debian.org/archive/debian/20240601T000000Z/dists/bookworm/main/binary-amd64/Packages.xz",
-      "bytes": 8786100,
-      "sha256": "2988d7a0ed222cc0f7f292c3b5925d548703f1211b98740922611330b8782b91",
-      "expanded_bytes": 49974557,
-      "expanded_sha256": "9a5a1e1071f8f6fa40d8633d810f3d96f1c77046c6d32a8788e3c750faf82f2b"
+      "url": "https://snapshot.debian.org/archive/debian/20250901T000000Z/dists/bookworm/main/binary-amd64/Packages.xz",
+      "bytes": 8792976,
+      "sha256": "c9bb33f1dc3e679fead4b8c53cac7a1ef99a26b06f48f56ba84510b9c4bc6625",
+      "expanded_bytes": 50057470,
+      "expanded_sha256": "57b5e84b2561c7d19b31036429b5e98de99153cf45c2483a98d1bc30d087a7ea"
     },
     "roots": [
       {
@@ -71,7 +71,20 @@
         "sha256": "19b1719f30235eaf209866b219d4dbdd4dddd813758a8d5b9715c78c40702ff1"
       }
     ],
-    "signature_policy": "APT must authenticate InRelease with the Debian archive keyring. Only historical Valid-Until checking is disabled. No live sources, removals or forced downgrades."
+    "signature_policy": "APT must authenticate InRelease with the Debian archive keyring. Only historical Valid-Until checking is disabled. No live sources, removals or forced downgrades.",
+    "amendment2": {
+      "kind": "transitive_index_refresh",
+      "previous_snapshot": "20240601T000000Z",
+      "reason": "Attempt 2 stopped at dependency resolution: old libgomp1 required gcc-12-base=12.2.0-14 but the fixed base has 12.2.0-14+deb12u1. The newer verified index supplies the matching GCC family; no base downgrade is allowed.",
+      "unchanged_records": "All five roots and libtesseract5 retain exactly the previous version, architecture, filename, byte count and SHA256.",
+      "verified_libgomp1": {
+        "version": "12.2.0-14+deb12u1",
+        "depends": "gcc-12-base (= 12.2.0-14+deb12u1), libc6 (>= 2.34)",
+        "bytes": 115772,
+        "sha256": "48fec46bda7f5b1638b9e959889bfbc20491247d402d120bb152687eb48143d7"
+      },
+      "verification_scope": "Official InRelease and Packages metadata only; not an apt installation or runtime validation. No builder, driver, frozen base, GCC installation rule, 82 pip pins, corpus, root assets, probes or isolation changed."
+    }
   },
   "nltk": {
     "repository": "https://github.com/nltk/nltk_data",

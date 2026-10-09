@@ -1,0 +1,30 @@
+{
+  "attempt": 2,
+  "source_commit": "5185520bd17efcece910c95463a34dd89aa7cb79",
+  "workflow_id": 37936028204,
+  "stage": "apt_dependency_resolution_before_installation",
+  "error": "libgomp1 from20240601 requires gcc-12-base12.2.0-14; fixed base has12.2.0-14+deb12u1",
+  "build_entry_guard_observed": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "uid": 0,
+    "__file__": "/app/asset-build.py",
+    "envflag": "1",
+    "dockerenv": false,
+    "parent_pin_presence": true
+  },
+  "attempt1_guard_cause_update": "In this same frozen base/build context, observed dockerenv=false with all other original conditions satisfied, supporting the marker-assumption diagnosis.",
+  "apt_signed_update_succeeded": true,
+  "fixed_index_hashes_verified": true,
+  "root_packages_installed": false,
+  "probe_cases_executed": 0,
+  "model_calls": 0,
+  "cost": {
+    "build_step_seconds": 68,
+    "github_job_span_seconds": 71,
+    "gpu_seconds": 0,
+    "paid_api_calls": 0,
+    "github_currency_charge": "not_queried"
+  },
+  "next_repair_constraint": "One remaining repair: explicitly frozen newer Debian index only if5root andlibtesseract5 versions/bytes/SHA stay identical and libgomp matches base GCC; no forced downgrade, new model or relaxed runtime."
+}

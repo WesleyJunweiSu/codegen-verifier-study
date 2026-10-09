@@ -1,19 +1,21 @@
 {
   "schema_version": 1,
   "run_id": "bigcode-asset-preflight-20261009",
-  "stage": "amendment_1_frozen_not_dispatched",
-  "updated_utc": "2026-10-09T13:18:00.181426+00:00",
+  "stage": "amendment_2_frozen_not_dispatched",
+  "updated_utc": "2026-10-09T13:23:01.799074+00:00",
   "gpu_free_mib": 8841,
   "gpu_guard_mib": 9216,
   "local_python_workers": 0,
   "active_recent_actions": 0,
   "model_calls": 0,
   "paid_api_calls": 0,
-  "next_action": "Push amendment1, then dispatch once. If it fails, preserve attempt2 and use at most one remaining documented repair.",
-  "source_commit": "21475d85a294e443d8813313d513a032f3185c41",
-  "workflow_id": 37935433099,
-  "workflow_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/37935433099",
+  "next_action": "Push final amendment; dispatch once. Preserve third outcome and stop this bounded batch. Do not silently add further retries or change expected probe outcomes.",
+  "source_commit": "5185520bd17efcece910c95463a34dd89aa7cb79",
   "workflow_conclusion": "failure",
   "probe_cases_executed": 0,
-  "completed_attempts": 1
+  "completed_attempts": 2,
+  "prior_workflow_id": 37935433099,
+  "workflow_id": 37936028204,
+  "workflow_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/37936028204",
+  "remaining_allowed_repairs": 0
 }

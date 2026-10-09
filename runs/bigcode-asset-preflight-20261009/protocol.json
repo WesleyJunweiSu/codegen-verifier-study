@@ -9,7 +9,7 @@
     "scripts/bigcode_asset_build.py": "538754680683e4f1ddaca7d6439f7647d4005707e70f6cd9310f276764f91888",
     "scripts/bigcode_asset_preflight.py": "55b30c56bceeb94bd92430e403d4b80996d13afaa19daa16ca1bc9eaaad7b472",
     "tests/test_bigcode_asset_preflight.py": "fc852687f02a00cc4ca17a1b7d8214a8556ad2cc5b0c7500ebc3d422e216918a",
-    "configs/bigcode-assets.json": "cb4992662e7966027d5069713b81d0e0f72c35bdb5ebdadb441aa79cb9f5d4e8",
+    "configs/bigcode-assets.json": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3",
     "docker/bigcode-assets/Dockerfile": "9ef4bf9c5bfc5fe2f940eb50194c1f5191894aed3ae1276952beacaa97193639",
     ".github/workflows/bigcode-assets.yml": "3defe552d6d74e80b708291f30250e90ee4568c4ac02d561aab60f6fd16c4784",
     "docker/bigcode-libraries/Dockerfile": "6f178e15746db61110a1542fb0db35b686b945e4bb8fb361424da348c459564f",
@@ -22,7 +22,7 @@
   "scope": "six synthetic asset contracts only; no benchmark task execution or scores",
   "model_version": "not_applicable_zero_model_calls",
   "asset_sources": {
-    "debian_snapshot": "20240601T000000Z",
+    "debian_snapshot": "20250901T000000Z",
     "nltk_revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a"
   },
   "cases": [
@@ -57,12 +57,13 @@
     "passing synthetic assets does not establish all48-task evaluator validity"
   ],
   "amendment": {
-    "number": 1,
-    "parent_protocol_sha256": "1eca0f1967fd75733ca14d8b399d236230ccb7d0a98846343760f5e585b1f54b",
-    "parent_source_commit": "21475d85a294e443d8813313d513a032f3185c41",
-    "failed_workflow_id": 37935433099,
-    "failure_artifacts": "attempt-1",
-    "change": "Build entry only: print guard facts and validate exact frozen BuildKit installer entry+parent pins instead of requiring runtime /.dockerenv marker. Runtime container guards/resources/assets/cases/expected outcomes unchanged.",
-    "host_guard_check": "Windows main refused before fetch/subprocess/output writes; no installer/probe executed"
+    "number": 2,
+    "amended_at_utc": "2026-10-09T13:25:59.713283+00:00",
+    "parent_protocol_sha256": "3a8509c6563a6967db2447028fba53119ed1e3ac1e097f12be14f89430c4af9e",
+    "parent_source_commit": "5185520bd17efcece910c95463a34dd89aa7cb79",
+    "failed_workflow_id": 37936028204,
+    "failure_artifacts": "attempt-2",
+    "change": "Refresh fixed Debian metadata snapshot20240601 to20250901 for transitive GCC runtime compatibility. All five root asset records pluslibtesseract5 are byte-identical; base image,82pip versions,corpus,drivers,expected outcomes,resources and no-downgrade policy unchanged. Actual solve remains unverified until run.",
+    "remaining_allowed_repairs_after_this": 0
   }
 }

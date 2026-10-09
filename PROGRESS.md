@@ -280,3 +280,9 @@ No live local Python worker or active recent Actions job; freeGPU8841MiB<9216 gu
 
 
 Asset attempt1 (37935433099, freeze21475d8) stopped at the builder compound environment guard before acquiring assets or running any of6 probes. Parent library image built. Exact failed guard clause was not logged; runtime /.dockerenv assumption in BuildKit is a hypothesis, not yet observed fact. All uploaded logs/original protocol retained in attempt-1; build65s,job68s,zero model/GPU calls. Amendment1 is limited to build-entry facts/identity validation; runtime isolation, assets, expected outcomes and budgets remain fixed.
+
+
+Asset attempt2 (37936028204, freeze5185520) confirmed BuildKit dockerenv=false while other original guard facts hold; revised fixed-entry guard passed. Hash-verified20240601 metadata and signed apt update passed. Install resolution then failed: libgomp1 needs gcc-12-base12.2.0-14 but immutable base has12.2.0-14+deb12u1. No forced downgrade, package install or probe. Full emitted logs preserved in attempt-2; build68s/job71s. Only one repair remains: a transparently pinned newer index retaining every root asset version/hash and compatible with the base GCC; no scientific condition or runtime restriction changes.
+
+
+Asset amendment2 statically verifies official20250901 snapshot has compatiblelibgomp1 while all5root asset records andlibtesseract5 retain identical version/arch/path/bytes/SHA. Only fixed-index metadata changes; no base/GCC downgrade or driver/probe/pip/corpus change. This consumes the last allowed repair; attempt3 will be preserved and ends this bounded batch regardless of success. Actual apt solve not yet established.

@@ -35,5 +35,15 @@
     "isolation_basis": "frozen Docker/workflow provides build isolation; path/env checks alone not a container proof",
     "host_guard_check_passed": true,
     "other_11_source_hashes_unchanged": true
+  },
+  "amendment_2_review": {
+    "type": "static official metadata validation before retry",
+    "only_source_hash_changed": "configs/bigcode-assets.json",
+    "other_11_sources_unchanged": true,
+    "five_roots_and_libtesseract5_unchanged": true,
+    "all_non_debian_config_fields_unchanged": true,
+    "new_snapshot_has_libgomp_matching_base_gcc": "12.2.0-14+deb12u1",
+    "runtime_and_scientific_conditions_unchanged": true,
+    "not_claimed": "apt solver success before execution"
   }
 }
