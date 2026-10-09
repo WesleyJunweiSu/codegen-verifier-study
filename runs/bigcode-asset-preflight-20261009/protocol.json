@@ -6,7 +6,7 @@
   "frozen_at_utc": "2026-10-09T13:14:07.864425+00:00",
   "status": "frozen_before_dispatch",
   "source_sha256": {
-    "scripts/bigcode_asset_build.py": "7c0c8e8694232cb96a85eb37d7635236bdccfa1729dc3e9d6261c643e111c52e",
+    "scripts/bigcode_asset_build.py": "538754680683e4f1ddaca7d6439f7647d4005707e70f6cd9310f276764f91888",
     "scripts/bigcode_asset_preflight.py": "55b30c56bceeb94bd92430e403d4b80996d13afaa19daa16ca1bc9eaaad7b472",
     "tests/test_bigcode_asset_preflight.py": "fc852687f02a00cc4ca17a1b7d8214a8556ad2cc5b0c7500ebc3d422e216918a",
     "configs/bigcode-assets.json": "cb4992662e7966027d5069713b81d0e0f72c35bdb5ebdadb441aa79cb9f5d4e8",
@@ -55,5 +55,14 @@
     "Russian/OSD file presence only; OCR positive control is Latin text",
     "outer build watchdog may truncate unfinished-layer internal file-only logs",
     "passing synthetic assets does not establish all48-task evaluator validity"
-  ]
+  ],
+  "amendment": {
+    "number": 1,
+    "parent_protocol_sha256": "1eca0f1967fd75733ca14d8b399d236230ccb7d0a98846343760f5e585b1f54b",
+    "parent_source_commit": "21475d85a294e443d8813313d513a032f3185c41",
+    "failed_workflow_id": 37935433099,
+    "failure_artifacts": "attempt-1",
+    "change": "Build entry only: print guard facts and validate exact frozen BuildKit installer entry+parent pins instead of requiring runtime /.dockerenv marker. Runtime container guards/resources/assets/cases/expected outcomes unchanged.",
+    "host_guard_check": "Windows main refused before fetch/subprocess/output writes; no installer/probe executed"
+  }
 }

@@ -27,5 +27,13 @@
     "english_nonempty_lines": 198
   },
   "host_contract_tests": 72,
-  "candidate_or_probe_execution_on_host": false
+  "candidate_or_probe_execution_on_host": false,
+  "amendment_1_review": {
+    "decision": "bounded operational repair accepted",
+    "scope": "build-entry guard only",
+    "fact_limit": "Original compound error does not identify failed clause; new facts required",
+    "isolation_basis": "frozen Docker/workflow provides build isolation; path/env checks alone not a container proof",
+    "host_guard_check_passed": true,
+    "other_11_source_hashes_unchanged": true
+  }
 }

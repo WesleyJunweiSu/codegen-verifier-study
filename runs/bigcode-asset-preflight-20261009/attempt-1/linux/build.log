@@ -1,0 +1,449 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 5.03kB 0.0s done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 181B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 23.74kB done
+#5 DONE 0.0s
+
+#6 [ 1/10] FROM docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#6 resolve docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8 done
+#6 sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8 1.75kB / 1.75kB done
+#6 sha256:fbff8a8ef46816a3d6872b3f98c4548892422e6686c0b38703575149dfa0b38a 5.50kB / 5.50kB done
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0B / 28.25MB 0.1s
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0B / 3.34MB 0.1s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 0B / 17.76MB 0.1s
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 28.25MB / 28.25MB 0.3s
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 3.34MB / 3.34MB 0.3s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 11.53MB / 17.76MB 0.3s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 17.76MB / 17.76MB 0.4s
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 28.25MB / 28.25MB 0.4s done
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 3.34MB / 3.34MB 0.4s done
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 17.76MB / 17.76MB 0.5s done
+#6 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0.1s
+#6 sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 250B / 250B 0.5s
+#6 sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 250B / 250B 0.5s done
+#6 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0.8s done
+#6 extracting sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2
+#6 extracting sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0.1s done
+#6 extracting sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94
+#6 extracting sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 0.7s done
+#6 extracting sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237
+#6 extracting sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 done
+#6 DONE 8.9s
+
+#7 [ 2/10] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [ 3/10] COPY docker/bigcode-libraries/requirements.txt /app/requirements.txt
+#8 DONE 0.0s
+
+#9 [ 4/10] COPY docker/bigcode-libraries/constraints.txt /app/constraints.txt
+#9 DONE 0.0s
+
+#10 [ 5/10] RUN python -m pip install --no-cache-dir --only-binary=:all: pip==24.3.1 &&     python -m pip --version > /app/pip-bootstrap.txt &&     python -m pip install --no-cache-dir --only-binary=:all:         --report /app/pip-build-tools-report.json -c /app/constraints.txt         setuptools==68.2.2 wheel==0.41.2
+#10 1.130 Collecting pip==24.3.1
+#10 1.205   Downloading pip-24.3.1-py3-none-any.whl (1.8 MB)
+#10 1.324      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 15.4 MB/s eta 0:00:00
+#10 1.365 Installing collected packages: pip
+#10 1.365   Attempting uninstall: pip
+#10 1.366     Found existing installation: pip 23.0.1
+#10 1.456     Uninstalling pip-23.0.1:
+#10 1.463       Successfully uninstalled pip-23.0.1
+#10 2.047 Successfully installed pip-24.3.1
+#10 2.048 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#10 3.279 Collecting setuptools==68.2.2
+#10 3.354   Downloading setuptools-68.2.2-py3-none-any.whl.metadata (6.3 kB)
+#10 3.388 Collecting wheel==0.41.2
+#10 3.398   Downloading wheel-0.41.2-py3-none-any.whl.metadata (2.2 kB)
+#10 3.410 Downloading setuptools-68.2.2-py3-none-any.whl (807 kB)
+#10 3.465    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 23.3 MB/s eta 0:00:00
+#10 3.477 Downloading wheel-0.41.2-py3-none-any.whl (64 kB)
+#10 3.502 Installing collected packages: wheel, setuptools
+#10 3.502   Attempting uninstall: wheel
+#10 3.503     Found existing installation: wheel 0.46.3
+#10 3.505     Uninstalling wheel-0.46.3:
+#10 3.509       Successfully uninstalled wheel-0.46.3
+#10 3.538   Attempting uninstall: setuptools
+#10 3.538     Found existing installation: setuptools 79.0.1
+#10 3.560     Uninstalling setuptools-79.0.1:
+#10 3.571       Successfully uninstalled setuptools-79.0.1
+#10 3.876 Successfully installed setuptools-68.2.2 wheel-0.41.2
+#10 3.876 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 DONE 4.1s
+
+#11 [ 6/10] RUN python -c "import hashlib,json,pathlib,urllib.request; p=pathlib.Path('/app/flask-mail-build'); p.mkdir(); u='https://files.pythonhosted.org/packages/05/2f/6a545452040c2556559779db87148d2a85e78a26f90326647b51dc5e81e9/Flask-Mail-0.9.1.tar.gz'; b=urllib.request.urlopen(u,timeout=30).read(45655); h=hashlib.sha256(b).hexdigest(); assert len(b)==45654 and h=='22e5eb9a940bf407bcf30410ecc3708f3c56cc44b29c34e1726fe85006935f41','Flask-Mail source integrity mismatch'; (p/'Flask-Mail-0.9.1.tar.gz').write_bytes(b); (p/'source.json').write_text(json.dumps({'url':u,'bytes':len(b),'sha256':h,'version':'0.9.1','metadata_url':'https://pypi.org/pypi/Flask-Mail/0.9.1/json'},indent=2)+'\n',encoding='utf-8')" &&     python -m pip wheel --no-cache-dir --no-index --no-build-isolation --no-deps         --wheel-dir /app/flask-mail-build/wheels         /app/flask-mail-build/Flask-Mail-0.9.1.tar.gz         > /app/flask-mail-build/build.log 2>&1 ||     { if [ -f /app/flask-mail-build/build.log ]; then cat /app/flask-mail-build/build.log; fi; exit 1; }
+#11 DONE 1.7s
+
+#12 [ 7/10] RUN cat /app/flask-mail-build/build.log &&     python -c "import hashlib,json,pathlib; p=pathlib.Path('/app/flask-mail-build'); w=list((p/'wheels').glob('*.whl')); assert len(w)==1,'Expected one Flask-Mail wheel'; b=w[0].read_bytes(); (p/'wheel.json').write_text(json.dumps({'filename':w[0].name,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'source_manifest':'source.json','build_tools':{'setuptools':'68.2.2','wheel':'0.41.2','pip':'24.3.1'},'build_isolation':False,'dependencies_built':False},indent=2)+'\n',encoding='utf-8')" &&     python -m pip install --no-cache-dir --only-binary=:all:         --find-links /app/flask-mail-build/wheels         --report /app/pip-install-report.json         -r /app/requirements.txt -c /app/constraints.txt &&     python -m pip freeze --all > /app/pip-freeze.txt &&     { python -m pip check > /app/pip-check.txt 2>&1 || { cat /app/pip-check.txt; exit 1; }; }
+#12 0.104 Processing ./flask-mail-build/Flask-Mail-0.9.1.tar.gz
+#12 0.104   Preparing metadata (setup.py): started
+#12 0.104   Preparing metadata (setup.py): finished with status 'done'
+#12 0.104 Building wheels for collected packages: Flask-Mail
+#12 0.104   Building wheel for Flask-Mail (setup.py): started
+#12 0.104   Building wheel for Flask-Mail (setup.py): finished with status 'done'
+#12 0.104   Created wheel for Flask-Mail: filename=Flask_Mail-0.9.1-py3-none-any.whl size=7577 sha256=95fbec25b8ddf32e538202bb10079f5fdd5d2a04165ee1f700915014bf0e008e
+#12 0.104   Stored in directory: /tmp/pip-ephem-wheel-cache-i72bsaas/wheels/ff/f2/ba/5d5425f678e3178e8866094cf604b1eb07bdaaf0e48f50d639
+#12 0.104 Successfully built Flask-Mail
+#12 0.778 Looking in links: /app/flask-mail-build/wheels
+#12 0.883 Collecting beautifulsoup4==4.8.2 (from -r /app/requirements.txt (line 3))
+#12 0.969   Downloading beautifulsoup4-4.8.2-py3-none-any.whl.metadata (4.1 kB)
+#12 0.998 Collecting Flask==3.0.3 (from -r /app/requirements.txt (line 4))
+#12 1.008   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#12 1.027 Collecting Flask-Login==0.6.3 (from -r /app/requirements.txt (line 5))
+#12 1.037   Downloading Flask_Login-0.6.3-py3-none-any.whl.metadata (5.8 kB)
+#12 1.057 Processing ./flask-mail-build/wheels/Flask_Mail-0.9.1-py3-none-any.whl (from -r /app/requirements.txt (line 6))
+#12 1.080 Collecting Flask-WTF==1.2.1 (from -r /app/requirements.txt (line 7))
+#12 1.092   Downloading flask_wtf-1.2.1-py3-none-any.whl.metadata (3.4 kB)
+#12 1.155 Collecting gensim==4.3.2 (from -r /app/requirements.txt (line 8))
+#12 1.166   Downloading gensim-4.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.4 kB)
+#12 1.231 Collecting keras==2.11.0 (from -r /app/requirements.txt (line 9))
+#12 1.241   Downloading keras-2.11.0-py2.py3-none-any.whl.metadata (1.4 kB)
+#12 1.399 Collecting Levenshtein==0.25.0 (from -r /app/requirements.txt (line 10))
+#12 1.410   Downloading Levenshtein-0.25.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.3 kB)
+#12 1.671 Collecting lxml==4.9.3 (from -r /app/requirements.txt (line 11))
+#12 1.683   Downloading lxml-4.9.3-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#12 1.810 Collecting matplotlib==3.7.0 (from -r /app/requirements.txt (line 12))
+#12 1.820   Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+#12 1.844 Collecting nltk==3.8 (from -r /app/requirements.txt (line 13))
+#12 1.855   Downloading nltk-3.8-py3-none-any.whl.metadata (2.8 kB)
+#12 2.067 Collecting numpy==1.21.2 (from -r /app/requirements.txt (line 14))
+#12 2.078   Downloading numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+#12 2.104 Collecting openpyxl==3.1.2 (from -r /app/requirements.txt (line 15))
+#12 2.114   Downloading openpyxl-3.1.2-py2.py3-none-any.whl.metadata (2.5 kB)
+#12 2.227 Collecting pandas==2.0.3 (from -r /app/requirements.txt (line 16))
+#12 2.239   Downloading pandas-2.0.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+#12 2.420 Collecting Pillow==10.3.0 (from -r /app/requirements.txt (line 17))
+#12 2.430   Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+#12 2.451 Collecting pytesseract==0.3.10 (from -r /app/requirements.txt (line 18))
+#12 2.461   Downloading pytesseract-0.3.10-py3-none-any.whl.metadata (11 kB)
+#12 2.534 Collecting pytz==2023.3.post1 (from -r /app/requirements.txt (line 19))
+#12 2.544   Downloading pytz-2023.3.post1-py2.py3-none-any.whl.metadata (22 kB)
+#12 2.575 Collecting requests==2.31.0 (from -r /app/requirements.txt (line 20))
+#12 2.585   Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+#12 2.665 Collecting scikit-learn==1.3.1 (from -r /app/requirements.txt (line 21))
+#12 2.677   Downloading scikit_learn-1.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#12 2.798 Collecting scipy==1.7.2 (from -r /app/requirements.txt (line 22))
+#12 2.810   Downloading scipy-1.7.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.2 kB)
+#12 2.830 Collecting seaborn==0.13.2 (from -r /app/requirements.txt (line 23))
+#12 2.840   Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+#12 2.890 Collecting statsmodels==0.14.0 (from -r /app/requirements.txt (line 24))
+#12 2.901   Downloading statsmodels-0.14.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.0 kB)
+#12 2.932 Collecting Werkzeug==3.0.1 (from -r /app/requirements.txt (line 25))
+#12 2.943   Downloading werkzeug-3.0.1-py3-none-any.whl.metadata (4.1 kB)
+#12 2.963 Collecting WTForms==3.1.2 (from -r /app/requirements.txt (line 26))
+#12 2.974   Downloading wtforms-3.1.2-py3-none-any.whl.metadata (5.3 kB)
+#12 3.364 Collecting regex==2023.12.25 (from -r /app/requirements.txt (line 28))
+#12 3.376   Downloading regex-2023.12.25-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (40 kB)
+#12 3.438 Collecting tensorflow-cpu==2.11.0 (from -r /app/requirements.txt (line 31))
+#12 3.449   Downloading tensorflow_cpu-2.11.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.1 kB)
+#12 3.518 Collecting soupsieve>=1.2 (from beautifulsoup4==4.8.2->-r /app/requirements.txt (line 3))
+#12 3.529   Downloading soupsieve-2.5-py3-none-any.whl.metadata (4.7 kB)
+#12 3.553 Collecting Jinja2>=3.1.2 (from Flask==3.0.3->-r /app/requirements.txt (line 4))
+#12 3.563   Downloading jinja2-3.1.4-py3-none-any.whl.metadata (2.6 kB)
+#12 3.582 Collecting itsdangerous>=2.1.2 (from Flask==3.0.3->-r /app/requirements.txt (line 4))
+#12 3.592   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#12 3.616 Collecting click>=8.1.3 (from Flask==3.0.3->-r /app/requirements.txt (line 4))
+#12 3.626   Downloading click-8.1.7-py3-none-any.whl.metadata (3.0 kB)
+#12 3.645 Collecting blinker>=1.6.2 (from Flask==3.0.3->-r /app/requirements.txt (line 4))
+#12 3.655   Downloading blinker-1.7.0-py3-none-any.whl.metadata (1.9 kB)
+#12 3.686 Collecting smart-open>=1.8.1 (from gensim==4.3.2->-r /app/requirements.txt (line 8))
+#12 3.696   Downloading smart_open-6.4.0-py3-none-any.whl.metadata (21 kB)
+#12 4.195 Collecting rapidfuzz<4.0.0,>=3.1.0 (from Levenshtein==0.25.0->-r /app/requirements.txt (line 10))
+#12 4.206   Downloading rapidfuzz-3.6.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#12 4.275 Collecting contourpy>=1.0.1 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.286   Downloading contourpy-1.0.7-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+#12 4.305 Collecting cycler>=0.10 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.316   Downloading cycler-0.11.0-py3-none-any.whl.metadata (785 bytes)
+#12 4.464 Collecting fonttools>=4.22.0 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.475   Downloading fonttools-4.38.0-py3-none-any.whl.metadata (138 kB)
+#12 4.564 Collecting kiwisolver>=1.0.1 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.575   Downloading kiwisolver-1.4.4-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (6.3 kB)
+#12 4.603 Collecting packaging>=20.0 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.613   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+#12 4.646 Collecting pyparsing>=2.3.1 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.657   Downloading pyparsing-3.0.9-py3-none-any.whl.metadata (4.2 kB)
+#12 4.678 Collecting python-dateutil>=2.7 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.688   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#12 4.716 Collecting joblib (from nltk==3.8->-r /app/requirements.txt (line 13))
+#12 4.726   Downloading joblib-1.3.2-py3-none-any.whl.metadata (5.4 kB)
+#12 4.773 Collecting tqdm (from nltk==3.8->-r /app/requirements.txt (line 13))
+#12 4.783   Downloading tqdm-4.66.2-py3-none-any.whl.metadata (57 kB)
+#12 4.804 Collecting et-xmlfile (from openpyxl==3.1.2->-r /app/requirements.txt (line 15))
+#12 4.814   Downloading et_xmlfile-1.1.0-py3-none-any.whl.metadata (1.8 kB)
+#12 4.838 Collecting tzdata>=2022.1 (from pandas==2.0.3->-r /app/requirements.txt (line 16))
+#12 4.849   Downloading tzdata-2023.3-py2.py3-none-any.whl.metadata (1.4 kB)
+#12 4.981 Collecting charset-normalizer<4,>=2 (from requests==2.31.0->-r /app/requirements.txt (line 20))
+#12 4.992   Downloading charset_normalizer-3.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (33 kB)
+#12 5.015 Collecting idna<4,>=2.5 (from requests==2.31.0->-r /app/requirements.txt (line 20))
+#12 5.025   Downloading idna-3.7-py3-none-any.whl.metadata (9.9 kB)
+#12 5.059 Collecting urllib3<3,>=1.21.1 (from requests==2.31.0->-r /app/requirements.txt (line 20))
+#12 5.069   Downloading urllib3-2.2.1-py3-none-any.whl.metadata (6.4 kB)
+#12 5.095 Collecting certifi>=2017.4.17 (from requests==2.31.0->-r /app/requirements.txt (line 20))
+#12 5.106   Downloading certifi-2024.2.2-py3-none-any.whl.metadata (2.2 kB)
+#12 5.130 Collecting threadpoolctl>=2.0.0 (from scikit-learn==1.3.1->-r /app/requirements.txt (line 21))
+#12 5.141   Downloading threadpoolctl-3.2.0-py3-none-any.whl.metadata (10.0 kB)
+#12 5.175 Collecting patsy>=0.5.2 (from statsmodels==0.14.0->-r /app/requirements.txt (line 24))
+#12 5.186   Downloading patsy-0.5.6-py2.py3-none-any.whl.metadata (3.5 kB)
+#12 5.245 Collecting MarkupSafe>=2.1.1 (from Werkzeug==3.0.1->-r /app/requirements.txt (line 25))
+#12 5.256   Downloading MarkupSafe-2.1.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.0 kB)
+#12 5.280 Collecting absl-py>=1.0.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.290   Downloading absl_py-1.4.0-py3-none-any.whl.metadata (2.3 kB)
+#12 5.308 Collecting astunparse>=1.6.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.318   Downloading astunparse-1.6.3-py2.py3-none-any.whl.metadata (4.4 kB)
+#12 5.337 Collecting flatbuffers>=2.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.351   Downloading flatbuffers-23.5.26-py2.py3-none-any.whl.metadata (850 bytes)
+#12 5.372 Collecting gast<=0.4.0,>=0.2.1 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.382   Downloading gast-0.4.0-py3-none-any.whl.metadata (1.1 kB)
+#12 5.400 Collecting google-pasta>=0.1.1 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.410   Downloading google_pasta-0.2.0-py3-none-any.whl.metadata (814 bytes)
+#12 5.927 Collecting grpcio<2.0,>=1.24.3 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.938   Downloading grpcio-1.59.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.0 kB)
+#12 5.984 Collecting h5py>=2.9.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.995   Downloading h5py-3.8.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.5 kB)
+#12 6.020 Collecting libclang>=13.0.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.032   Downloading libclang-16.0.6-py2.py3-none-manylinux2010_x86_64.whl.metadata (5.2 kB)
+#12 6.051 Collecting opt-einsum>=2.3.2 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.061   Downloading opt_einsum-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+#12 6.209 Collecting protobuf<3.20,>=3.9.2 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.220   Downloading protobuf-3.19.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (787 bytes)
+#12 6.221 Requirement already satisfied: setuptools in /usr/local/lib/python3.10/site-packages (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31)) (68.2.2)
+#12 6.240 Collecting six>=1.12.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.250   Downloading six-1.16.0-py2.py3-none-any.whl.metadata (1.8 kB)
+#12 6.277 Collecting tensorboard<2.12,>=2.11 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.289   Downloading tensorboard-2.11.2-py3-none-any.whl.metadata (1.9 kB)
+#12 6.310 Collecting tensorflow-estimator<2.12,>=2.11.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.321   Downloading tensorflow_estimator-2.11.0-py2.py3-none-any.whl.metadata (1.3 kB)
+#12 6.339 Collecting termcolor>=1.1.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.349   Downloading termcolor-2.3.0-py3-none-any.whl.metadata (5.3 kB)
+#12 6.373 Collecting typing-extensions>=3.6.6 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.383   Downloading typing_extensions-4.8.0-py3-none-any.whl.metadata (3.0 kB)
+#12 6.769 Collecting wrapt>=1.11.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.781   Downloading wrapt-1.14.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+#12 6.816 Collecting tensorflow-io-gcs-filesystem>=0.23.1 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.828   Downloading tensorflow_io_gcs_filesystem-0.31.0-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (14 kB)
+#12 6.832 Requirement already satisfied: wheel<1.0,>=0.23.0 in /usr/local/lib/python3.10/site-packages (from astunparse>=1.6.0->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31)) (0.41.2)
+#12 6.938 Collecting google-auth<3,>=1.6.3 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.950   Downloading google_auth-2.23.3-py2.py3-none-any.whl.metadata (4.2 kB)
+#12 6.972 Collecting google-auth-oauthlib<0.5,>=0.4.1 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.983   Downloading google_auth_oauthlib-0.4.6-py2.py3-none-any.whl.metadata (2.7 kB)
+#12 7.007 Collecting markdown>=2.6.8 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.018   Downloading Markdown-3.4.4-py3-none-any.whl.metadata (6.9 kB)
+#12 7.049 Collecting tensorboard-data-server<0.7.0,>=0.6.0 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.061   Downloading tensorboard_data_server-0.6.1-py3-none-manylinux2010_x86_64.whl.metadata (1.1 kB)
+#12 7.079 Collecting tensorboard-plugin-wit>=1.6.0 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.090   Downloading tensorboard_plugin_wit-1.8.1-py3-none-any.whl.metadata (873 bytes)
+#12 7.138 Collecting cachetools<6.0,>=2.0.0 (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.148   Downloading cachetools-5.3.1-py3-none-any.whl.metadata (5.2 kB)
+#12 7.174 Collecting pyasn1-modules>=0.2.1 (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.184   Downloading pyasn1_modules-0.3.0-py2.py3-none-any.whl.metadata (3.6 kB)
+#12 7.206 Collecting rsa<5,>=3.1.4 (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.216   Downloading rsa-4.9-py3-none-any.whl.metadata (4.2 kB)
+#12 7.249 Collecting requests-oauthlib>=0.7.0 (from google-auth-oauthlib<0.5,>=0.4.1->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.259   Downloading requests_oauthlib-1.3.1-py2.py3-none-any.whl.metadata (10 kB)
+#12 7.296 Collecting pyasn1<0.6.0,>=0.4.6 (from pyasn1-modules>=0.2.1->google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.306   Downloading pyasn1-0.5.0-py2.py3-none-any.whl.metadata (8.5 kB)
+#12 7.328 Collecting oauthlib>=3.0.0 (from requests-oauthlib>=0.7.0->google-auth-oauthlib<0.5,>=0.4.1->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.338   Downloading oauthlib-3.2.2-py3-none-any.whl.metadata (7.5 kB)
+#12 7.363 Downloading beautifulsoup4-4.8.2-py3-none-any.whl (106 kB)
+#12 7.375 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#12 7.387 Downloading Flask_Login-0.6.3-py3-none-any.whl (17 kB)
+#12 7.397 Downloading flask_wtf-1.2.1-py3-none-any.whl (12 kB)
+#12 7.411 Downloading gensim-4.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (26.5 MB)
+#12 7.539    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.5/26.5 MB 225.0 MB/s eta 0:00:00
+#12 7.551 Downloading keras-2.11.0-py2.py3-none-any.whl (1.7 MB)
+#12 7.555    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 796.6 MB/s eta 0:00:00
+#12 7.566 Downloading Levenshtein-0.25.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (177 kB)
+#12 7.578 Downloading lxml-4.9.3-cp310-cp310-manylinux_2_28_x86_64.whl (7.9 MB)
+#12 7.599    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.9/7.9 MB 392.1 MB/s eta 0:00:00
+#12 7.611 Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+#12 7.678    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 174.3 MB/s eta 0:00:00
+#12 7.689 Downloading nltk-3.8-py3-none-any.whl (1.5 MB)
+#12 7.695    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 287.8 MB/s eta 0:00:00
+#12 7.706 Downloading numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (15.9 MB)
+#12 7.778    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.9/15.9 MB 225.2 MB/s eta 0:00:00
+#12 7.789 Downloading openpyxl-3.1.2-py2.py3-none-any.whl (249 kB)
+#12 7.800 Downloading pandas-2.0.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.3 MB)
+#12 7.831    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 423.6 MB/s eta 0:00:00
+#12 7.843 Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_x86_64.whl (4.5 MB)
+#12 7.856    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 373.7 MB/s eta 0:00:00
+#12 7.866 Downloading pytesseract-0.3.10-py3-none-any.whl (14 kB)
+#12 7.877 Downloading pytz-2023.3.post1-py2.py3-none-any.whl (502 kB)
+#12 7.888 Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+#12 7.900 Downloading scikit_learn-1.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.8 MB)
+#12 7.929    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 386.0 MB/s eta 0:00:00
+#12 7.941 Downloading scipy-1.7.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (39.9 MB)
+#12 8.109    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 239.3 MB/s eta 0:00:00
+#12 8.120 Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+#12 8.132 Downloading statsmodels-0.14.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.1 MB)
+#12 8.161    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.1/10.1 MB 365.0 MB/s eta 0:00:00
+#12 8.171 Downloading werkzeug-3.0.1-py3-none-any.whl (226 kB)
+#12 8.182 Downloading wtforms-3.1.2-py3-none-any.whl (145 kB)
+#12 8.193 Downloading regex-2023.12.25-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (773 kB)
+#12 8.196    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 774.0/774.0 kB 647.0 MB/s eta 0:00:00
+#12 8.208 Downloading tensorflow_cpu-2.11.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (221.5 MB)
+#12 9.134    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.5/221.5 MB 239.5 MB/s eta 0:00:00
+#12 9.145 Downloading absl_py-1.4.0-py3-none-any.whl (126 kB)
+#12 9.156 Downloading astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+#12 9.166 Downloading blinker-1.7.0-py3-none-any.whl (13 kB)
+#12 9.177 Downloading certifi-2024.2.2-py3-none-any.whl (163 kB)
+#12 9.187 Downloading charset_normalizer-3.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (142 kB)
+#12 9.198 Downloading click-8.1.7-py3-none-any.whl (97 kB)
+#12 9.209 Downloading contourpy-1.0.7-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (300 kB)
+#12 9.220 Downloading cycler-0.11.0-py3-none-any.whl (6.4 kB)
+#12 9.230 Downloading flatbuffers-23.5.26-py2.py3-none-any.whl (26 kB)
+#12 9.240 Downloading fonttools-4.38.0-py3-none-any.whl (965 kB)
+#12 9.244    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 965.4/965.4 kB 864.2 MB/s eta 0:00:00
+#12 9.254 Downloading gast-0.4.0-py3-none-any.whl (9.8 kB)
+#12 9.264 Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+#12 9.276 Downloading grpcio-1.59.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.3 MB)
+#12 9.289    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 505.3 MB/s eta 0:00:00
+#12 9.300 Downloading h5py-3.8.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.6 MB)
+#12 9.309    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 662.9 MB/s eta 0:00:00
+#12 9.319 Downloading idna-3.7-py3-none-any.whl (66 kB)
+#12 9.329 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#12 9.340 Downloading jinja2-3.1.4-py3-none-any.whl (133 kB)
+#12 9.350 Downloading joblib-1.3.2-py3-none-any.whl (302 kB)
+#12 9.362 Downloading kiwisolver-1.4.4-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#12 9.367    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 452.9 MB/s eta 0:00:00
+#12 9.379 Downloading libclang-16.0.6-py2.py3-none-manylinux2010_x86_64.whl (22.9 MB)
+#12 9.437    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.9/22.9 MB 405.2 MB/s eta 0:00:00
+#12 9.447 Downloading MarkupSafe-2.1.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (25 kB)
+#12 9.457 Downloading opt_einsum-3.3.0-py3-none-any.whl (65 kB)
+#12 9.468 Downloading packaging-24.2-py3-none-any.whl (65 kB)
+#12 9.479 Downloading patsy-0.5.6-py2.py3-none-any.whl (233 kB)
+#12 9.490 Downloading protobuf-3.19.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.1 MB)
+#12 9.493    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 1.2 GB/s eta 0:00:00
+#12 9.504 Downloading pyparsing-3.0.9-py3-none-any.whl (98 kB)
+#12 9.514 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#12 9.525 Downloading rapidfuzz-3.6.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+#12 9.540    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 243.5 MB/s eta 0:00:00
+#12 9.550 Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+#12 9.561 Downloading smart_open-6.4.0-py3-none-any.whl (57 kB)
+#12 9.571 Downloading soupsieve-2.5-py3-none-any.whl (36 kB)
+#12 9.583 Downloading tensorboard-2.11.2-py3-none-any.whl (6.0 MB)
+#12 9.601    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.0/6.0 MB 352.0 MB/s eta 0:00:00
+#12 9.614 Downloading tensorflow_estimator-2.11.0-py2.py3-none-any.whl (439 kB)
+#12 9.625 Downloading tensorflow_io_gcs_filesystem-0.31.0-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (2.4 MB)
+#12 9.640    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 166.4 MB/s eta 0:00:00
+#12 9.650 Downloading termcolor-2.3.0-py3-none-any.whl (6.9 kB)
+#12 9.660 Downloading threadpoolctl-3.2.0-py3-none-any.whl (15 kB)
+#12 9.670 Downloading typing_extensions-4.8.0-py3-none-any.whl (31 kB)
+#12 9.681 Downloading tzdata-2023.3-py2.py3-none-any.whl (341 kB)
+#12 9.692 Downloading urllib3-2.2.1-py3-none-any.whl (121 kB)
+#12 9.703 Downloading wrapt-1.14.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (77 kB)
+#12 9.713 Downloading et_xmlfile-1.1.0-py3-none-any.whl (4.7 kB)
+#12 9.723 Downloading tqdm-4.66.2-py3-none-any.whl (78 kB)
+#12 9.733 Downloading google_auth-2.23.3-py2.py3-none-any.whl (182 kB)
+#12 9.744 Downloading google_auth_oauthlib-0.4.6-py2.py3-none-any.whl (18 kB)
+#12 9.754 Downloading Markdown-3.4.4-py3-none-any.whl (94 kB)
+#12 9.767 Downloading tensorboard_data_server-0.6.1-py3-none-manylinux2010_x86_64.whl (4.9 MB)
+#12 9.778    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 482.6 MB/s eta 0:00:00
+#12 9.789 Downloading tensorboard_plugin_wit-1.8.1-py3-none-any.whl (781 kB)
+#12 9.792    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 781.3/781.3 kB 773.8 MB/s eta 0:00:00
+#12 9.802 Downloading cachetools-5.3.1-py3-none-any.whl (9.3 kB)
+#12 9.812 Downloading pyasn1_modules-0.3.0-py2.py3-none-any.whl (181 kB)
+#12 9.823 Downloading requests_oauthlib-1.3.1-py2.py3-none-any.whl (23 kB)
+#12 9.833 Downloading rsa-4.9-py3-none-any.whl (34 kB)
+#12 9.843 Downloading oauthlib-3.2.2-py3-none-any.whl (151 kB)
+#12 9.853 Downloading pyasn1-0.5.0-py2.py3-none-any.whl (83 kB)
+#12 10.61 Installing collected packages: tensorboard-plugin-wit, pytz, libclang, flatbuffers, wrapt, urllib3, tzdata, typing-extensions, tqdm, threadpoolctl, termcolor, tensorflow-io-gcs-filesystem, tensorflow-estimator, tensorboard-data-server, soupsieve, smart-open, six, regex, rapidfuzz, pyparsing, pyasn1, protobuf, Pillow, packaging, oauthlib, numpy, MarkupSafe, markdown, lxml, kiwisolver, keras, joblib, itsdangerous, idna, grpcio, gast, fonttools, et-xmlfile, cycler, click, charset-normalizer, certifi, cachetools, blinker, absl-py, WTForms, Werkzeug, scipy, rsa, requests, python-dateutil, pytesseract, pyasn1-modules, patsy, opt-einsum, openpyxl, nltk, Levenshtein, Jinja2, h5py, google-pasta, contourpy, beautifulsoup4, astunparse, scikit-learn, requests-oauthlib, pandas, matplotlib, google-auth, gensim, Flask, statsmodels, seaborn, google-auth-oauthlib, Flask-WTF, Flask-Mail, Flask-Login, tensorboard, tensorflow-cpu
+#12 11.92   Attempting uninstall: packaging
+#12 11.93     Found existing installation: packaging 26.3
+#12 11.93     Uninstalling packaging-26.3:
+#12 11.93       Successfully uninstalled packaging-26.3
+#12 30.36 Successfully installed Flask-3.0.3 Flask-Login-0.6.3 Flask-Mail-0.9.1 Flask-WTF-1.2.1 Jinja2-3.1.4 Levenshtein-0.25.0 MarkupSafe-2.1.5 Pillow-10.3.0 WTForms-3.1.2 Werkzeug-3.0.1 absl-py-1.4.0 astunparse-1.6.3 beautifulsoup4-4.8.2 blinker-1.7.0 cachetools-5.3.1 certifi-2024.2.2 charset-normalizer-3.3.2 click-8.1.7 contourpy-1.0.7 cycler-0.11.0 et-xmlfile-1.1.0 flatbuffers-23.5.26 fonttools-4.38.0 gast-0.4.0 gensim-4.3.2 google-auth-2.23.3 google-auth-oauthlib-0.4.6 google-pasta-0.2.0 grpcio-1.59.0 h5py-3.8.0 idna-3.7 itsdangerous-2.2.0 joblib-1.3.2 keras-2.11.0 kiwisolver-1.4.4 libclang-16.0.6 lxml-4.9.3 markdown-3.4.4 matplotlib-3.7.0 nltk-3.8 numpy-1.21.2 oauthlib-3.2.2 openpyxl-3.1.2 opt-einsum-3.3.0 packaging-24.2 pandas-2.0.3 patsy-0.5.6 protobuf-3.19.6 pyasn1-0.5.0 pyasn1-modules-0.3.0 pyparsing-3.0.9 pytesseract-0.3.10 python-dateutil-2.9.0.post0 pytz-2023.3.post1 rapidfuzz-3.6.2 regex-2023.12.25 requests-2.31.0 requests-oauthlib-1.3.1 rsa-4.9 scikit-learn-1.3.1 scipy-1.7.2 seaborn-0.13.2 six-1.16.0 smart-open-6.4.0 soupsieve-2.5 statsmodels-0.14.0 tensorboard-2.11.2 tensorboard-data-server-0.6.1 tensorboard-plugin-wit-1.8.1 tensorflow-cpu-2.11.0 tensorflow-estimator-2.11.0 tensorflow-io-gcs-filesystem-0.31.0 termcolor-2.3.0 threadpoolctl-3.2.0 tqdm-4.66.2 typing-extensions-4.8.0 tzdata-2023.3 urllib3-2.2.1 wrapt-1.14.1
+#12 30.36 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 DONE 39.1s
+
+#13 [ 8/10] RUN python -c "import importlib.metadata as m,json,pathlib,re; norm=lambda n:re.sub(r'[-_.]+','-',n).lower(); lines=(pathlib.Path('/app/requirements.txt').read_text()+'\n'+pathlib.Path('/app/constraints.txt').read_text()).splitlines(); pairs=[re.fullmatch(r'([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+!-]+)',s.strip()) for s in lines if s.strip() and not s.lstrip().startswith('#')]; assert all(pairs),'Non-fixed dependency specification'; expected={norm(v.group(1)):v.group(2) for v in pairs}; installed={norm(d.metadata['Name']):d.version for d in m.distributions()}; mismatches={n:{'actual':v,'expected':expected.get(n)} for n,v in installed.items() if expected.get(n)!=v}; pathlib.Path('/app/pin-audit.json').write_text(json.dumps({'installed':installed,'mismatches':mismatches,'scope':'distribution metadata only; no import or operation probes'},indent=2)+'\n',encoding='utf-8'); assert not mismatches,'Unexpected or unpinned installed distributions'"
+#13 DONE 0.3s
+
+#14 [ 9/10] COPY scripts/bigcode_library_preflight.py /app/preflight.py
+#14 DONE 0.0s
+
+#15 [10/10] COPY configs/bigcode-library-probes.json /app/probes.json
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 5.4s done
+#16 writing image sha256:8e2abd2145789ef15327f8b5698b98100a3c9164482b9bcc19c82b38992308f8 done
+#16 naming to docker.io/library/bigcode-assets-base:37935433099-1 done
+#16 DONE 5.4s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 960B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${LIBRARY_IMAGE} results in empty or invalid base image name (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/bigcode-assets-base:37935433099-1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 181B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 30.96kB done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/bigcode-assets-base:37935433099-1
+#5 DONE 0.0s
+
+#6 [2/6] COPY scripts/bigcode_asset_build.py /app/asset-build.py
+#6 DONE 0.0s
+
+#7 [3/6] COPY configs/bigcode-assets.json /app/assets.json
+#7 DONE 0.0s
+
+#8 [4/6] RUN BIGCODE_ASSET_BUILD=1 python /app/asset-build.py --config /app/assets.json --output /app/asset-metadata
+#8 0.328 Traceback (most recent call last):
+#8 0.328   File "/app/asset-build.py", line 273, in <module>
+#8 0.328     main()
+#8 0.328   File "/app/asset-build.py", line 235, in main
+#8 0.328     require(platform.system() == "Linux" and platform.machine() == "x86_64" and os.geteuid() == 0
+#8 0.328   File "/app/asset-build.py", line 27, in require
+#8 0.328     raise RuntimeError(message)
+#8 0.328 RuntimeError: linux_docker_root_build_only
+#8 ERROR: process "/bin/sh -c BIGCODE_ASSET_BUILD=1 python /app/asset-build.py --config /app/assets.json --output /app/asset-metadata" did not complete successfully: exit code: 1
+------
+ > [4/6] RUN BIGCODE_ASSET_BUILD=1 python /app/asset-build.py --config /app/assets.json --output /app/asset-metadata:
+0.328 Traceback (most recent call last):
+0.328   File "/app/asset-build.py", line 273, in <module>
+0.328     main()
+0.328   File "/app/asset-build.py", line 235, in main
+0.328     require(platform.system() == "Linux" and platform.machine() == "x86_64" and os.geteuid() == 0
+0.328   File "/app/asset-build.py", line 27, in require
+0.328     raise RuntimeError(message)
+0.328 RuntimeError: linux_docker_root_build_only
+------
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${LIBRARY_IMAGE} results in empty or invalid base image name (line 2)
+Dockerfile:9
+--------------------
+   7 |     COPY scripts/bigcode_asset_build.py /app/asset-build.py
+   8 |     COPY configs/bigcode-assets.json /app/assets.json
+   9 | >>> RUN BIGCODE_ASSET_BUILD=1 python /app/asset-build.py --config /app/assets.json --output /app/asset-metadata
+  10 |     
+  11 |     ENV NLTK_DATA=/opt/nltk_data \
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c BIGCODE_ASSET_BUILD=1 python /app/asset-build.py --config /app/assets.json --output /app/asset-metadata" did not complete successfully: exit code: 1

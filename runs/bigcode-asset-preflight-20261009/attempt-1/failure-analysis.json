@@ -1,0 +1,20 @@
+{
+  "attempt": 1,
+  "source_commit": "21475d85a294e443d8813313d513a032f3185c41",
+  "workflow_id": 37935433099,
+  "stage": "asset_build_entry_guard",
+  "error": "RuntimeError: linux_docker_root_build_only",
+  "observed": "parent library image built; asset builder rejected at compound platform/uid/dockerenv/env guard after0.328s; no asset acquisition or probe begun",
+  "specific_failed_guard_clause": "not identified by original compound log; probable BuildKit runtime-marker assumption to be diagnosed with printed guard facts",
+  "model_calls": 0,
+  "probe_cases_executed": 0,
+  "cost": {
+    "build_step_seconds": 65,
+    "github_job_span_seconds": 68,
+    "gpu_seconds": 0,
+    "paid_api_calls": 0,
+    "github_currency_charge": "not_queried"
+  },
+  "all_uploaded_artifacts_preserved": true,
+  "repair_plan": "Record build facts and identify explicit frozen BuildKit entry via Linux/root/exact path/env/parent pins; keep runtime container guard, packages, six expected outcomes and resource limits unchanged."
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-asset-preflight-20261009",
+  "parent_run": "bigcode-library-preflight-20261008",
+  "parent_commit": "bb24d176fbc9bab5ce3970272e48eecddd6841f3",
+  "frozen_at_utc": "2026-10-09T13:14:07.864425+00:00",
+  "status": "frozen_before_dispatch",
+  "source_sha256": {
+    "scripts/bigcode_asset_build.py": "7c0c8e8694232cb96a85eb37d7635236bdccfa1729dc3e9d6261c643e111c52e",
+    "scripts/bigcode_asset_preflight.py": "55b30c56bceeb94bd92430e403d4b80996d13afaa19daa16ca1bc9eaaad7b472",
+    "tests/test_bigcode_asset_preflight.py": "fc852687f02a00cc4ca17a1b7d8214a8556ad2cc5b0c7500ebc3d422e216918a",
+    "configs/bigcode-assets.json": "cb4992662e7966027d5069713b81d0e0f72c35bdb5ebdadb441aa79cb9f5d4e8",
+    "docker/bigcode-assets/Dockerfile": "9ef4bf9c5bfc5fe2f940eb50194c1f5191894aed3ae1276952beacaa97193639",
+    ".github/workflows/bigcode-assets.yml": "3defe552d6d74e80b708291f30250e90ee4568c4ac02d561aab60f6fd16c4784",
+    "docker/bigcode-libraries/Dockerfile": "6f178e15746db61110a1542fb0db35b686b945e4bb8fb361424da348c459564f",
+    "docker/bigcode-libraries/requirements.txt": "33c432562efe14e0177be0678bc904a5a49668f9e759bdddfff2505319d1cc5d",
+    "docker/bigcode-libraries/constraints.txt": "eaec342123b04d20af217ba9771534b99a60f9f6d5920419139fd6d4ee002f14",
+    "scripts/bigcode_library_preflight.py": "172f4783c640db68c0ebcb1ab2d1537c03a8a70ffcfd23fc85682770c02cf94e",
+    "configs/bigcode-library-probes.json": "2f9ce66d854c86f697f1de4d1211f5ae1cec3a246bc81fa4fbe69d350e3c85ce",
+    ".dockerignore": "6357fcdd30b77a3140d84533f7c73047b3651d7cf720e9990bc0c558e7fc8439"
+  },
+  "scope": "six synthetic asset contracts only; no benchmark task execution or scores",
+  "model_version": "not_applicable_zero_model_calls",
+  "asset_sources": {
+    "debian_snapshot": "20240601T000000Z",
+    "nltk_revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a"
+  },
+  "cases": [
+    "stopwords_read",
+    "native_download_offline",
+    "local_index_download",
+    "unknown_corpus_rejected",
+    "tesseract_version_languages",
+    "ocr_fixed_text"
+  ],
+  "limits": {
+    "combined_build_seconds": 540,
+    "driver_seconds": 120,
+    "case_seconds": 20,
+    "container_seconds": 210,
+    "job_minutes": 15,
+    "cpu": 2,
+    "memory_bytes": 3221225472,
+    "pids": 128,
+    "tmpfs_bytes": 536870912,
+    "max_documented_engineering_repairs": 2,
+    "model_calls": 0,
+    "paid_api_calls": 0
+  },
+  "expected_native_download_return": false,
+  "expected_local_index_download_return": true,
+  "original_nltk_download_function_retained": true,
+  "known_caveats": [
+    "corpus snapshot not original2024 bytes",
+    "Russian/OSD file presence only; OCR positive control is Latin text",
+    "outer build watchdog may truncate unfinished-layer internal file-only logs",
+    "passing synthetic assets does not establish all48-task evaluator validity"
+  ]
+}

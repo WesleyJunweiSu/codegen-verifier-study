@@ -1,0 +1,31 @@
+{
+  "scope": "same-family nonblind static protocol/source review; not independent peer review",
+  "blocking_findings_remaining": [],
+  "pre_freeze_changes": [
+    "Added rus language package from same verified Debian index because already-exposed public1019 explicitly has Russian OCR example; no outcomes inspected",
+    "Completed-stage apt stdout/stderr now printed in full; global-watchdog unfinished-layer limitation explicitly documented"
+  ],
+  "checks": [
+    "6 fixed cases and all limits agree across card/driver/workflow",
+    "native download failure is an explicit negative control, not changed expected success",
+    "local index uses native Downloader properties, unknown corpus remains rejected",
+    "APT retains signature verification; only historical expiry ignored; downloaded debs bind fixed indexed SHA/size before offline install",
+    "safe manual corpus extraction rejects unsafe members and validates compressed/expanded hashes and lengths",
+    "no private dataset COPY, candidate execution or hidden/final access",
+    "82 parent pip metadata/records checked unchanged"
+  ],
+  "public_reinspection": [
+    "previously exposed development655 download call",
+    "previously exposed development1019 Russian OCR example"
+  ],
+  "source_references": {
+    "nltk_downloader_revision": "78952ef2d49e5281e30418c6f7778409e36d1765",
+    "nltk_downloader_url": "https://raw.githubusercontent.com/nltk/nltk/78952ef2d49e5281e30418c6f7778409e36d1765/nltk/downloader.py",
+    "nltk_downloader_sha256": "acb7674d9b06893de9416fe9d1811587169dfc2971c894686207015dcce4fb2c",
+    "nltk_data_index_sha256": "97dce5e72320cd9850b7c20130196006710c18f9c03134c822a37da330198bf6",
+    "english_sha256": "f6d005956f407dbc6ea32e5ff0c7e8e6f71488d3239b9023efdc7fc139d6375b",
+    "english_nonempty_lines": 198
+  },
+  "host_contract_tests": 72,
+  "candidate_or_probe_execution_on_host": false
+}

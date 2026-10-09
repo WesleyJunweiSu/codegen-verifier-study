@@ -232,8 +232,19 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--output", required=True)
     args = parser.parse_args()
-    require(platform.system() == "Linux" and platform.machine() == "x86_64" and os.geteuid() == 0
-            and Path("/.dockerenv").is_file() and os.environ.get("BIGCODE_ASSET_BUILD") == "1", "linux_docker_root_build_only")
+    guard_facts = {"system": platform.system(), "machine": platform.machine(),
+                   "uid": os.geteuid() if hasattr(os, "geteuid") else None,
+                   "__file__": str(Path(__file__).resolve()),
+                   "envflag": os.environ.get("BIGCODE_ASSET_BUILD"),
+                   "dockerenv": Path("/.dockerenv").is_file(),
+                   "parent_pin_presence": Path("/app/pin-audit.json").is_file()}
+    print(json.dumps({"build_entry_guard": guard_facts}), flush=True)
+    # BuildKit may omit /.dockerenv. This is a fixed build-entry check only;
+    # the separate runtime probe container/isolation guards are unchanged.
+    require(guard_facts["system"] == "Linux" and guard_facts["machine"] == "x86_64"
+            and guard_facts["uid"] == 0 and guard_facts["__file__"] == "/app/asset-build.py"
+            and guard_facts["envflag"] == "1" and guard_facts["parent_pin_presence"],
+            "linux_buildkit_root_entry_only")
     os.umask(0o022)
     output = Path(args.output)
     require(output == Path("/app/asset-metadata") and not output.exists(), "refusing_output_path_or_overwrite")
@@ -244,7 +255,7 @@ def main():
         config = json.loads(config_path.read_text(encoding="utf-8"))
         require(config["schema_version"] == 1, "unsupported_config")
         save(output / "build-input.json", {"config": file_record(config_path), "python": sys.version,
-             "scope": config["scope"], "benchmark_programs_executed": 0})
+             "scope": config["scope"], "benchmark_programs_executed": 0, "build_entry_guard": guard_facts})
         parent = json.loads(Path("/app/pin-audit.json").read_text(encoding="utf-8"))["installed"]
         before = installed_pip()
         require(len(before) == config["pip_parent_count"] and before == parent, "parent_pip_pin_mismatch")
@@ -262,7 +273,8 @@ def main():
         save(output / "ocr-asset-files.json", [file_record(path) for path in asset_files])
         save(output / "build-summary.json", {"status": "assets_installed_not_probed", "wall_seconds": time.monotonic() - started,
              "pip_distributions_unchanged": len(after), "benchmark_ready": False, "benchmark_programs_executed": 0,
-             "synthetic_probes_executed_during_build": 0, "model_calls": 0, "dataset_rows_read": 0})
+             "synthetic_probes_executed_during_build": 0, "model_calls": 0, "dataset_rows_read": 0,
+             "build_entry_guard": guard_facts})
         print("Verified asset installation completed; no probes executed.", flush=True)
     except Exception as error:
         save(output / "build-failure.json", {"error_type": type(error).__name__, "message": str(error), "wall_seconds": time.monotonic() - started})
