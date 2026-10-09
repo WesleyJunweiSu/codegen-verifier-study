@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "scope": "Asset-only synthetic environment preflight; no benchmark programs, tests, solutions, labels or final prompts.",
+  "debian": {
+    "snapshot": "20240601T000000Z",
+    "suite": "bookworm",
+    "component": "main",
+    "architecture": "amd64",
+    "base_url": "https://snapshot.debian.org/archive/debian/20240601T000000Z/",
+    "inrelease": {
+      "url": "https://snapshot.debian.org/archive/debian/20240601T000000Z/dists/bookworm/InRelease",
+      "bytes": 151082,
+      "sha256": "b2b450d6968ab46ae26de8c3e926f3b4a78818833daec583daccf8cee2f9ee88"
+    },
+    "packages_xz": {
+      "url": "https://snapshot.debian.org/archive/debian/20240601T000000Z/dists/bookworm/main/binary-amd64/Packages.xz",
+      "bytes": 8786100,
+      "sha256": "2988d7a0ed222cc0f7f292c3b5925d548703f1211b98740922611330b8782b91",
+      "expanded_bytes": 49974557,
+      "expanded_sha256": "9a5a1e1071f8f6fa40d8633d810f3d96f1c77046c6d32a8788e3c750faf82f2b"
+    },
+    "roots": [
+      {
+        "name": "tesseract-ocr",
+        "version": "5.3.0-2",
+        "architecture": "amd64",
+        "filename": "pool/main/t/tesseract/tesseract-ocr_5.3.0-2_amd64.deb",
+        "bytes": 402216,
+        "sha256": "311fed91c7311cfee54c28a0f21d700377b8131a9d114628d36d2563f99e1730"
+      },
+      {
+        "name": "tesseract-ocr-eng",
+        "version": "1:4.1.0-2",
+        "architecture": "all",
+        "filename": "pool/main/t/tesseract-lang/tesseract-ocr-eng_4.1.0-2_all.deb",
+        "bytes": 1593640,
+        "sha256": "9242d054563262398f8cf41fbd96fcc72f9dde70db16de18539882a6cff74f9d"
+      },
+      {
+        "name": "tesseract-ocr-osd",
+        "version": "1:4.1.0-2",
+        "architecture": "all",
+        "filename": "pool/main/t/tesseract-lang/tesseract-ocr-osd_4.1.0-2_all.deb",
+        "bytes": 2992152,
+        "sha256": "72cc0ba5a04e4d38e5d7901ae2f0319f4941fddaa4a77d1a86110909c036bacb"
+      },
+      {
+        "name": "fonts-dejavu-core",
+        "version": "2.37-6",
+        "architecture": "all",
+        "filename": "pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-6_all.deb",
+        "bytes": 1067728,
+        "sha256": "8892669e51aab4dc56682c8e39d8ddb7d70fad83c369344e1e240bf3ca22bb76"
+      },
+      {
+        "name": "tesseract-ocr-rus",
+        "version": "1:4.1.0-2",
+        "architecture": "all",
+        "filename": "pool/main/t/tesseract-lang/tesseract-ocr-rus_4.1.0-2_all.deb",
+        "bytes": 1273728,
+        "sha256": "115f30363bacd85ba48f1e4d038f3d942e6d2afe271198ea3204bbf67ab2d3f1"
+      }
+    ],
+    "verified_dependency_records": [
+      {
+        "name": "libtesseract5",
+        "version": "5.3.0-2",
+        "architecture": "amd64",
+        "filename": "pool/main/t/tesseract/libtesseract5_5.3.0-2_amd64.deb",
+        "bytes": 1278876,
+        "sha256": "19b1719f30235eaf209866b219d4dbdd4dddd813758a8d5b9715c78c40702ff1"
+      }
+    ],
+    "signature_policy": "APT must authenticate InRelease with the Debian archive keyring. Only historical Valid-Until checking is disabled. No live sources, removals or forced downgrades."
+  },
+  "nltk": {
+    "repository": "https://github.com/nltk/nltk_data",
+    "revision": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+    "url": "https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/stopwords.zip",
+    "bytes": 37733,
+    "sha256": "48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b",
+    "md5": "16da2726eaacf9c9982f68b054445604",
+    "unzipped_bytes": 89446,
+    "destination": "/opt/nltk_data",
+    "index_path": "/opt/nltk_data/index.xml",
+    "scope_note": "Pinned 2026 corpus snapshot, not a restoration of the original 2024 benchmark environment. The local index requires explicit Downloader configuration; no global startup patch."
+  },
+  "pip_parent_count": 82,
+  "runtime_assets": {
+    "tessdata": "/usr/share/tesseract-ocr/5/tessdata",
+    "font": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "languages": [
+      "eng",
+      "osd",
+      "rus"
+    ],
+    "russian_scope": "Added before freeze from the already-exposed development public example; presence/hash only, no Russian recognition accuracy probe or claim."
+  },
+  "limits": {
+    "download_timeout_seconds": 30,
+    "apt_command_timeout_seconds": 180,
+    "max_corpus_members": 128,
+    "max_new_deb_bytes": 536870912,
+    "combined_image_build_seconds": 540
+  },
+  "benchmark_ready_claim_permitted": false
+}

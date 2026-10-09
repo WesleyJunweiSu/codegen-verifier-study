@@ -1,0 +1,7 @@
+{
+  "tests": 72,
+  "passed": 72,
+  "wall_seconds": 0.7969999999913853,
+  "reason_for_recheck": "pre-freeze Russian-language presence addition",
+  "scope": "pure guards/contracts; no probe or candidate execution"
+}

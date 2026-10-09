@@ -16,3 +16,7 @@ runs/bigcode-public-enrollment-20261007/** -text
 .github/workflows/bigcode-libraries.yml -text
 docker/bigcode-libraries/** -text
 runs/bigcode-library-preflight-20261008/** -text
+
+.github/workflows/bigcode-assets.yml -text
+docker/bigcode-assets/** -text
+runs/bigcode-asset-preflight-20261009/** -text
