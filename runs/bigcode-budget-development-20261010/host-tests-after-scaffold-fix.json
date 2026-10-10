@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "wall_seconds": 3.4839999999967404,
+  "scope": "Pure/static contracts and fake generation backend only; no task-code execution, GPU/model/API calls or hidden data."
+}

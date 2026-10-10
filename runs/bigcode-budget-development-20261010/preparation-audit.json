@@ -1,0 +1,480 @@
+{
+  "time_utc": "2026-10-10T13:11:13.533880+00:00",
+  "checks": [
+    {
+      "check": "source:configs/bigcode-budget-development.json",
+      "passed": true
+    },
+    {
+      "check": "source:scripts/bigcode_budget.py",
+      "passed": true
+    },
+    {
+      "check": "source:src/verifier_study/bigcode_budget.py",
+      "passed": true
+    },
+    {
+      "check": "source:tests/test_bigcode_budget.py",
+      "passed": true
+    },
+    {
+      "check": "source:src/verifier_study/generation.py",
+      "passed": true
+    },
+    {
+      "check": "source:runs/bigcode-public-enrollment-20261007/enrollment.json",
+      "passed": true
+    },
+    {
+      "check": "source:configs/model-fingerprint.json",
+      "passed": true
+    },
+    {
+      "check": "source:configs/bigcode-assets.json",
+      "passed": true
+    },
+    {
+      "check": "source:docker/bigcode-assets/Dockerfile",
+      "passed": true
+    },
+    {
+      "check": "source:scripts/bigcode_asset_build.py",
+      "passed": true
+    },
+    {
+      "check": "source:docker/bigcode-libraries/Dockerfile",
+      "passed": true
+    },
+    {
+      "check": "source:docker/bigcode-libraries/requirements.txt",
+      "passed": true
+    },
+    {
+      "check": "source:docker/bigcode-libraries/constraints.txt",
+      "passed": true
+    },
+    {
+      "check": "source:vendor/bigcodebench/SOURCE.json",
+      "passed": true
+    },
+    {
+      "check": "source:vendor/bigcodebench/bigcodebench/eval/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source:vendor/bigcodebench/bigcodebench/eval/utils.py",
+      "passed": true
+    },
+    {
+      "check": "input-file-hash",
+      "passed": true
+    },
+    {
+      "check": "all48-96-unique",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/199:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/199:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/579:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/579:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/341:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/341:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/19:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/19:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/845:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/845:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/657:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/657:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/324:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/324:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1039:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1039:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/945:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/945:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/526:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/526:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/971:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/971:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1129:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1129:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/942:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/942:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/999:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/999:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/108:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/108:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/509:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/509:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/417:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/417:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/655:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/655:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/760:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/760:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/100:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/100:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1003:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1003:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/654:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/654:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/723:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/723:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/267:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/267:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/916:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/916:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/963:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/963:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1124:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1124:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/458:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/458:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/302:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/302:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1013:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1013:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/409:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/409:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/752:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/752:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/530:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/530:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/82:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/82:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/592:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/592:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/528:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/528:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/374:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/374:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/443:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/443:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/274:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/274:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/857:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/857:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/765:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/765:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/445:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/445:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1019:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/1019:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/618:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/618:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/870:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/870:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/401:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/401:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/399:reasoning",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/399:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/928:iid",
+      "passed": true
+    },
+    {
+      "check": "input:BigCodeBench/928:reasoning",
+      "passed": true
+    },
+    {
+      "check": "total-call-ceiling",
+      "passed": true
+    },
+    {
+      "check": "total-output-ceiling",
+      "passed": true
+    },
+    {
+      "check": "no-output-before-freeze",
+      "passed": true
+    },
+    {
+      "check": "host-tests",
+      "passed": true
+    }
+  ],
+  "check_count": 118,
+  "all_passed": true,
+  "scope": "Saved configuration and input identities; no model/benchmark execution or hidden labels."
+}

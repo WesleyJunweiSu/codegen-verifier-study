@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-10-10T13:08:11.974063+00:00",
+  "stage": "public_prelude_before_input_freeze",
+  "error": "IndentationError: code_prompt can end at a function signature without an indented body",
+  "exit_code": 1,
+  "model_calls": 0,
+  "hidden_data_accessed": false,
+  "wall_seconds": null,
+  "cost_note": "Wall duration not saved by original prepare failure path; do not report zero preparation cost. Checkpoint hashing and tokenizer loading occurred.",
+  "source_sha256": {
+    "src/verifier_study/bigcode_budget.py": "bf7ed50f97b53ded7c988f506fb1c1ecf54da611464574e4d093d7d21751ced0",
+    "scripts/bigcode_budget.py": "b2fee8b8db03d85356adfb0b5071069d2c068f159fa2cb57579008bce4436d11",
+    "configs/bigcode-budget-development.json": "5f0981674a2841065b64d42975dbc020bf056c5e2f6035b91071651cc19481a7"
+  },
+  "planned_fix": "Only for parsing incomplete public scaffold, append a synthetic indented pass in memory; slice prelude from unchanged original text. Never apply this fallback to a generated answer."
+}

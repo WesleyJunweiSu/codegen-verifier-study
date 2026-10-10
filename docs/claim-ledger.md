@@ -75,3 +75,6 @@ Evidence: `runs/`, technical report, experiment log. Never describe inherited ge
 
 
 2026-10-09 asset follow-up:6/6 frozen synthetic contracts pass, resolving the known stopwords/Tesseract absence. Configured original NLTK downloader works offline and rejects unknown corpus; fixed Latin OCR succeeds; Russian/OSD presence only.199 saved-only audit checks/72 host contracts;2 failed builds retained and all costs counted.82pip versions unchanged, but rebuilt Flask-Mail wheel differs across days; exact byte reproducibility not established. No model accuracy,48-task scorer validity, external replication or faithfulness claim. Reserve78/final100/completed confirmation untouched. See docs/bigcode-library-preflight.md and runs/bigcode-asset-preflight-20261009/analysis.json.
+
+
+2026-10-10 external generation preparation:96 tokenized inputs for the unchanged48 development IDs,185-1373 tokens,no truncation,full local checkpoint hashes verified.82 contract tests/118 saved consistency checks pass after one retained public-scaffold parsing failure. This is protocol/implementation progress, not model accuracy or completed external comparison. First-valid iid is a weak selector; equal output caps are not equal compute. Scoring policy prospective, isolated implementation still pending; protected evaluation splits untouched. See runs/bigcode-budget-development-20261010.

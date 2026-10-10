@@ -1,0 +1,14 @@
+{
+  "updated_utc": "2026-10-10T13:11:13.533880+00:00",
+  "stage": "prepared_reviewed_before_source_commit",
+  "generation_calls": 0,
+  "score_calls": 0,
+  "resume_command": "& 'C:/Users/Asuka/Documents/techblog/.venv/Scripts/python.exe' -B -X utf8 scripts/bigcode_budget.py generate",
+  "next_action": "Commit/push freeze then run local resource gate. No duplicate worker; if insufficient headroom, implement fixed isolated scorer separately while generation remains deferred. Do not rerun preparation or completed preflights.",
+  "hidden_scoring_gate": "Complete generation/selection freeze and separately tested/frozen isolated scorer required; no hidden loader exists here.",
+  "private_repo_required": true,
+  "gpu_guard_mib": 9216,
+  "prior_free_mib": 8849,
+  "final100_accessed": false,
+  "reserve78_used": false
+}

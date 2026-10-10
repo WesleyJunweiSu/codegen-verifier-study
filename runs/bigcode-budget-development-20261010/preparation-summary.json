@@ -1,0 +1,24 @@
+{
+  "status": "visible_generation_prepared_not_run",
+  "task_count": 48,
+  "input_count": 96,
+  "input_tokens_min": 185,
+  "input_tokens_max": 1373,
+  "first_round_input_tokens": 39910,
+  "first_arm_counts": {
+    "reasoning": 24,
+    "iid": 24
+  },
+  "successful_preparation_seconds": 10.75,
+  "failed_preparation_seconds": null,
+  "total_preparation_seconds": null,
+  "cost_caveat": "Failed preparation duration was not recorded; successful duration is not total preparation cost.",
+  "static_warnings": "6 observed invalid-escape SyntaxWarnings from original public scaffold strings across parsing attempts in successful prepare; no execution/failure.",
+  "host_contracts_passed": 82,
+  "model_calls": 0,
+  "output_tokens": 0,
+  "gpu_generation_seconds": 0,
+  "paid_api_calls": 0,
+  "protected_data_accessed": false,
+  "scorer_executable": false
+}

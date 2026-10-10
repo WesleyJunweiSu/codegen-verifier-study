@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-budget-development-20261010",
+  "dataset": "bigcode/bigcodebench-hard",
+  "revision": "298d2cc7b96612e15e47313c3603ee124cee0c1f",
+  "version": "v0.1.4",
+  "variant": "Complete",
+  "enrollment": "runs/bigcode-public-enrollment-20261007/enrollment.json",
+  "enrollment_sha256": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a",
+  "public_cache": "data/private/bigcodebench-hard/298d2cc7b96612e15e47313c3603ee124cee0c1f/development-complete-48.jsonl",
+  "public_cache_sha256": "bf19d6f83afb6b12ff8fc7a837f0cf2ab3e29971a3c353a449803ef8fd164491",
+  "task_count": 48,
+  "arms": [
+    "reasoning",
+    "iid"
+  ],
+  "model": "Qwen/Qwen3-4B",
+  "model_path": "C:/Users/Asuka/Documents/techblog/models/Qwen3-4B",
+  "fingerprint": "configs/model-fingerprint.json",
+  "dtype": "bfloat16",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "limits": {
+    "output_per_task_arm": 4096,
+    "iid_calls_per_task": 32,
+    "max_calls": 1584,
+    "max_output_tokens": 393216,
+    "cumulative_session_seconds": 7200,
+    "soft_call_seconds": 300,
+    "call_hard_grace_seconds": 15,
+    "gpu_minimum_free_mib": 9216,
+    "context_tokens": 40960,
+    "paid_gpu_api_spend": 0
+  },
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.13.0",
+    "accelerate": "1.14.0",
+    "tokenizers": "0.22.2"
+  },
+  "system_prompt": "You are completing a Python programming benchmark. Return one implementation as a complete Python function or module, preserving the requested entry point and signature. Do not output tests. Put the final implementation in one Python code block.",
+  "user_prefix": "Implement the following specification. Return the complete function, not just an indented body.\n\n",
+  "seed_namespace": "bigcode-hard-v0.1.4/dev-v1",
+  "order": "Existing enrollment order; first round has both arms per task in deterministic hashed order, later rounds visit iid for all tasks with budget remaining. Selection never stops the pool.",
+  "selector": "First generation-order nonempty parseable module with a top-level entry-point function after unchanged public prelude; same format gate for reasoning. A weak selector, not test-guided best-of-N.",
+  "scoring": {
+    "status": "prospective_policy_fixed; implementation must be verified before any hidden scoring",
+    "primary": "paired correctness difference reasoning-minus-first-valid-iid over all48; incomplete/unvalidated scores retained as unknown",
+    "selection_boundary": "all scheduled generation and selection records freeze before any reference/test projection; no hidden access in this script",
+    "reference_validity": "Reference raw pass, positive executed test count, no skips/expected failures/unexpected successes, complete observer result, no setup/worker/evaluator errors; otherwise task outcomes unknown in both arms",
+    "candidate_rule": "On reference-valid task: no selected candidate is failure after completed generation, otherwise raw pass plus full test completion/no skips means success; assertion/runtime/syntax/bad-import/candidate-timeout is failure. Scorer/observer/infrastructure failure is unknown. Incomplete generation is unknown unless that arm has a permanently fixed selected answer.",
+    "native_task_timeout_seconds": 240,
+    "outer_program_timeout_seconds": 255,
+    "max_program_runs": 144,
+    "batches": 4,
+    "tasks_per_batch": 12,
+    "driver_seconds_per_batch": 2400,
+    "max_total_driver_seconds": 9600,
+    "max_job_minutes_per_batch": 55,
+    "build_seconds_per_batch": 540,
+    "max_engineering_retries": 0,
+    "ordering": "enrollment order in fixed batches; reference first, then selected arms in generation arm order; fresh isolated worker each run",
+    "oracle_pool": "Not scored in initial batch. No full-pool oracle availability claim without separately bounded complete-pool scoring.",
+    "environment": {
+      "TZ": "UTC",
+      "OMP_NUM_THREADS": "1",
+      "TF_ENABLE_ONEDNN_OPTS": "0",
+      "nltk": "Configure original Downloader with frozen local index before task execution, no candidate rewrites"
+    },
+    "docker": "Same frozen Python3.10+82pip+asset build sources; nonroot65534/networknone/read-only/capdrop/no-new-privileges/2CPU/3GiB/128PIDs/512MiBtmpfs; no host generated-code execution",
+    "uncertainty": "Full48 accuracy and paired difference sharp bounds for unknown outcomes. Paired task bootstrap seed20261010,10000 replicates only on fully observed cohort; with unknowns bootstrap lower/upper endpoints separately as descriptive sensitivity, not a missing-at-random estimate. Report paired wins/losses and full48 missingness; no adaptive significance stopping.",
+    "native_arguments": {
+      "max_as_limit": null,
+      "max_data_limit": null,
+      "max_stack_limit": null,
+      "min_time_limit": 10,
+      "gt_time_limit": 60
+    },
+    "native_limits_note": "Native RLIMIT block disabled to avoid unvalidated TensorFlow virtual-address cap; actual2CPU/3GiB/128PIDs remain Docker-enforced for reference and candidates. Explicit deviation, record per-task environment validation.",
+    "seed_policy": "Fresh worker PYTHONHASHSEED=0; Python random and NumPy seed0 before each reference/candidate. No guarantee all library execution is bitwise deterministic.",
+    "reference_assembly": "Frozen unchanged code_prompt concatenated with canonical_solution under isolated scorer only; official test_code unchanged. No solution body or test text enters prompts/selector.",
+    "scorer_launch_gate": "Worker/contracts/source hashes must be frozen and verified before hidden projection or execution. The generation CLI contains no hidden loader or scoring mode."
+  }
+}
