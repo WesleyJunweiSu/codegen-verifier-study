@@ -38,3 +38,5 @@ Publication gate resolved October9: user explicitly requested restoring private 
 ## October10 continuation
 
 Visible generation implementation and96 exact inputs for the fixed48 development tasks are in runs/bigcode-budget-development-20261010. Read its continuation-state.json and method-review.json. Do not rerun prepare or old preflights. scripts/bigcode_budget.py generate checks committed frozen sources,runtime,exclusive journal and9216MiB guard; model calls remain pending. Unmatched active call/session or failure requires recovery review, never silent retry. Scoring policy is fixed in config, but isolated scorer implementation/verification/source freeze remains required before any hidden projection or scoring. Final100 and reserve78 remain sealed.
+
+Actual October10 launch on source4f753f7 deferred at8849MiB before model load; preparation is complete, generation remains0 calls. Continue from this exact run/config. While GPU is below guard, the next independent task is implementing/testing the already-specified isolated scorer without hidden data; hidden scoring waits for selection freeze.

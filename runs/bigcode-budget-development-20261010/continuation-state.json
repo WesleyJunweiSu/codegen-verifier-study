@@ -1,14 +1,22 @@
 {
-  "updated_utc": "2026-10-10T13:11:13.533880+00:00",
-  "stage": "prepared_reviewed_before_source_commit",
+  "updated_utc": "2026-10-10T13:14:40.242121+00:00",
+  "stage": "preparation_complete_generation_deferred_insufficient_vram",
   "generation_calls": 0,
   "score_calls": 0,
   "resume_command": "& 'C:/Users/Asuka/Documents/techblog/.venv/Scripts/python.exe' -B -X utf8 scripts/bigcode_budget.py generate",
-  "next_action": "Commit/push freeze then run local resource gate. No duplicate worker; if insufficient headroom, implement fixed isolated scorer separately while generation remains deferred. Do not rerun preparation or completed preflights.",
+  "next_action": "Do not repeat prepare or preflights. Implement/test/freeze the configured isolated development scorer without reading hidden task data. At next resource check, resume the committed generation CLI only with >=9216MiB and no duplicate worker. Any scoring waits for immutable generation/selection and verified scorer.",
   "hidden_scoring_gate": "Complete generation/selection freeze and separately tested/frozen isolated scorer required; no hidden loader exists here.",
   "private_repo_required": true,
   "gpu_guard_mib": 9216,
   "prior_free_mib": 8849,
   "final100_accessed": false,
-  "reserve78_used": false
+  "reserve78_used": false,
+  "source_freeze_commit": "4f753f71adfa5f3cdc11547eeed6379e706916eb",
+  "free_mib": 8849,
+  "local_python_workers": 0,
+  "active_recent_actions": 0,
+  "resource_check": "resource-checks.jsonl",
+  "launch_log": "launch.stdout.log",
+  "launch_status": "launch.json",
+  "scorer_ready": false
 }

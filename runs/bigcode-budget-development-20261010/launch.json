@@ -1,0 +1,6 @@
+{
+  "returncode": 0,
+  "wall_seconds": 0.860000000015134,
+  "source_commit": "4f753f7",
+  "command": "scripts/bigcode_budget.py generate"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "deferred_insufficient_vram",
+  "free_mib": 8849,
+  "model_calls": 0,
+  "guard_mib": 9216
+}
