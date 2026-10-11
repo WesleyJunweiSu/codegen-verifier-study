@@ -1,0 +1,133 @@
+name: BigCodeBench selected scorer integration
+
+on:
+  workflow_dispatch:
+    inputs:
+      input_run:
+        description: Frozen synthetic selected-scorer integration protocol
+        required: true
+        default: bigcode-scorer-integration-20261011
+        type: choice
+        options:
+          - bigcode-scorer-integration-20261011
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-linux-eval
+  cancel-in-progress: false
+
+jobs:
+  scorer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    env:
+      INPUT_RUN: ${{ inputs.input_run }}
+      BCB_BASE: bigcode-assets-base:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_ASSETS: bigcode-scorer-assets:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_IMAGE: bigcode-scorer:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_CONTAINER: bigcode-scorer-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Validate fixed protocol and record job metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bigcode-output
+          chmod 0777 bigcode-output
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          names = (
+              "GITHUB_REPOSITORY", "GITHUB_SHA", "GITHUB_REF", "GITHUB_WORKFLOW_REF",
+              "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_JOB", "RUNNER_OS",
+              "RUNNER_ARCH", "ImageOS", "ImageVersion", "INPUT_RUN", "BCB_IMAGE",
+              "BCB_CONTAINER", "BCB_BASE", "BCB_ASSETS",
+          )
+          metadata = {name: os.environ.get(name) for name in names}
+          metadata["scope"] = "literal synthetic scorer contracts only; no benchmark dataset or model calls"
+          metadata["vendor_manifest_sha256"] = hashlib.sha256(
+              Path("vendor/bigcodebench/SOURCE.json").read_bytes()
+          ).hexdigest()
+          Path("bigcode-output/job-metadata.json").write_text(
+              json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+          if [ "$INPUT_RUN" != "bigcode-scorer-integration-20261011" ]; then
+            printf '%s\n' 'Rejected input_run: only the frozen synthetic scorer integration is allowed.' | tee bigcode-output/validation-error.log
+            exit 2
+          fi
+          test -f "runs/$INPUT_RUN/experiment-card.md"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          protocol = json.loads(Path("runs", os.environ["INPUT_RUN"], "protocol.json").read_text())
+          for relative, expected in protocol["source_sha256"].items():
+              actual = hashlib.sha256(Path(relative).read_bytes()).hexdigest()
+              assert actual == expected, (relative, actual, expected)
+          print("Frozen scorer sources verified")
+          PY
+
+      - name: Build fixed selected scorer and preserve build outcome
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          timeout --signal=TERM --kill-after=15s 540s \
+            bash -c 'docker build --progress plain -f docker/bigcode-libraries/Dockerfile -t "$BCB_BASE" . && docker build --progress plain -f docker/bigcode-assets/Dockerfile --build-arg LIBRARY_IMAGE="$BCB_BASE" -t "$BCB_ASSETS" . && docker build --progress plain -f docker/bigcode-scorer/Dockerfile --build-arg ASSET_IMAGE="$BCB_ASSETS" -t "$BCB_IMAGE" .' \
+            2>&1 | tee bigcode-output/build.log
+          bcb_status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${bcb_status[0]}" > bigcode-output/build-exit-code.txt
+          if [ "${bcb_status[0]}" -ne 0 ]; then
+            exit "${bcb_status[0]}"
+          fi
+          if [ "${bcb_status[1]}" -ne 0 ]; then
+            exit "${bcb_status[1]}"
+          fi
+          docker image inspect "$BCB_IMAGE" > bigcode-output/image-inspect.json
+
+      - name: Run synthetic scorer contracts in restricted Docker
+        shell: bash
+        run: |
+          set -euo pipefail
+          bcb_cleanup() {
+            timeout --signal=TERM --kill-after=5s 15s docker inspect "$BCB_CONTAINER" \
+              > bigcode-output/container-inspect.json 2> bigcode-output/container-inspect.stderr.log || true
+            timeout --signal=TERM --kill-after=5s 15s docker rm -f "$BCB_CONTAINER" \
+              >> bigcode-output/cleanup.log 2>&1 || true
+          }
+          trap 'bcb_exit=$?; bcb_cleanup; exit "$bcb_exit"' EXIT
+          trap 'exit 130' INT
+          trap 'exit 143' TERM
+          set +e
+          timeout --signal=TERM --kill-after=15s 630s \
+            docker run --name "$BCB_CONTAINER" --cidfile "$PWD/bigcode-output/container-id.txt" \
+            --init --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 128 --memory 3g --memory-swap 3g --cpus 2 --user 65534:65534 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=512m \
+            -e VERIFIER_ISOLATED_RUN=1 \
+            -v "$PWD/bigcode-output:/output:rw" \
+            "$BCB_IMAGE" \
+            2>&1 | tee bigcode-output/run.log
+          bcb_status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${bcb_status[0]}" > bigcode-output/run-exit-code.txt
+          if [ "${bcb_status[0]}" -ne 0 ]; then
+            exit "${bcb_status[0]}"
+          fi
+          exit "${bcb_status[1]}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bigcode-scorer
+          path: bigcode-output/
+          if-no-files-found: error

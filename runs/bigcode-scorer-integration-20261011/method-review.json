@@ -1,0 +1,20 @@
+{
+  "reviewer": "same-agent second pass; not independent",
+  "decision": "freeze synthetic integration only",
+  "checks": [
+    "Native timeout240 unchanged; no broken string environment timeout",
+    "Reference invalidity blocks candidate execution",
+    "Full positive suite/counts required for pass; early stop tested",
+    "Driver reserves full255-second clock plus7second cleanup margin",
+    "Synthetic CLI no dataset loader",
+    "No edits to existing hash-bound generation implementation/config",
+    "All executed fixture programs must pass infrastructure checks even when unknown expected"
+  ],
+  "remaining_gates": [
+    "Actual reference/test transport and selection-seal gate not implemented",
+    "Four-batch scoring and aggregate uncertainty not implemented",
+    "Observer shares candidate process, not adversarially tamper-proof",
+    "Native raw timeout can conflate child crash; real batch must investigate resource/worker failures",
+    "Synthetic timeout classification tested via host records; no new full-duration integration timeout fixture"
+  ]
+}

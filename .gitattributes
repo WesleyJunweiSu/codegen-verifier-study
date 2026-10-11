@@ -22,3 +22,11 @@ docker/bigcode-assets/** -text
 runs/bigcode-asset-preflight-20261009/** -text
 
 runs/bigcode-budget-development-20261010/** -text
+
+# Freeze selected-scorer integration bytes across Windows/Linux
+scripts/bigcode_selected_scorer.py -text
+tests/test_bigcode_selected_scorer.py -text
+configs/bigcode-scorer-fixtures.json -text
+docker/bigcode-scorer/** -text
+.github/workflows/bigcode-scorer.yml -text
+runs/bigcode-scorer-integration-20261011/** -text

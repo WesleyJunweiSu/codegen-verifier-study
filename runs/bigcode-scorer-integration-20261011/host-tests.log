@@ -1,0 +1,11 @@
+test_budget_never_shortens_native_timeout (test_bigcode_selected_scorer.ScorerContracts.test_budget_never_shortens_native_timeout) ... ok
+test_incomplete_raw_pass_is_unknown (test_bigcode_selected_scorer.ScorerContracts.test_incomplete_raw_pass_is_unknown) ... ok
+test_invalid_reference_blocks_both_candidates (test_bigcode_selected_scorer.ScorerContracts.test_invalid_reference_blocks_both_candidates) ... ok
+test_missing_selection_and_fixed_partial_generation (test_bigcode_selected_scorer.ScorerContracts.test_missing_selection_and_fixed_partial_generation) ... ok
+test_native_failures_and_outer_failures_are_separate (test_bigcode_selected_scorer.ScorerContracts.test_native_failures_and_outer_failures_are_separate) ... ok
+test_success_requires_full_positive_suite (test_bigcode_selected_scorer.ScorerContracts.test_success_requires_full_positive_suite) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

@@ -1,0 +1,167 @@
+{
+  "scope": "literal_synthetic_only",
+  "driver_seconds": 600,
+  "max_program_runs": 18,
+  "tasks": [
+    {
+      "id": "correct_wrong",
+      "reference": "def f(): return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(f(), 1)\n",
+      "arms": {
+        "reasoning": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "def f(): return 0",
+          "generation_complete": true
+        }
+      },
+      "expected": {
+        "reasoning": "success",
+        "iid": "failure"
+      },
+      "expected_reference_valid": true
+    },
+    {
+      "id": "import_syntax",
+      "reference": "def f(): return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(f(), 1)\n",
+      "arms": {
+        "reasoning": {
+          "selected": "import deliberately_missing_scorer_package",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "def f(:",
+          "generation_complete": true
+        }
+      },
+      "expected": {
+        "reasoning": "failure",
+        "iid": "failure"
+      },
+      "expected_reference_valid": true
+    },
+    {
+      "id": "empty_suite",
+      "reference": "def f(): return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase): pass",
+      "arms": {
+        "reasoning": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        }
+      },
+      "expected": {
+        "reasoning": "unknown",
+        "iid": "unknown"
+      },
+      "expected_reference_valid": false
+    },
+    {
+      "id": "skipped_suite",
+      "reference": "def f(): return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    @unittest.skip(\"synthetic\")\n    def test_value(self): self.assertEqual(f(), 1)\n",
+      "arms": {
+        "reasoning": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        }
+      },
+      "expected": {
+        "reasoning": "unknown",
+        "iid": "unknown"
+      },
+      "expected_reference_valid": false
+    },
+    {
+      "id": "invalid_reference",
+      "reference": "def f(): return 0",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(f(), 1)\n",
+      "arms": {
+        "reasoning": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        }
+      },
+      "expected": {
+        "reasoning": "unknown",
+        "iid": "unknown"
+      },
+      "expected_reference_valid": false
+    },
+    {
+      "id": "no_selection",
+      "reference": "def f(): return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(f(), 1)\n",
+      "arms": {
+        "reasoning": {
+          "selected": null,
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": null,
+          "generation_complete": false
+        }
+      },
+      "expected": {
+        "reasoning": "failure",
+        "iid": "unknown"
+      },
+      "expected_reference_valid": true
+    },
+    {
+      "id": "early_stop",
+      "reference": "def f(): return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(f(), 1)\n    def test_second(self): self.assertEqual(f(), 1)\n",
+      "arms": {
+        "reasoning": {
+          "selected": "import unittest\nunittest.TestResult.stopTest = lambda self, test: self.stop()\ndef f(): return 1",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": false
+        }
+      },
+      "expected": {
+        "reasoning": "unknown",
+        "iid": "success"
+      },
+      "expected_reference_valid": true
+    },
+    {
+      "id": "environment",
+      "reference": "def f(): return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self):\n        import os, nltk\n        self.assertEqual(f(), 1)\n        self.assertEqual(os.environ[\"TF_ENABLE_ONEDNN_OPTS\"], \"0\")\n        self.assertEqual(os.environ[\"TZ\"], \"UTC\")\n        self.assertEqual(os.environ[\"PYTHONHASHSEED\"], \"0\")\n        self.assertTrue(nltk.download(\"stopwords\", quiet=True))\n        self.assertEqual(len(nltk.corpus.stopwords.words(\"english\")), 198)\n",
+      "arms": {
+        "reasoning": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        }
+      },
+      "expected": {
+        "reasoning": "success",
+        "iid": "success"
+      },
+      "expected_reference_valid": true
+    }
+  ]
+}
