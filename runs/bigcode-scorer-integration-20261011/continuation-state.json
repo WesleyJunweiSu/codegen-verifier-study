@@ -1,0 +1,24 @@
+{
+  "updated_utc": "2026-10-11T13:16:25.804497+00:00",
+  "stage": "synthetic_integration_complete_generation_deferred",
+  "workflow_id": 38142153699,
+  "source_commit": "0c85f05b68903d2d0b132f46f7edbb30f9c8f5ad",
+  "generation_run": "bigcode-budget-development-20261010",
+  "generation_calls": 0,
+  "hidden_scoring_calls": 0,
+  "reserve78_used": false,
+  "final100_accessed": false,
+  "scorer_ready_for_real_tasks": false,
+  "resource_check": {
+    "checked_utc": "2026-10-11T13:16:25.804497+00:00",
+    "free_mib": 8855,
+    "total_mib": 12227,
+    "minimum_free_mib": 9216,
+    "decision": "defer_generation",
+    "initial_this_turn_free_mib": 8855,
+    "generation_calls": 0,
+    "hidden_scoring_calls": 0
+  },
+  "next_action": "Do not rerun this successful integration or old preflights. Complete native-child failure attribution and selection-seal/transport plus fixed four-batch scoring gate without hidden access; resume exact existing generation CLI when >=9216MiB and no duplicate worker. Hidden projection only after all selections freeze.",
+  "generation_resume_command": "& 'C:/Users/Asuka/Documents/techblog/.venv/Scripts/python.exe' -B -X utf8 scripts/bigcode_budget.py generate"
+}

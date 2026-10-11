@@ -78,3 +78,6 @@ Evidence: `runs/`, technical report, experiment log. Never describe inherited ge
 
 
 2026-10-10 external generation preparation:96 tokenized inputs for the unchanged48 development IDs,185-1373 tokens,no truncation,full local checkpoint hashes verified.82 contract tests/118 saved consistency checks pass after one retained public-scaffold parsing failure. This is protocol/implementation progress, not model accuracy or completed external comparison. First-valid iid is a weak selector; equal output caps are not equal compute. Scoring policy prospective, isolated implementation still pending; protected evaluation splits untouched. See runs/bigcode-budget-development-20261010.
+
+
+2026-10-11 selected-scorer adapter:8/8 literal synthetic contracts,16 executions,6 host contracts and148 saved checks pass with native240s evaluator and full asset environment. Empty/skipped/early-stopped suites are not successful answers; invalid reference prevents candidate execution. This validates only these measurement paths, not real48-task readiness, model accuracy or external replication. Native-child crash attribution, selection-seal/transport and four-batch aggregation remain gates. No hidden benchmark access or model generation. See runs/bigcode-scorer-integration-20261011/analysis.json.

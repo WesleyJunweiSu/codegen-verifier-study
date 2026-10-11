@@ -1,0 +1,21 @@
+{
+  "scope": "literal_synthetic_only",
+  "isolation": {
+    "uid": 65534,
+    "cap_effective": "0000000000000000",
+    "no_new_privileges": "1"
+  },
+  "python": "3.10.22 (main, Oct  6 2026, 02:06:23) [GCC 12.2.0]",
+  "driver_seconds": 58.314704662999986,
+  "program_runs": 16,
+  "passed": 8,
+  "total": 8,
+  "model_calls": 0,
+  "output_tokens": 0,
+  "gpu_seconds": 0,
+  "paid_api_gpu_cost": 0,
+  "fixture_sha256": "6a565db0696f55ef6e942aba6dbd89e02cda9366433c3c72c7a0206e0f6865ee",
+  "driver_sha256": "74f516ecd2a3971a9a6a8ef06cdacff50ad7b992453a5b58d0263896ffd95988",
+  "routes": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \n",
+  "limitation": "Synthetic adapter contracts only. No real-task transport/seal gate or hidden labels; not an accuracy result."
+}

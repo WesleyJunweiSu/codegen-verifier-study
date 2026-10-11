@@ -1,0 +1,10 @@
+{
+  "checked_utc": "2026-10-11T13:16:25.804497+00:00",
+  "free_mib": 8855,
+  "total_mib": 12227,
+  "minimum_free_mib": 9216,
+  "decision": "defer_generation",
+  "initial_this_turn_free_mib": 8855,
+  "generation_calls": 0,
+  "hidden_scoring_calls": 0
+}

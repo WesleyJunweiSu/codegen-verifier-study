@@ -1,0 +1,6 @@
+{
+  "phase": "workflow_registration",
+  "status": "HTTP404",
+  "source_commit": "0c85f05b68903d2d0b132f46f7edbb30f9c8f5ad",
+  "interpretation": "Immediate dispatch after new workflow push was not accepted; check existing runs before one dispatch retry. No job observed at failure."
+}

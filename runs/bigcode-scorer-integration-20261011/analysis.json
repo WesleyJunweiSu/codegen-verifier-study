@@ -1,0 +1,64 @@
+{
+  "status": "completed_synthetic_integration",
+  "source_commit": "0c85f05b68903d2d0b132f46f7edbb30f9c8f5ad",
+  "workflow_id": 38142153699,
+  "artifact_id": 11702879623,
+  "artifact_zip_sha256": "9cb33968d56a0321ac1cb7e284b7a93335126603362bb552b699e3aee80fc0b9",
+  "contracts_passed": 8,
+  "contracts_total": 8,
+  "program_runs": 16,
+  "host_tests": 6,
+  "saved_checks_passed": 148,
+  "driver_seconds": 58.314704662999986,
+  "build_step_seconds": 103,
+  "container_step_seconds": 59,
+  "job_step_span_seconds": 166,
+  "cost_note": "Observed job span is not GitHub billed minutes; no dollar invoice measured. No paid GPU/API used. One rejected HTTP404 registration request preceded one accepted dispatch; no failed execution attempt.",
+  "model_calls": 0,
+  "output_tokens": 0,
+  "gpu_seconds": 0,
+  "paid_gpu_api_cost": 0,
+  "independent_benchmark_tasks": 0,
+  "accuracy_change": null,
+  "outcomes": {
+    "correct_wrong": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "import_syntax": {
+      "reasoning": "failure",
+      "iid": "failure"
+    },
+    "empty_suite": {
+      "reasoning": "unknown",
+      "iid": "unknown"
+    },
+    "skipped_suite": {
+      "reasoning": "unknown",
+      "iid": "unknown"
+    },
+    "invalid_reference": {
+      "reasoning": "unknown",
+      "iid": "unknown"
+    },
+    "no_selection": {
+      "reasoning": "failure",
+      "iid": "unknown"
+    },
+    "early_stop": {
+      "reasoning": "unknown",
+      "iid": "success"
+    },
+    "environment": {
+      "reasoning": "success",
+      "iid": "success"
+    }
+  },
+  "interpretation": "Measurement adapter now discriminates valid pass, literal candidate failure, missing selection, invalid reference, and incomplete suite. This does not show accuracy improvement, external replication, or real-task evaluation readiness.",
+  "next_gates": [
+    "Real-task input/selection seal and hidden projection bridge; never access final100 or reserve78",
+    "Record native evaluator child exit/crash separately before treating native raw timeout as candidate failure",
+    "Implement frozen four-batch budget and aggregate full48 unknown bounds/paired intervals",
+    "Resume already frozen generation only when resource guard passes; do not rerun preparation or completed integration"
+  ]
+}

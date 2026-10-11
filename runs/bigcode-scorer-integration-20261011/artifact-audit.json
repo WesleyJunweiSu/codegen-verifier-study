@@ -1,0 +1,599 @@
+{
+  "scope": "saved artifacts only; same-agent review, not independent validation",
+  "checks": [
+    {
+      "check": "eight fixed tasks in original order",
+      "passed": true
+    },
+    {
+      "check": "all frozen outcome contracts",
+      "passed": true
+    },
+    {
+      "check": "sixteen actual program runs",
+      "passed": true
+    },
+    {
+      "check": "budget",
+      "passed": true
+    },
+    {
+      "check": "no model/GPU/API use",
+      "passed": true
+    },
+    {
+      "check": "fixture identity",
+      "passed": true
+    },
+    {
+      "check": "driver identity",
+      "passed": true
+    },
+    {
+      "check": "job source",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong outcomes",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reference exact program",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reference exact test",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reference worker clean",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reference native timeout",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reference native arguments",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reference early environment",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reference native NLTK",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reasoning exact program",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reasoning exact test",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reasoning worker clean",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reasoning native timeout",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reasoning native arguments",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reasoning early environment",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reasoning native NLTK",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/reasoning complete positive suite",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/iid exact program",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/iid exact test",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/iid worker clean",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/iid native timeout",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/iid native arguments",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/iid early environment",
+      "passed": true
+    },
+    {
+      "check": "correct_wrong/iid native NLTK",
+      "passed": true
+    },
+    {
+      "check": "import_syntax outcomes",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reference exact program",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reference exact test",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reference worker clean",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reference native timeout",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reference native arguments",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reference early environment",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reference native NLTK",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reasoning exact program",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reasoning exact test",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reasoning worker clean",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reasoning native timeout",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reasoning native arguments",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reasoning early environment",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/reasoning native NLTK",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/iid exact program",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/iid exact test",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/iid worker clean",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/iid native timeout",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/iid native arguments",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/iid early environment",
+      "passed": true
+    },
+    {
+      "check": "import_syntax/iid native NLTK",
+      "passed": true
+    },
+    {
+      "check": "empty_suite outcomes",
+      "passed": true
+    },
+    {
+      "check": "empty_suite no candidates executed",
+      "passed": true
+    },
+    {
+      "check": "empty_suite/reference exact program",
+      "passed": true
+    },
+    {
+      "check": "empty_suite/reference exact test",
+      "passed": true
+    },
+    {
+      "check": "empty_suite/reference worker clean",
+      "passed": true
+    },
+    {
+      "check": "empty_suite/reference native timeout",
+      "passed": true
+    },
+    {
+      "check": "empty_suite/reference native arguments",
+      "passed": true
+    },
+    {
+      "check": "empty_suite/reference early environment",
+      "passed": true
+    },
+    {
+      "check": "empty_suite/reference native NLTK",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite outcomes",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite no candidates executed",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite/reference exact program",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite/reference exact test",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite/reference worker clean",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite/reference native timeout",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite/reference native arguments",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite/reference early environment",
+      "passed": true
+    },
+    {
+      "check": "skipped_suite/reference native NLTK",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference outcomes",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference no candidates executed",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference/reference exact program",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference/reference exact test",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference/reference worker clean",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference/reference native timeout",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference/reference native arguments",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference/reference early environment",
+      "passed": true
+    },
+    {
+      "check": "invalid_reference/reference native NLTK",
+      "passed": true
+    },
+    {
+      "check": "no_selection outcomes",
+      "passed": true
+    },
+    {
+      "check": "no_selection/reference exact program",
+      "passed": true
+    },
+    {
+      "check": "no_selection/reference exact test",
+      "passed": true
+    },
+    {
+      "check": "no_selection/reference worker clean",
+      "passed": true
+    },
+    {
+      "check": "no_selection/reference native timeout",
+      "passed": true
+    },
+    {
+      "check": "no_selection/reference native arguments",
+      "passed": true
+    },
+    {
+      "check": "no_selection/reference early environment",
+      "passed": true
+    },
+    {
+      "check": "no_selection/reference native NLTK",
+      "passed": true
+    },
+    {
+      "check": "early_stop outcomes",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reference exact program",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reference exact test",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reference worker clean",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reference native timeout",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reference native arguments",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reference early environment",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reference native NLTK",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reasoning exact program",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reasoning exact test",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reasoning worker clean",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reasoning native timeout",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reasoning native arguments",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reasoning early environment",
+      "passed": true
+    },
+    {
+      "check": "early_stop/reasoning native NLTK",
+      "passed": true
+    },
+    {
+      "check": "early_stop/iid exact program",
+      "passed": true
+    },
+    {
+      "check": "early_stop/iid exact test",
+      "passed": true
+    },
+    {
+      "check": "early_stop/iid worker clean",
+      "passed": true
+    },
+    {
+      "check": "early_stop/iid native timeout",
+      "passed": true
+    },
+    {
+      "check": "early_stop/iid native arguments",
+      "passed": true
+    },
+    {
+      "check": "early_stop/iid early environment",
+      "passed": true
+    },
+    {
+      "check": "early_stop/iid native NLTK",
+      "passed": true
+    },
+    {
+      "check": "early_stop/iid complete positive suite",
+      "passed": true
+    },
+    {
+      "check": "environment outcomes",
+      "passed": true
+    },
+    {
+      "check": "environment/reference exact program",
+      "passed": true
+    },
+    {
+      "check": "environment/reference exact test",
+      "passed": true
+    },
+    {
+      "check": "environment/reference worker clean",
+      "passed": true
+    },
+    {
+      "check": "environment/reference native timeout",
+      "passed": true
+    },
+    {
+      "check": "environment/reference native arguments",
+      "passed": true
+    },
+    {
+      "check": "environment/reference early environment",
+      "passed": true
+    },
+    {
+      "check": "environment/reference native NLTK",
+      "passed": true
+    },
+    {
+      "check": "environment/reasoning exact program",
+      "passed": true
+    },
+    {
+      "check": "environment/reasoning exact test",
+      "passed": true
+    },
+    {
+      "check": "environment/reasoning worker clean",
+      "passed": true
+    },
+    {
+      "check": "environment/reasoning native timeout",
+      "passed": true
+    },
+    {
+      "check": "environment/reasoning native arguments",
+      "passed": true
+    },
+    {
+      "check": "environment/reasoning early environment",
+      "passed": true
+    },
+    {
+      "check": "environment/reasoning native NLTK",
+      "passed": true
+    },
+    {
+      "check": "environment/reasoning complete positive suite",
+      "passed": true
+    },
+    {
+      "check": "environment/iid exact program",
+      "passed": true
+    },
+    {
+      "check": "environment/iid exact test",
+      "passed": true
+    },
+    {
+      "check": "environment/iid worker clean",
+      "passed": true
+    },
+    {
+      "check": "environment/iid native timeout",
+      "passed": true
+    },
+    {
+      "check": "environment/iid native arguments",
+      "passed": true
+    },
+    {
+      "check": "environment/iid early environment",
+      "passed": true
+    },
+    {
+      "check": "environment/iid native NLTK",
+      "passed": true
+    },
+    {
+      "check": "environment/iid complete positive suite",
+      "passed": true
+    },
+    {
+      "check": "Docker NetworkMode",
+      "passed": true
+    },
+    {
+      "check": "Docker ReadonlyRootfs",
+      "passed": true
+    },
+    {
+      "check": "Docker Memory",
+      "passed": true
+    },
+    {
+      "check": "Docker MemorySwap",
+      "passed": true
+    },
+    {
+      "check": "Docker PidsLimit",
+      "passed": true
+    },
+    {
+      "check": "Docker NanoCpus",
+      "passed": true
+    },
+    {
+      "check": "Docker Init",
+      "passed": true
+    },
+    {
+      "check": "Docker nonroot",
+      "passed": true
+    },
+    {
+      "check": "Docker caps",
+      "passed": true
+    },
+    {
+      "check": "container success",
+      "passed": true
+    },
+    {
+      "check": "pip pins",
+      "passed": true
+    },
+    {
+      "check": "build-exit-code.txt",
+      "passed": true
+    },
+    {
+      "check": "run-exit-code.txt",
+      "passed": true
+    }
+  ],
+  "passed": 148,
+  "total": 148
+}

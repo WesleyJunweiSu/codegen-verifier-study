@@ -1,0 +1,15 @@
+{
+  "reviewer": "same agent; not independent peer review",
+  "decision": "accept this fixed synthetic adapter batch; do not authorize real-task scoring yet",
+  "evidence": "8/8 fixed contracts,16 programs,6 host tests,148 saved checks; exact30 frozen sources verified in source tree",
+  "limitations": [
+    "Synthetic programs do not estimate benchmark accuracy",
+    "Raw native timeout can conflate evaluator-child failure; remaining real-task gate",
+    "Observer is not protected from hostile candidate monkeypatching",
+    "No integration full240-second timeout was run",
+    "Real-task transport/seal validation and four-batch aggregate still missing",
+    "Reference-validity checks cannot prove hidden tests are complete specifications",
+    "Rebuilt pinned versions do not imply byte-identical built wheel/image"
+  ],
+  "next_decision": "Complete only the remaining scoring launch gates; avoid more generalized preflight machinery. Generation can proceed independently once existing VRAM gate passes."
+}

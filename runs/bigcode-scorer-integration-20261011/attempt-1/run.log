@@ -1,0 +1,8 @@
+correct_wrong True
+import_syntax True
+empty_suite True
+skipped_suite True
+invalid_reference True
+no_selection True
+early_stop True
+environment True
