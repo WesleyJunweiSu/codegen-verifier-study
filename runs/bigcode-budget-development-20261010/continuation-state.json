@@ -1,10 +1,10 @@
 {
-  "updated_utc": "2026-10-11T13:16:25.804497+00:00",
+  "updated_utc": "2026-10-12T13:29:49.079599+00:00",
   "stage": "preparation_complete_generation_deferred_insufficient_vram",
   "generation_calls": 0,
   "score_calls": 0,
   "resume_command": "& 'C:/Users/Asuka/Documents/techblog/.venv/Scripts/python.exe' -B -X utf8 scripts/bigcode_budget.py generate",
-  "next_action": "Do not rerun this successful integration or old preflights. Complete native-child failure attribution and selection-seal/transport plus fixed four-batch scoring gate without hidden access; resume exact existing generation CLI when >=9216MiB and no duplicate worker. Hidden projection only after all selections freeze.",
+  "next_action": "Do not rerun completed native-child or October11 integration. Complete a single bounded literal end-to-end check of selection-seal export, hidden projection/transport boundary and the twelve-task restricted batch kernel, then freeze the real scorer. No real hidden projection before all generation decisions seal. Resume existing generation CLI when>=9216MiB and no duplicate workers; existing config/source unchanged.",
   "hidden_scoring_gate": "Complete generation/selection freeze and separately tested/frozen isolated scorer required; no hidden loader exists here.",
   "private_repo_required": true,
   "gpu_guard_mib": 9216,
@@ -12,13 +12,13 @@
   "final100_accessed": false,
   "reserve78_used": false,
   "source_freeze_commit": "4f753f71adfa5f3cdc11547eeed6379e706916eb",
-  "free_mib": 8849,
+  "free_mib": 8855,
   "local_python_workers": 0,
   "active_recent_actions": 0,
   "resource_check": "resource-checks.jsonl",
   "launch_log": "launch.stdout.log",
   "launch_status": "launch.json",
   "scorer_ready": false,
-  "scorer_integration": "runs/bigcode-scorer-integration-20261011/continuation-state.json",
-  "latest_resource_check": "runs/bigcode-scorer-integration-20261011/resource-check.json"
+  "scorer_integration": "runs/bigcode-scoring-gates-20261012/continuation-state.json",
+  "latest_resource_check": "runs/bigcode-scoring-gates-20261012/resource-check.json"
 }

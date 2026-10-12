@@ -1,0 +1,9 @@
+{
+  "utc": "2026-10-12T13:27:53.823852+00:00",
+  "free_mib": 8855,
+  "total_mib": 12227,
+  "guard_mib": 9216,
+  "decision": "defer_generation",
+  "model_calls": 0,
+  "hidden_task_scoring_calls": 0
+}

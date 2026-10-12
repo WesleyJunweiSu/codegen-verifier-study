@@ -1,0 +1,19 @@
+{
+  "scope": "literal_child_status_only",
+  "passed": 2,
+  "total": 2,
+  "program_runs": 4,
+  "driver_seconds": 250.38723465500004,
+  "isolation": {
+    "uid": 65534,
+    "cap_effective": "0000000000000000",
+    "no_new_privileges": "1"
+  },
+  "fixture_sha256": "e72527c636304bd93a8d752334bfbb2a27b1655ddff746ae1a72d66b3be790f4",
+  "driver_sha256": "d966be3377a3a9f45abcebce91ccaa29d710456a82065cd7714316a7375a7470",
+  "python": "3.10.22 (main, Oct  6 2026, 02:06:23) [GCC 12.2.0]",
+  "model_calls": 0,
+  "gpu_seconds": 0,
+  "output_tokens": 0,
+  "paid_gpu_api_cost": 0
+}

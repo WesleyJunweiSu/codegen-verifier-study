@@ -1,0 +1,227 @@
+{
+  "scope": "saved-only same-agent audit",
+  "checks": [
+    {
+      "check": "2/2 contracts",
+      "passed": true
+    },
+    {
+      "check": "four programs",
+      "passed": true
+    },
+    {
+      "check": "fixed task order",
+      "passed": true
+    },
+    {
+      "check": "within driver budget",
+      "passed": true
+    },
+    {
+      "check": "no model or paid compute",
+      "passed": true
+    },
+    {
+      "check": "fixture source",
+      "passed": true
+    },
+    {
+      "check": "driver source",
+      "passed": true
+    },
+    {
+      "check": "job source",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline outcome",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline classification",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reference code/test hashes",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reference healthy outer",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reference native240",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reference exact arguments",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reference environment",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reference original NLTK",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reference one dead child",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reasoning code/test hashes",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reasoning healthy outer",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reasoning native240",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reasoning exact arguments",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reasoning environment",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reasoning original NLTK",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/reasoning one dead child",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/iid code/test hashes",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/iid healthy outer",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/iid native240",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/iid exact arguments",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/iid environment",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/iid original NLTK",
+      "passed": true
+    },
+    {
+      "check": "crash_versus_deadline/iid one dead child",
+      "passed": true
+    },
+    {
+      "check": "reference_crash outcome",
+      "passed": true
+    },
+    {
+      "check": "reference_crash classification",
+      "passed": true
+    },
+    {
+      "check": "reference_crash/reference code/test hashes",
+      "passed": true
+    },
+    {
+      "check": "reference_crash/reference healthy outer",
+      "passed": true
+    },
+    {
+      "check": "reference_crash/reference native240",
+      "passed": true
+    },
+    {
+      "check": "reference_crash/reference exact arguments",
+      "passed": true
+    },
+    {
+      "check": "reference_crash/reference environment",
+      "passed": true
+    },
+    {
+      "check": "reference_crash/reference original NLTK",
+      "passed": true
+    },
+    {
+      "check": "reference_crash/reference one dead child",
+      "passed": true
+    },
+    {
+      "check": "crash and deadline same misleading native label",
+      "passed": true
+    },
+    {
+      "check": "early crash code7",
+      "passed": true
+    },
+    {
+      "check": "deadline parent termination",
+      "passed": true
+    },
+    {
+      "check": "invalid reference prevented candidates",
+      "passed": true
+    },
+    {
+      "check": "NetworkMode",
+      "passed": true
+    },
+    {
+      "check": "ReadonlyRootfs",
+      "passed": true
+    },
+    {
+      "check": "Memory",
+      "passed": true
+    },
+    {
+      "check": "MemorySwap",
+      "passed": true
+    },
+    {
+      "check": "PidsLimit",
+      "passed": true
+    },
+    {
+      "check": "NanoCpus",
+      "passed": true
+    },
+    {
+      "check": "Init",
+      "passed": true
+    },
+    {
+      "check": "nonroot",
+      "passed": true
+    },
+    {
+      "check": "no caps or escalation",
+      "passed": true
+    },
+    {
+      "check": "clean container",
+      "passed": true
+    },
+    {
+      "check": "82 unchanged pins",
+      "passed": true
+    }
+  ],
+  "passed": 55,
+  "total": 55
+}

@@ -1,0 +1,13 @@
+{
+  "reviewer": "same-agent separate critique; not independent validation",
+  "decision": "accept bounded native lifecycle repair and visible-only gate code; real score launch remains closed",
+  "evidence": "Exact original fixtures on both attempts; failure retained; final2/2,4programs,55 saved checks;19 new host contracts",
+  "limitations": [
+    "Literal synthetic code, not model accuracy/external replication",
+    "Inherited sentinel cause inferred, not directly traced",
+    "No adversarial tamper resistance; cannot identify all OS/resource faults",
+    "Twelve-task kernel tested with fabricated evaluator callbacks only; its container integration and hidden transport remain required"
+  ],
+  "measurement_claim": "Synthetic observed crash latency and classification only, no accuracy improvement",
+  "followup": "Do not rerun completed native-child or October11 integration. Complete a single bounded literal end-to-end check of selection-seal export, hidden projection/transport boundary and the twelve-task restricted batch kernel, then freeze the real scorer. No real hidden projection before all generation decisions seal. Resume existing generation CLI when>=9216MiB and no duplicate workers; existing config/source unchanged."
+}

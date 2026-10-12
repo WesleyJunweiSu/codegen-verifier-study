@@ -41,3 +41,5 @@ runs/bigcode-scoring-gates-20261012/** -text
 src/verifier_study/bigcode_scoring.py -text
 scripts/bigcode_scoring_gate.py -text
 tests/test_bigcode_scoring.py -text
+scripts/bigcode_score_batch.py -text
+tests/test_bigcode_score_batch.py -text

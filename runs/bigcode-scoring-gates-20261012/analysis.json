@@ -1,0 +1,42 @@
+{
+  "status": "completed_after_one_preserved_operational_repair",
+  "source_commit": "82243ea4105cae4c5b2ac98767df3abd537b3ff5",
+  "successful_workflow_id": 38255005315,
+  "failed_workflow_id": 38253520457,
+  "final_contracts_passed": 2,
+  "final_contracts_total": 2,
+  "host_contracts": {
+    "native_runtime": 7,
+    "seal_and_statistics": 8,
+    "batch_kernel": 4,
+    "total": 19
+  },
+  "saved_checks": 55,
+  "total_program_runs": 7,
+  "total_driver_seconds": 740.820807491,
+  "total_build_step_seconds": 276,
+  "total_container_step_seconds": 742,
+  "total_job_step_span_seconds": 1028,
+  "cost_note": "Includes failed attempt; observed step spans are not GitHub billed minutes, dollar invoice unavailable. No paid GPU/API or model usage. Host engineering/test total wall time not fully measured.",
+  "model_calls": 0,
+  "output_tokens": 0,
+  "gpu_seconds": 0,
+  "paid_gpu_api_cost": 0,
+  "new_benchmark_tasks_scored": 0,
+  "accuracy_improvement": null,
+  "observed_crash_join_seconds_before": 242.07996795000003,
+  "observed_crash_join_seconds_after": 0.5047062090000054,
+  "observed_native_deadline_join_seconds_after": 242.00313438300003,
+  "interpretation": "Raw timeout can mean fatal child exit7 or true deadline exhaustion. Classify crash unknown; genuine native deadline failure on valid reference. Polling exitcode removes observed crash join stall without shortening requested242s/native240s.",
+  "runtime_deviation": "Explicit <=0.1s repeated native joins plus exitcode check; official source unchanged but runtime join adaptation is not stock evaluator behavior.",
+  "scope_limits": [
+    "Literal synthetic code, not model accuracy/external replication",
+    "Inherited sentinel cause inferred, not directly traced",
+    "No adversarial tamper resistance; cannot identify all OS/resource faults",
+    "Twelve-task kernel tested with fabricated evaluator callbacks only; its container integration and hidden transport remain required"
+  ],
+  "artifact_zip_sha256": {
+    "1": "3c8d18612638580022d825341758c0bc6278fdb1a7705fe6257d5e1d19cd4224",
+    "2": "a6d4b2a91c35e3a092548f3809f4a13f3ed0da93dd83e219fcbd9b0475e9b6b9"
+  }
+}

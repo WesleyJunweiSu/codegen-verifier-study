@@ -3,7 +3,9 @@
   "source_sha256": {
     "src/verifier_study/bigcode_scoring.py": "22de3a5ad266bfa1eb34203d811b550b1b48c3c7400babb7462c1d3e835828fe",
     "scripts/bigcode_scoring_gate.py": "02f2444db8db36210f5e8d5138c6261dbf9a001f9ce44f9affe57e25a0a4d80e",
-    "tests/test_bigcode_scoring.py": "b7822f42f1fc2a31421a04a3dcbade615d949eb00abca845394eef35841e8ef8"
+    "tests/test_bigcode_scoring.py": "b7822f42f1fc2a31421a04a3dcbade615d949eb00abca845394eef35841e8ef8",
+    "scripts/bigcode_score_batch.py": "a6d161ae9b674e51444e69f5822ee3ad2610298f65ff0f9d3e5e9f2c78133a1b",
+    "tests/test_bigcode_score_batch.py": "7c1919e4fb7ef23774e45eae95c153964c84ca2d3d6e8c551755d99c2f67577f"
   },
   "tests": 8,
   "current_unsealed_run_rejected": true,
@@ -14,11 +16,12 @@
     "Reject active journals, failed sessions, wrong costs, protected/reordered IDs",
     "Four fixed12-task batches,144 program ceiling,9600 driver seconds",
     "Full48 unknown sharp bounds; fixed10000 paired-task bootstrap seed20261010",
-    "Reject premature time-budget seals using actual cumulative session costs and original2-second loop margin"
+    "Reject premature time-budget seals using actual cumulative session costs and original2-second loop margin",
+    "Fixed twelve-task durable batch kernel:36 program maximum,reference-first order,unknown rows on budget exhaustion,started/active journals preventing retries; tested using fabricated result callbacks only"
   ],
   "not_implemented": [
     "Hidden reference/test projection and authenticated fixed-batch transport",
-    "Actual twelve-task durable scoring driver and aggregate CLI"
+    "Container integration of the twelve-task kernel and end-to-end aggregate CLI"
   ],
   "limitations": [
     "No actual sealed model batch exists to export yet",
@@ -27,5 +30,6 @@
   ],
   "decision": "Accept pure gate/statistics implementation only; real-task scorer launch remains closed",
   "last_test_wall_seconds": 0.26500000001396984,
-  "host_python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+  "host_python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "batch_kernel_tests": 4
 }

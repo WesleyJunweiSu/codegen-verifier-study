@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-10-12T13:20:39.176900+00:00",
+  "return_code": 0,
+  "stdout": "{'status': 204}\n",
+  "stderr": "",
+  "attempt": 2,
+  "further_retries_allowed": false
+}

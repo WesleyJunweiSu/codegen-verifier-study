@@ -45,3 +45,8 @@ Actual October10 launch on source4f753f7 deferred at8849MiB before model load; p
 ## October11 continuation
 
 Selected scorer synthetic integration completed8/8 contracts in16 executions with native240s timeout, full asset stack; see runs/bigcode-scorer-integration-20261011/continuation-state.json. Do not rerun it. Real scoring remains gated on native-child crash/timeout attribution, selection-seal/hidden-data transport and fixed four-batch aggregate. The CLI currently accepts literal fixtures only; do not treat it as a ready real-task scorer. FreeGPU8855MiB<9216; model calls0. Preserve exact generation freeze and protected sets. Prioritize these finite launch gates over new infrastructure.
+
+
+## October12 continuation
+
+Native child attribution is now verified: read runs/bigcode-scoring-gates-20261012/continuation-state.json. Fatal exit7 remains unknown, true deadline is candidate failure; one failed join-stall attempt retained, sole repair passed2/2 under unchanged240s/255s. Explicit runtime join polling; do not rerun this batch. Visible committed-seal/four-batch/unknown-bounds code and durable batch kernel implemented,19 host contracts. Actual kernel container integration and hidden projection/transport still required; no ready real-task CLI. Next finish that finite end-to-end gate with literals, without accessing labels until original generation seals. GPU8855<9216, model calls0, same generation freeze and protected sets.

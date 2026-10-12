@@ -1,0 +1,9 @@
+test_budget_keeps_all_twelve_unknown_rows (test_bigcode_score_batch.BatchKernel.test_budget_keeps_all_twelve_unknown_rows) ... ok
+test_fixed_order_durable_results_and_no_retry (test_bigcode_score_batch.BatchKernel.test_fixed_order_durable_results_and_no_retry) ... ok
+test_interrupted_program_retains_journal_and_blocks_retry (test_bigcode_score_batch.BatchKernel.test_interrupted_program_retains_journal_and_blocks_retry) ... ok
+test_invalid_reference_skips_candidates (test_bigcode_score_batch.BatchKernel.test_invalid_reference_skips_candidates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.134s
+
+OK

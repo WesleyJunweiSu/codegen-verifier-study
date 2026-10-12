@@ -1,7 +1,7 @@
 """Audit saved native lifecycle observations only. Never execute fixture code."""
 from pathlib import Path
 import hashlib,json,sys
-root=Path(__file__).resolve().parent; repo=root.parent.parent; art=root/"attempt-1"
+root=Path(__file__).resolve().parent; repo=root.parent.parent; art=root/"attempt-2"
 read=lambda name:json.loads((art/name).read_text())
 checks=[]
 def check(name,value): checks.append({"check":name,"passed":bool(value)})
@@ -14,7 +14,7 @@ check("within driver budget",s["driver_seconds"]<=600)
 check("no model or paid compute",all(s[k]==0 for k in ("model_calls","gpu_seconds","output_tokens","paid_gpu_api_cost")))
 check("fixture source",s["fixture_sha256"]==p["source_sha256"]["configs/bigcode-child-status-fixtures.json"])
 check("driver source",s["driver_sha256"]==p["source_sha256"]["scripts/bigcode_scoring_runtime.py"])
-check("job source",read("job-metadata.json")["GITHUB_SHA"]=="440298f83966921919d8923f6b0a7410c43467ca")
+check("job source",read("job-metadata.json")["GITHUB_SHA"]=="82243ea4105cae4c5b2ac98767df3abd537b3ff5")
 for row,task in zip(rows,f["tasks"]):
     check(row["id"]+" outcome",{k:v["outcome"] for k,v in row["outcomes"].items()}==task["expected"])
     check(row["id"]+" classification",{k:v["child_validity"] for k,v in row["programs"].items()}==task["expected_child_validity"])

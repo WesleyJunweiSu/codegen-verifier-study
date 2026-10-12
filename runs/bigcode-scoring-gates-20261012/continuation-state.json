@@ -1,0 +1,32 @@
+{
+  "updated_utc": "2026-10-12T13:29:49.079599+00:00",
+  "stage": "child_attribution_validated_visible_gates_and_batch_kernel_implemented",
+  "generation_run": "bigcode-budget-development-20261010",
+  "successful_workflow_id": 38255005315,
+  "engineering_retries_remaining": 0,
+  "generation_calls": 0,
+  "hidden_scoring_calls": 0,
+  "scorer_ready_for_real_tasks": false,
+  "reserve78_used": false,
+  "final100_accessed": false,
+  "resource_check": {
+    "utc": "2026-10-12T13:27:53.823852+00:00",
+    "free_mib": 8855,
+    "total_mib": 12227,
+    "guard_mib": 9216,
+    "decision": "defer_generation",
+    "model_calls": 0,
+    "hidden_task_scoring_calls": 0
+  },
+  "next_action": "Do not rerun completed native-child or October11 integration. Complete a single bounded literal end-to-end check of selection-seal export, hidden projection/transport boundary and the twelve-task restricted batch kernel, then freeze the real scorer. No real hidden projection before all generation decisions seal. Resume existing generation CLI when>=9216MiB and no duplicate workers; existing config/source unchanged.",
+  "generation_resume_command": "& 'C:/Users/Asuka/Documents/techblog/.venv/Scripts/python.exe' -B -X utf8 scripts/bigcode_budget.py generate",
+  "implemented": [
+    "Native child exit/deadline observation verified in Docker",
+    "Visible-only committed-seal export, four12-task enrollment and full48 unknown bounds/paired bootstrap",
+    "Durable batch kernel with no retries, fixed order/cost/unknown rows, host fake-result tests"
+  ],
+  "remaining": [
+    "Hidden projection and authenticated fixed-batch transport (never final100)",
+    "Bounded literal container integration of batch kernel and aggregate CLI before real labels"
+  ]
+}

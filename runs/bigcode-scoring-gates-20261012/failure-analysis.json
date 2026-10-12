@@ -1,0 +1,23 @@
+{
+  "workflow_id": 38253520457,
+  "status": "failed_integration_incomplete_due_to_join_stall",
+  "contracts_passed": 1,
+  "contracts_total": 2,
+  "program_runs": 3,
+  "driver_seconds": 490.43357283599994,
+  "build_step_seconds": 119,
+  "container_step_seconds": 491,
+  "job_step_span_seconds": 615,
+  "crash_exit_code": 7,
+  "crash_join_seconds": 242.07996795000003,
+  "crash_parent_termination": false,
+  "deadline_join_seconds": 242.09074343599997,
+  "deadline_exit_code": -15,
+  "last_reference_skipped": "remaining driver budget below full262-second allowance",
+  "crash_and_deadline_raw_label": "timeout",
+  "crash_classification": "unknown",
+  "real_deadline_classification": "failure",
+  "program_group_cleanup_verified": true,
+  "artifact_zip_sha256": "3c8d18612638580022d825341758c0bc6278fdb1a7705fe6257d5e1d19cd4224",
+  "limitation": "Inherited sentinel explanation inferred from observed delay, exit7 and reparented worker; not a traced pipe ownership proof. No model result."
+}
