@@ -1,0 +1,9 @@
+# Native child attribution and scoring gates
+
+Parent: bigcode-scorer-integration-20261011 and frozen48-task generation.
+Question: can an immediate evaluator-child exit be distinguished from actual native deadline exhaustion? Upstream raw timeout alone does not distinguish them. Decision: validate this finite missing measurement gate before any real-task scoring.
+Two literal synthetic tasks, four planned program executions: healthy reference, candidate os._exit(7), candidate top-level sleep300 under unchanged240s native/255s outer limits, and reference os._exit(7) blocking both candidates. No benchmark rows or hidden labels. Expected crash unknown, real deadline failure on valid reference. No scientific task count or model accuracy claim.
+Only new lifecycle wrapper and fixed synthetic workflow; original generation/config, Oct11 adapter and upstream evaluator unchanged. Wrapper records the actual child's joins, exit code and parent termination calls. Completed-suite cleanup hangs remain unknown. It does not prevent hostile process manipulation or prove all resource failures identifiable.
+One attempt plus at most one operational repair, preserve both. Per attempt<=6 programs,600s driver,630s container,540s build,23min job. Same nonroot/no-network/read-only/capdrop Docker2CPU/3GiB/128PIDs and512MiB tmpfs. No model/API/GPU calls or paid GPU/API cost. Real scoring retries remain0.
+Acceptance: both predefined task/child-status contracts, clean outer workers/cleanup, frozen bytes and native240s. Host-only seal/budget/aggregation tests may proceed while this independent integration runs; no hidden loader will be invoked. Same-agent critique required, not independent review.
+Positive validates native crash-vs-deadline path; failure/ambiguous means real scoring remains blocked, never call it a negative model result. No repeat of completed October11 fixtures. Final100/reserve78/confirmation untouched.

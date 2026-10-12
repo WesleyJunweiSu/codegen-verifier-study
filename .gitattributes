@@ -30,3 +30,11 @@ configs/bigcode-scorer-fixtures.json -text
 docker/bigcode-scorer/** -text
 .github/workflows/bigcode-scorer.yml -text
 runs/bigcode-scorer-integration-20261011/** -text
+
+# October12 scoring gate bytes
+scripts/bigcode_scoring_runtime.py -text
+tests/test_bigcode_scoring_runtime.py -text
+configs/bigcode-child-status-fixtures.json -text
+docker/bigcode-child-status/** -text
+.github/workflows/bigcode-child-status.yml -text
+runs/bigcode-scoring-gates-20261012/** -text

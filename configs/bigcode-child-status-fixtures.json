@@ -1,0 +1,51 @@
+{
+  "scope": "literal_child_status_only",
+  "tasks": [
+    {
+      "id": "crash_versus_deadline",
+      "reference": "def f(): return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(f(), 1)\n",
+      "arms": {
+        "reasoning": {
+          "selected": "import os\nos._exit(7)\ndef f(): return 1",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "import time\ntime.sleep(300)\ndef f(): return 1",
+          "generation_complete": true
+        }
+      },
+      "expected": {
+        "reasoning": "unknown",
+        "iid": "failure"
+      },
+      "expected_child_validity": {
+        "reference": "normal",
+        "reasoning": "unknown_child_crash_or_cleanup",
+        "iid": "native_deadline"
+      }
+    },
+    {
+      "id": "reference_crash",
+      "reference": "import os\nos._exit(7)\ndef f(): return 1",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(f(), 1)\n",
+      "arms": {
+        "reasoning": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        },
+        "iid": {
+          "selected": "def f(): return 1\n",
+          "generation_complete": true
+        }
+      },
+      "expected": {
+        "reasoning": "unknown",
+        "iid": "unknown"
+      },
+      "expected_child_validity": {
+        "reference": "unknown_child_crash_or_cleanup"
+      }
+    }
+  ]
+}
