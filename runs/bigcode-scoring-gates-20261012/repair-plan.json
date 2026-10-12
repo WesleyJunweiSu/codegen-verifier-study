@@ -1,0 +1,12 @@
+{
+  "decision": "Use the one allowed operational repair; no further retries",
+  "evidence": "Attempt1 first crash joins242.07996795s then reports exit7 without parent termination, with one reparented python process; real deadline join242.090743436s alive then parent termination exit-15. The last reference was not run because remaining full-program allowance was insufficient.",
+  "cause": "An inherited process sentinel held by a surviving descendant is the inferred explanation for delayed join after fatal exit; pipe ownership was not independently traced.",
+  "change": "Replace a single blocking native join with <=0.1s native joins plus waitpid-backed exitcode observation, keeping the original requested242s join deadline/native240s and255s outer ceiling. Native upstream source unchanged; runtime join adaptation explicitly changes crash detection latency.",
+  "unchanged": "Exact two fixtures, outcome criteria, max6runs/600driver/630container/540build/23minjob, official code, original adapter, all scientific generation inputs",
+  "attempt1_driver_seconds": 490.43357283599994,
+  "attempt1_program_runs": 3,
+  "attempt1_contracts_passed": 1,
+  "attempt1_contracts_total": 2,
+  "no_scientific_result": true
+}

@@ -1,0 +1,10 @@
+{
+  "utc": "2026-10-12T13:11:53.641237+00:00",
+  "expected": "generation_not_sealed",
+  "return_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\Asuka\\Documents\\ChatGPT\\Project Builder\\codegen-verifier-study\\scripts\\bigcode_scoring_gate.py\", line 26, in <module>\n    if __name__==\"__main__\": main()\n                             ^^^^^^\n  File \"C:\\Users\\Asuka\\Documents\\ChatGPT\\Project Builder\\codegen-verifier-study\\scripts\\bigcode_scoring_gate.py\", line 16, in main\n    verified=verify_generation(ROOT,run)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Asuka\\Documents\\ChatGPT\\Project Builder\\codegen-verifier-study\\src\\verifier_study\\bigcode_scoring.py\", line 67, in verify_generation\n    if not (run/\"decision-freeze.json\").is_file(): raise ValueError(\"generation_not_sealed\")\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: generation_not_sealed\n",
+  "passed": true,
+  "hidden_data_read": false,
+  "output_created": false
+}

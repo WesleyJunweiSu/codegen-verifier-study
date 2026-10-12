@@ -1,0 +1,31 @@
+{
+  "scope": "host JSON/AST validation only; no programs executed",
+  "source_sha256": {
+    "src/verifier_study/bigcode_scoring.py": "22de3a5ad266bfa1eb34203d811b550b1b48c3c7400babb7462c1d3e835828fe",
+    "scripts/bigcode_scoring_gate.py": "02f2444db8db36210f5e8d5138c6261dbf9a001f9ce44f9affe57e25a0a4d80e",
+    "tests/test_bigcode_scoring.py": "b7822f42f1fc2a31421a04a3dcbade615d949eb00abca845394eef35841e8ef8"
+  },
+  "tests": 8,
+  "current_unsealed_run_rejected": true,
+  "reviewer": "same-agent second pass",
+  "implemented": [
+    "Recompute first format-valid decisions from raw output and frozen inputs",
+    "Verify plan/generation/selection hashes and committed seal before export",
+    "Reject active journals, failed sessions, wrong costs, protected/reordered IDs",
+    "Four fixed12-task batches,144 program ceiling,9600 driver seconds",
+    "Full48 unknown sharp bounds; fixed10000 paired-task bootstrap seed20261010",
+    "Reject premature time-budget seals using actual cumulative session costs and original2-second loop margin"
+  ],
+  "not_implemented": [
+    "Hidden reference/test projection and authenticated fixed-batch transport",
+    "Actual twelve-task durable scoring driver and aggregate CLI"
+  ],
+  "limitations": [
+    "No actual sealed model batch exists to export yet",
+    "A JSON/Git seal is provenance checking, not malicious tamper resistance",
+    "Bootstrap with unknowns is endpoint sensitivity, not a coverage guarantee"
+  ],
+  "decision": "Accept pure gate/statistics implementation only; real-task scorer launch remains closed",
+  "last_test_wall_seconds": 0.26500000001396984,
+  "host_python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]"
+}

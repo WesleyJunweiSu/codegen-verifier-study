@@ -1,0 +1,13 @@
+test_absent_seal_rejected_before_other_files (test_bigcode_scoring.ScoringGates.test_absent_seal_rejected_before_other_files) ... ok
+test_all_known_paired_difference (test_bigcode_scoring.ScoringGates.test_all_known_paired_difference) ... ok
+test_closed_records (test_bigcode_scoring.ScoringGates.test_closed_records) ... ok
+test_fixed_batches_preserve_all_ids_and_arms (test_bigcode_scoring.ScoringGates.test_fixed_batches_preserve_all_ids_and_arms) ... ok
+test_missing_scores_do_not_disappear (test_bigcode_scoring.ScoringGates.test_missing_scores_do_not_disappear) ... ok
+test_partial_seal_preserves_missingness (test_bigcode_scoring.ScoringGates.test_partial_seal_preserves_missingness) ... ok
+test_reject_input_cost_and_status_tampering (test_bigcode_scoring.ScoringGates.test_reject_input_cost_and_status_tampering) ... ok
+test_reject_selection_edit (test_bigcode_scoring.ScoringGates.test_reject_selection_edit) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.101s
+
+OK

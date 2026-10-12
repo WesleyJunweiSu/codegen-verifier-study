@@ -42,6 +42,18 @@ def checked(result):
     return result
 
 
+
+def join_until_exit(native_join, exit_code, timeout, clock=time.monotonic):
+    # A crashed child can leave a Manager orphan holding its sentinel pipe.
+    # Preserve the requested deadline, but also check waitpid-backed exitcode.
+    deadline=None if timeout is None else clock()+max(0,timeout)
+    while True:
+        wait=.1 if deadline is None else max(0,min(.1,deadline-clock()))
+        native_join(wait)
+        if exit_code() is not None or (deadline is not None and clock()>=deadline):
+            return
+
+
 def worker(root):
     base.require_container()
     import bigcodebench.eval as evaluator
@@ -64,8 +76,9 @@ def worker(root):
             return native_start(*a, **k)
 
         def join(*a, **k):
-            value = native_join(*a, **k)
-            record["joins"].append({"elapsed_seconds": time.monotonic()-started,
+            timeout=k.get("timeout", a[0] if a else None)
+            value = join_until_exit(native_join, lambda: process.exitcode, timeout)
+            record["joins"].append({"requested_timeout_seconds": timeout, "poll_seconds": .1, "elapsed_seconds": time.monotonic()-started,
                 "alive": process.is_alive(), "exit_code": process.exitcode})
             return value
 

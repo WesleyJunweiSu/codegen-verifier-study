@@ -1,5 +1,5 @@
 import unittest
-from bigcode_scoring_runtime import child_validity, checked
+from bigcode_scoring_runtime import child_validity, checked, join_until_exit
 from bigcode_selected_scorer import candidate_outcome
 from test_bigcode_selected_scorer import passed
 
@@ -9,6 +9,15 @@ class ChildStatusContracts(unittest.TestCase):
         row["native_children"]=[{"exit_code":exit,"alive_after_evaluation":False,"termination_requested":terminated,
            "joins":[{"alive":alive,"elapsed_seconds":elapsed,"exit_code":None if alive else exit}]}]
         return row
+    def test_join_uses_exitcode_without_waiting_on_inherited_sentinel(self):
+        now=[0.0];waits=[]
+        def native(wait): waits.append(wait);now[0]+=wait
+        join_until_exit(native,lambda:7,242,clock=lambda:now[0])
+        self.assertEqual(waits,[.1])
+        now[0]=0;waits.clear()
+        join_until_exit(native,lambda:None,.25,clock=lambda:now[0])
+        self.assertAlmostEqual(now[0],.25)
+        self.assertTrue(all(x<=.1 for x in waits))
     def test_healthy(self): self.assertEqual(child_validity(self.row()),"normal")
     def test_early_crash_is_unknown_not_candidate_timeout(self):
         for exit in (0,7,-9,-15):

@@ -28,11 +28,11 @@
     "scripts/bigcode_asset_build.py": "538754680683e4f1ddaca7d6439f7647d4005707e70f6cd9310f276764f91888",
     "scripts/bigcode_asset_preflight.py": "55b30c56bceeb94bd92430e403d4b80996d13afaa19daa16ca1bc9eaaad7b472",
     "scripts/bigcode_library_preflight.py": "172f4783c640db68c0ebcb1ab2d1537c03a8a70ffcfd23fc85682770c02cf94e",
-    "scripts/bigcode_scoring_runtime.py": "1386e02a785597fb39592fa2ecea13dfd00e8e51266bd3f118e2c5eedcfb6148",
+    "scripts/bigcode_scoring_runtime.py": "d966be3377a3a9f45abcebce91ccaa29d710456a82065cd7714316a7375a7470",
     "scripts/bigcode_selected_scorer.py": "74f516ecd2a3971a9a6a8ef06cdacff50ad7b992453a5b58d0263896ffd95988",
     "scripts/bigcode_synthetic_preflight.py": "35b57f5c49e609d76a6c7671e8ce936dfa9b98aad7412e262d162fc8fecf5e28",
     "tests/test_bigcode_asset_preflight.py": "fc852687f02a00cc4ca17a1b7d8214a8556ad2cc5b0c7500ebc3d422e216918a",
-    "tests/test_bigcode_scoring_runtime.py": "889d0ce81e496c7945a812f393125bcf992f9e239e5fc11a55ecbc051be25172",
+    "tests/test_bigcode_scoring_runtime.py": "d9d2b5c4b02f2390ce7ebbcddd48ef678cc3fadbcacf31dd27f2fd419cd767c0",
     "tests/test_bigcode_selected_scorer.py": "b52f64241f25e09c71a53be284cebfd15fb52ccfb8e5293ff859128cb97df767",
     "vendor/bigcodebench/Docker/Evaluate.Dockerfile": "a0d56d681c9eeaf0c6d780309aab31b6df422bad21ad1a3de2c3da0598e05b12",
     "vendor/bigcodebench/LICENSE": "a858540b8dfd0c74db6953edaae85bde0b671643a7e2fb04a065f4dfd25fc28c",
@@ -43,6 +43,9 @@
     "vendor/bigcodebench/bigcodebench/eval/__init__.py": "d5fd553559ac1b76659ebc32ae30e3e779449ecd31c5201f2301319ceeee01fe",
     "vendor/bigcodebench/bigcodebench/eval/_special_oracle.py": "0cf930163987d30f455547aec6cbc500a154bc58a2eb109aa247ef4e0962448b",
     "vendor/bigcodebench/bigcodebench/eval/utils.py": "9061f74fe937c4eb7a1b2bc423f7acab547ae01804d5e25933e2aa8a3cc2d685",
-    "vendor/bigcodebench/setup.cfg": "834ce7c726634bfabd2cfe10a42fd4912ef8c829ec4a633e0cedba288ae5847b"
-  }
+    "vendor/bigcodebench/setup.cfg": "834ce7c726634bfabd2cfe10a42fd4912ef8c829ec4a633e0cedba288ae5847b",
+    "runs/bigcode-scoring-gates-20261012/repair-plan.json": "82edcd4992f3723d0d137d0c40d6fa022a855e25cf8104eb60a8c8581e9cad48"
+  },
+  "attempt": 2,
+  "runtime_adaptation": "join polls native exitcode every<=0.1s under unchanged original deadline"
 }

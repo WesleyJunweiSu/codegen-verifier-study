@@ -38,3 +38,6 @@ configs/bigcode-child-status-fixtures.json -text
 docker/bigcode-child-status/** -text
 .github/workflows/bigcode-child-status.yml -text
 runs/bigcode-scoring-gates-20261012/** -text
+src/verifier_study/bigcode_scoring.py -text
+scripts/bigcode_scoring_gate.py -text
+tests/test_bigcode_scoring.py -text

@@ -2,10 +2,11 @@ test_completed_suite_cleanup_hang_is_unknown (test_bigcode_scoring_runtime.Child
 test_early_crash_is_unknown_not_candidate_timeout (test_bigcode_scoring_runtime.ChildStatusContracts.test_early_crash_is_unknown_not_candidate_timeout) ... ok
 test_failure_survives_normal_child_exit (test_bigcode_scoring_runtime.ChildStatusContracts.test_failure_survives_normal_child_exit) ... ok
 test_healthy (test_bigcode_scoring_runtime.ChildStatusContracts.test_healthy) ... ok
+test_join_uses_exitcode_without_waiting_on_inherited_sentinel (test_bigcode_scoring_runtime.ChildStatusContracts.test_join_uses_exitcode_without_waiting_on_inherited_sentinel) ... ok
 test_missing_or_multiple_observations (test_bigcode_scoring_runtime.ChildStatusContracts.test_missing_or_multiple_observations) ... ok
 test_true_native_deadline (test_bigcode_scoring_runtime.ChildStatusContracts.test_true_native_deadline) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.000s
+Ran 7 tests in 0.001s
 
 OK
