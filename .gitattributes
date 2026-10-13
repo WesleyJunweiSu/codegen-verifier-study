@@ -43,3 +43,12 @@ scripts/bigcode_scoring_gate.py -text
 tests/test_bigcode_scoring.py -text
 scripts/bigcode_score_batch.py -text
 tests/test_bigcode_score_batch.py -text
+
+# October13 batch transport bytes
+scripts/bigcode_transport.py -text
+scripts/bigcode_batch_integration.py -text
+tests/test_bigcode_transport.py -text
+configs/bigcode-batch-fixture.json -text
+docker/bigcode-batch/** -text
+.github/workflows/bigcode-batch.yml -text
+runs/bigcode-batch-integration-20261013/** -text

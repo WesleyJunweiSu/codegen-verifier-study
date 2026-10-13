@@ -1,0 +1,10 @@
+test_aggregate_rejects_cross_batch_and_duplicates (test_bigcode_transport.TransportTests.test_aggregate_rejects_cross_batch_and_duplicates) ... ok
+test_changed_program_test_or_manifest_rejected (test_bigcode_transport.TransportTests.test_changed_program_test_or_manifest_rejected) ... ok
+test_expected_missingness_math (test_bigcode_transport.TransportTests.test_expected_missingness_math) ... ok
+test_foreign_duplicate_or_scaffold_rows_rejected (test_bigcode_transport.TransportTests.test_foreign_duplicate_or_scaffold_rows_rejected) ... ok
+test_roundtrip_exact_batch (test_bigcode_transport.TransportTests.test_roundtrip_exact_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.081s
+
+OK

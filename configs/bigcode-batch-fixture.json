@@ -1,0 +1,1627 @@
+{
+  "scope": "literal_batch_transport_only",
+  "enrollment": {
+    "scope": "visible_selected_answers_only",
+    "generation_bindings": {
+      "literal_seal": "fixture_only"
+    },
+    "batches": [
+      {
+        "batch_index": 0,
+        "tasks": [
+          {
+            "task_id": "literal/0",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/0",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/0",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/1",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/1",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/1",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/2",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/2",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/2",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/3",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/3",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/3",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/4",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/4",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/4",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/5",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/5",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/5",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/6",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/6",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/6",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/7",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/7",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/7",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/8",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/8",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/8",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/9",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/9",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/9",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/10",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/10",
+                "arm": "reasoning",
+                "selected_call_index": null,
+                "code": null,
+                "generation_complete": true,
+                "status": "no_eligible_candidate"
+              },
+              {
+                "task_id": "literal/10",
+                "arm": "iid",
+                "selected_call_index": null,
+                "code": null,
+                "generation_complete": false,
+                "status": "generation_incomplete"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/11",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/11",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": false,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/11",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": false,
+                "status": "selected"
+              }
+            ]
+          }
+        ],
+        "driver_seconds": 2400,
+        "max_program_runs": 36,
+        "max_attempts": 1
+      },
+      {
+        "batch_index": 1,
+        "tasks": [
+          {
+            "task_id": "literal/12",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/12",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/12",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/13",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/13",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/13",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/14",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/14",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/14",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/15",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/15",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/15",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/16",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/16",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/16",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/17",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/17",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/17",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/18",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/18",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/18",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/19",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/19",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/19",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/20",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/20",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/20",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/21",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/21",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/21",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/22",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/22",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/22",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/23",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/23",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/23",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          }
+        ],
+        "driver_seconds": 2400,
+        "max_program_runs": 36,
+        "max_attempts": 1
+      },
+      {
+        "batch_index": 2,
+        "tasks": [
+          {
+            "task_id": "literal/24",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/24",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/24",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/25",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/25",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/25",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/26",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/26",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/26",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/27",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/27",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/27",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/28",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/28",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/28",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/29",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/29",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/29",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/30",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/30",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/30",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/31",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/31",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/31",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/32",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/32",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/32",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/33",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/33",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/33",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/34",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/34",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/34",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/35",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/35",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/35",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          }
+        ],
+        "driver_seconds": 2400,
+        "max_program_runs": 36,
+        "max_attempts": 1
+      },
+      {
+        "batch_index": 3,
+        "tasks": [
+          {
+            "task_id": "literal/36",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/36",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/36",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/37",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/37",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/37",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/38",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/38",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/38",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/39",
+            "entry_point": "solve",
+            "arm_order": [
+              "reasoning",
+              "iid"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/39",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/39",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/40",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/40",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/40",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/41",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/41",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/41",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/42",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/42",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/42",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/43",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/43",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/43",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/44",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/44",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/44",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/45",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/45",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/45",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/46",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/46",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/46",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          },
+          {
+            "task_id": "literal/47",
+            "entry_point": "solve",
+            "arm_order": [
+              "iid",
+              "reasoning"
+            ],
+            "decisions": [
+              {
+                "task_id": "literal/47",
+                "arm": "iid",
+                "selected_call_index": 0,
+                "code": "def solve(): return 0",
+                "generation_complete": true,
+                "status": "selected"
+              },
+              {
+                "task_id": "literal/47",
+                "arm": "reasoning",
+                "selected_call_index": 0,
+                "code": "def solve(): return 1",
+                "generation_complete": true,
+                "status": "selected"
+              }
+            ]
+          }
+        ],
+        "driver_seconds": 2400,
+        "max_program_runs": 36,
+        "max_attempts": 1
+      }
+    ],
+    "hidden_data_read": false
+  },
+  "public": {
+    "literal/0": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/1": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/2": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/3": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/4": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/5": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/6": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/7": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/8": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/9": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/10": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/11": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/12": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/13": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/14": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/15": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/16": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/17": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/18": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/19": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/20": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/21": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/22": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/23": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/24": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/25": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/26": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/27": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/28": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/29": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/30": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/31": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/32": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/33": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/34": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/35": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/36": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/37": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/38": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/39": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/40": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/41": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/42": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/43": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/44": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/45": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/46": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    },
+    "literal/47": {
+      "code_prompt": "def solve():\n",
+      "entry_point": "solve"
+    }
+  },
+  "hidden_rows": [
+    {
+      "task_id": "literal/0",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/1",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/2",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/3",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/4",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/5",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/6",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/7",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/8",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/9",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/10",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    },
+    {
+      "task_id": "literal/11",
+      "code_prompt": "def solve():\n",
+      "canonical_solution": "    return 1\n",
+      "test_code": "import unittest\nclass TestCases(unittest.TestCase):\n    def test_value(self): self.assertEqual(solve(), 1)\n"
+    }
+  ],
+  "expected": {
+    "literal/0": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/1": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/2": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/3": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/4": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/5": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/6": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/7": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/8": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/9": {
+      "reasoning": "success",
+      "iid": "failure"
+    },
+    "literal/10": {
+      "reasoning": "failure",
+      "iid": "unknown"
+    },
+    "literal/11": {
+      "reasoning": "success",
+      "iid": "success"
+    }
+  },
+  "expected_program_runs": 34,
+  "expected_accuracy": {
+    "reasoning": {
+      "success": 11,
+      "failure": 1,
+      "unknown": 36
+    },
+    "iid": {
+      "success": 1,
+      "failure": 10,
+      "unknown": 37
+    }
+  },
+  "expected_paired_bounds": [
+    -0.5625,
+    0.9583333333333334
+  ]
+}

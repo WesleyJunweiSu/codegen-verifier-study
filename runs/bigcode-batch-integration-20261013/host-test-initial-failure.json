@@ -1,0 +1,7 @@
+{
+  "phase": "host_transport_tests",
+  "passed": 3,
+  "errors": 2,
+  "cause": "Sandbox temporary-directory write/cleanup PermissionError, before mocked results could be written; no model/hidden data or program execution",
+  "resolution": "Rerun same unchanged tests with authorized host temporary-directory access"
+}
