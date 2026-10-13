@@ -1,0 +1,23 @@
+{
+  "observed_utc": "2026-10-13T13:17:46.098674+00:00",
+  "status": "running_not_scored",
+  "progress": {
+    "status": "running",
+    "calls": 8,
+    "output_tokens": 15733,
+    "session_seconds": 921.75,
+    "prior_session_seconds": 0
+  },
+  "active_session": {
+    "session_id": 0,
+    "pid": 17248,
+    "started_utc": "2026-10-13T13:00:28.447285+00:00",
+    "remaining_seconds": 7200,
+    "source_commit": "cb0024ef33ee0f6286b843bde41ba208090852f9"
+  },
+  "live_pid_verified": 17248,
+  "launch_free_mib": 11944,
+  "gpu_guard_mib": 9216,
+  "cumulative_session_limit_seconds": 7200,
+  "note": "Snapshot of running work, not a completed batch. Current journals remain authoritative. No second generator launched."
+}

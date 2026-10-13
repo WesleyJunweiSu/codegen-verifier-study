@@ -1,0 +1,72 @@
+[
+  {
+    "id": 115313428146,
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-10-13T13:07:45Z",
+        "completed_at": "2026-10-13T13:07:45Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-10-13T13:07:45Z",
+        "completed_at": "2026-10-13T13:07:47Z"
+      },
+      {
+        "name": "Validate fixed protocol and record job metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-10-13T13:07:47Z",
+        "completed_at": "2026-10-13T13:07:47Z"
+      },
+      {
+        "name": "Build fixed selected scorer and preserve build outcome",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-10-13T13:07:47Z",
+        "completed_at": "2026-10-13T13:09:13Z"
+      },
+      {
+        "name": "Run synthetic scorer contracts in restricted Docker",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-10-13T13:09:13Z",
+        "completed_at": "2026-10-13T13:11:02Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-10-13T13:11:02Z",
+        "completed_at": "2026-10-13T13:11:03Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-10-13T13:11:03Z",
+        "completed_at": "2026-10-13T13:11:03Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-10-13T13:11:03Z",
+        "completed_at": "2026-10-13T13:11:03Z"
+      }
+    ]
+  }
+]

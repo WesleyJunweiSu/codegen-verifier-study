@@ -1,0 +1,44 @@
+{
+  "denominator": 48,
+  "received_rows": 12,
+  "accuracy": {
+    "reasoning": {
+      "success": 11,
+      "failure": 1,
+      "unknown": 36,
+      "bounds": [
+        0.22916666666666666,
+        0.9791666666666666
+      ]
+    },
+    "iid": {
+      "success": 1,
+      "failure": 10,
+      "unknown": 37,
+      "bounds": [
+        0.020833333333333332,
+        0.7916666666666666
+      ]
+    }
+  },
+  "paired_difference_bounds": [
+    -0.5625,
+    0.9583333333333334
+  ],
+  "paired_point_estimate": null,
+  "known_wins": 10,
+  "known_losses": 0,
+  "bootstrap": {
+    "seed": 20261010,
+    "replicates": 10000,
+    "lower_endpoint_95": [
+      -0.7916666666666666,
+      -0.3333333333333333
+    ],
+    "upper_endpoint_95": [
+      0.8958333333333334,
+      1.0
+    ],
+    "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence set coverage claim"
+  }
+}

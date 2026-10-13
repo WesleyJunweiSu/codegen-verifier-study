@@ -50,3 +50,10 @@ Selected scorer synthetic integration completed8/8 contracts in16 executions wit
 ## October12 continuation
 
 Native child attribution is now verified: read runs/bigcode-scoring-gates-20261012/continuation-state.json. Fatal exit7 remains unknown, true deadline is candidate failure; one failed join-stall attempt retained, sole repair passed2/2 under unchanged240s/255s. Explicit runtime join polling; do not rerun this batch. Visible committed-seal/four-batch/unknown-bounds code and durable batch kernel implemented,19 host contracts. Actual kernel container integration and hidden projection/transport still required; no ready real-task CLI. Next finish that finite end-to-end gate with literals, without accessing labels until original generation seals. GPU8855<9216, model calls0, same generation freeze and protected sets.
+
+
+## October13 continuation
+
+Real GPU generation is now running under unchanged October10 freeze; actualPID17248, launcher15268, sourcecb0024e, session started13:00:28UTC with7200s total budget. DO NOT launch duplicate generate. Verify process and journals first; on original complete/time_budget_exhausted seal, commit all generation/selection evidence before hidden scoring. Crash/unmatched journal needs explicit recovery review, never silent retry. Snapshot8calls/15733tokens at13:17:46UTC is historical, not current status.
+
+Read runs/bigcode-batch-integration-20261013/continuation-state.json. Literal transport +12-task kernel +full48 aggregate passed7/7 first attempt/34programs;146 saved audit checks. No rerun. Projection/export source tested on literals; configs/bigcode-scoring-release.json deliberately closed until generation commits and actual four-batch workflow/dispatch registry freeze. No hidden loader called on real data. Finish that finite launch wiring, preserve four12-task/2400s/36program/one-attempt budgets and all missing outcomes; do not add more synthetic preflight layers. Logical Arrow filtering does not promise zero decoding of shared pages, but only enrolled development rows may be returned/inspected/scored. Final100/reserve78/completed confirmation remain protected.

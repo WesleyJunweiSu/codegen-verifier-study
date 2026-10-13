@@ -1,0 +1,8 @@
+test_bad_hash_and_missing_id_rejected (test_bigcode_hidden_projection.ProjectionTests.test_bad_hash_and_missing_id_rejected) ... ok
+test_duplicate_and_empty_ids_rejected (test_bigcode_hidden_projection.ProjectionTests.test_duplicate_and_empty_ids_rejected) ... ok
+test_logical_filter_before_python_rows_and_exact_order (test_bigcode_hidden_projection.ProjectionTests.test_logical_filter_before_python_rows_and_exact_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.597s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "status": "completed_first_attempt",
+  "source_commit": "1fa6a7aa716a66babd079ccae99dfa295625a7af",
+  "workflow_id": 38402499912,
+  "synthetic_contracts": 7,
+  "synthetic_program_runs": 34,
+  "host_transport_contracts": 5,
+  "host_projection_contracts": 3,
+  "unsealed_export_refused": true,
+  "driver_seconds": 108.69526648000002,
+  "build_step_seconds": 86.0,
+  "container_step_seconds": 109.0,
+  "job_step_span_seconds": 198.0,
+  "artifact_zip_sha256": "209e206896623fa8e988257e429e392806bf50f1e4c90a8bed0a991f4bcd3d61",
+  "saved_checks": 146,
+  "benchmark_tasks_scored": 0,
+  "model_calls_in_synthetic_batch": 0,
+  "paid_gpu_api_cost": 0,
+  "accuracy_improvement": null,
+  "cost_note": "Actions dollar billing and host engineering wall time not measured; concurrent real GPU generation accounted separately.",
+  "interpretation": "Literal full-cohort missingness, transport and batch execution verified. No external model accuracy or replication result.",
+  "limitations": [
+    "Same-agent nonblind audit",
+    "No adversarial tamper resistance",
+    "Projection test uses literal Parquet only; real launch release remains closed",
+    "Arrow predicate excludes final rows from returned records, but shared physical pages may transiently decode them; no claim of zero physical decoding"
+  ]
+}

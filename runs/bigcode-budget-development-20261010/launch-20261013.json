@@ -1,0 +1,8 @@
+{
+  "started_utc": "2026-10-13T13:00:25.7688109Z",
+  "source_commit": "cb0024ef33ee0f6286b843bde41ba208090852f9",
+  "operation": "original frozen generate CLI",
+  "observed_free_mib": 11944,
+  "paid_gpu_api_cap": 0,
+  "pid": 15268
+}

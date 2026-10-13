@@ -52,3 +52,7 @@ configs/bigcode-batch-fixture.json -text
 docker/bigcode-batch/** -text
 .github/workflows/bigcode-batch.yml -text
 runs/bigcode-batch-integration-20261013/** -text
+scripts/bigcode_hidden_projection.py -text
+scripts/prepare_bigcode_scores.py -text
+tests/test_bigcode_hidden_projection.py -text
+configs/bigcode-scoring-release.json -text

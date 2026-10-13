@@ -1,0 +1,7 @@
+{
+  "expected_error": "generation_not_sealed",
+  "projection_module_imported": false,
+  "projection_intent_created": false,
+  "actual_hidden_rows_read": 0,
+  "passed": true
+}

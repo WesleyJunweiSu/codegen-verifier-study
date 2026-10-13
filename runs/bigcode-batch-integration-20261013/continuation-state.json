@@ -1,0 +1,12 @@
+{
+  "updated_utc": "2026-10-13T13:17:46.098674+00:00",
+  "stage": "synthetic_batch_complete_real_generation_running",
+  "workflow_id": 38402499912,
+  "source_commit": "1fa6a7aa716a66babd079ccae99dfa295625a7af",
+  "next_action": "First verify PID17248 and active journals; DO NOT restart a live generator. Wait for original complete/time_budget_exhausted seal, or preserve/review failure before any retry. Commit sealed generation records, then finish real four-batch dispatch/release source freeze before hidden export. Literal transport/kernel integration is complete and must not be rerun.",
+  "completed_batch_retry_allowed": false,
+  "real_hidden_projection_performed": false,
+  "final100_returned_or_inspected": false,
+  "reserve78_used": false,
+  "private_repo_required": true
+}
