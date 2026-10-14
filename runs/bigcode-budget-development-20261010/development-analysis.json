@@ -1,0 +1,168 @@
+{
+  "generation": {
+    "enrolled_tasks": 48,
+    "tasks_with_calls": 33,
+    "calls": 66,
+    "session_seconds": 7198.046999999999,
+    "arms": {
+      "reasoning": {
+        "calls": 33,
+        "input_tokens": 14537,
+        "output_tokens": 121327,
+        "generation_wall_seconds": 6452.905999999992,
+        "peak_vram_bytes": 9175924224,
+        "cap_hits": 24,
+        "soft_time_limit_reached": 1,
+        "thinking_complete": 11,
+        "selected_answers": 8,
+        "selection_reasons": {
+          "unclosed_thinking": 22,
+          "eligible": 8,
+          "invalid_first_fence": 3
+        }
+      },
+      "iid": {
+        "calls": 33,
+        "input_tokens": 14669,
+        "output_tokens": 15194,
+        "generation_wall_seconds": 654.1250000000109,
+        "peak_vram_bytes": 8943360512,
+        "cap_hits": 0,
+        "soft_time_limit_reached": 0,
+        "thinking_complete": null,
+        "selected_answers": 33,
+        "selection_reasons": {
+          "eligible": 33
+        }
+      }
+    },
+    "status": "time_budget_exhausted"
+  },
+  "aggregate": {
+    "denominator": 48,
+    "received_rows": 48,
+    "accuracy": {
+      "reasoning": {
+        "success": 3,
+        "failure": 29,
+        "unknown": 16,
+        "bounds": [
+          0.0625,
+          0.3958333333333333
+        ]
+      },
+      "iid": {
+        "success": 9,
+        "failure": 23,
+        "unknown": 16,
+        "bounds": [
+          0.1875,
+          0.5208333333333334
+        ]
+      }
+    },
+    "paired_difference_bounds": [
+      -0.4583333333333333,
+      0.20833333333333334
+    ],
+    "paired_point_estimate": null,
+    "known_wins": 2,
+    "known_losses": 8,
+    "bootstrap": {
+      "seed": 20261010,
+      "replicates": 10000,
+      "lower_endpoint_95": [
+        -0.6046874999999995,
+        -0.2916666666666667
+      ],
+      "upper_endpoint_95": [
+        0.020833333333333332,
+        0.4166666666666667
+      ],
+      "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence set coverage claim"
+    }
+  },
+  "outcome_reasons": {
+    "reasoning": {
+      "no_selection_complete": 24,
+      "candidate_fail": 5,
+      "invalid_reference": 1,
+      "valid_pass": 3,
+      "incomplete_generation": 15
+    },
+    "iid": {
+      "candidate_fail": 23,
+      "valid_pass": 9,
+      "invalid_reference": 1,
+      "incomplete_generation": 15
+    }
+  },
+  "scoring_batches": [
+    {
+      "batch_index": 0,
+      "program_runs": 25,
+      "driver_summary": {
+        "batch_index": 0,
+        "task_count": 12,
+        "program_runs": 25,
+        "driver_seconds": 86.131278189,
+        "max_attempts": 1
+      },
+      "active_program_unresolved": false,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 1,
+      "program_runs": 26,
+      "driver_summary": {
+        "batch_index": 1,
+        "task_count": 12,
+        "program_runs": 26,
+        "driver_seconds": 159.827120755,
+        "max_attempts": 1
+      },
+      "active_program_unresolved": false,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 2,
+      "program_runs": 25,
+      "driver_summary": {
+        "batch_index": 2,
+        "task_count": 12,
+        "program_runs": 25,
+        "driver_seconds": 96.56519860200001,
+        "max_attempts": 1
+      },
+      "active_program_unresolved": false,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 3,
+      "program_runs": 12,
+      "driver_summary": {
+        "batch_index": 3,
+        "task_count": 12,
+        "program_runs": 12,
+        "driver_seconds": 43.93761164700001,
+        "max_attempts": 1
+      },
+      "active_program_unresolved": false,
+      "build_exit": "0",
+      "container_exit": "0"
+    }
+  ],
+  "batches_imported": 4,
+  "all_scoring_rows_received": true,
+  "model_accuracy_gain_claim": false,
+  "limitations": [
+    "Budget exhausted before15tasks and before later iid rounds",
+    "First-valid selection is weak; output caps do not equal realized compute",
+    "Unknowns retained; endpoint bootstrap not a coverage-guaranteed interval",
+    "Development only; no final100/reserve78 access;2024 benchmark not contamination-free",
+    "Same-agent nonblind evidence audit; observer not adversarially tamper-proof"
+  ]
+}

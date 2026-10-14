@@ -1,11 +1,11 @@
 {
-  "updated_utc": "2026-10-14T13:05:48.353420+00:00",
-  "stage": "generation_sealed_scoring_release_frozen",
+  "updated_utc": "2026-10-14T13:15:02.431711+00:00",
+  "stage": "complete_budget_limited_generation_and_four_batch_scoring",
   "generation_calls": 66,
-  "score_calls": 0,
-  "resume_command": "scripts/bigcode_real_score.py validate (never resume sealed generator)",
-  "next_action": "Commit release/generation, export48development payloads once, commit dispatch intent and payloads; dispatch first workflow only. Never resume original generation after time-budget seal.",
-  "hidden_scoring_gate": "Frozen release opening after committed selection seal; development only, protected sets excluded.",
+  "score_calls": 88,
+  "resume_command": "python scripts/analyze_bigcode_development.py (saved-only)",
+  "next_action": "Read docs/bigcode-development-results.md. Freeze next development answer-budget intervention (original/no-trace controls; all48; sufficient bounded generation time). Do not rerun this sealed generation, scoring or synthetic preflights. No new experiment started.",
+  "hidden_scoring_gate": "Passed after committed release and selection seal. Only48development rows projected; final100 never returned/inspected/scored. Shared-page decoding caveat remains.",
   "private_repo_required": true,
   "gpu_guard_mib": 9216,
   "prior_free_mib": 8855,
@@ -23,5 +23,7 @@
   "latest_resource_check": "runs/bigcode-scoring-gates-20261012/resource-check.json",
   "worker_pid": null,
   "launcher_pid": 15268,
-  "launch_free_mib": 11944
+  "launch_free_mib": 11944,
+  "scoring_workflow_id": 38569088720,
+  "scoring_source_commit": "fa0ed8ee6c121e9b9cf216f89df1995841fe43ea"
 }

@@ -1,0 +1,34 @@
+{
+  "job_step_span_seconds": 803.0,
+  "build_step_seconds": 391.0,
+  "container_step_seconds": 388.0,
+  "jobs": [
+    {
+      "job_id": 115869243301,
+      "span_seconds": 206.0,
+      "build_seconds": 103.0,
+      "container_seconds": 97.0
+    },
+    {
+      "job_id": 115869243375,
+      "span_seconds": 140.0,
+      "build_seconds": 91.0,
+      "container_seconds": 45.0
+    },
+    {
+      "job_id": 115869243420,
+      "span_seconds": 191.0,
+      "build_seconds": 97.0,
+      "container_seconds": 86.0
+    },
+    {
+      "job_id": 115869243458,
+      "span_seconds": 266.0,
+      "build_seconds": 100.0,
+      "container_seconds": 160.0
+    }
+  ],
+  "scoring_driver_seconds": 386.46120919300006,
+  "program_runs": 88,
+  "cost_note": "Sums across four concurrent CPU jobs, not elapsed wall time or billed minutes. Actions dollar invoice unmeasured. Local generation7198.047s accounted separately; no paid GPU/API."
+}

@@ -1,0 +1,48 @@
+{
+  "archive_sha256": {
+    "0": "93cf2f89defbf82599266a999cb6b301a7496ef2efa0be5a403d96ca8afbb33c",
+    "1": "a60444cd84a9ad033343cabd56aca81a272c9e77ff1fb951ee3f714125e93878",
+    "2": "81760e6b0bb01ff1989ba0f72eeccb31db4450837f83a87e83c551da09564988",
+    "3": "cd31dec0989e55d0334773dcdce0a0f2ef5b0790b2ddbb70b68c47a6e8af90d2"
+  },
+  "raw_files_verified": 152,
+  "generation_and_scores_consistent": true,
+  "reference_invalid": [
+    {
+      "task_id": "BigCodeBench/657",
+      "raw_status": "fail",
+      "raw_details": {
+        "ALL": "function() argument 'code' must be code, not str"
+      },
+      "suite_counts": {},
+      "child_validity": "normal",
+      "attribution": "Reference/evaluator failure, not a model error; exact cause unestablished; no retry."
+    }
+  ],
+  "paired_outcome_matrix": {
+    "failure/failure": 21,
+    "failure/success": 8,
+    "unknown/unknown": 16,
+    "success/failure": 2,
+    "success/success": 1
+  },
+  "completion_outcomes": {
+    "True": {
+      "calls": 11,
+      "output_tokens": 34860,
+      "outcomes": {
+        "failure": 8,
+        "success": 3
+      }
+    },
+    "False": {
+      "calls": 22,
+      "output_tokens": 86467,
+      "outcomes": {
+        "failure": 21,
+        "unknown": 1
+      }
+    }
+  },
+  "review": "Same-agent nonblind saved-only critique. No artifact program executed on host. No test/selector/source edits after release. Sources frozen7ba3bbf, payload/dispatchfa0ed8e; no scoring retries."
+}

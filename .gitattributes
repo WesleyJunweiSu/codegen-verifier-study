@@ -61,3 +61,4 @@ scripts/bigcode_real_score.py -text
 docker/bigcode-development/** -text
 .github/workflows/bigcode-development-score.yml -text
 tests/test_bigcode_real_score.py -text
+scripts/analyze_bigcode_development.py -text

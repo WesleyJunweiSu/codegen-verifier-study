@@ -1,0 +1,39 @@
+{
+  "enrolled_tasks": 48,
+  "tasks_with_calls": 33,
+  "calls": 66,
+  "session_seconds": 7198.046999999999,
+  "arms": {
+    "reasoning": {
+      "calls": 33,
+      "input_tokens": 14537,
+      "output_tokens": 121327,
+      "generation_wall_seconds": 6452.905999999992,
+      "peak_vram_bytes": 9175924224,
+      "cap_hits": 24,
+      "soft_time_limit_reached": 1,
+      "thinking_complete": 11,
+      "selected_answers": 8,
+      "selection_reasons": {
+        "unclosed_thinking": 22,
+        "eligible": 8,
+        "invalid_first_fence": 3
+      }
+    },
+    "iid": {
+      "calls": 33,
+      "input_tokens": 14669,
+      "output_tokens": 15194,
+      "generation_wall_seconds": 654.1250000000109,
+      "peak_vram_bytes": 8943360512,
+      "cap_hits": 0,
+      "soft_time_limit_reached": 0,
+      "thinking_complete": null,
+      "selected_answers": 33,
+      "selection_reasons": {
+        "eligible": 33
+      }
+    }
+  },
+  "status": "time_budget_exhausted"
+}

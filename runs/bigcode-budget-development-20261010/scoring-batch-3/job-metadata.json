@@ -1,0 +1,20 @@
+{
+  "GITHUB_REPOSITORY": "WesleyJunweiSu/codegen-verifier-study",
+  "GITHUB_SHA": "fa0ed8ee6c121e9b9cf216f89df1995841fe43ea",
+  "GITHUB_REF": "refs/heads/main",
+  "GITHUB_WORKFLOW_REF": "WesleyJunweiSu/codegen-verifier-study/.github/workflows/bigcode-development-score.yml@refs/heads/main",
+  "GITHUB_RUN_ID": "38569088720",
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_JOB": "scorer",
+  "RUNNER_OS": "Linux",
+  "RUNNER_ARCH": "X64",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261012.334.1",
+  "INPUT_RUN": "bigcode-budget-development-20261010",
+  "BCB_IMAGE": "bigcode-scorer:38569088720-1",
+  "BCB_CONTAINER": "bigcode-scorer-38569088720-1",
+  "BCB_BASE": "bigcode-assets-base:38569088720-1",
+  "BCB_ASSETS": "bigcode-scorer-assets:38569088720-1",
+  "scope": "sealed development selected programs only; no new model calls or final tasks",
+  "vendor_manifest_sha256": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416"
+}
