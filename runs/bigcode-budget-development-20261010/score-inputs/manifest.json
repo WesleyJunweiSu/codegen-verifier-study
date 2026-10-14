@@ -1,0 +1,25 @@
+{
+  "enrollment_sha256": "765425de387e0e49f7b8bd05992449d2459e6646e44eddcd3a9ac3255786ed25",
+  "payload_sha256": {
+    "0": {
+      "canonical": "c42a98f4d3e8b0bec3d745b232d7b10f459f30793a50a822f874becc02e72897",
+      "file": "e5ac7ffa3a82fdc8d4b4d6497f8a739b4f561c3c6bdccb6eab8d3f215d50c5bd"
+    },
+    "1": {
+      "canonical": "eb4807fe0dfe88683cdbe4d6d38af5eaaf0b9dea172938dd81af3386fe35f0af",
+      "file": "97270f9f364ee3c3a36c9732d6c34aad7b28022c3125a96460981855eb10d969"
+    },
+    "2": {
+      "canonical": "fc9ddee833ad5232493c84d459540b5ce6e2e6543352e67561e85f9d1b6d77b5",
+      "file": "80657137a4058ed51170de58209db7cd3e4aef36866ec2314ce1b9ba907276b4"
+    },
+    "3": {
+      "canonical": "47ff7581f8a041bf0af0cfdf69c3ffff9cf4b84d0ec33d6a157b32e8bced0d1a",
+      "file": "57ac47ca6e6028bbb51fc060d47c4c910948e1f9e6dd852ff41a9d96af07ce0b"
+    }
+  },
+  "logical_task_count": 48,
+  "final_rows_returned": 0,
+  "source_sha256": "73a4270b43feb81abefad7bb1b592937c768ea45c3263bedc1cabd30a9a6ce79",
+  "read_boundary": "Development-only logical Arrow predicate before Python records. Shared Parquet pages may transiently decode other rows; no final-row return, inspection, serialization, model exposure or scoring. This is not a zero-physical-decode guarantee."
+}

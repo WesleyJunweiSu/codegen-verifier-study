@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-10-14T13:06:34.662406+00:00",
+  "intent_id": "aceb5352-e76e-4605-a242-2c1d239c6851",
+  "workflow": "bigcode-development-score.yml",
+  "max_dispatches": 1,
+  "max_attempts_per_batch": 1,
+  "batches": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "source_release_commit": "7ba3bbff6e4d75d5c60920a7145c467d20d6f022",
+  "note": "Created before dispatch. Inspect Actions on uncertain HTTP result; never retry blindly."
+}
