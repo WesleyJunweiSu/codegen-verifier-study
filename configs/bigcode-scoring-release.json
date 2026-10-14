@@ -1,5 +1,5 @@
 {
-  "status": "closed_pending_generation_seal_and_real_dispatch_freeze",
+  "status": "development_projection_ready",
   "integration_summary": "runs/bigcode-batch-integration-20261013/attempt-1/summary.json",
   "integration_summary_sha256": "5c06c2bf12535550ec982da6bb2f520ea1fb937db9dd2aa2605a47b1f4b79fe0",
   "source_sha256": {
@@ -53,9 +53,14 @@
     "scripts/bigcode_hidden_projection.py": "2b6e924f907f1c88b67d9f40260f450eb7b39a888ad6ec376128ba15d39a6108",
     "scripts/prepare_bigcode_scores.py": "5a77d9316eec42ac4d072aa05957808c9b7935c32ce2c41aaa09b737e22d9e31",
     "tests/test_bigcode_hidden_projection.py": "2f145011979da465095ea87e01a6d938060f9023df2ff9ca6bb05b6370c80a3a",
-    "configs/bigcode-public-enrollment.json": "67e404b6254482585a828f4a1b1ba5118ff04c6eb9443d689383508c3e2da1c8"
+    "configs/bigcode-public-enrollment.json": "67e404b6254482585a828f4a1b1ba5118ff04c6eb9443d689383508c3e2da1c8",
+    "scripts/bigcode_real_score.py": "d02d257871c91cfb8148d00f2f603e4becdd2a90016bfae0d8ec1c2b74b0ed1e",
+    "docker/bigcode-development/Dockerfile": "bdc23a11bb90bca451a584690a974eb0ed9a5c60d6563a32d84dd60cb8136f9e",
+    ".github/workflows/bigcode-development-score.yml": "a0354c0dd289a00e6198c2de437830543a05ce25c1b6695af699304d212b5cc5",
+    "tests/test_bigcode_real_score.py": "f5264b4d3ea39ca8abd09bc42efd234688cdd2123ad3959f5d25ad5acd2c9c63",
+    "runs/bigcode-budget-development-20261010/scoring-release-card.md": "b32be2ccc3245522a6ca19f47e9526d7823f6ce851933ff3efa77b583c68fee6"
   },
   "read_boundary": "Development-only logical Arrow predicate before Python records. Shared Parquet pages may transiently decode other rows; no final-row return, inspection, serialization, model exposure or scoring. This is not a zero-physical-decode guarantee.",
   "automatic_projection_retries": 0,
-  "next_gate": "Complete and commit generation seal; review/freeze real four-batch launch and no-retry dispatch ledger before opening this release. No new user approval required within existing authorized development scope."
+  "next_gate": "Source release and generation sealed/committed; project only48 development rows once. Commit payloads and one dispatch intent before restricted workflow; no scoring retries."
 }

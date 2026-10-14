@@ -1,0 +1,43 @@
+{
+  "status": "time_budget_exhausted_seal_verified",
+  "calls": 66,
+  "tasks_with_calls": 33,
+  "enrolled_tasks": 48,
+  "arms": {
+    "reasoning": {
+      "calls": 33,
+      "input_tokens": 14537,
+      "output_tokens": 121327,
+      "generation_wall_seconds": 6452.905999999992,
+      "selected_answers": 8,
+      "generation_complete": 33
+    },
+    "iid": {
+      "calls": 33,
+      "input_tokens": 14669,
+      "output_tokens": 15194,
+      "generation_wall_seconds": 654.1250000000109,
+      "selected_answers": 33,
+      "generation_complete": 0
+    }
+  },
+  "sessions": [
+    {
+      "session_id": 0,
+      "wall_seconds": 7198.046999999999,
+      "status": "time_budget_exhausted",
+      "pid": 17248
+    }
+  ],
+  "bindings": {
+    "runs/bigcode-budget-development-20261010/decision-freeze.json": "ea9d9118df05b9a3d1c5bb5f2dcaff1e25f546166a9d497766f80d3179a85e98",
+    "runs/bigcode-budget-development-20261010/plan.json": "7bff98b91fd089ca4dafd501200bebacd8d77d7d46876d47f6dfe9fff5caad8b",
+    "runs/bigcode-budget-development-20261010/inputs.json": "56538e261109327460cc9f287424a1a5df10ca2dd1f0c10bd59da11023e2a785",
+    "runs/bigcode-budget-development-20261010/selected-decisions.json": "b1fc8495b7d55fec6511527d41ee4588c60ceec8ae6a63e5ee7592c09fba0ab0",
+    "runs/bigcode-budget-development-20261010/sessions.jsonl": "126da2daf521ae097040acc6a3efa236bbbbdd3d9ebd52a4543dbd704f2b67d7",
+    "runs/bigcode-budget-development-20261010/generations.jsonl": "a81bf4986f8f5d1ba9c3869d7c17e99182b0a6d085bd213ea3b26434e8609842"
+  },
+  "hidden_scored": false,
+  "note": "Initial verification invocation passed a relative run path and failed only relative_to bookkeeping; absolute-path invocation succeeds without any source or evidence change.",
+  "interpretation": "generation_complete counts exhausted arm allocations, not completed reasoning traces; IID pool sampling never reached later rounds."
+}

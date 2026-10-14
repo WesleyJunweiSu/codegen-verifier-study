@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-10-13T15:00:26.461400+00:00",
+  "status": "time_budget_exhausted",
+  "generation_sha256": "a81bf4986f8f5d1ba9c3869d7c17e99182b0a6d085bd213ea3b26434e8609842",
+  "decisions_sha256": "b1fc8495b7d55fec6511527d41ee4588c60ceec8ae6a63e5ee7592c09fba0ab0",
+  "plan_sha256": "7bff98b91fd089ca4dafd501200bebacd8d77d7d46876d47f6dfe9fff5caad8b",
+  "model_calls": 66,
+  "output_tokens": 136521,
+  "remaining_calls_exist": true,
+  "hidden_labels_read": false
+}

@@ -56,3 +56,8 @@ scripts/bigcode_hidden_projection.py -text
 scripts/prepare_bigcode_scores.py -text
 tests/test_bigcode_hidden_projection.py -text
 configs/bigcode-scoring-release.json -text
+
+scripts/bigcode_real_score.py -text
+docker/bigcode-development/** -text
+.github/workflows/bigcode-development-score.yml -text
+tests/test_bigcode_real_score.py -text

@@ -1,0 +1,9 @@
+test_foreign_manifest_and_batch_refused (test_bigcode_real_score.RealScoreTests.test_foreign_manifest_and_batch_refused) ... ok
+test_host_run_refused_before_payload (test_bigcode_real_score.RealScoreTests.test_host_run_refused_before_payload) ... ok
+test_literal_payload_then_content_tamper_refused (test_bigcode_real_score.RealScoreTests.test_literal_payload_then_content_tamper_refused) ... ok
+test_second_dispatch_or_retry_refused_before_payload (test_bigcode_real_score.RealScoreTests.test_second_dispatch_or_retry_refused_before_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.128s
+
+OK

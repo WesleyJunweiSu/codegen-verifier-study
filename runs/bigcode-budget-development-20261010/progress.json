@@ -1,6 +1,5 @@
 {
-  "status": "deferred_insufficient_vram",
-  "free_mib": 8849,
-  "model_calls": 0,
-  "guard_mib": 9216
+  "status": "time_budget_exhausted",
+  "model_calls": 66,
+  "output_tokens": 136521
 }
