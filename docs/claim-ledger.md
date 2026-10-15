@@ -93,3 +93,8 @@ Evidence: `runs/`, technical report, experiment log. Never describe inherited ge
 
 
 2026-10-15 answer-budget intervention frozen/launched on all48 exposed external development tasks.65cached controls; <=127newcalls/323584tokens/8h localGPU. Reserved3072+1024 versus original4096 and single-shot no-trace4096; re-prefill and RNG reset are bundled treatment factors. Four host contracts and literal end-to-end gate pass, not scientific results. No new accuracy gain, content causality or independent replication claim. Full iid budgeted pool remains unresolved; protected sets untouched. See runs/bigcode-answer-budget-20261015.
+
+
+## 2026-10-15 answer-budget scoring attempt and evidence audit
+
+original: 4 success/43 failure/1 unknown; no_trace: 12 success/35 failure/1 unknown; reserved: 11 success/34 failure/3 unknown. reserved_minus_original: 7 known wins/0 losses; full48 bounds [12.50,20.83] percentage points. reserved_minus_no_trace: 6 known wins/7 losses; full48 bounds [-4.17,4.17] percentage points. All48 scoring rows received. All48 retained, interrupted509reserved unknown; reused65 controls. Adaptive exposed development, not independent replication or equal compute/content causality. Bounds are identification bounds, not confidence intervals; bootstrap endpoint sensitivity is separate. Costs include interrupted-call bounds and both sessions. See docs/answer-budget-results.md and runs/bigcode-answer-budget-20261015/development-analysis.json. Original final100/reserve78/confirmation remain protected. No automatic model/scoring retry or additional experiment.

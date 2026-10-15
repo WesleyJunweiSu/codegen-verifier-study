@@ -1,0 +1,82 @@
+[
+  {
+    "id": 11999930706,
+    "node_id": "MDg6QXJ0aWZhY3QxMTk5OTkzMDcwNg==",
+    "name": "answer-budget-0",
+    "size_in_bytes": 70161,
+    "url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/11999930706",
+    "archive_download_url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/11999930706/zip",
+    "expired": false,
+    "digest": "sha256:1b39f6c912ce27417905eec745803e446c7bee96581bacf954292ad3260b3138",
+    "created_at": "2026-10-15T18:50:59Z",
+    "updated_at": "2026-10-15T18:50:59Z",
+    "expires_at": "2027-01-13T18:46:20Z",
+    "workflow_run": {
+      "id": 38788380358,
+      "repository_id": 1357849064,
+      "head_repository_id": 1357849064,
+      "head_branch": "main",
+      "head_sha": "7654782f80350a27bda3f88281acd0f56712180d"
+    }
+  },
+  {
+    "id": 11999920674,
+    "node_id": "MDg6QXJ0aWZhY3QxMTk5OTkyMDY3NA==",
+    "name": "answer-budget-1",
+    "size_in_bytes": 74591,
+    "url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/11999920674",
+    "archive_download_url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/11999920674/zip",
+    "expired": false,
+    "digest": "sha256:b6b3cabb1bd51baf101378b068d4aefcc10086015d95d0b89906050b6e2fe74f",
+    "created_at": "2026-10-15T18:51:38Z",
+    "updated_at": "2026-10-15T18:51:38Z",
+    "expires_at": "2027-01-13T18:46:20Z",
+    "workflow_run": {
+      "id": 38788380358,
+      "repository_id": 1357849064,
+      "head_repository_id": 1357849064,
+      "head_branch": "main",
+      "head_sha": "7654782f80350a27bda3f88281acd0f56712180d"
+    }
+  },
+  {
+    "id": 11999825873,
+    "node_id": "MDg6QXJ0aWZhY3QxMTk5OTgyNTg3Mw==",
+    "name": "answer-budget-3",
+    "size_in_bytes": 75349,
+    "url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/11999825873",
+    "archive_download_url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/11999825873/zip",
+    "expired": false,
+    "digest": "sha256:980bfd5927f67720098bd17f29ba55b84d034567cc2d0c4f74268163327069e8",
+    "created_at": "2026-10-15T18:50:40Z",
+    "updated_at": "2026-10-15T18:50:40Z",
+    "expires_at": "2027-01-13T18:46:20Z",
+    "workflow_run": {
+      "id": 38788380358,
+      "repository_id": 1357849064,
+      "head_repository_id": 1357849064,
+      "head_branch": "main",
+      "head_sha": "7654782f80350a27bda3f88281acd0f56712180d"
+    }
+  },
+  {
+    "id": 11999635942,
+    "node_id": "MDg6QXJ0aWZhY3QxMTk5OTYzNTk0Mg==",
+    "name": "answer-budget-2",
+    "size_in_bytes": 74717,
+    "url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/11999635942",
+    "archive_download_url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/11999635942/zip",
+    "expired": false,
+    "digest": "sha256:eb5f99dc3d7d3855739f5084100442c4a6cb5c932e1130cfb1044b4525c172de",
+    "created_at": "2026-10-15T18:50:24Z",
+    "updated_at": "2026-10-15T18:50:24Z",
+    "expires_at": "2027-01-13T18:46:20Z",
+    "workflow_run": {
+      "id": 38788380358,
+      "repository_id": 1357849064,
+      "head_repository_id": 1357849064,
+      "head_branch": "main",
+      "head_sha": "7654782f80350a27bda3f88281acd0f56712180d"
+    }
+  }
+]

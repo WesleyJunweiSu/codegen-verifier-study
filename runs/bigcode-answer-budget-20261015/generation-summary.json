@@ -1,0 +1,106 @@
+{
+  "enrolled_tasks": 48,
+  "status": "complete_with_interruption",
+  "recorded_new_calls": 126,
+  "interrupted_calls": 1,
+  "new_attempted_calls": 127,
+  "original_attempt_recorded_calls": 31,
+  "recovery_recorded_calls": 95,
+  "cached_calls": 65,
+  "cached_output_tokens": 136070,
+  "observed_new_output_tokens": 222402,
+  "unrecorded_interrupted_output_token_bounds": [
+    0,
+    1024
+  ],
+  "interrupted_input_tokens": 3610,
+  "observed_new_input_tokens": 187824,
+  "recorded_new_model_seconds": 15986.125000000022,
+  "interrupted_call_model_seconds": null,
+  "recovery_session_seconds": 12716.5,
+  "absolute_deadline_utc": "2026-10-15T21:08:32.140130+00:00",
+  "elapsed_seconds_charged_including_downtime": 20221.403952,
+  "arms": {
+    "original": {
+      "cached_calls": 32,
+      "new_recorded_calls": 16,
+      "interrupted_calls": 0,
+      "cached_input_tokens": 14081,
+      "cached_output_tokens": 120876,
+      "cached_model_seconds": 6433.3589999999895,
+      "new_recorded_input_tokens": 5778,
+      "new_recorded_output_tokens": 55818,
+      "new_recorded_model_seconds": 4376.842999999996,
+      "peak_vram_bytes": 9175924224,
+      "selected_answers": 12,
+      "generation_complete_tasks": 48,
+      "selection_reasons": {
+        "unclosed_thinking": 32,
+        "eligible": 12,
+        "invalid_first_fence": 4
+      },
+      "new_cap_hits": 0,
+      "new_soft_wall_stops": 12
+    },
+    "no_trace": {
+      "cached_calls": 33,
+      "new_recorded_calls": 15,
+      "interrupted_calls": 0,
+      "cached_input_tokens": 14669,
+      "cached_output_tokens": 15194,
+      "cached_model_seconds": 654.1250000000109,
+      "new_recorded_input_tokens": 5382,
+      "new_recorded_output_tokens": 6326,
+      "new_recorded_model_seconds": 264.51700000000164,
+      "peak_vram_bytes": 8943360512,
+      "selected_answers": 48,
+      "generation_complete_tasks": 48,
+      "selection_reasons": {
+        "eligible": 48
+      },
+      "new_cap_hits": 0,
+      "new_soft_wall_stops": 0
+    },
+    "reserved": {
+      "cached_calls": 0,
+      "new_recorded_calls": 95,
+      "interrupted_calls": 1,
+      "cached_input_tokens": 0,
+      "cached_output_tokens": 0,
+      "cached_model_seconds": 0,
+      "new_recorded_input_tokens": 176664,
+      "new_recorded_output_tokens": 160258,
+      "new_recorded_model_seconds": 11344.765000000023,
+      "peak_vram_bytes": 13813837824,
+      "selected_answers": 44,
+      "generation_complete_tasks": 47,
+      "selection_reasons": {
+        "eligible": 44,
+        "syntax_invalid": 2,
+        "generation_incomplete": 1,
+        "invalid_first_fence": 1
+      },
+      "new_cap_hits": 39,
+      "new_soft_wall_stops": 3
+    }
+  },
+  "cost_note": "All attempts charged, including failed and truncated outputs; lost output bounded0..1024, exact runtime unknown. Cached control cost separate; previous excluded451-token call remains charged to parent. Calendar downtime consumes original eight-hour ceiling. No paid GPU/API; Actions dollars unmeasured.",
+  "new_output_token_bounds": [
+    222402,
+    223426
+  ],
+  "all_source_output_token_bounds": [
+    358472,
+    359496
+  ],
+  "reserved_stages": {
+    "prefix_calls": 48,
+    "natural_closures": 9,
+    "answer_calls": 47,
+    "forced_closure_answers": 38,
+    "injected_input_tokens": 85,
+    "removed_terminal_eos_tokens": 0,
+    "prefix_output_tokens": 140469,
+    "recorded_answer_output_tokens": 19789
+  }
+}

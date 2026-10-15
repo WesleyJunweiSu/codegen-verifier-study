@@ -1,2 +1,13 @@
 To https://github.com/WesleyJunweiSu/codegen-verifier-study.git
    3a636d5..75e0845  HEAD -> main
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:13: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:19: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\W'
+To https://github.com/WesleyJunweiSu/codegen-verifier-study.git
+   75e0845..7654782  HEAD -> main

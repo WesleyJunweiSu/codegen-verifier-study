@@ -1,0 +1,658 @@
+{
+  "generation": {
+    "enrolled_tasks": 48,
+    "status": "complete_with_interruption",
+    "recorded_new_calls": 126,
+    "interrupted_calls": 1,
+    "new_attempted_calls": 127,
+    "original_attempt_recorded_calls": 31,
+    "recovery_recorded_calls": 95,
+    "cached_calls": 65,
+    "cached_output_tokens": 136070,
+    "observed_new_output_tokens": 222402,
+    "unrecorded_interrupted_output_token_bounds": [
+      0,
+      1024
+    ],
+    "interrupted_input_tokens": 3610,
+    "observed_new_input_tokens": 187824,
+    "recorded_new_model_seconds": 15986.125000000022,
+    "interrupted_call_model_seconds": null,
+    "recovery_session_seconds": 12716.5,
+    "absolute_deadline_utc": "2026-10-15T21:08:32.140130+00:00",
+    "elapsed_seconds_charged_including_downtime": 20221.403952,
+    "arms": {
+      "original": {
+        "cached_calls": 32,
+        "new_recorded_calls": 16,
+        "interrupted_calls": 0,
+        "cached_input_tokens": 14081,
+        "cached_output_tokens": 120876,
+        "cached_model_seconds": 6433.3589999999895,
+        "new_recorded_input_tokens": 5778,
+        "new_recorded_output_tokens": 55818,
+        "new_recorded_model_seconds": 4376.842999999996,
+        "peak_vram_bytes": 9175924224,
+        "selected_answers": 12,
+        "generation_complete_tasks": 48,
+        "selection_reasons": {
+          "unclosed_thinking": 32,
+          "eligible": 12,
+          "invalid_first_fence": 4
+        },
+        "new_cap_hits": 0,
+        "new_soft_wall_stops": 12
+      },
+      "no_trace": {
+        "cached_calls": 33,
+        "new_recorded_calls": 15,
+        "interrupted_calls": 0,
+        "cached_input_tokens": 14669,
+        "cached_output_tokens": 15194,
+        "cached_model_seconds": 654.1250000000109,
+        "new_recorded_input_tokens": 5382,
+        "new_recorded_output_tokens": 6326,
+        "new_recorded_model_seconds": 264.51700000000164,
+        "peak_vram_bytes": 8943360512,
+        "selected_answers": 48,
+        "generation_complete_tasks": 48,
+        "selection_reasons": {
+          "eligible": 48
+        },
+        "new_cap_hits": 0,
+        "new_soft_wall_stops": 0
+      },
+      "reserved": {
+        "cached_calls": 0,
+        "new_recorded_calls": 95,
+        "interrupted_calls": 1,
+        "cached_input_tokens": 0,
+        "cached_output_tokens": 0,
+        "cached_model_seconds": 0,
+        "new_recorded_input_tokens": 176664,
+        "new_recorded_output_tokens": 160258,
+        "new_recorded_model_seconds": 11344.765000000023,
+        "peak_vram_bytes": 13813837824,
+        "selected_answers": 44,
+        "generation_complete_tasks": 47,
+        "selection_reasons": {
+          "eligible": 44,
+          "syntax_invalid": 2,
+          "generation_incomplete": 1,
+          "invalid_first_fence": 1
+        },
+        "new_cap_hits": 39,
+        "new_soft_wall_stops": 3
+      }
+    },
+    "cost_note": "All attempts charged, including failed and truncated outputs; lost output bounded0..1024, exact runtime unknown. Cached control cost separate; previous excluded451-token call remains charged to parent. Calendar downtime consumes original eight-hour ceiling. No paid GPU/API; Actions dollars unmeasured.",
+    "new_output_token_bounds": [
+      222402,
+      223426
+    ],
+    "all_source_output_token_bounds": [
+      358472,
+      359496
+    ],
+    "reserved_stages": {
+      "prefix_calls": 48,
+      "natural_closures": 9,
+      "answer_calls": 47,
+      "forced_closure_answers": 38,
+      "injected_input_tokens": 85,
+      "removed_terminal_eos_tokens": 0,
+      "prefix_output_tokens": 140469,
+      "recorded_answer_output_tokens": 19789
+    }
+  },
+  "aggregate": {
+    "denominator": 48,
+    "received_rows": 48,
+    "accuracy": {
+      "original": {
+        "success": 4,
+        "failure": 43,
+        "unknown": 1,
+        "bounds": [
+          0.08333333333333333,
+          0.10416666666666667
+        ]
+      },
+      "no_trace": {
+        "success": 12,
+        "failure": 35,
+        "unknown": 1,
+        "bounds": [
+          0.25,
+          0.2708333333333333
+        ]
+      },
+      "reserved": {
+        "success": 11,
+        "failure": 34,
+        "unknown": 3,
+        "bounds": [
+          0.22916666666666666,
+          0.2916666666666667
+        ]
+      }
+    },
+    "contrasts": {
+      "reserved_minus_original": {
+        "role": "primary",
+        "matrix_rows": "reserved",
+        "matrix_columns": "original",
+        "matrix": {
+          "success": {
+            "success": 4,
+            "failure": 7,
+            "unknown": 0
+          },
+          "failure": {
+            "success": 0,
+            "failure": 34,
+            "unknown": 0
+          },
+          "unknown": {
+            "success": 0,
+            "failure": 2,
+            "unknown": 1
+          }
+        },
+        "known_wins": 7,
+        "known_losses": 0,
+        "known_pairs": 45,
+        "paired_difference_bounds": [
+          0.125,
+          0.20833333333333334
+        ],
+        "paired_point_estimate": null,
+        "bootstrap": {
+          "seed": 20261015,
+          "replicates": 10000,
+          "lower_endpoint_95": [
+            0.020833333333333332,
+            0.25
+          ],
+          "upper_endpoint_95": [
+            0.10416666666666667,
+            0.3333333333333333
+          ],
+          "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence-set coverage claim"
+        }
+      },
+      "reserved_minus_no_trace": {
+        "role": "secondary",
+        "matrix_rows": "reserved",
+        "matrix_columns": "no_trace",
+        "matrix": {
+          "success": {
+            "success": 5,
+            "failure": 6,
+            "unknown": 0
+          },
+          "failure": {
+            "success": 7,
+            "failure": 27,
+            "unknown": 0
+          },
+          "unknown": {
+            "success": 0,
+            "failure": 2,
+            "unknown": 1
+          }
+        },
+        "known_wins": 6,
+        "known_losses": 7,
+        "known_pairs": 45,
+        "paired_difference_bounds": [
+          -0.041666666666666664,
+          0.041666666666666664
+        ],
+        "paired_point_estimate": null,
+        "bootstrap": {
+          "seed": 20261015,
+          "replicates": 10000,
+          "lower_endpoint_95": [
+            -0.1875,
+            0.10416666666666667
+          ],
+          "upper_endpoint_95": [
+            -0.125,
+            0.20833333333333334
+          ],
+          "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence-set coverage claim"
+        }
+      }
+    },
+    "task_results": [
+      {
+        "task_id": "BigCodeBench/199",
+        "outcomes": {
+          "reserved": "failure",
+          "original": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/579",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/341",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/19",
+        "outcomes": {
+          "reserved": "success",
+          "no_trace": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/845",
+        "outcomes": {
+          "no_trace": "success",
+          "reserved": "success",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/657",
+        "outcomes": {
+          "reserved": "unknown",
+          "no_trace": "unknown",
+          "original": "unknown"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/324",
+        "outcomes": {
+          "original": "failure",
+          "reserved": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1039",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "unknown"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/945",
+        "outcomes": {
+          "reserved": "failure",
+          "original": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/526",
+        "outcomes": {
+          "original": "failure",
+          "reserved": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/971",
+        "outcomes": {
+          "no_trace": "success",
+          "reserved": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1129",
+        "outcomes": {
+          "original": "success",
+          "reserved": "success",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/942",
+        "outcomes": {
+          "reserved": "failure",
+          "original": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/999",
+        "outcomes": {
+          "reserved": "failure",
+          "no_trace": "success",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/108",
+        "outcomes": {
+          "original": "failure",
+          "reserved": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/509",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "reserved": "unknown"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/417",
+        "outcomes": {
+          "no_trace": "success",
+          "original": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/655",
+        "outcomes": {
+          "no_trace": "failure",
+          "reserved": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/760",
+        "outcomes": {
+          "reserved": "failure",
+          "original": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/100",
+        "outcomes": {
+          "reserved": "failure",
+          "no_trace": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1003",
+        "outcomes": {
+          "reserved": "success",
+          "no_trace": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/654",
+        "outcomes": {
+          "reserved": "failure",
+          "no_trace": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/723",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/267",
+        "outcomes": {
+          "reserved": "failure",
+          "original": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/916",
+        "outcomes": {
+          "reserved": "failure",
+          "no_trace": "success",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/963",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1124",
+        "outcomes": {
+          "reserved": "success",
+          "original": "failure",
+          "no_trace": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/458",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/302",
+        "outcomes": {
+          "original": "failure",
+          "reserved": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1013",
+        "outcomes": {
+          "original": "success",
+          "no_trace": "success",
+          "reserved": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/409",
+        "outcomes": {
+          "reserved": "success",
+          "no_trace": "failure",
+          "original": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/752",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/530",
+        "outcomes": {
+          "reserved": "failure",
+          "no_trace": "success",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/82",
+        "outcomes": {
+          "no_trace": "failure",
+          "reserved": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/592",
+        "outcomes": {
+          "no_trace": "success",
+          "original": "failure",
+          "reserved": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/528",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/374",
+        "outcomes": {
+          "original": "failure",
+          "reserved": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/443",
+        "outcomes": {
+          "original": "failure",
+          "reserved": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/274",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/857",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/765",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/445",
+        "outcomes": {
+          "original": "success",
+          "reserved": "success",
+          "no_trace": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1019",
+        "outcomes": {
+          "reserved": "failure",
+          "no_trace": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/618",
+        "outcomes": {
+          "reserved": "failure",
+          "no_trace": "failure",
+          "original": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/870",
+        "outcomes": {
+          "reserved": "success",
+          "original": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/401",
+        "outcomes": {
+          "reserved": "failure",
+          "original": "failure",
+          "no_trace": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/399",
+        "outcomes": {
+          "original": "failure",
+          "reserved": "failure",
+          "no_trace": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/928",
+        "outcomes": {
+          "no_trace": "failure",
+          "original": "failure",
+          "reserved": "failure"
+        }
+      }
+    ],
+    "scope": "adaptive exposed development; no independent replication claim"
+  },
+  "outcome_reasons": {
+    "original": {
+      "no_selection_complete": 35,
+      "candidate_fail": 8,
+      "invalid_reference": 1,
+      "valid_pass": 4
+    },
+    "no_trace": {
+      "candidate_fail": 35,
+      "valid_pass": 12,
+      "invalid_reference": 1
+    },
+    "reserved": {
+      "candidate_fail": 31,
+      "valid_pass": 11,
+      "invalid_reference": 1,
+      "scorer_infrastructure_or_missing_result": 1,
+      "no_selection_complete": 3,
+      "incomplete_generation": 1
+    }
+  },
+  "all_scoring_rows_received": true,
+  "contrasts": {
+    "reserved_minus_original": {
+      "known_pair_net_successes": 7,
+      "full48_gain_robust_to_unknown_outcomes": true,
+      "interpretation": "Descriptive adaptive-development contrast only; no independent replication, compute-matched or pure mechanism claim."
+    },
+    "reserved_minus_no_trace": {
+      "known_pair_net_successes": -1,
+      "full48_gain_robust_to_unknown_outcomes": false,
+      "interpretation": "Descriptive adaptive-development contrast only; no independent replication, compute-matched or pure mechanism claim."
+    }
+  },
+  "limitations": [
+    "Same48 adaptively exposed development tasks and one model; final100/reserve78 untouched.",
+    "65 cached control calls are shared evidence, not new independent replications.",
+    "Lost BigCodeBench/509 reserved answer retained as incomplete/unknown, no retry, unobserved output charged0..1024.",
+    "Stage2 re-prefill, forced closure and RNG reset are bundled treatment components.",
+    "Equal maximum output budgets do not match realized compute; single-shot no_trace is not best-of-N.",
+    "Reference or infrastructure invalidity causes unknowns; endpoint bootstrap sensitivity is not a coverage-guaranteed interval."
+  ]
+}

@@ -1,0 +1,1127 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 5.03kB done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#3 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 181B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 23.74kB done
+#5 DONE 0.0s
+
+#6 [ 1/10] FROM docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8
+#6 resolve docker.io/library/python:3.10-slim-bookworm@sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8 0.0s done
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0B / 3.34MB 0.1s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 0B / 17.76MB 0.1s
+#6 sha256:db6ee5170ebce0f4d165af242e8e77addc08bd9ffc37e8b1815752cf027aa4f8 1.75kB / 1.75kB done
+#6 sha256:fbff8a8ef46816a3d6872b3f98c4548892422e6686c0b38703575149dfa0b38a 5.50kB / 5.50kB done
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 10.49MB / 28.25MB 0.2s
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 3.34MB / 3.34MB 0.4s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 6.29MB / 17.76MB 0.4s
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 28.25MB / 28.25MB 0.4s
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 17.76MB / 17.76MB 0.5s
+#6 sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 3.34MB / 3.34MB 0.7s done
+#6 sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 17.76MB / 17.76MB 0.7s done
+#6 sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 28.25MB / 28.25MB 0.7s done
+#6 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0.1s
+#6 sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 250B / 250B 0.8s done
+#6 extracting sha256:7fd1ebe418b5079d4aa36f416af9b143d127bc75b0155d71cb5fd559b5e04d39 0.8s done
+#6 extracting sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2
+#6 extracting sha256:8019b7922ecc4170e66956022c64c210a25ca4cfacd04fb0a022b470195bb9f2 0.1s done
+#6 extracting sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94
+#6 extracting sha256:1c59224885e4cd11143c8280cb86d39184fe1d63bfe5a59a7e44bf072edede94 0.7s done
+#6 extracting sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237
+#6 extracting sha256:66a73b1dcbb80ac11d59cdbafbe61dd7648d1b322d945e0c624cd855cddb4237 done
+#6 DONE 4.8s
+
+#7 [ 2/10] WORKDIR /app
+#7 DONE 0.0s
+
+#8 [ 3/10] COPY docker/bigcode-libraries/requirements.txt /app/requirements.txt
+#8 DONE 0.0s
+
+#9 [ 4/10] COPY docker/bigcode-libraries/constraints.txt /app/constraints.txt
+#9 DONE 0.0s
+
+#10 [ 5/10] RUN python -m pip install --no-cache-dir --only-binary=:all: pip==24.3.1 &&     python -m pip --version > /app/pip-bootstrap.txt &&     python -m pip install --no-cache-dir --only-binary=:all:         --report /app/pip-build-tools-report.json -c /app/constraints.txt         setuptools==68.2.2 wheel==0.41.2
+#10 1.252 Collecting pip==24.3.1
+#10 1.310   Downloading pip-24.3.1-py3-none-any.whl (1.8 MB)
+#10 1.391      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 23.1 MB/s eta 0:00:00
+#10 1.434 Installing collected packages: pip
+#10 1.435   Attempting uninstall: pip
+#10 1.435     Found existing installation: pip 23.0.1
+#10 1.539     Uninstalling pip-23.0.1:
+#10 1.547       Successfully uninstalled pip-23.0.1
+#10 2.186 Successfully installed pip-24.3.1
+#10 2.186 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#10 3.506 Collecting setuptools==68.2.2
+#10 3.592   Downloading setuptools-68.2.2-py3-none-any.whl.metadata (6.3 kB)
+#10 3.626 Collecting wheel==0.41.2
+#10 3.641   Downloading wheel-0.41.2-py3-none-any.whl.metadata (2.2 kB)
+#10 3.656 Downloading setuptools-68.2.2-py3-none-any.whl (807 kB)
+#10 3.723    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 18.2 MB/s eta 0:00:00
+#10 3.738 Downloading wheel-0.41.2-py3-none-any.whl (64 kB)
+#10 3.768 Installing collected packages: wheel, setuptools
+#10 3.768   Attempting uninstall: wheel
+#10 3.768     Found existing installation: wheel 0.46.3
+#10 3.771     Uninstalling wheel-0.46.3:
+#10 3.773       Successfully uninstalled wheel-0.46.3
+#10 3.807   Attempting uninstall: setuptools
+#10 3.808     Found existing installation: setuptools 79.0.1
+#10 3.831     Uninstalling setuptools-79.0.1:
+#10 3.842       Successfully uninstalled setuptools-79.0.1
+#10 4.183 Successfully installed setuptools-68.2.2 wheel-0.41.2
+#10 4.183 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 DONE 4.5s
+
+#11 [ 6/10] RUN python -c "import hashlib,json,pathlib,urllib.request; p=pathlib.Path('/app/flask-mail-build'); p.mkdir(); u='https://files.pythonhosted.org/packages/05/2f/6a545452040c2556559779db87148d2a85e78a26f90326647b51dc5e81e9/Flask-Mail-0.9.1.tar.gz'; b=urllib.request.urlopen(u,timeout=30).read(45655); h=hashlib.sha256(b).hexdigest(); assert len(b)==45654 and h=='22e5eb9a940bf407bcf30410ecc3708f3c56cc44b29c34e1726fe85006935f41','Flask-Mail source integrity mismatch'; (p/'Flask-Mail-0.9.1.tar.gz').write_bytes(b); (p/'source.json').write_text(json.dumps({'url':u,'bytes':len(b),'sha256':h,'version':'0.9.1','metadata_url':'https://pypi.org/pypi/Flask-Mail/0.9.1/json'},indent=2)+'\n',encoding='utf-8')" &&     python -m pip wheel --no-cache-dir --no-index --no-build-isolation --no-deps         --wheel-dir /app/flask-mail-build/wheels         /app/flask-mail-build/Flask-Mail-0.9.1.tar.gz         > /app/flask-mail-build/build.log 2>&1 ||     { if [ -f /app/flask-mail-build/build.log ]; then cat /app/flask-mail-build/build.log; fi; exit 1; }
+#11 DONE 1.9s
+
+#12 [ 7/10] RUN cat /app/flask-mail-build/build.log &&     python -c "import hashlib,json,pathlib; p=pathlib.Path('/app/flask-mail-build'); w=list((p/'wheels').glob('*.whl')); assert len(w)==1,'Expected one Flask-Mail wheel'; b=w[0].read_bytes(); (p/'wheel.json').write_text(json.dumps({'filename':w[0].name,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'source_manifest':'source.json','build_tools':{'setuptools':'68.2.2','wheel':'0.41.2','pip':'24.3.1'},'build_isolation':False,'dependencies_built':False},indent=2)+'\n',encoding='utf-8')" &&     python -m pip install --no-cache-dir --only-binary=:all:         --find-links /app/flask-mail-build/wheels         --report /app/pip-install-report.json         -r /app/requirements.txt -c /app/constraints.txt &&     python -m pip freeze --all > /app/pip-freeze.txt &&     { python -m pip check > /app/pip-check.txt 2>&1 || { cat /app/pip-check.txt; exit 1; }; }
+#12 0.127 Processing ./flask-mail-build/Flask-Mail-0.9.1.tar.gz
+#12 0.127   Preparing metadata (setup.py): started
+#12 0.127   Preparing metadata (setup.py): finished with status 'done'
+#12 0.127 Building wheels for collected packages: Flask-Mail
+#12 0.127   Building wheel for Flask-Mail (setup.py): started
+#12 0.127   Building wheel for Flask-Mail (setup.py): finished with status 'done'
+#12 0.127   Created wheel for Flask-Mail: filename=Flask_Mail-0.9.1-py3-none-any.whl size=7577 sha256=fd7a79d78c7814db5d6480f81ca2371b876cdd3ee721022232afb5fe6055e82a
+#12 0.127   Stored in directory: /tmp/pip-ephem-wheel-cache-c2tm_8te/wheels/ff/f2/ba/5d5425f678e3178e8866094cf604b1eb07bdaaf0e48f50d639
+#12 0.127 Successfully built Flask-Mail
+#12 0.868 Looking in links: /app/flask-mail-build/wheels
+#12 0.973 Collecting beautifulsoup4==4.8.2 (from -r /app/requirements.txt (line 3))
+#12 1.034   Downloading beautifulsoup4-4.8.2-py3-none-any.whl.metadata (4.1 kB)
+#12 1.061 Collecting Flask==3.0.3 (from -r /app/requirements.txt (line 4))
+#12 1.071   Downloading flask-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+#12 1.089 Collecting Flask-Login==0.6.3 (from -r /app/requirements.txt (line 5))
+#12 1.099   Downloading Flask_Login-0.6.3-py3-none-any.whl.metadata (5.8 kB)
+#12 1.117 Processing ./flask-mail-build/wheels/Flask_Mail-0.9.1-py3-none-any.whl (from -r /app/requirements.txt (line 6))
+#12 1.138 Collecting Flask-WTF==1.2.1 (from -r /app/requirements.txt (line 7))
+#12 1.151   Downloading flask_wtf-1.2.1-py3-none-any.whl.metadata (3.4 kB)
+#12 1.213 Collecting gensim==4.3.2 (from -r /app/requirements.txt (line 8))
+#12 1.224   Downloading gensim-4.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (8.4 kB)
+#12 1.257 Collecting keras==2.11.0 (from -r /app/requirements.txt (line 9))
+#12 1.268   Downloading keras-2.11.0-py2.py3-none-any.whl.metadata (1.4 kB)
+#12 1.437 Collecting Levenshtein==0.25.0 (from -r /app/requirements.txt (line 10))
+#12 1.449   Downloading Levenshtein-0.25.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.3 kB)
+#12 1.731 Collecting lxml==4.9.3 (from -r /app/requirements.txt (line 11))
+#12 1.742   Downloading lxml-4.9.3-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#12 1.881 Collecting matplotlib==3.7.0 (from -r /app/requirements.txt (line 12))
+#12 1.911   Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.6 kB)
+#12 1.933 Collecting nltk==3.8 (from -r /app/requirements.txt (line 13))
+#12 1.943   Downloading nltk-3.8-py3-none-any.whl.metadata (2.8 kB)
+#12 2.179 Collecting numpy==1.21.2 (from -r /app/requirements.txt (line 14))
+#12 2.190   Downloading numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+#12 2.211 Collecting openpyxl==3.1.2 (from -r /app/requirements.txt (line 15))
+#12 2.222   Downloading openpyxl-3.1.2-py2.py3-none-any.whl.metadata (2.5 kB)
+#12 2.343 Collecting pandas==2.0.3 (from -r /app/requirements.txt (line 16))
+#12 2.353   Downloading pandas-2.0.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+#12 2.553 Collecting Pillow==10.3.0 (from -r /app/requirements.txt (line 17))
+#12 2.563   Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+#12 2.584 Collecting pytesseract==0.3.10 (from -r /app/requirements.txt (line 18))
+#12 2.594   Downloading pytesseract-0.3.10-py3-none-any.whl.metadata (11 kB)
+#12 2.674 Collecting pytz==2023.3.post1 (from -r /app/requirements.txt (line 19))
+#12 2.684   Downloading pytz-2023.3.post1-py2.py3-none-any.whl.metadata (22 kB)
+#12 2.715 Collecting requests==2.31.0 (from -r /app/requirements.txt (line 20))
+#12 2.725   Downloading requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+#12 2.812 Collecting scikit-learn==1.3.1 (from -r /app/requirements.txt (line 21))
+#12 2.824   Downloading scikit_learn-1.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#12 2.960 Collecting scipy==1.7.2 (from -r /app/requirements.txt (line 22))
+#12 2.973   Downloading scipy-1.7.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.2 kB)
+#12 2.992 Collecting seaborn==0.13.2 (from -r /app/requirements.txt (line 23))
+#12 3.002   Downloading seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)
+#12 3.055 Collecting statsmodels==0.14.0 (from -r /app/requirements.txt (line 24))
+#12 3.070   Downloading statsmodels-0.14.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.0 kB)
+#12 3.104 Collecting Werkzeug==3.0.1 (from -r /app/requirements.txt (line 25))
+#12 3.115   Downloading werkzeug-3.0.1-py3-none-any.whl.metadata (4.1 kB)
+#12 3.133 Collecting WTForms==3.1.2 (from -r /app/requirements.txt (line 26))
+#12 3.145   Downloading wtforms-3.1.2-py3-none-any.whl.metadata (5.3 kB)
+#12 3.572 Collecting regex==2023.12.25 (from -r /app/requirements.txt (line 28))
+#12 3.582   Downloading regex-2023.12.25-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (40 kB)
+#12 3.650 Collecting tensorflow-cpu==2.11.0 (from -r /app/requirements.txt (line 31))
+#12 3.661   Downloading tensorflow_cpu-2.11.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.1 kB)
+#12 3.744 Collecting soupsieve>=1.2 (from beautifulsoup4==4.8.2->-r /app/requirements.txt (line 3))
+#12 3.754   Downloading soupsieve-2.5-py3-none-any.whl.metadata (4.7 kB)
+#12 3.778 Collecting Jinja2>=3.1.2 (from Flask==3.0.3->-r /app/requirements.txt (line 4))
+#12 3.789   Downloading jinja2-3.1.4-py3-none-any.whl.metadata (2.6 kB)
+#12 3.806 Collecting itsdangerous>=2.1.2 (from Flask==3.0.3->-r /app/requirements.txt (line 4))
+#12 3.817   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#12 3.840 Collecting click>=8.1.3 (from Flask==3.0.3->-r /app/requirements.txt (line 4))
+#12 3.850   Downloading click-8.1.7-py3-none-any.whl.metadata (3.0 kB)
+#12 3.867 Collecting blinker>=1.6.2 (from Flask==3.0.3->-r /app/requirements.txt (line 4))
+#12 3.877   Downloading blinker-1.7.0-py3-none-any.whl.metadata (1.9 kB)
+#12 3.908 Collecting smart-open>=1.8.1 (from gensim==4.3.2->-r /app/requirements.txt (line 8))
+#12 3.918   Downloading smart_open-6.4.0-py3-none-any.whl.metadata (21 kB)
+#12 4.470 Collecting rapidfuzz<4.0.0,>=3.1.0 (from Levenshtein==0.25.0->-r /app/requirements.txt (line 10))
+#12 4.481   Downloading rapidfuzz-3.6.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#12 4.551 Collecting contourpy>=1.0.1 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.562   Downloading contourpy-1.0.7-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+#12 4.580 Collecting cycler>=0.10 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.590   Downloading cycler-0.11.0-py3-none-any.whl.metadata (785 bytes)
+#12 4.755 Collecting fonttools>=4.22.0 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.766   Downloading fonttools-4.38.0-py3-none-any.whl.metadata (138 kB)
+#12 4.858 Collecting kiwisolver>=1.0.1 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.869   Downloading kiwisolver-1.4.4-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (6.3 kB)
+#12 4.898 Collecting packaging>=20.0 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.910   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+#12 4.941 Collecting pyparsing>=2.3.1 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.951   Downloading pyparsing-3.0.9-py3-none-any.whl.metadata (4.2 kB)
+#12 4.970 Collecting python-dateutil>=2.7 (from matplotlib==3.7.0->-r /app/requirements.txt (line 12))
+#12 4.981   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#12 5.007 Collecting joblib (from nltk==3.8->-r /app/requirements.txt (line 13))
+#12 5.017   Downloading joblib-1.3.2-py3-none-any.whl.metadata (5.4 kB)
+#12 5.062 Collecting tqdm (from nltk==3.8->-r /app/requirements.txt (line 13))
+#12 5.073   Downloading tqdm-4.66.2-py3-none-any.whl.metadata (57 kB)
+#12 5.093 Collecting et-xmlfile (from openpyxl==3.1.2->-r /app/requirements.txt (line 15))
+#12 5.103   Downloading et_xmlfile-1.1.0-py3-none-any.whl.metadata (1.8 kB)
+#12 5.127 Collecting tzdata>=2022.1 (from pandas==2.0.3->-r /app/requirements.txt (line 16))
+#12 5.138   Downloading tzdata-2023.3-py2.py3-none-any.whl.metadata (1.4 kB)
+#12 5.283 Collecting charset-normalizer<4,>=2 (from requests==2.31.0->-r /app/requirements.txt (line 20))
+#12 5.294   Downloading charset_normalizer-3.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (33 kB)
+#12 5.314 Collecting idna<4,>=2.5 (from requests==2.31.0->-r /app/requirements.txt (line 20))
+#12 5.325   Downloading idna-3.7-py3-none-any.whl.metadata (9.9 kB)
+#12 5.358 Collecting urllib3<3,>=1.21.1 (from requests==2.31.0->-r /app/requirements.txt (line 20))
+#12 5.369   Downloading urllib3-2.2.1-py3-none-any.whl.metadata (6.4 kB)
+#12 5.393 Collecting certifi>=2017.4.17 (from requests==2.31.0->-r /app/requirements.txt (line 20))
+#12 5.404   Downloading certifi-2024.2.2-py3-none-any.whl.metadata (2.2 kB)
+#12 5.428 Collecting threadpoolctl>=2.0.0 (from scikit-learn==1.3.1->-r /app/requirements.txt (line 21))
+#12 5.438   Downloading threadpoolctl-3.2.0-py3-none-any.whl.metadata (10.0 kB)
+#12 5.475 Collecting patsy>=0.5.2 (from statsmodels==0.14.0->-r /app/requirements.txt (line 24))
+#12 5.486   Downloading patsy-0.5.6-py2.py3-none-any.whl.metadata (3.5 kB)
+#12 5.547 Collecting MarkupSafe>=2.1.1 (from Werkzeug==3.0.1->-r /app/requirements.txt (line 25))
+#12 5.558   Downloading MarkupSafe-2.1.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.0 kB)
+#12 5.581 Collecting absl-py>=1.0.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.591   Downloading absl_py-1.4.0-py3-none-any.whl.metadata (2.3 kB)
+#12 5.608 Collecting astunparse>=1.6.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.618   Downloading astunparse-1.6.3-py2.py3-none-any.whl.metadata (4.4 kB)
+#12 5.636 Collecting flatbuffers>=2.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.665   Downloading flatbuffers-23.5.26-py2.py3-none-any.whl.metadata (850 bytes)
+#12 5.684 Collecting gast<=0.4.0,>=0.2.1 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.694   Downloading gast-0.4.0-py3-none-any.whl.metadata (1.1 kB)
+#12 5.713 Collecting google-pasta>=0.1.1 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 5.724   Downloading google_pasta-0.2.0-py3-none-any.whl.metadata (814 bytes)
+#12 6.300 Collecting grpcio<2.0,>=1.24.3 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.311   Downloading grpcio-1.59.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.0 kB)
+#12 6.359 Collecting h5py>=2.9.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.370   Downloading h5py-3.8.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.5 kB)
+#12 6.394 Collecting libclang>=13.0.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.406   Downloading libclang-16.0.6-py2.py3-none-manylinux2010_x86_64.whl.metadata (5.2 kB)
+#12 6.423 Collecting opt-einsum>=2.3.2 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.433   Downloading opt_einsum-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+#12 6.597 Collecting protobuf<3.20,>=3.9.2 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.608   Downloading protobuf-3.19.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (787 bytes)
+#12 6.609 Requirement already satisfied: setuptools in /usr/local/lib/python3.10/site-packages (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31)) (68.2.2)
+#12 6.626 Collecting six>=1.12.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.637   Downloading six-1.16.0-py2.py3-none-any.whl.metadata (1.8 kB)
+#12 6.665 Collecting tensorboard<2.12,>=2.11 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.676   Downloading tensorboard-2.11.2-py3-none-any.whl.metadata (1.9 kB)
+#12 6.697 Collecting tensorflow-estimator<2.12,>=2.11.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.707   Downloading tensorflow_estimator-2.11.0-py2.py3-none-any.whl.metadata (1.3 kB)
+#12 6.726 Collecting termcolor>=1.1.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.735   Downloading termcolor-2.3.0-py3-none-any.whl.metadata (5.3 kB)
+#12 6.758 Collecting typing-extensions>=3.6.6 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 6.768   Downloading typing_extensions-4.8.0-py3-none-any.whl.metadata (3.0 kB)
+#12 7.223 Collecting wrapt>=1.11.0 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.235   Downloading wrapt-1.14.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+#12 7.270 Collecting tensorflow-io-gcs-filesystem>=0.23.1 (from tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.284   Downloading tensorflow_io_gcs_filesystem-0.31.0-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (14 kB)
+#12 7.290 Requirement already satisfied: wheel<1.0,>=0.23.0 in /usr/local/lib/python3.10/site-packages (from astunparse>=1.6.0->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31)) (0.41.2)
+#12 7.403 Collecting google-auth<3,>=1.6.3 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.415   Downloading google_auth-2.23.3-py2.py3-none-any.whl.metadata (4.2 kB)
+#12 7.437 Collecting google-auth-oauthlib<0.5,>=0.4.1 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.448   Downloading google_auth_oauthlib-0.4.6-py2.py3-none-any.whl.metadata (2.7 kB)
+#12 7.471 Collecting markdown>=2.6.8 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.481   Downloading Markdown-3.4.4-py3-none-any.whl.metadata (6.9 kB)
+#12 7.520 Collecting tensorboard-data-server<0.7.0,>=0.6.0 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.530   Downloading tensorboard_data_server-0.6.1-py3-none-manylinux2010_x86_64.whl.metadata (1.1 kB)
+#12 7.547 Collecting tensorboard-plugin-wit>=1.6.0 (from tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.559   Downloading tensorboard_plugin_wit-1.8.1-py3-none-any.whl.metadata (873 bytes)
+#12 7.610 Collecting cachetools<6.0,>=2.0.0 (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.621   Downloading cachetools-5.3.1-py3-none-any.whl.metadata (5.2 kB)
+#12 7.645 Collecting pyasn1-modules>=0.2.1 (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.656   Downloading pyasn1_modules-0.3.0-py2.py3-none-any.whl.metadata (3.6 kB)
+#12 7.676 Collecting rsa<5,>=3.1.4 (from google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.686   Downloading rsa-4.9-py3-none-any.whl.metadata (4.2 kB)
+#12 7.712 Collecting requests-oauthlib>=0.7.0 (from google-auth-oauthlib<0.5,>=0.4.1->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.722   Downloading requests_oauthlib-1.3.1-py2.py3-none-any.whl.metadata (10 kB)
+#12 7.761 Collecting pyasn1<0.6.0,>=0.4.6 (from pyasn1-modules>=0.2.1->google-auth<3,>=1.6.3->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.772   Downloading pyasn1-0.5.0-py2.py3-none-any.whl.metadata (8.5 kB)
+#12 7.793 Collecting oauthlib>=3.0.0 (from requests-oauthlib>=0.7.0->google-auth-oauthlib<0.5,>=0.4.1->tensorboard<2.12,>=2.11->tensorflow-cpu==2.11.0->-r /app/requirements.txt (line 31))
+#12 7.803   Downloading oauthlib-3.2.2-py3-none-any.whl.metadata (7.5 kB)
+#12 7.828 Downloading beautifulsoup4-4.8.2-py3-none-any.whl (106 kB)
+#12 7.839 Downloading flask-3.0.3-py3-none-any.whl (101 kB)
+#12 7.849 Downloading Flask_Login-0.6.3-py3-none-any.whl (17 kB)
+#12 7.859 Downloading flask_wtf-1.2.1-py3-none-any.whl (12 kB)
+#12 7.870 Downloading gensim-4.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (26.5 MB)
+#12 7.986    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.5/26.5 MB 252.1 MB/s eta 0:00:00
+#12 7.997 Downloading keras-2.11.0-py2.py3-none-any.whl (1.7 MB)
+#12 8.001    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 830.2 MB/s eta 0:00:00
+#12 8.013 Downloading Levenshtein-0.25.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (177 kB)
+#12 8.025 Downloading lxml-4.9.3-cp310-cp310-manylinux_2_28_x86_64.whl (7.9 MB)
+#12 8.052    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.9/7.9 MB 323.0 MB/s eta 0:00:00
+#12 8.064 Downloading matplotlib-3.7.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+#12 8.132    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 173.8 MB/s eta 0:00:00
+#12 8.144 Downloading nltk-3.8-py3-none-any.whl (1.5 MB)
+#12 8.148    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 1.1 GB/s eta 0:00:00
+#12 8.160 Downloading numpy-1.21.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (15.9 MB)
+#12 8.206    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.9/15.9 MB 359.8 MB/s eta 0:00:00
+#12 8.217 Downloading openpyxl-3.1.2-py2.py3-none-any.whl (249 kB)
+#12 8.230 Downloading pandas-2.0.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.3 MB)
+#12 8.267    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.3/12.3 MB 350.5 MB/s eta 0:00:00
+#12 8.279 Downloading pillow-10.3.0-cp310-cp310-manylinux_2_28_x86_64.whl (4.5 MB)
+#12 8.290    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 556.6 MB/s eta 0:00:00
+#12 8.300 Downloading pytesseract-0.3.10-py3-none-any.whl (14 kB)
+#12 8.310 Downloading pytz-2023.3.post1-py2.py3-none-any.whl (502 kB)
+#12 8.321 Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+#12 8.332 Downloading scikit_learn-1.3.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.8 MB)
+#12 8.368    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 307.6 MB/s eta 0:00:00
+#12 8.380 Downloading scipy-1.7.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (39.9 MB)
+#12 8.533    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 264.8 MB/s eta 0:00:00
+#12 8.545 Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+#12 8.556 Downloading statsmodels-0.14.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.1 MB)
+#12 8.600    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.1/10.1 MB 240.0 MB/s eta 0:00:00
+#12 8.611 Downloading werkzeug-3.0.1-py3-none-any.whl (226 kB)
+#12 8.621 Downloading wtforms-3.1.2-py3-none-any.whl (145 kB)
+#12 8.633 Downloading regex-2023.12.25-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (773 kB)
+#12 8.635    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 774.0/774.0 kB 1.1 GB/s eta 0:00:00
+#12 8.647 Downloading tensorflow_cpu-2.11.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (221.5 MB)
+#12 9.828    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.5/221.5 MB 187.9 MB/s eta 0:00:00
+#12 9.838 Downloading absl_py-1.4.0-py3-none-any.whl (126 kB)
+#12 9.849 Downloading astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+#12 9.859 Downloading blinker-1.7.0-py3-none-any.whl (13 kB)
+#12 9.869 Downloading certifi-2024.2.2-py3-none-any.whl (163 kB)
+#12 9.879 Downloading charset_normalizer-3.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (142 kB)
+#12 9.889 Downloading click-8.1.7-py3-none-any.whl (97 kB)
+#12 9.900 Downloading contourpy-1.0.7-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (300 kB)
+#12 9.911 Downloading cycler-0.11.0-py3-none-any.whl (6.4 kB)
+#12 9.922 Downloading flatbuffers-23.5.26-py2.py3-none-any.whl (26 kB)
+#12 9.932 Downloading fonttools-4.38.0-py3-none-any.whl (965 kB)
+#12 9.937    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 965.4/965.4 kB 1.0 GB/s eta 0:00:00
+#12 9.947 Downloading gast-0.4.0-py3-none-any.whl (9.8 kB)
+#12 9.957 Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+#12 9.969 Downloading grpcio-1.59.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.3 MB)
+#12 9.987    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 319.4 MB/s eta 0:00:00
+#12 9.999 Downloading h5py-3.8.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.6 MB)
+#12 10.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 871.6 MB/s eta 0:00:00
+#12 10.02 Downloading idna-3.7-py3-none-any.whl (66 kB)
+#12 10.03 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#12 10.05 Downloading jinja2-3.1.4-py3-none-any.whl (133 kB)
+#12 10.06 Downloading joblib-1.3.2-py3-none-any.whl (302 kB)
+#12 10.07 Downloading kiwisolver-1.4.4-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+#12 10.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 712.2 MB/s eta 0:00:00
+#12 10.09 Downloading libclang-16.0.6-py2.py3-none-manylinux2010_x86_64.whl (22.9 MB)
+#12 10.18    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.9/22.9 MB 260.0 MB/s eta 0:00:00
+#12 10.19 Downloading MarkupSafe-2.1.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (25 kB)
+#12 10.20 Downloading opt_einsum-3.3.0-py3-none-any.whl (65 kB)
+#12 10.21 Downloading packaging-24.2-py3-none-any.whl (65 kB)
+#12 10.22 Downloading patsy-0.5.6-py2.py3-none-any.whl (233 kB)
+#12 10.23 Downloading protobuf-3.19.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.1 MB)
+#12 10.23    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 664.1 MB/s eta 0:00:00
+#12 10.24 Downloading pyparsing-3.0.9-py3-none-any.whl (98 kB)
+#12 10.25 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#12 10.27 Downloading rapidfuzz-3.6.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+#12 10.28    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 284.3 MB/s eta 0:00:00
+#12 10.29 Downloading six-1.16.0-py2.py3-none-any.whl (11 kB)
+#12 10.30 Downloading smart_open-6.4.0-py3-none-any.whl (57 kB)
+#12 10.31 Downloading soupsieve-2.5-py3-none-any.whl (36 kB)
+#12 10.32 Downloading tensorboard-2.11.2-py3-none-any.whl (6.0 MB)
+#12 10.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.0/6.0 MB 327.5 MB/s eta 0:00:00
+#12 10.35 Downloading tensorflow_estimator-2.11.0-py2.py3-none-any.whl (439 kB)
+#12 10.37 Downloading tensorflow_io_gcs_filesystem-0.31.0-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (2.4 MB)
+#12 10.38    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 259.1 MB/s eta 0:00:00
+#12 10.39 Downloading termcolor-2.3.0-py3-none-any.whl (6.9 kB)
+#12 10.40 Downloading threadpoolctl-3.2.0-py3-none-any.whl (15 kB)
+#12 10.41 Downloading typing_extensions-4.8.0-py3-none-any.whl (31 kB)
+#12 10.42 Downloading tzdata-2023.3-py2.py3-none-any.whl (341 kB)
+#12 10.43 Downloading urllib3-2.2.1-py3-none-any.whl (121 kB)
+#12 10.44 Downloading wrapt-1.14.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (77 kB)
+#12 10.45 Downloading et_xmlfile-1.1.0-py3-none-any.whl (4.7 kB)
+#12 10.46 Downloading tqdm-4.66.2-py3-none-any.whl (78 kB)
+#12 10.47 Downloading google_auth-2.23.3-py2.py3-none-any.whl (182 kB)
+#12 10.48 Downloading google_auth_oauthlib-0.4.6-py2.py3-none-any.whl (18 kB)
+#12 10.49 Downloading Markdown-3.4.4-py3-none-any.whl (94 kB)
+#12 10.50 Downloading tensorboard_data_server-0.6.1-py3-none-manylinux2010_x86_64.whl (4.9 MB)
+#12 10.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 391.4 MB/s eta 0:00:00
+#12 10.53 Downloading tensorboard_plugin_wit-1.8.1-py3-none-any.whl (781 kB)
+#12 10.53    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 781.3/781.3 kB 495.8 MB/s eta 0:00:00
+#12 10.54 Downloading cachetools-5.3.1-py3-none-any.whl (9.3 kB)
+#12 10.55 Downloading pyasn1_modules-0.3.0-py2.py3-none-any.whl (181 kB)
+#12 10.56 Downloading requests_oauthlib-1.3.1-py2.py3-none-any.whl (23 kB)
+#12 10.57 Downloading rsa-4.9-py3-none-any.whl (34 kB)
+#12 10.58 Downloading oauthlib-3.2.2-py3-none-any.whl (151 kB)
+#12 10.59 Downloading pyasn1-0.5.0-py2.py3-none-any.whl (83 kB)
+#12 11.41 Installing collected packages: tensorboard-plugin-wit, pytz, libclang, flatbuffers, wrapt, urllib3, tzdata, typing-extensions, tqdm, threadpoolctl, termcolor, tensorflow-io-gcs-filesystem, tensorflow-estimator, tensorboard-data-server, soupsieve, smart-open, six, regex, rapidfuzz, pyparsing, pyasn1, protobuf, Pillow, packaging, oauthlib, numpy, MarkupSafe, markdown, lxml, kiwisolver, keras, joblib, itsdangerous, idna, grpcio, gast, fonttools, et-xmlfile, cycler, click, charset-normalizer, certifi, cachetools, blinker, absl-py, WTForms, Werkzeug, scipy, rsa, requests, python-dateutil, pytesseract, pyasn1-modules, patsy, opt-einsum, openpyxl, nltk, Levenshtein, Jinja2, h5py, google-pasta, contourpy, beautifulsoup4, astunparse, scikit-learn, requests-oauthlib, pandas, matplotlib, google-auth, gensim, Flask, statsmodels, seaborn, google-auth-oauthlib, Flask-WTF, Flask-Mail, Flask-Login, tensorboard, tensorflow-cpu
+#12 12.81   Attempting uninstall: packaging
+#12 12.81     Found existing installation: packaging 26.3
+#12 12.81     Uninstalling packaging-26.3:
+#12 12.81       Successfully uninstalled packaging-26.3
+#12 34.99 Successfully installed Flask-3.0.3 Flask-Login-0.6.3 Flask-Mail-0.9.1 Flask-WTF-1.2.1 Jinja2-3.1.4 Levenshtein-0.25.0 MarkupSafe-2.1.5 Pillow-10.3.0 WTForms-3.1.2 Werkzeug-3.0.1 absl-py-1.4.0 astunparse-1.6.3 beautifulsoup4-4.8.2 blinker-1.7.0 cachetools-5.3.1 certifi-2024.2.2 charset-normalizer-3.3.2 click-8.1.7 contourpy-1.0.7 cycler-0.11.0 et-xmlfile-1.1.0 flatbuffers-23.5.26 fonttools-4.38.0 gast-0.4.0 gensim-4.3.2 google-auth-2.23.3 google-auth-oauthlib-0.4.6 google-pasta-0.2.0 grpcio-1.59.0 h5py-3.8.0 idna-3.7 itsdangerous-2.2.0 joblib-1.3.2 keras-2.11.0 kiwisolver-1.4.4 libclang-16.0.6 lxml-4.9.3 markdown-3.4.4 matplotlib-3.7.0 nltk-3.8 numpy-1.21.2 oauthlib-3.2.2 openpyxl-3.1.2 opt-einsum-3.3.0 packaging-24.2 pandas-2.0.3 patsy-0.5.6 protobuf-3.19.6 pyasn1-0.5.0 pyasn1-modules-0.3.0 pyparsing-3.0.9 pytesseract-0.3.10 python-dateutil-2.9.0.post0 pytz-2023.3.post1 rapidfuzz-3.6.2 regex-2023.12.25 requests-2.31.0 requests-oauthlib-1.3.1 rsa-4.9 scikit-learn-1.3.1 scipy-1.7.2 seaborn-0.13.2 six-1.16.0 smart-open-6.4.0 soupsieve-2.5 statsmodels-0.14.0 tensorboard-2.11.2 tensorboard-data-server-0.6.1 tensorboard-plugin-wit-1.8.1 tensorflow-cpu-2.11.0 tensorflow-estimator-2.11.0 tensorflow-io-gcs-filesystem-0.31.0 termcolor-2.3.0 threadpoolctl-3.2.0 tqdm-4.66.2 typing-extensions-4.8.0 tzdata-2023.3 urllib3-2.2.1 wrapt-1.14.1
+#12 34.99 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#12 DONE 43.6s
+
+#13 [ 8/10] RUN python -c "import importlib.metadata as m,json,pathlib,re; norm=lambda n:re.sub(r'[-_.]+','-',n).lower(); lines=(pathlib.Path('/app/requirements.txt').read_text()+'\n'+pathlib.Path('/app/constraints.txt').read_text()).splitlines(); pairs=[re.fullmatch(r'([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+!-]+)',s.strip()) for s in lines if s.strip() and not s.lstrip().startswith('#')]; assert all(pairs),'Non-fixed dependency specification'; expected={norm(v.group(1)):v.group(2) for v in pairs}; installed={norm(d.metadata['Name']):d.version for d in m.distributions()}; mismatches={n:{'actual':v,'expected':expected.get(n)} for n,v in installed.items() if expected.get(n)!=v}; pathlib.Path('/app/pin-audit.json').write_text(json.dumps({'installed':installed,'mismatches':mismatches,'scope':'distribution metadata only; no import or operation probes'},indent=2)+'\n',encoding='utf-8'); assert not mismatches,'Unexpected or unpinned installed distributions'"
+#13 DONE 0.4s
+
+#14 [ 9/10] COPY scripts/bigcode_library_preflight.py /app/preflight.py
+#14 DONE 0.0s
+
+#15 [10/10] COPY configs/bigcode-library-probes.json /app/probes.json
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 7.2s done
+#16 writing image sha256:19ddd5bd9c8adfa39cf43158adcdf93930cbf569ada10607876e40a958c23f3e done
+#16 naming to docker.io/library/bigcode-assets-base:38788380358-1 done
+#16 DONE 7.2s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 960B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${LIBRARY_IMAGE} results in empty or invalid base image name (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/bigcode-assets-base:38788380358-1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 181B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 32.78kB done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/bigcode-assets-base:38788380358-1
+#5 DONE 0.0s
+
+#6 [2/6] COPY scripts/bigcode_asset_build.py /app/asset-build.py
+#6 DONE 0.0s
+
+#7 [3/6] COPY configs/bigcode-assets.json /app/assets.json
+#7 DONE 0.0s
+
+#8 [4/6] RUN BIGCODE_ASSET_BUILD=1 python /app/asset-build.py --config /app/assets.json --output /app/asset-metadata
+#8 0.376 {"build_entry_guard": {"system": "Linux", "machine": "x86_64", "uid": 0, "__file__": "/app/asset-build.py", "envflag": "1", "dockerenv": false, "parent_pin_presence": true}}
+#8 2.236 asset build step: dpkg-before
+#8 2.240 asset build log: dpkg-before stdout
+#8 2.241 adduser	3.134	all	ii 
+#8 2.241 apt	2.6.1	amd64	ii 
+#8 2.241 base-files	12.4+deb12u15	amd64	ii 
+#8 2.241 base-passwd	3.6.1	amd64	ii 
+#8 2.241 bash	5.2.15-2+b13	amd64	ii 
+#8 2.241 bsdutils	1:2.38.1-5+deb12u3	amd64	ii 
+#8 2.241 ca-certificates	20250419~deb12u1	all	ii 
+#8 2.241 coreutils	9.1-1	amd64	ii 
+#8 2.241 dash	0.5.12-2	amd64	ii 
+#8 2.241 debconf	1.5.82	all	ii 
+#8 2.241 debian-archive-keyring	2023.3+deb12u2	all	ii 
+#8 2.241 debianutils	5.7-0.5~deb12u1	amd64	ii 
+#8 2.241 diffutils	1:3.8-4	amd64	ii 
+#8 2.241 dpkg	1.21.23	amd64	ii 
+#8 2.241 e2fsprogs	1.47.0-2+b2	amd64	ii 
+#8 2.241 findutils	4.9.0-4	amd64	ii 
+#8 2.241 gcc-12-base:amd64	12.2.0-14+deb12u1	amd64	ii 
+#8 2.241 gpgv	2.2.40-1.1+deb12u2	amd64	ii 
+#8 2.241 grep	3.8-5	amd64	ii 
+#8 2.241 gzip	1.12-1	amd64	ii 
+#8 2.241 hostname	3.23+nmu1	amd64	ii 
+#8 2.241 init-system-helpers	1.65.2+deb12u1	all	ii 
+#8 2.241 libacl1:amd64	2.3.1-3	amd64	ii 
+#8 2.241 libapt-pkg6.0:amd64	2.6.1	amd64	ii 
+#8 2.241 libattr1:amd64	1:2.5.1-4	amd64	ii 
+#8 2.241 libaudit-common	1:3.0.9-1	all	ii 
+#8 2.241 libaudit1:amd64	1:3.0.9-1	amd64	ii 
+#8 2.241 libblkid1:amd64	2.38.1-5+deb12u3	amd64	ii 
+#8 2.241 libbz2-1.0:amd64	1.0.8-5+b1	amd64	ii 
+#8 2.241 libc-bin	2.36-9+deb12u14	amd64	ii 
+#8 2.241 libc6:amd64	2.36-9+deb12u14	amd64	ii 
+#8 2.241 libcap-ng0:amd64	0.8.3-1+b3	amd64	ii 
+#8 2.241 libcap2:amd64	1:2.66-4+deb12u3+b1	amd64	ii 
+#8 2.241 libcom-err2:amd64	1.47.0-2+b2	amd64	ii 
+#8 2.241 libcrypt1:amd64	1:4.4.33-2	amd64	ii 
+#8 2.241 libdb5.3:amd64	5.3.28+dfsg2-1	amd64	ii 
+#8 2.241 libdebconfclient0:amd64	0.270	amd64	ii 
+#8 2.241 libext2fs2:amd64	1.47.0-2+b2	amd64	ii 
+#8 2.241 libffi8:amd64	3.4.4-1	amd64	ii 
+#8 2.241 libgcc-s1:amd64	12.2.0-14+deb12u1	amd64	ii 
+#8 2.241 libgcrypt20:amd64	1.10.1-3+deb12u1	amd64	ii 
+#8 2.241 libgdbm6:amd64	1.23-3	amd64	ii 
+#8 2.241 libgmp10:amd64	2:6.2.1+dfsg1-1.1	amd64	ii 
+#8 2.241 libgnutls30:amd64	3.7.9-2+deb12u7	amd64	ii 
+#8 2.241 libgpg-error0:amd64	1.46-1	amd64	ii 
+#8 2.241 libgssapi-krb5-2:amd64	1.20.1-2+deb12u5	amd64	ii 
+#8 2.241 libhogweed6:amd64	3.8.1-2	amd64	ii 
+#8 2.241 libidn2-0:amd64	2.3.3-1+b1	amd64	ii 
+#8 2.241 libk5crypto3:amd64	1.20.1-2+deb12u5	amd64	ii 
+#8 2.241 libkeyutils1:amd64	1.6.3-2	amd64	ii 
+#8 2.241 libkrb5-3:amd64	1.20.1-2+deb12u5	amd64	ii 
+#8 2.241 libkrb5support0:amd64	1.20.1-2+deb12u5	amd64	ii 
+#8 2.241 liblz4-1:amd64	1.9.4-1	amd64	ii 
+#8 2.241 liblzma5:amd64	5.4.1-1+deb12u2	amd64	ii 
+#8 2.241 libmd0:amd64	1.0.4-2	amd64	ii 
+#8 2.241 libmount1:amd64	2.38.1-5+deb12u3	amd64	ii 
+#8 2.241 libncursesw6:amd64	6.4-4	amd64	ii 
+#8 2.241 libnettle8:amd64	3.8.1-2	amd64	ii 
+#8 2.241 libnsl2:amd64	1.3.0-2	amd64	ii 
+#8 2.241 libp11-kit0:amd64	0.24.1-2	amd64	ii 
+#8 2.241 libpam-modules:amd64	1.5.2-6+deb12u2	amd64	ii 
+#8 2.241 libpam-modules-bin	1.5.2-6+deb12u2	amd64	ii 
+#8 2.241 libpam-runtime	1.5.2-6+deb12u2	all	ii 
+#8 2.241 libpam0g:amd64	1.5.2-6+deb12u2	amd64	ii 
+#8 2.241 libpcre2-8-0:amd64	10.42-1+deb12u2	amd64	ii 
+#8 2.241 libreadline8:amd64	8.2-1.3	amd64	ii 
+#8 2.241 libseccomp2:amd64	2.5.4-1+deb12u1	amd64	ii 
+#8 2.241 libselinux1:amd64	3.4-1+b6	amd64	ii 
+#8 2.241 libsemanage-common	3.4-1	all	ii 
+#8 2.241 libsemanage2:amd64	3.4-1+b5	amd64	ii 
+#8 2.241 libsepol2:amd64	3.4-2.1	amd64	ii 
+#8 2.241 libsmartcols1:amd64	2.38.1-5+deb12u3	amd64	ii 
+#8 2.241 libsqlite3-0:amd64	3.40.1-2+deb12u2	amd64	ii 
+#8 2.241 libss2:amd64	1.47.0-2+b2	amd64	ii 
+#8 2.241 libssl3:amd64	3.0.22-1~deb12u1	amd64	ii 
+#8 2.241 libstdc++6:amd64	12.2.0-14+deb12u1	amd64	ii 
+#8 2.241 libsystemd0:amd64	252.39-1~deb12u2	amd64	ii 
+#8 2.241 libtasn1-6:amd64	4.19.0-2+deb12u1	amd64	ii 
+#8 2.241 libtinfo6:amd64	6.4-4	amd64	ii 
+#8 2.241 libtirpc-common	1.3.3+ds-1	all	ii 
+#8 2.241 libtirpc3:amd64	1.3.3+ds-1	amd64	ii 
+#8 2.241 libudev1:amd64	252.39-1~deb12u2	amd64	ii 
+#8 2.241 libunistring2:amd64	1.0-2	amd64	ii 
+#8 2.241 libuuid1:amd64	2.38.1-5+deb12u3	amd64	ii 
+#8 2.241 libxxhash0:amd64	0.8.1-1	amd64	ii 
+#8 2.241 libzstd1:amd64	1.5.4+dfsg2-5	amd64	ii 
+#8 2.241 login	1:4.13+dfsg1-1+deb12u2	amd64	ii 
+#8 2.241 logsave	1.47.0-2+b2	amd64	ii 
+#8 2.241 mawk	1.3.4.20200120-3.1	amd64	ii 
+#8 2.241 mount	2.38.1-5+deb12u3	amd64	ii 
+#8 2.241 ncurses-base	6.4-4	all	ii 
+#8 2.241 ncurses-bin	6.4-4	amd64	ii 
+#8 2.241 netbase	6.4	all	ii 
+#8 2.241 openssl	3.0.22-1~deb12u1	amd64	ii 
+#8 2.241 passwd	1:4.13+dfsg1-1+deb12u2	amd64	ii 
+#8 2.241 perl-base	5.36.0-7+deb12u4	amd64	ii 
+#8 2.241 readline-common	8.2-1.3	all	ii 
+#8 2.241 sed	4.9-1+deb12u1	amd64	ii 
+#8 2.241 sysvinit-utils	3.06-4	amd64	ii 
+#8 2.241 tar	1.34+dfsg-1.2+deb12u1	amd64	ii 
+#8 2.241 tzdata	2026c-0+deb12u1	all	ii 
+#8 2.241 usr-is-merged	37~deb12u1	all	ii 
+#8 2.241 util-linux	2.38.1-5+deb12u3	amd64	ii 
+#8 2.241 util-linux-extra	2.38.1-5+deb12u3	amd64	ii 
+#8 2.241 zlib1g:amd64	1:1.2.13.dfsg-1	amd64	ii 
+#8 2.241 
+#8 2.241 asset build log: dpkg-before stderr
+#8 2.241 
+#8 2.241 asset build step: apt-update
+#8 3.810 asset build log: apt-update stdout
+#8 3.810 Get:1 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm InRelease [151 kB]
+#8 3.810 Get:2 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 Packages [8793 kB]
+#8 3.810 Fetched 8944 kB in 1s (7882 kB/s)
+#8 3.810 Reading package lists...
+#8 3.810 
+#8 3.810 asset build log: apt-update stderr
+#8 3.810 W: Download is performed unsandboxed as root as file '/tmp/bigcode-asset-apt-224g57f6/lists/partial/snapshot.debian.org_archive_debian_20250901T000000Z_dists_bookworm_InRelease' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
+#8 3.810 
+#8 3.826 asset build step: apt-download
+#8 14.67 asset build log: apt-download stdout
+#8 14.67 Reading package lists...
+#8 14.67 Building dependency tree...
+#8 14.67 Reading state information...
+#8 14.67 The following additional packages will be installed:
+#8 14.67   fontconfig fontconfig-config libarchive13 libbrotli1 libbsd0 libcairo2
+#8 14.67   libcurl4 libdatrie1 libdeflate0 libexpat1 libfontconfig1 libfreetype6
+#8 14.67   libfribidi0 libgif7 libglib2.0-0 libgomp1 libgraphite2-3 libharfbuzz0b
+#8 14.67   libicu72 libjbig0 libjpeg62-turbo libldap-2.5-0 liblept5 liblerc4
+#8 14.67   libnghttp2-14 libopenjp2-7 libpango-1.0-0 libpangocairo-1.0-0
+#8 14.67   libpangoft2-1.0-0 libpixman-1-0 libpng16-16 libpsl5 librtmp1 libsasl2-2
+#8 14.67   libsasl2-modules-db libssh2-1 libtesseract5 libthai-data libthai0 libtiff6
+#8 14.67   libwebp7 libwebpmux3 libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0
+#8 14.67   libxcb1 libxdmcp6 libxext6 libxml2 libxrender1
+#8 14.67 Suggested packages:
+#8 14.67   lrzip low-memory-monitor
+#8 14.67 Recommended packages:
+#8 14.67   libglib2.0-data shared-mime-info xdg-user-dirs libldap-common publicsuffix
+#8 14.67   libsasl2-modules
+#8 14.67 The following NEW packages will be installed:
+#8 14.67   fontconfig fontconfig-config fonts-dejavu-core libarchive13 libbrotli1
+#8 14.67   libbsd0 libcairo2 libcurl4 libdatrie1 libdeflate0 libexpat1 libfontconfig1
+#8 14.67   libfreetype6 libfribidi0 libgif7 libglib2.0-0 libgomp1 libgraphite2-3
+#8 14.67   libharfbuzz0b libicu72 libjbig0 libjpeg62-turbo libldap-2.5-0 liblept5
+#8 14.67   liblerc4 libnghttp2-14 libopenjp2-7 libpango-1.0-0 libpangocairo-1.0-0
+#8 14.67   libpangoft2-1.0-0 libpixman-1-0 libpng16-16 libpsl5 librtmp1 libsasl2-2
+#8 14.67   libsasl2-modules-db libssh2-1 libtesseract5 libthai-data libthai0 libtiff6
+#8 14.67   libwebp7 libwebpmux3 libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0
+#8 14.67   libxcb1 libxdmcp6 libxext6 libxml2 libxrender1 tesseract-ocr
+#8 14.67   tesseract-ocr-eng tesseract-ocr-osd tesseract-ocr-rus
+#8 14.67 0 upgraded, 57 newly installed, 0 to remove and 0 not upgraded.
+#8 14.67 Need to get 31.6 MB of archives.
+#8 14.67 After this operation, 96.5 MB of additional disk space will be used.
+#8 14.67 Get:1 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libexpat1 amd64 2.5.0-1+deb12u1 [98.9 kB]
+#8 14.67 Get:2 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libbrotli1 amd64 1.0.9-2+b6 [275 kB]
+#8 14.67 Get:3 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libpng16-16 amd64 1.6.39-2 [276 kB]
+#8 14.67 Get:4 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libfreetype6 amd64 2.12.1+dfsg-5+deb12u4 [398 kB]
+#8 14.67 Get:5 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 fonts-dejavu-core all 2.37-6 [1068 kB]
+#8 14.67 Get:6 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 fontconfig-config amd64 2.14.1-4 [315 kB]
+#8 14.67 Get:7 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libfontconfig1 amd64 2.14.1-4 [386 kB]
+#8 14.67 Get:8 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 fontconfig amd64 2.14.1-4 [449 kB]
+#8 14.67 Get:9 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libicu72 amd64 72.1-3 [9376 kB]
+#8 14.67 Get:10 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libxml2 amd64 2.9.14+dfsg-1.3~deb12u1 [687 kB]
+#8 14.67 Get:11 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libarchive13 amd64 3.6.2-1+deb12u2 [343 kB]
+#8 14.67 Get:12 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libbsd0 amd64 0.11.7-2 [117 kB]
+#8 14.67 Get:13 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libpixman-1-0 amd64 0.42.2-1 [546 kB]
+#8 14.67 Get:14 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libxau6 amd64 1:1.0.9-1 [19.7 kB]
+#8 14.67 Get:15 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libxdmcp6 amd64 1:1.1.2-3 [26.3 kB]
+#8 14.67 Get:16 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libxcb1 amd64 1.15-1 [144 kB]
+#8 14.67 Get:17 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libx11-data all 2:1.8.4-2+deb12u2 [292 kB]
+#8 14.67 Get:18 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libx11-6 amd64 2:1.8.4-2+deb12u2 [760 kB]
+#8 14.67 Get:19 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libxcb-render0 amd64 1.15-1 [115 kB]
+#8 14.67 Get:20 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libxcb-shm0 amd64 1.15-1 [105 kB]
+#8 14.67 Get:21 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libxext6 amd64 2:1.3.4-1+b1 [52.9 kB]
+#8 14.67 Get:22 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libxrender1 amd64 1:0.9.10-1.1 [33.2 kB]
+#8 14.67 Get:23 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libcairo2 amd64 1.16.0-7 [575 kB]
+#8 14.67 Get:24 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10 [20.3 kB]
+#8 14.67 Get:25 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10 [59.7 kB]
+#8 14.67 Get:26 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+#8 14.67 Get:27 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u2 [73.0 kB]
+#8 14.67 Get:28 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+#8 14.67 Get:29 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+#8 14.67 Get:30 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libssh2-1 amd64 1.10.0-3+b1 [179 kB]
+#8 14.67 Get:31 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libcurl4 amd64 7.88.1-10+deb12u12 [391 kB]
+#8 14.67 Get:32 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libdatrie1 amd64 0.2.13-2+b1 [43.3 kB]
+#8 14.67 Get:33 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libdeflate0 amd64 1.14-1 [61.4 kB]
+#8 14.67 Get:34 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libfribidi0 amd64 1.0.8-2.1 [65.0 kB]
+#8 14.67 Get:35 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libgif7 amd64 5.2.1-2.5 [46.9 kB]
+#8 14.67 Get:36 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libglib2.0-0 amd64 2.74.6-2+deb12u6 [1400 kB]
+#8 14.67 Get:37 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libgomp1 amd64 12.2.0-14+deb12u1 [116 kB]
+#8 14.67 Get:38 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libgraphite2-3 amd64 1.3.14-1 [81.2 kB]
+#8 14.67 Get:39 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libharfbuzz0b amd64 6.0.0+dfsg-3 [1945 kB]
+#8 14.67 Get:40 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libjbig0 amd64 2.1-6.1 [31.7 kB]
+#8 14.67 Get:41 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libjpeg62-turbo amd64 1:2.1.5-2 [166 kB]
+#8 14.67 Get:42 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libopenjp2-7 amd64 2.5.0-2+deb12u1 [189 kB]
+#8 14.67 Get:43 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 liblerc4 amd64 4.0.0+ds-2 [170 kB]
+#8 14.67 Get:44 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libwebp7 amd64 1.2.4-0.2+deb12u1 [286 kB]
+#8 14.67 Get:45 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libtiff6 amd64 4.5.0-6+deb12u2 [316 kB]
+#8 14.67 Get:46 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libwebpmux3 amd64 1.2.4-0.2+deb12u1 [109 kB]
+#8 14.67 Get:47 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 liblept5 amd64 1.82.0-3+b3 [1050 kB]
+#8 14.67 Get:48 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libthai-data all 0.1.29-1 [176 kB]
+#8 14.67 Get:49 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libthai0 amd64 0.1.29-1 [57.5 kB]
+#8 14.67 Get:50 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libpango-1.0-0 amd64 1.50.12+ds-1 [212 kB]
+#8 14.67 Get:51 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libpangoft2-1.0-0 amd64 1.50.12+ds-1 [47.4 kB]
+#8 14.67 Get:52 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libpangocairo-1.0-0 amd64 1.50.12+ds-1 [34.2 kB]
+#8 14.67 Get:53 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 libtesseract5 amd64 5.3.0-2 [1279 kB]
+#8 14.67 Get:54 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 tesseract-ocr-eng all 1:4.1.0-2 [1594 kB]
+#8 14.67 Get:55 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 tesseract-ocr-osd all 1:4.1.0-2 [2992 kB]
+#8 14.67 Get:56 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 tesseract-ocr amd64 5.3.0-2 [402 kB]
+#8 14.67 Get:57 https://snapshot.debian.org/archive/debian/20250901T000000Z bookworm/main amd64 tesseract-ocr-rus all 1:4.1.0-2 [1274 kB]
+#8 14.67 Fetched 31.6 MB in 10s (3174 kB/s)
+#8 14.67 Download complete and in download only mode
+#8 14.67 
+#8 14.67 asset build log: apt-download stderr
+#8 14.67 W: Download is performed unsandboxed as root as file '/tmp/bigcode-asset-apt-224g57f6/archives/partial/libexpat1_2.5.0-1+deb12u1_amd64.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
+#8 14.67 
+#8 14.73 asset build step: apt-install
+#8 20.61 asset build log: apt-install stdout
+#8 20.61 Reading package lists...
+#8 20.61 Building dependency tree...
+#8 20.61 Reading state information...
+#8 20.61 The following additional packages will be installed:
+#8 20.61   fontconfig fontconfig-config libarchive13 libbrotli1 libbsd0 libcairo2
+#8 20.61   libcurl4 libdatrie1 libdeflate0 libexpat1 libfontconfig1 libfreetype6
+#8 20.61   libfribidi0 libgif7 libglib2.0-0 libgomp1 libgraphite2-3 libharfbuzz0b
+#8 20.61   libicu72 libjbig0 libjpeg62-turbo libldap-2.5-0 liblept5 liblerc4
+#8 20.61   libnghttp2-14 libopenjp2-7 libpango-1.0-0 libpangocairo-1.0-0
+#8 20.61   libpangoft2-1.0-0 libpixman-1-0 libpng16-16 libpsl5 librtmp1 libsasl2-2
+#8 20.61   libsasl2-modules-db libssh2-1 libtesseract5 libthai-data libthai0 libtiff6
+#8 20.61   libwebp7 libwebpmux3 libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0
+#8 20.61   libxcb1 libxdmcp6 libxext6 libxml2 libxrender1
+#8 20.61 Suggested packages:
+#8 20.61   lrzip low-memory-monitor
+#8 20.61 Recommended packages:
+#8 20.61   libglib2.0-data shared-mime-info xdg-user-dirs libldap-common publicsuffix
+#8 20.61   libsasl2-modules
+#8 20.61 The following NEW packages will be installed:
+#8 20.61   fontconfig fontconfig-config fonts-dejavu-core libarchive13 libbrotli1
+#8 20.61   libbsd0 libcairo2 libcurl4 libdatrie1 libdeflate0 libexpat1 libfontconfig1
+#8 20.61   libfreetype6 libfribidi0 libgif7 libglib2.0-0 libgomp1 libgraphite2-3
+#8 20.61   libharfbuzz0b libicu72 libjbig0 libjpeg62-turbo libldap-2.5-0 liblept5
+#8 20.61   liblerc4 libnghttp2-14 libopenjp2-7 libpango-1.0-0 libpangocairo-1.0-0
+#8 20.61   libpangoft2-1.0-0 libpixman-1-0 libpng16-16 libpsl5 librtmp1 libsasl2-2
+#8 20.61   libsasl2-modules-db libssh2-1 libtesseract5 libthai-data libthai0 libtiff6
+#8 20.61   libwebp7 libwebpmux3 libx11-6 libx11-data libxau6 libxcb-render0 libxcb-shm0
+#8 20.61   libxcb1 libxdmcp6 libxext6 libxml2 libxrender1 tesseract-ocr
+#8 20.61   tesseract-ocr-eng tesseract-ocr-osd tesseract-ocr-rus
+#8 20.61 0 upgraded, 57 newly installed, 0 to remove and 0 not upgraded.
+#8 20.61 After this operation, 96.5 MB of additional disk space will be used.
+#8 20.61 Selecting previously unselected package libexpat1:amd64.
+#8 20.61 (Reading database ... 6704 files and directories currently installed.)
+#8 20.61 Preparing to unpack .../00-libexpat1_2.5.0-1+deb12u1_amd64.deb ...
+#8 20.61 Unpacking libexpat1:amd64 (2.5.0-1+deb12u1) ...
+#8 20.61 Selecting previously unselected package libbrotli1:amd64.
+#8 20.61 Preparing to unpack .../01-libbrotli1_1.0.9-2+b6_amd64.deb ...
+#8 20.61 Unpacking libbrotli1:amd64 (1.0.9-2+b6) ...
+#8 20.61 Selecting previously unselected package libpng16-16:amd64.
+#8 20.61 Preparing to unpack .../02-libpng16-16_1.6.39-2_amd64.deb ...
+#8 20.61 Unpacking libpng16-16:amd64 (1.6.39-2) ...
+#8 20.61 Selecting previously unselected package libfreetype6:amd64.
+#8 20.61 Preparing to unpack .../03-libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb ...
+#8 20.61 Unpacking libfreetype6:amd64 (2.12.1+dfsg-5+deb12u4) ...
+#8 20.61 Selecting previously unselected package fonts-dejavu-core.
+#8 20.61 Preparing to unpack .../04-fonts-dejavu-core_2.37-6_all.deb ...
+#8 20.61 Unpacking fonts-dejavu-core (2.37-6) ...
+#8 20.61 Selecting previously unselected package fontconfig-config.
+#8 20.61 Preparing to unpack .../05-fontconfig-config_2.14.1-4_amd64.deb ...
+#8 20.61 Unpacking fontconfig-config (2.14.1-4) ...
+#8 20.61 Selecting previously unselected package libfontconfig1:amd64.
+#8 20.61 Preparing to unpack .../06-libfontconfig1_2.14.1-4_amd64.deb ...
+#8 20.61 Unpacking libfontconfig1:amd64 (2.14.1-4) ...
+#8 20.61 Selecting previously unselected package fontconfig.
+#8 20.61 Preparing to unpack .../07-fontconfig_2.14.1-4_amd64.deb ...
+#8 20.61 Unpacking fontconfig (2.14.1-4) ...
+#8 20.61 Selecting previously unselected package libicu72:amd64.
+#8 20.61 Preparing to unpack .../08-libicu72_72.1-3_amd64.deb ...
+#8 20.61 Unpacking libicu72:amd64 (72.1-3) ...
+#8 20.61 Selecting previously unselected package libxml2:amd64.
+#8 20.61 Preparing to unpack .../09-libxml2_2.9.14+dfsg-1.3~deb12u1_amd64.deb ...
+#8 20.61 Unpacking libxml2:amd64 (2.9.14+dfsg-1.3~deb12u1) ...
+#8 20.61 Selecting previously unselected package libarchive13:amd64.
+#8 20.61 Preparing to unpack .../10-libarchive13_3.6.2-1+deb12u2_amd64.deb ...
+#8 20.61 Unpacking libarchive13:amd64 (3.6.2-1+deb12u2) ...
+#8 20.61 Selecting previously unselected package libbsd0:amd64.
+#8 20.61 Preparing to unpack .../11-libbsd0_0.11.7-2_amd64.deb ...
+#8 20.61 Unpacking libbsd0:amd64 (0.11.7-2) ...
+#8 20.61 Selecting previously unselected package libpixman-1-0:amd64.
+#8 20.61 Preparing to unpack .../12-libpixman-1-0_0.42.2-1_amd64.deb ...
+#8 20.61 Unpacking libpixman-1-0:amd64 (0.42.2-1) ...
+#8 20.61 Selecting previously unselected package libxau6:amd64.
+#8 20.61 Preparing to unpack .../13-libxau6_1%3a1.0.9-1_amd64.deb ...
+#8 20.61 Unpacking libxau6:amd64 (1:1.0.9-1) ...
+#8 20.61 Selecting previously unselected package libxdmcp6:amd64.
+#8 20.61 Preparing to unpack .../14-libxdmcp6_1%3a1.1.2-3_amd64.deb ...
+#8 20.61 Unpacking libxdmcp6:amd64 (1:1.1.2-3) ...
+#8 20.61 Selecting previously unselected package libxcb1:amd64.
+#8 20.61 Preparing to unpack .../15-libxcb1_1.15-1_amd64.deb ...
+#8 20.61 Unpacking libxcb1:amd64 (1.15-1) ...
+#8 20.61 Selecting previously unselected package libx11-data.
+#8 20.61 Preparing to unpack .../16-libx11-data_2%3a1.8.4-2+deb12u2_all.deb ...
+#8 20.61 Unpacking libx11-data (2:1.8.4-2+deb12u2) ...
+#8 20.61 Selecting previously unselected package libx11-6:amd64.
+#8 20.61 Preparing to unpack .../17-libx11-6_2%3a1.8.4-2+deb12u2_amd64.deb ...
+#8 20.61 Unpacking libx11-6:amd64 (2:1.8.4-2+deb12u2) ...
+#8 20.61 Selecting previously unselected package libxcb-render0:amd64.
+#8 20.61 Preparing to unpack .../18-libxcb-render0_1.15-1_amd64.deb ...
+#8 20.61 Unpacking libxcb-render0:amd64 (1.15-1) ...
+#8 20.61 Selecting previously unselected package libxcb-shm0:amd64.
+#8 20.61 Preparing to unpack .../19-libxcb-shm0_1.15-1_amd64.deb ...
+#8 20.61 Unpacking libxcb-shm0:amd64 (1.15-1) ...
+#8 20.61 Selecting previously unselected package libxext6:amd64.
+#8 20.61 Preparing to unpack .../20-libxext6_2%3a1.3.4-1+b1_amd64.deb ...
+#8 20.61 Unpacking libxext6:amd64 (2:1.3.4-1+b1) ...
+#8 20.61 Selecting previously unselected package libxrender1:amd64.
+#8 20.61 Preparing to unpack .../21-libxrender1_1%3a0.9.10-1.1_amd64.deb ...
+#8 20.61 Unpacking libxrender1:amd64 (1:0.9.10-1.1) ...
+#8 20.61 Selecting previously unselected package libcairo2:amd64.
+#8 20.61 Preparing to unpack .../22-libcairo2_1.16.0-7_amd64.deb ...
+#8 20.61 Unpacking libcairo2:amd64 (1.16.0-7) ...
+#8 20.61 Selecting previously unselected package libsasl2-modules-db:amd64.
+#8 20.61 Preparing to unpack .../23-libsasl2-modules-db_2.1.28+dfsg-10_amd64.deb ...
+#8 20.61 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10) ...
+#8 20.61 Selecting previously unselected package libsasl2-2:amd64.
+#8 20.61 Preparing to unpack .../24-libsasl2-2_2.1.28+dfsg-10_amd64.deb ...
+#8 20.61 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10) ...
+#8 20.61 Selecting previously unselected package libldap-2.5-0:amd64.
+#8 20.61 Preparing to unpack .../25-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+#8 20.61 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#8 20.61 Selecting previously unselected package libnghttp2-14:amd64.
+#8 20.61 Preparing to unpack .../26-libnghttp2-14_1.52.0-1+deb12u2_amd64.deb ...
+#8 20.61 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u2) ...
+#8 20.61 Selecting previously unselected package libpsl5:amd64.
+#8 20.61 Preparing to unpack .../27-libpsl5_0.21.2-1_amd64.deb ...
+#8 20.61 Unpacking libpsl5:amd64 (0.21.2-1) ...
+#8 20.61 Selecting previously unselected package librtmp1:amd64.
+#8 20.61 Preparing to unpack .../28-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+#8 20.61 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#8 20.61 Selecting previously unselected package libssh2-1:amd64.
+#8 20.61 Preparing to unpack .../29-libssh2-1_1.10.0-3+b1_amd64.deb ...
+#8 20.61 Unpacking libssh2-1:amd64 (1.10.0-3+b1) ...
+#8 20.61 Selecting previously unselected package libcurl4:amd64.
+#8 20.61 Preparing to unpack .../30-libcurl4_7.88.1-10+deb12u12_amd64.deb ...
+#8 20.61 Unpacking libcurl4:amd64 (7.88.1-10+deb12u12) ...
+#8 20.61 Selecting previously unselected package libdatrie1:amd64.
+#8 20.61 Preparing to unpack .../31-libdatrie1_0.2.13-2+b1_amd64.deb ...
+#8 20.61 Unpacking libdatrie1:amd64 (0.2.13-2+b1) ...
+#8 20.61 Selecting previously unselected package libdeflate0:amd64.
+#8 20.61 Preparing to unpack .../32-libdeflate0_1.14-1_amd64.deb ...
+#8 20.61 Unpacking libdeflate0:amd64 (1.14-1) ...
+#8 20.61 Selecting previously unselected package libfribidi0:amd64.
+#8 20.61 Preparing to unpack .../33-libfribidi0_1.0.8-2.1_amd64.deb ...
+#8 20.61 Unpacking libfribidi0:amd64 (1.0.8-2.1) ...
+#8 20.61 Selecting previously unselected package libgif7:amd64.
+#8 20.61 Preparing to unpack .../34-libgif7_5.2.1-2.5_amd64.deb ...
+#8 20.61 Unpacking libgif7:amd64 (5.2.1-2.5) ...
+#8 20.61 Selecting previously unselected package libglib2.0-0:amd64.
+#8 20.61 Preparing to unpack .../35-libglib2.0-0_2.74.6-2+deb12u6_amd64.deb ...
+#8 20.61 Unpacking libglib2.0-0:amd64 (2.74.6-2+deb12u6) ...
+#8 20.61 Selecting previously unselected package libgomp1:amd64.
+#8 20.61 Preparing to unpack .../36-libgomp1_12.2.0-14+deb12u1_amd64.deb ...
+#8 20.61 Unpacking libgomp1:amd64 (12.2.0-14+deb12u1) ...
+#8 20.61 Selecting previously unselected package libgraphite2-3:amd64.
+#8 20.61 Preparing to unpack .../37-libgraphite2-3_1.3.14-1_amd64.deb ...
+#8 20.61 Unpacking libgraphite2-3:amd64 (1.3.14-1) ...
+#8 20.61 Selecting previously unselected package libharfbuzz0b:amd64.
+#8 20.61 Preparing to unpack .../38-libharfbuzz0b_6.0.0+dfsg-3_amd64.deb ...
+#8 20.61 Unpacking libharfbuzz0b:amd64 (6.0.0+dfsg-3) ...
+#8 20.61 Selecting previously unselected package libjbig0:amd64.
+#8 20.61 Preparing to unpack .../39-libjbig0_2.1-6.1_amd64.deb ...
+#8 20.61 Unpacking libjbig0:amd64 (2.1-6.1) ...
+#8 20.61 Selecting previously unselected package libjpeg62-turbo:amd64.
+#8 20.61 Preparing to unpack .../40-libjpeg62-turbo_1%3a2.1.5-2_amd64.deb ...
+#8 20.61 Unpacking libjpeg62-turbo:amd64 (1:2.1.5-2) ...
+#8 20.61 Selecting previously unselected package libopenjp2-7:amd64.
+#8 20.61 Preparing to unpack .../41-libopenjp2-7_2.5.0-2+deb12u1_amd64.deb ...
+#8 20.61 Unpacking libopenjp2-7:amd64 (2.5.0-2+deb12u1) ...
+#8 20.61 Selecting previously unselected package liblerc4:amd64.
+#8 20.61 Preparing to unpack .../42-liblerc4_4.0.0+ds-2_amd64.deb ...
+#8 20.61 Unpacking liblerc4:amd64 (4.0.0+ds-2) ...
+#8 20.61 Selecting previously unselected package libwebp7:amd64.
+#8 20.61 Preparing to unpack .../43-libwebp7_1.2.4-0.2+deb12u1_amd64.deb ...
+#8 20.61 Unpacking libwebp7:amd64 (1.2.4-0.2+deb12u1) ...
+#8 20.61 Selecting previously unselected package libtiff6:amd64.
+#8 20.61 Preparing to unpack .../44-libtiff6_4.5.0-6+deb12u2_amd64.deb ...
+#8 20.61 Unpacking libtiff6:amd64 (4.5.0-6+deb12u2) ...
+#8 20.61 Selecting previously unselected package libwebpmux3:amd64.
+#8 20.61 Preparing to unpack .../45-libwebpmux3_1.2.4-0.2+deb12u1_amd64.deb ...
+#8 20.61 Unpacking libwebpmux3:amd64 (1.2.4-0.2+deb12u1) ...
+#8 20.61 Selecting previously unselected package liblept5:amd64.
+#8 20.61 Preparing to unpack .../46-liblept5_1.82.0-3+b3_amd64.deb ...
+#8 20.61 Unpacking liblept5:amd64 (1.82.0-3+b3) ...
+#8 20.61 Selecting previously unselected package libthai-data.
+#8 20.61 Preparing to unpack .../47-libthai-data_0.1.29-1_all.deb ...
+#8 20.61 Unpacking libthai-data (0.1.29-1) ...
+#8 20.61 Selecting previously unselected package libthai0:amd64.
+#8 20.61 Preparing to unpack .../48-libthai0_0.1.29-1_amd64.deb ...
+#8 20.61 Unpacking libthai0:amd64 (0.1.29-1) ...
+#8 20.61 Selecting previously unselected package libpango-1.0-0:amd64.
+#8 20.61 Preparing to unpack .../49-libpango-1.0-0_1.50.12+ds-1_amd64.deb ...
+#8 20.61 Unpacking libpango-1.0-0:amd64 (1.50.12+ds-1) ...
+#8 20.61 Selecting previously unselected package libpangoft2-1.0-0:amd64.
+#8 20.61 Preparing to unpack .../50-libpangoft2-1.0-0_1.50.12+ds-1_amd64.deb ...
+#8 20.61 Unpacking libpangoft2-1.0-0:amd64 (1.50.12+ds-1) ...
+#8 20.61 Selecting previously unselected package libpangocairo-1.0-0:amd64.
+#8 20.61 Preparing to unpack .../51-libpangocairo-1.0-0_1.50.12+ds-1_amd64.deb ...
+#8 20.61 Unpacking libpangocairo-1.0-0:amd64 (1.50.12+ds-1) ...
+#8 20.61 Selecting previously unselected package libtesseract5:amd64.
+#8 20.61 Preparing to unpack .../52-libtesseract5_5.3.0-2_amd64.deb ...
+#8 20.61 Unpacking libtesseract5:amd64 (5.3.0-2) ...
+#8 20.61 Selecting previously unselected package tesseract-ocr-eng.
+#8 20.61 Preparing to unpack .../53-tesseract-ocr-eng_1%3a4.1.0-2_all.deb ...
+#8 20.61 Unpacking tesseract-ocr-eng (1:4.1.0-2) ...
+#8 20.61 Selecting previously unselected package tesseract-ocr-osd.
+#8 20.61 Preparing to unpack .../54-tesseract-ocr-osd_1%3a4.1.0-2_all.deb ...
+#8 20.61 Unpacking tesseract-ocr-osd (1:4.1.0-2) ...
+#8 20.61 Selecting previously unselected package tesseract-ocr.
+#8 20.61 Preparing to unpack .../55-tesseract-ocr_5.3.0-2_amd64.deb ...
+#8 20.61 Unpacking tesseract-ocr (5.3.0-2) ...
+#8 20.61 Selecting previously unselected package tesseract-ocr-rus.
+#8 20.61 Preparing to unpack .../56-tesseract-ocr-rus_1%3a4.1.0-2_all.deb ...
+#8 20.61 Unpacking tesseract-ocr-rus (1:4.1.0-2) ...
+#8 20.61 Setting up libexpat1:amd64 (2.5.0-1+deb12u1) ...
+#8 20.61 Setting up libgraphite2-3:amd64 (1.3.14-1) ...
+#8 20.61 Setting up libpixman-1-0:amd64 (0.42.2-1) ...
+#8 20.61 Setting up libxau6:amd64 (1:1.0.9-1) ...
+#8 20.61 Setting up libpsl5:amd64 (0.21.2-1) ...
+#8 20.61 Setting up libicu72:amd64 (72.1-3) ...
+#8 20.61 Setting up liblerc4:amd64 (4.0.0+ds-2) ...
+#8 20.61 Setting up libdatrie1:amd64 (0.2.13-2+b1) ...
+#8 20.61 Setting up libglib2.0-0:amd64 (2.74.6-2+deb12u6) ...
+#8 20.61 No schema files found: doing nothing.
+#8 20.61 Setting up libbrotli1:amd64 (1.0.9-2+b6) ...
+#8 20.61 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u2) ...
+#8 20.61 Setting up libdeflate0:amd64 (1.14-1) ...
+#8 20.61 Setting up tesseract-ocr-eng (1:4.1.0-2) ...
+#8 20.61 Setting up libgomp1:amd64 (12.2.0-14+deb12u1) ...
+#8 20.61 Setting up libjbig0:amd64 (2.1-6.1) ...
+#8 20.61 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10) ...
+#8 20.61 Setting up libjpeg62-turbo:amd64 (1:2.1.5-2) ...
+#8 20.61 Setting up libx11-data (2:1.8.4-2+deb12u2) ...
+#8 20.61 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#8 20.61 Setting up libfribidi0:amd64 (1.0.8-2.1) ...
+#8 20.61 Setting up libpng16-16:amd64 (1.6.39-2) ...
+#8 20.61 Setting up fonts-dejavu-core (2.37-6) ...
+#8 20.61 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10) ...
+#8 20.61 Setting up libwebp7:amd64 (1.2.4-0.2+deb12u1) ...
+#8 20.61 Setting up libgif7:amd64 (5.2.1-2.5) ...
+#8 20.61 Setting up libtiff6:amd64 (4.5.0-6+deb12u2) ...
+#8 20.61 Setting up libopenjp2-7:amd64 (2.5.0-2+deb12u1) ...
+#8 20.61 Setting up libthai-data (0.1.29-1) ...
+#8 20.61 Setting up libssh2-1:amd64 (1.10.0-3+b1) ...
+#8 20.61 Setting up tesseract-ocr-osd (1:4.1.0-2) ...
+#8 20.61 Setting up libwebpmux3:amd64 (1.2.4-0.2+deb12u1) ...
+#8 20.61 Setting up libbsd0:amd64 (0.11.7-2) ...
+#8 20.61 Setting up libxml2:amd64 (2.9.14+dfsg-1.3~deb12u1) ...
+#8 20.61 Setting up tesseract-ocr-rus (1:4.1.0-2) ...
+#8 20.61 Setting up libxdmcp6:amd64 (1:1.1.2-3) ...
+#8 20.61 Setting up libxcb1:amd64 (1.15-1) ...
+#8 20.61 Setting up libarchive13:amd64 (3.6.2-1+deb12u2) ...
+#8 20.61 Setting up libxcb-render0:amd64 (1.15-1) ...
+#8 20.61 Setting up fontconfig-config (2.14.1-4) ...
+#8 20.61 Setting up libxcb-shm0:amd64 (1.15-1) ...
+#8 20.61 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+#8 20.61 Setting up liblept5:amd64 (1.82.0-3+b3) ...
+#8 20.61 Setting up libthai0:amd64 (0.1.29-1) ...
+#8 20.61 Setting up libfreetype6:amd64 (2.12.1+dfsg-5+deb12u4) ...
+#8 20.61 Setting up libcurl4:amd64 (7.88.1-10+deb12u12) ...
+#8 20.61 Setting up libx11-6:amd64 (2:1.8.4-2+deb12u2) ...
+#8 20.61 Setting up libharfbuzz0b:amd64 (6.0.0+dfsg-3) ...
+#8 20.61 Setting up libfontconfig1:amd64 (2.14.1-4) ...
+#8 20.61 Setting up fontconfig (2.14.1-4) ...
+#8 20.61 Regenerating fonts cache... done.
+#8 20.61 Setting up libxrender1:amd64 (1:0.9.10-1.1) ...
+#8 20.61 Setting up libpango-1.0-0:amd64 (1.50.12+ds-1) ...
+#8 20.61 Setting up libxext6:amd64 (2:1.3.4-1+b1) ...
+#8 20.61 Setting up libcairo2:amd64 (1.16.0-7) ...
+#8 20.61 Setting up libtesseract5:amd64 (5.3.0-2) ...
+#8 20.61 Setting up libpangoft2-1.0-0:amd64 (1.50.12+ds-1) ...
+#8 20.61 Setting up libpangocairo-1.0-0:amd64 (1.50.12+ds-1) ...
+#8 20.61 Setting up tesseract-ocr (5.3.0-2) ...
+#8 20.61 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#8 20.61 
+#8 20.61 asset build log: apt-install stderr
+#8 20.61 debconf: delaying package configuration, since apt-utils is not installed
+#8 20.61 
+#8 20.63 asset build step: dpkg-after
+#8 20.63 asset build log: dpkg-after stdout
+#8 20.63 adduser	3.134	all	ii 
+#8 20.63 apt	2.6.1	amd64	ii 
+#8 20.63 base-files	12.4+deb12u15	amd64	ii 
+#8 20.63 base-passwd	3.6.1	amd64	ii 
+#8 20.63 bash	5.2.15-2+b13	amd64	ii 
+#8 20.63 bsdutils	1:2.38.1-5+deb12u3	amd64	ii 
+#8 20.63 ca-certificates	20250419~deb12u1	all	ii 
+#8 20.63 coreutils	9.1-1	amd64	ii 
+#8 20.63 dash	0.5.12-2	amd64	ii 
+#8 20.63 debconf	1.5.82	all	ii 
+#8 20.63 debian-archive-keyring	2023.3+deb12u2	all	ii 
+#8 20.63 debianutils	5.7-0.5~deb12u1	amd64	ii 
+#8 20.63 diffutils	1:3.8-4	amd64	ii 
+#8 20.63 dpkg	1.21.23	amd64	ii 
+#8 20.63 e2fsprogs	1.47.0-2+b2	amd64	ii 
+#8 20.63 findutils	4.9.0-4	amd64	ii 
+#8 20.63 fontconfig	2.14.1-4	amd64	ii 
+#8 20.63 fontconfig-config	2.14.1-4	amd64	ii 
+#8 20.63 fonts-dejavu-core	2.37-6	all	ii 
+#8 20.63 gcc-12-base:amd64	12.2.0-14+deb12u1	amd64	ii 
+#8 20.63 gpgv	2.2.40-1.1+deb12u2	amd64	ii 
+#8 20.63 grep	3.8-5	amd64	ii 
+#8 20.63 gzip	1.12-1	amd64	ii 
+#8 20.63 hostname	3.23+nmu1	amd64	ii 
+#8 20.63 init-system-helpers	1.65.2+deb12u1	all	ii 
+#8 20.63 libacl1:amd64	2.3.1-3	amd64	ii 
+#8 20.63 libapt-pkg6.0:amd64	2.6.1	amd64	ii 
+#8 20.63 libarchive13:amd64	3.6.2-1+deb12u2	amd64	ii 
+#8 20.63 libattr1:amd64	1:2.5.1-4	amd64	ii 
+#8 20.63 libaudit-common	1:3.0.9-1	all	ii 
+#8 20.63 libaudit1:amd64	1:3.0.9-1	amd64	ii 
+#8 20.63 libblkid1:amd64	2.38.1-5+deb12u3	amd64	ii 
+#8 20.63 libbrotli1:amd64	1.0.9-2+b6	amd64	ii 
+#8 20.63 libbsd0:amd64	0.11.7-2	amd64	ii 
+#8 20.63 libbz2-1.0:amd64	1.0.8-5+b1	amd64	ii 
+#8 20.63 libc-bin	2.36-9+deb12u14	amd64	ii 
+#8 20.63 libc6:amd64	2.36-9+deb12u14	amd64	ii 
+#8 20.63 libcairo2:amd64	1.16.0-7	amd64	ii 
+#8 20.63 libcap-ng0:amd64	0.8.3-1+b3	amd64	ii 
+#8 20.63 libcap2:amd64	1:2.66-4+deb12u3+b1	amd64	ii 
+#8 20.63 libcom-err2:amd64	1.47.0-2+b2	amd64	ii 
+#8 20.63 libcrypt1:amd64	1:4.4.33-2	amd64	ii 
+#8 20.63 libcurl4:amd64	7.88.1-10+deb12u12	amd64	ii 
+#8 20.63 libdatrie1:amd64	0.2.13-2+b1	amd64	ii 
+#8 20.63 libdb5.3:amd64	5.3.28+dfsg2-1	amd64	ii 
+#8 20.63 libdebconfclient0:amd64	0.270	amd64	ii 
+#8 20.63 libdeflate0:amd64	1.14-1	amd64	ii 
+#8 20.63 libexpat1:amd64	2.5.0-1+deb12u1	amd64	ii 
+#8 20.63 libext2fs2:amd64	1.47.0-2+b2	amd64	ii 
+#8 20.63 libffi8:amd64	3.4.4-1	amd64	ii 
+#8 20.63 libfontconfig1:amd64	2.14.1-4	amd64	ii 
+#8 20.63 libfreetype6:amd64	2.12.1+dfsg-5+deb12u4	amd64	ii 
+#8 20.63 libfribidi0:amd64	1.0.8-2.1	amd64	ii 
+#8 20.63 libgcc-s1:amd64	12.2.0-14+deb12u1	amd64	ii 
+#8 20.63 libgcrypt20:amd64	1.10.1-3+deb12u1	amd64	ii 
+#8 20.63 libgdbm6:amd64	1.23-3	amd64	ii 
+#8 20.63 libgif7:amd64	5.2.1-2.5	amd64	ii 
+#8 20.63 libglib2.0-0:amd64	2.74.6-2+deb12u6	amd64	ii 
+#8 20.63 libgmp10:amd64	2:6.2.1+dfsg1-1.1	amd64	ii 
+#8 20.63 libgnutls30:amd64	3.7.9-2+deb12u7	amd64	ii 
+#8 20.63 libgomp1:amd64	12.2.0-14+deb12u1	amd64	ii 
+#8 20.63 libgpg-error0:amd64	1.46-1	amd64	ii 
+#8 20.63 libgraphite2-3:amd64	1.3.14-1	amd64	ii 
+#8 20.63 libgssapi-krb5-2:amd64	1.20.1-2+deb12u5	amd64	ii 
+#8 20.63 libharfbuzz0b:amd64	6.0.0+dfsg-3	amd64	ii 
+#8 20.63 libhogweed6:amd64	3.8.1-2	amd64	ii 
+#8 20.63 libicu72:amd64	72.1-3	amd64	ii 
+#8 20.63 libidn2-0:amd64	2.3.3-1+b1	amd64	ii 
+#8 20.63 libjbig0:amd64	2.1-6.1	amd64	ii 
+#8 20.63 libjpeg62-turbo:amd64	1:2.1.5-2	amd64	ii 
+#8 20.63 libk5crypto3:amd64	1.20.1-2+deb12u5	amd64	ii 
+#8 20.63 libkeyutils1:amd64	1.6.3-2	amd64	ii 
+#8 20.63 libkrb5-3:amd64	1.20.1-2+deb12u5	amd64	ii 
+#8 20.63 libkrb5support0:amd64	1.20.1-2+deb12u5	amd64	ii 
+#8 20.63 libldap-2.5-0:amd64	2.5.13+dfsg-5	amd64	ii 
+#8 20.63 liblept5:amd64	1.82.0-3+b3	amd64	ii 
+#8 20.63 liblerc4:amd64	4.0.0+ds-2	amd64	ii 
+#8 20.63 liblz4-1:amd64	1.9.4-1	amd64	ii 
+#8 20.63 liblzma5:amd64	5.4.1-1+deb12u2	amd64	ii 
+#8 20.63 libmd0:amd64	1.0.4-2	amd64	ii 
+#8 20.63 libmount1:amd64	2.38.1-5+deb12u3	amd64	ii 
+#8 20.63 libncursesw6:amd64	6.4-4	amd64	ii 
+#8 20.63 libnettle8:amd64	3.8.1-2	amd64	ii 
+#8 20.63 libnghttp2-14:amd64	1.52.0-1+deb12u2	amd64	ii 
+#8 20.63 libnsl2:amd64	1.3.0-2	amd64	ii 
+#8 20.63 libopenjp2-7:amd64	2.5.0-2+deb12u1	amd64	ii 
+#8 20.63 libp11-kit0:amd64	0.24.1-2	amd64	ii 
+#8 20.63 libpam-modules:amd64	1.5.2-6+deb12u2	amd64	ii 
+#8 20.63 libpam-modules-bin	1.5.2-6+deb12u2	amd64	ii 
+#8 20.63 libpam-runtime	1.5.2-6+deb12u2	all	ii 
+#8 20.63 libpam0g:amd64	1.5.2-6+deb12u2	amd64	ii 
+#8 20.63 libpango-1.0-0:amd64	1.50.12+ds-1	amd64	ii 
+#8 20.63 libpangocairo-1.0-0:amd64	1.50.12+ds-1	amd64	ii 
+#8 20.63 libpangoft2-1.0-0:amd64	1.50.12+ds-1	amd64	ii 
+#8 20.63 libpcre2-8-0:amd64	10.42-1+deb12u2	amd64	ii 
+#8 20.63 libpixman-1-0:amd64	0.42.2-1	amd64	ii 
+#8 20.63 libpng16-16:amd64	1.6.39-2	amd64	ii 
+#8 20.63 libpsl5:amd64	0.21.2-1	amd64	ii 
+#8 20.63 libreadline8:amd64	8.2-1.3	amd64	ii 
+#8 20.63 librtmp1:amd64	2.4+20151223.gitfa8646d.1-2+b2	amd64	ii 
+#8 20.63 libsasl2-2:amd64	2.1.28+dfsg-10	amd64	ii 
+#8 20.63 libsasl2-modules-db:amd64	2.1.28+dfsg-10	amd64	ii 
+#8 20.63 libseccomp2:amd64	2.5.4-1+deb12u1	amd64	ii 
+#8 20.63 libselinux1:amd64	3.4-1+b6	amd64	ii 
+#8 20.63 libsemanage-common	3.4-1	all	ii 
+#8 20.63 libsemanage2:amd64	3.4-1+b5	amd64	ii 
+#8 20.63 libsepol2:amd64	3.4-2.1	amd64	ii 
+#8 20.63 libsmartcols1:amd64	2.38.1-5+deb12u3	amd64	ii 
+#8 20.63 libsqlite3-0:amd64	3.40.1-2+deb12u2	amd64	ii 
+#8 20.63 libss2:amd64	1.47.0-2+b2	amd64	ii 
+#8 20.63 libssh2-1:amd64	1.10.0-3+b1	amd64	ii 
+#8 20.63 libssl3:amd64	3.0.22-1~deb12u1	amd64	ii 
+#8 20.63 libstdc++6:amd64	12.2.0-14+deb12u1	amd64	ii 
+#8 20.63 libsystemd0:amd64	252.39-1~deb12u2	amd64	ii 
+#8 20.63 libtasn1-6:amd64	4.19.0-2+deb12u1	amd64	ii 
+#8 20.63 libtesseract5:amd64	5.3.0-2	amd64	ii 
+#8 20.63 libthai-data	0.1.29-1	all	ii 
+#8 20.63 libthai0:amd64	0.1.29-1	amd64	ii 
+#8 20.63 libtiff6:amd64	4.5.0-6+deb12u2	amd64	ii 
+#8 20.63 libtinfo6:amd64	6.4-4	amd64	ii 
+#8 20.63 libtirpc-common	1.3.3+ds-1	all	ii 
+#8 20.63 libtirpc3:amd64	1.3.3+ds-1	amd64	ii 
+#8 20.63 libudev1:amd64	252.39-1~deb12u2	amd64	ii 
+#8 20.63 libunistring2:amd64	1.0-2	amd64	ii 
+#8 20.63 libuuid1:amd64	2.38.1-5+deb12u3	amd64	ii 
+#8 20.63 libwebp7:amd64	1.2.4-0.2+deb12u1	amd64	ii 
+#8 20.63 libwebpmux3:amd64	1.2.4-0.2+deb12u1	amd64	ii 
+#8 20.63 libx11-6:amd64	2:1.8.4-2+deb12u2	amd64	ii 
+#8 20.63 libx11-data	2:1.8.4-2+deb12u2	all	ii 
+#8 20.63 libxau6:amd64	1:1.0.9-1	amd64	ii 
+#8 20.63 libxcb-render0:amd64	1.15-1	amd64	ii 
+#8 20.63 libxcb-shm0:amd64	1.15-1	amd64	ii 
+#8 20.63 libxcb1:amd64	1.15-1	amd64	ii 
+#8 20.63 libxdmcp6:amd64	1:1.1.2-3	amd64	ii 
+#8 20.63 libxext6:amd64	2:1.3.4-1+b1	amd64	ii 
+#8 20.63 libxml2:amd64	2.9.14+dfsg-1.3~deb12u1	amd64	ii 
+#8 20.63 libxrender1:amd64	1:0.9.10-1.1	amd64	ii 
+#8 20.63 libxxhash0:amd64	0.8.1-1	amd64	ii 
+#8 20.63 libzstd1:amd64	1.5.4+dfsg2-5	amd64	ii 
+#8 20.63 login	1:4.13+dfsg1-1+deb12u2	amd64	ii 
+#8 20.63 logsave	1.47.0-2+b2	amd64	ii 
+#8 20.63 mawk	1.3.4.20200120-3.1	amd64	ii 
+#8 20.63 mount	2.38.1-5+deb12u3	amd64	ii 
+#8 20.63 ncurses-base	6.4-4	all	ii 
+#8 20.63 ncurses-bin	6.4-4	amd64	ii 
+#8 20.63 netbase	6.4	all	ii 
+#8 20.63 openssl	3.0.22-1~deb12u1	amd64	ii 
+#8 20.63 passwd	1:4.13+dfsg1-1+deb12u2	amd64	ii 
+#8 20.63 perl-base	5.36.0-7+deb12u4	amd64	ii 
+#8 20.63 readline-common	8.2-1.3	all	ii 
+#8 20.63 sed	4.9-1+deb12u1	amd64	ii 
+#8 20.63 sysvinit-utils	3.06-4	amd64	ii 
+#8 20.63 tar	1.34+dfsg-1.2+deb12u1	amd64	ii 
+#8 20.63 tesseract-ocr	5.3.0-2	amd64	ii 
+#8 20.63 tesseract-ocr-eng	1:4.1.0-2	all	ii 
+#8 20.63 tesseract-ocr-osd	1:4.1.0-2	all	ii 
+#8 20.63 tesseract-ocr-rus	1:4.1.0-2	all	ii 
+#8 20.63 tzdata	2026c-0+deb12u1	all	ii 
+#8 20.63 usr-is-merged	37~deb12u1	all	ii 
+#8 20.63 util-linux	2.38.1-5+deb12u3	amd64	ii 
+#8 20.63 util-linux-extra	2.38.1-5+deb12u3	amd64	ii 
+#8 20.63 zlib1g:amd64	1:1.2.13.dfsg-1	amd64	ii 
+#8 20.63 
+#8 20.63 asset build log: dpkg-after stderr
+#8 20.63 
+#8 20.77 Verified asset installation completed; no probes executed.
+#8 DONE 21.7s
+
+#9 [5/6] COPY scripts/bigcode_asset_preflight.py /app/asset-preflight.py
+#9 DONE 0.0s
+
+#10 [6/6] COPY scripts/bigcode_library_preflight.py /app/library_preflight.py
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 3.9s done
+#11 writing image sha256:f56bd3b42f34f55f735e485037aa88bb5280b4b41179f1fcb70eb862d9eb65a6 done
+#11 naming to docker.io/library/bigcode-scorer-assets:38788380358-1 done
+#11 DONE 3.9s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${LIBRARY_IMAGE} results in empty or invalid base image name (line 2)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 671B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${ASSET_IMAGE} results in empty or invalid base image name (line 2)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/bigcode-scorer-assets:38788380358-1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 181B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 152.38kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/bigcode-scorer-assets:38788380358-1
+#5 DONE 0.0s
+
+#6 [2/4] COPY vendor/bigcodebench /app/vendor/bigcodebench
+#6 DONE 0.0s
+
+#7 [3/4] COPY src/verifier_study /app/src/verifier_study
+#7 DONE 0.0s
+
+#8 [4/4] COPY scripts/bigcode_selected_scorer.py scripts/bigcode_synthetic_preflight.py scripts/bigcode_scoring_runtime.py scripts/answer_budget_score_batch.py scripts/bigcode_transport.py scripts/answer_budget_real_score.py /app/
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 2.2s done
+#9 writing image sha256:40e48f9d62e470c11bd6df89de1a575a43966c51101b1be3c9ffb1c7fd417940 done
+#9 naming to docker.io/library/bigcode-scorer:38788380358-1 done
+#9 DONE 2.2s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${ASSET_IMAGE} results in empty or invalid base image name (line 2)
