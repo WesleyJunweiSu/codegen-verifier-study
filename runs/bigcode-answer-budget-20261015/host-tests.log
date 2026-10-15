@@ -1,0 +1,9 @@
+test_forced_and_natural_closure_inputs (test_answer_budget.AnswerBudgetTests.test_forced_and_natural_closure_inputs) ... ok
+test_missing_answers_remain_unselected (test_answer_budget.AnswerBudgetTests.test_missing_answers_remain_unselected) ... ok
+test_replay_validation_detects_mutated_input_and_token_charge (test_answer_budget.AnswerBudgetTests.test_replay_validation_detects_mutated_input_and_token_charge) ... ok
+test_schedule_cache_is_call_identity_not_correctness (test_answer_budget.AnswerBudgetTests.test_schedule_cache_is_call_identity_not_correctness) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

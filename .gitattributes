@@ -62,3 +62,9 @@ docker/bigcode-development/** -text
 .github/workflows/bigcode-development-score.yml -text
 tests/test_bigcode_real_score.py -text
 scripts/analyze_bigcode_development.py -text
+
+configs/answer-budget-development.json -text
+src/verifier_study/answer_budget.py -text
+scripts/answer_budget.py -text
+tests/test_answer_budget.py -text
+runs/bigcode-answer-budget-20261015/** -text

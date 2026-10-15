@@ -1,0 +1,32 @@
+{
+  "run_id": "bigcode-answer-budget-20261015",
+  "parent_run": "bigcode-budget-development-20261010",
+  "arms": [
+    "original",
+    "no_trace",
+    "reserved"
+  ],
+  "reasoning_prefix_cap": 3072,
+  "answer_cap": 1024,
+  "control_cap": 4096,
+  "cumulative_session_seconds": 28800,
+  "soft_call_seconds": 300,
+  "hard_grace_seconds": 15,
+  "gpu_minimum_free_mib": 9216,
+  "paid_gpu_api_spend": 0,
+  "automatic_retries": 0,
+  "scoring": {
+    "task_count": 48,
+    "arms": 3,
+    "reference_first": true,
+    "batches": 4,
+    "tasks_per_batch": 12,
+    "max_programs_per_batch": 48,
+    "max_driver_seconds_per_batch": 3300,
+    "native_timeout_seconds": 240,
+    "outer_timeout_seconds": 255,
+    "max_attempts": 1,
+    "missingness": "All48 denominator, unknown on incomplete generation/reference/infrastructure; pair original-reserved primary, no_trace-reserved secondary",
+    "release": "Scoring launch remains closed until this generation seal and three-arm transport review; reuse unchanged isolated worker/dependencies"
+  }
+}

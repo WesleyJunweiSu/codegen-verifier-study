@@ -1,0 +1,27 @@
+{
+  "reviewer": "same agent separate critique; nonblind, not independent",
+  "generation_ready": true,
+  "plan_sha256": "0fc7ff0fa0cb9ae03136f0911d3ed25a01df851beb33dd97d0274c1f0a3d127c",
+  "host_contracts_passed": 4,
+  "additional_saved_checks": [
+    "Literal end-to-end three-arm selections including forced delimiter; no code execution",
+    "All48 receive exactly2 reserved stages",
+    "Maximum assembled prompt and output fit context without truncation",
+    "All frozen source hashes match"
+  ],
+  "limits": {
+    "new_calls": 127,
+    "new_output_tokens": 323584,
+    "wall_seconds": 28800,
+    "paid_gpu_api": 0
+  },
+  "limitations": [
+    "Stage2 RNG reset and re-prefill are explicit joint treatment factors; not pure compute or faithfulness causality",
+    "Cached controls across dates; no randomized latency interpretation",
+    "No new iid-pool experiment; P0 matched-budget question remains unresolved",
+    "Three-arm scoring transport must still be adapted/reviewed before scoring; unchanged native worker and environment",
+    "Returned calls stopped by soft wall limit count as attempted arm allocation, not semantic completion; unattempted answer stage remains unknown",
+    "No guarantee that answer completion improves correctness; retain all48 and all costs"
+  ],
+  "protected_sets": "No final100/reserve78/confirmation access; reused48 development is adaptive"
+}

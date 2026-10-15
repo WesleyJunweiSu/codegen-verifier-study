@@ -1,0 +1,10 @@
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:13: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:19: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\W'
+{"tasks": 48, "cached_calls": 65, "new_calls_ceiling": 127, "new_output_ceiling": 323584, "excluded_cache": [{"task_id": "BigCodeBench/530", "arm": "reasoning", "reason": "wall_censored_or_not_terminal"}]}
