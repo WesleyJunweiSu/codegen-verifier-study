@@ -1,0 +1,20 @@
+{
+  "time_utc": "2026-10-15T13:13:34.754062+00:00",
+  "progress": {
+    "status": "running",
+    "new_calls": 1,
+    "planned_new_calls": 127,
+    "output_tokens": 3072,
+    "session_seconds": 189.875
+  },
+  "active_call": {
+    "task_id": "BigCodeBench/199",
+    "stage": "reserved_answer",
+    "max_new_tokens": 1024,
+    "seed": 2893397403,
+    "input_tokens": 3817,
+    "input_ids_sha256": "de142ed73d9fb24efe5032f78afffb568a977381b570497421167ab1670f7214",
+    "started_utc": "2026-10-15T13:11:42.021398+00:00"
+  },
+  "note": "Running snapshot only; live journals authoritative. No new task accuracy measured."
+}

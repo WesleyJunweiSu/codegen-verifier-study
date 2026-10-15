@@ -1,0 +1,30 @@
+{
+  "updated_utc": "2026-10-15T13:13:34.754062+00:00",
+  "stage": "generation_running",
+  "source_commit": "665822355359927eb294931601e93c5112c6d869",
+  "worker_pid": 20312,
+  "launcher_pid": 16040,
+  "start_utc": "2026-10-15T13:08:32.140130+00:00",
+  "limit_seconds": 28800,
+  "new_calls_ceiling": 127,
+  "new_output_ceiling": 323584,
+  "cached_control_calls": 65,
+  "scoring_ready": false,
+  "scoring_calls": 0,
+  "private_repo_required": true,
+  "automatic_retry": false,
+  "protected_final100_used": false,
+  "reserve78_used": false,
+  "next_action": "Check actual process20312 and active journals before any action; never launch duplicate. On complete/deadline seal, audit all48x3 decisions and costs, commit then adapt the existing tested batch kernel/transport for three arms under frozen192-program/13200s scoring ceiling. No additional dependency or synthetic-preflight batch. Crash/journal mismatch requires explicit recovery review, never silent retry. Parent generation/scoring immutable.",
+  "generation_command": "research Python -B -X utf8 scripts/answer_budget.py generate (only if no launch/session existed; current run already started)",
+  "experiment_card": "experiment-card.md",
+  "progress_snapshot": {
+    "status": "running",
+    "new_calls": 1,
+    "planned_new_calls": 127,
+    "output_tokens": 3072,
+    "session_seconds": 189.875
+  },
+  "launch_free_mib": 9499,
+  "first_phase_started": true
+}

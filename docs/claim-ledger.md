@@ -90,3 +90,6 @@ Evidence: `runs/`, technical report, experiment log. Never describe inherited ge
 
 
 2026-10-14 external development:48 enrolled,33 generated under7198.047s budget. Reasoning3success/29failure/16unknown, nonthinking9/23/16; known pairs2wins8losses. Full48 paired bounds[-45.83,+20.83]pp, not a confidence interval. No observed gain, no independent replication, no completed iid best-of-N control, no content causality.22unclosed reasoning attempts plus3format failures explain answer availability loss descriptively. Reference657 invalid remains unknown; no retries.4 scoring batches/88 executions complete;152raw files audited. Final100/reserve78/confirmation untouched; all48 external development now exposed. See docs/bigcode-development-results.md.
+
+
+2026-10-15 answer-budget intervention frozen/launched on all48 exposed external development tasks.65cached controls; <=127newcalls/323584tokens/8h localGPU. Reserved3072+1024 versus original4096 and single-shot no-trace4096; re-prefill and RNG reset are bundled treatment factors. Four host contracts and literal end-to-end gate pass, not scientific results. No new accuracy gain, content causality or independent replication claim. Full iid budgeted pool remains unresolved; protected sets untouched. See runs/bigcode-answer-budget-20261015.

@@ -1,0 +1,6 @@
+{
+  "automatic_retry": false,
+  "time_utc": "2026-10-15T13:08:30.8879903Z",
+  "operation": "frozen answer-budget generate",
+  "source_commit": "665822355359927eb294931601e93c5112c6d869"
+}
