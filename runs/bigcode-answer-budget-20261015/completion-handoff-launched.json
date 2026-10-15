@@ -1,0 +1,25 @@
+{
+  "verified_utc": "2026-10-15T15:25:20.686524+00:00",
+  "source_commit": "f3e27c31d4d15290c7489321a7e55cb6ea72e81b",
+  "recovery_worker_pid": 20824,
+  "recovery_launcher_pid": 21140,
+  "completion_worker_pid": 9072,
+  "generation_snapshot": {
+    "status": "running",
+    "recorded_calls": 34,
+    "planned_recorded_calls": 126,
+    "interrupted_calls": 1,
+    "output_tokens": 61123,
+    "recovery_session_seconds": 603.1719999999999,
+    "absolute_deadline_utc": "2026-10-15T21:08:32.140130+00:00"
+  },
+  "completion_snapshot": {
+    "status": "waiting_for_existing_generation_seal",
+    "time_utc": "2026-10-15T15:24:02.925835+00:00",
+    "absolute_deadline_utc": "2026-10-15T21:08:32.140130+00:00"
+  },
+  "remote_private": true,
+  "active_github_scoring_runs": 0,
+  "outputs_currently_scored": false,
+  "next_action": "Existing background handoff automatically commits a closed seal, exports existing48devcache, scores once, audits actual accuracy/matrices/costs and pushes. Do not launch duplicate. Failure requires review."
+}
