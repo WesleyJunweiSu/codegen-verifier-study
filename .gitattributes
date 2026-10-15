@@ -68,3 +68,6 @@ src/verifier_study/answer_budget.py -text
 scripts/answer_budget.py -text
 tests/test_answer_budget.py -text
 runs/bigcode-answer-budget-20261015/** -text
+
+.github/workflows/answer-budget-score.yml -text
+docker/answer-budget/** -text

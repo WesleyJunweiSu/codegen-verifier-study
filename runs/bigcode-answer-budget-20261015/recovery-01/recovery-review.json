@@ -1,0 +1,47 @@
+{
+  "status": "reviewed_one_time_operational_recovery",
+  "user_authorization": "Continue checkpoint and complete scoring; no automatic retry of interrupted call",
+  "automatic_retries": 0,
+  "skipped_schedule_indexes": [
+    31
+  ],
+  "interrupted_task_id": "BigCodeBench/509",
+  "interrupted_stage": "reserved_answer",
+  "completed_original_calls": 31,
+  "remaining_never_started_calls": 95,
+  "max_recorded_calls": 126,
+  "max_total_attempts": 127,
+  "lost_input_tokens": 3610,
+  "lost_output_token_bounds": [
+    0,
+    1024
+  ],
+  "original_output_ceiling": 323584,
+  "absolute_deadline_utc": "2026-10-15T21:08:32.140130+00:00",
+  "reviewed_utc": "2026-10-15T15:13:00.275056+00:00",
+  "reviewer": "Root plus another model agent; same repository, not independent human peer review",
+  "host_contracts_passed": 6,
+  "host_contract_duration_seconds": 0.051,
+  "tests_scope": "Literal CPU JSON/input/token/schedule contracts; no task execution, model calls or hidden access",
+  "bindings": {
+    "scripts/answer_budget_recovery.py": "64f7b45a01c3743888e725c82caa8ef374e9b179f943046ffa8818ad2141ca04",
+    "tests/test_answer_budget_recovery.py": "9acb4fbe7e930b5f78f4b825288cc2bee1f9d363f095ce4372f243b5c9d4ba01",
+    "runs/bigcode-answer-budget-20261015/plan.json": "0fc7ff0fa0cb9ae03136f0911d3ed25a01df851beb33dd97d0274c1f0a3d127c",
+    "runs/bigcode-answer-budget-20261015/cached-generations.json": "c141143e2d65be291dd98266c5fcef1f84763cef107ea9fbe6357654f241ca26",
+    "runs/bigcode-answer-budget-20261015/generations.jsonl": "c2ad4c449e16bd4662297fc05700cfda15f81a2c3e38ea7a5e8698324b9cc7f0",
+    "runs/bigcode-answer-budget-20261015/active-call.json": "a65e132aa96135ccc1ef8b8539c993110ddae7cc0d3dc06c5aa0cba7ebe8d1e7",
+    "runs/bigcode-answer-budget-20261015/execution.lock": "035a71140dd9d1b8c0181bfe04ace89218fc2c8fa8dd4e5082b23f22caa84b40",
+    "runs/bigcode-answer-budget-20261015/session-active.json": "5abfd0ec9105e778118fd937631d63a1d37b5dbd7f69c221f8550987507f8434",
+    "runs/bigcode-answer-budget-20261015/progress.json": "c033ef561c892e90bae9992fb0488ac708907e575f7bca67491813c16cbff28e",
+    "runs/bigcode-answer-budget-20261015/launch.stdout.log": "ba8860a6372aef37952719aa1204ac43f69ff2886972b0fbc2f01df5670a3643",
+    "runs/bigcode-answer-budget-20261015/launch.stderr.log": "79f50a5b397f68b2223623606dc3bb6f8917035be2ef3f1634ae98ffd343f7c1",
+    "runs/bigcode-answer-budget-20261015/launch.json": "4f56d3a478d3861ba2029a3bf6ad9399b591b032c31701ea5ce63f3f13f52de8",
+    "runs/bigcode-answer-budget-20261015/launcher.json": "6ff28af6855ccd4b61ae15041222b15c96b7a97c8e92ea43985864bf8a72c49b",
+    "runs/bigcode-answer-budget-20261015/method-review.json": "2eedaf338e63aab8c449c94dd2b0ef348ee8d4a2e57edd4de48c796e3065fc63",
+    "runs/bigcode-answer-budget-20261015/experiment-card.md": "157be6bb470adebe6d9e6a16c61563fbec36e4c882688492f90f38054de44773",
+    "runs/bigcode-answer-budget-20261015/recovery-01/effective-plan.json": "cb61ab7965cc3b935167b9d22535dddfeef5d94dc784f4dbc180355da29c8110",
+    "runs/bigcode-answer-budget-20261015/recovery-01/interruption-observation.json": "e0ae66607c85da65982112f63e7f8584f56caa280e9545be0b2e9eacb0ebc5f6",
+    "runs/bigcode-answer-budget-20261015/recovery-01/README.md": "34b4db0f65b9aeff21ef6ec92fa3010610be6b2d0e5480bdeb6845382e3abf2b"
+  },
+  "deviation": "Two sessions instead of one; original absolute deadline retained including downtime. Lost answer never retried. All48 and144decisions retained."
+}

@@ -1,0 +1,22 @@
+{
+  "observed_utc": "2026-10-15T15:05:15Z",
+  "original_process_id": 20312,
+  "process_absent": true,
+  "other_python_processes_observed": 0,
+  "windows_last_boot_utc": "2026-10-15T14:58:12Z",
+  "persisted_new_calls": 31,
+  "persisted_output_tokens": 54464,
+  "active_call": {
+    "task_id": "BigCodeBench/509",
+    "stage": "reserved_answer",
+    "max_new_tokens": 1024,
+    "seed": 2331697865,
+    "input_tokens": 3610,
+    "input_ids_sha256": "795b190e9d977118d0eb33cc207c2373c891a8b08af441d05a2adc7fd897072e",
+    "started_utc": "2026-10-15T14:03:59.019369+00:00"
+  },
+  "failure_file_present": false,
+  "original_seal_present": false,
+  "cause": "Process is absent and host rebooted; exact termination time/cause and lost tokens unknown. System event query returned no matching rows.",
+  "recovery_authorization": "User explicitly requested checkpoint continuation, completion of scoring and push to existing private repository."
+}

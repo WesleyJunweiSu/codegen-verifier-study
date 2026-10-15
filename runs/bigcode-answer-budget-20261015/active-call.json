@@ -1,0 +1,9 @@
+{
+  "task_id": "BigCodeBench/509",
+  "stage": "reserved_answer",
+  "max_new_tokens": 1024,
+  "seed": 2331697865,
+  "input_tokens": 3610,
+  "input_ids_sha256": "795b190e9d977118d0eb33cc207c2373c891a8b08af441d05a2adc7fd897072e",
+  "started_utc": "2026-10-15T14:03:59.019369+00:00"
+}
