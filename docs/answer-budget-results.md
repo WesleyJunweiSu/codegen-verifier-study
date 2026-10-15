@@ -12,6 +12,8 @@ The intervention reserves3072 generated tokens for a reasoning prefix and1024 fo
 
 Bounds retain every enrolled task and allow each unknown outcome to be either correct or incorrect. They are identification bounds, not confidence intervals; unknowns are not silently counted as failures.
 
+All 48 scoring rows were received. The remaining unknowns have three distinct causes: BigCodeBench/657 has an invalid reference evaluation, affecting all three arms; BigCodeBench/509 lost its reserved-answer generation during the host interruption; and the reserved candidate for BigCodeBench/1039 had an evaluator child exit with code -9 after 31.585 seconds. The last case is not a normal 240-second deadline, and its underlying cause is unestablished. The frozen classifier therefore retains it as unknown, without a retry or an unsupported OOM/model-error attribution.
+
 ## Primary: reserved versus original
 
 There are7 known wins and0 known losses across45 pairs with both outcomes observed. The full48 paired accuracy-difference bounds are[12.50, 20.83] percentage points.

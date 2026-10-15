@@ -4,3 +4,142 @@
 Exported four three-arm development payloads from existing cache; no raw projection or execution
 Source, recovered selection seal and four three-arm payloads verified
 {"status": "payload_prepared", "time_utc": "2026-10-15T18:46:13.288569+00:00"}
+{"status": "dispatch_in_progress", "time_utc": "2026-10-15T18:46:17.875711+00:00", "source_commit": "7654782f80350a27bda3f88281acd0f56712180d"}
+{"status": "scoring_running", "time_utc": "2026-10-15T18:46:19.752284+00:00", "workflow_id": 38788380358, "source_commit": "7654782f80350a27bda3f88281acd0f56712180d", "url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38788380358"}
+Downloaded artifact bytes: 70161
+Imported C:\Users\Asuka\Documents\ChatGPT\Project Builder\codegen-verifier-study\runs\bigcode-answer-budget-20261015\scoring-artifacts\batch0
+Downloaded artifact bytes: 74591
+Imported C:\Users\Asuka\Documents\ChatGPT\Project Builder\codegen-verifier-study\runs\bigcode-answer-budget-20261015\scoring-artifacts\batch1
+Downloaded artifact bytes: 74717
+Imported C:\Users\Asuka\Documents\ChatGPT\Project Builder\codegen-verifier-study\runs\bigcode-answer-budget-20261015\scoring-artifacts\batch2
+Downloaded artifact bytes: 75349
+Imported C:\Users\Asuka\Documents\ChatGPT\Project Builder\codegen-verifier-study\runs\bigcode-answer-budget-20261015\scoring-artifacts\batch3
+{"status": "artifacts_received", "time_utc": "2026-10-15T18:51:58.175877+00:00", "workflow_id": 38788380358, "workflow_conclusion": "success"}
+{
+  "audit_passed": true,
+  "accuracy": {
+    "original": {
+      "success": 4,
+      "failure": 43,
+      "unknown": 1,
+      "bounds": [
+        0.08333333333333333,
+        0.10416666666666667
+      ]
+    },
+    "no_trace": {
+      "success": 12,
+      "failure": 35,
+      "unknown": 1,
+      "bounds": [
+        0.25,
+        0.2708333333333333
+      ]
+    },
+    "reserved": {
+      "success": 11,
+      "failure": 34,
+      "unknown": 3,
+      "bounds": [
+        0.22916666666666666,
+        0.2916666666666667
+      ]
+    }
+  },
+  "contrasts": {
+    "reserved_minus_original": {
+      "role": "primary",
+      "matrix_rows": "reserved",
+      "matrix_columns": "original",
+      "matrix": {
+        "success": {
+          "success": 4,
+          "failure": 7,
+          "unknown": 0
+        },
+        "failure": {
+          "success": 0,
+          "failure": 34,
+          "unknown": 0
+        },
+        "unknown": {
+          "success": 0,
+          "failure": 2,
+          "unknown": 1
+        }
+      },
+      "known_wins": 7,
+      "known_losses": 0,
+      "known_pairs": 45,
+      "paired_difference_bounds": [
+        0.125,
+        0.20833333333333334
+      ],
+      "paired_point_estimate": null,
+      "bootstrap": {
+        "seed": 20261015,
+        "replicates": 10000,
+        "lower_endpoint_95": [
+          0.020833333333333332,
+          0.25
+        ],
+        "upper_endpoint_95": [
+          0.10416666666666667,
+          0.3333333333333333
+        ],
+        "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence-set coverage claim"
+      }
+    },
+    "reserved_minus_no_trace": {
+      "role": "secondary",
+      "matrix_rows": "reserved",
+      "matrix_columns": "no_trace",
+      "matrix": {
+        "success": {
+          "success": 5,
+          "failure": 6,
+          "unknown": 0
+        },
+        "failure": {
+          "success": 7,
+          "failure": 27,
+          "unknown": 0
+        },
+        "unknown": {
+          "success": 0,
+          "failure": 2,
+          "unknown": 1
+        }
+      },
+      "known_wins": 6,
+      "known_losses": 7,
+      "known_pairs": 45,
+      "paired_difference_bounds": [
+        -0.041666666666666664,
+        0.041666666666666664
+      ],
+      "paired_point_estimate": null,
+      "bootstrap": {
+        "seed": 20261015,
+        "replicates": 10000,
+        "lower_endpoint_95": [
+          -0.1875,
+          0.10416666666666667
+        ],
+        "upper_endpoint_95": [
+          -0.125,
+          0.20833333333333334
+        ],
+        "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence-set coverage claim"
+      }
+    }
+  },
+  "recorded_program_runs": 150,
+  "new_output_token_bounds": [
+    222402,
+    223426
+  ]
+}
+{"status": "scoring_audited", "time_utc": "2026-10-15T18:52:01.730913+00:00", "workflow_id": 38788380358, "accuracy": {"original": {"success": 4, "failure": 43, "unknown": 1, "bounds": [0.08333333333333333, 0.10416666666666667]}, "no_trace": {"success": 12, "failure": 35, "unknown": 1, "bounds": [0.25, 0.2708333333333333]}, "reserved": {"success": 11, "failure": 34, "unknown": 3, "bounds": [0.22916666666666666, 0.2916666666666667]}}}
+{"status": "complete_pushed", "time_utc": "2026-10-15T18:52:05.296406+00:00", "workflow_id": 38788380358, "result_commit": "deeb0d3c70e43f3fbfd8c253ece4b08ddde515ff", "private": true, "accuracy": {"original": {"success": 4, "failure": 43, "unknown": 1, "bounds": [0.08333333333333333, 0.10416666666666667]}, "no_trace": {"success": 12, "failure": 35, "unknown": 1, "bounds": [0.25, 0.2708333333333333]}, "reserved": {"success": 11, "failure": 34, "unknown": 3, "bounds": [0.22916666666666666, 0.2916666666666667]}}}
+Completed private push: deeb0d3c70e43f3fbfd8c253ece4b08ddde515ff

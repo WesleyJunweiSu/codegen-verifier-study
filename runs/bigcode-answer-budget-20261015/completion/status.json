@@ -1,7 +1,9 @@
 {
-  "status": "scoring_audited",
-  "time_utc": "2026-10-15T18:52:01.730913+00:00",
+  "status": "complete_pushed",
+  "time_utc": "2026-10-15T18:52:05.296406+00:00",
   "workflow_id": 38788380358,
+  "result_commit": "deeb0d3c70e43f3fbfd8c253ece4b08ddde515ff",
+  "private": true,
   "accuracy": {
     "original": {
       "success": 4,

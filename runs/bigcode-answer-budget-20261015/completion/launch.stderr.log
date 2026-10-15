@@ -11,3 +11,8 @@ To https://github.com/WesleyJunweiSu/codegen-verifier-study.git
 <unknown>:10: SyntaxWarning: invalid escape sequence '\W'
 To https://github.com/WesleyJunweiSu/codegen-verifier-study.git
    75e0845..7654782  HEAD -> main
+warning: in the working copy of 'PROGRESS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/claim-ledger.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/answer-budget-results.md', LF will be replaced by CRLF the next time Git touches it
+To https://github.com/WesleyJunweiSu/codegen-verifier-study.git
+   7654782..deeb0d3  HEAD -> main
