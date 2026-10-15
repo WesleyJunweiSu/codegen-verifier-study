@@ -1,0 +1,21 @@
+{
+  "plan_sha256": "0fc7ff0fa0cb9ae03136f0911d3ed25a01df851beb33dd97d0274c1f0a3d127c",
+  "generation_sha256": "c7bcd41ca974277673c8468d6849f60bcd1b6ab4a470024a59699f9e562dcdea",
+  "cache_sha256": "c141143e2d65be291dd98266c5fcef1f84763cef107ea9fbe6357654f241ca26",
+  "decisions_sha256": "0a65425030f7d91569b32316324ada2f48c6ecf8dac0dd952829b88d16e93254",
+  "effective_plan_sha256": "cb61ab7965cc3b935167b9d22535dddfeef5d94dc784f4dbc180355da29c8110",
+  "recovery_review_sha256": "989b5a79478efe3fed4af5971ada199a9f7b8b37ee1b1c750ca529b42c13dc42",
+  "status": "complete_with_interruption",
+  "time_utc": "2026-10-15T18:45:33.653247+00:00",
+  "generation_path": "combined-generations.jsonl",
+  "effective_plan_path": "recovery-01/effective-plan.json",
+  "recovery_review_path": "recovery-01/recovery-review.json",
+  "new_calls": 126,
+  "new_output_tokens": 222402,
+  "interrupted_calls": 1,
+  "unrecorded_output_token_bounds": [
+    0,
+    1024
+  ],
+  "hidden_labels_read_by_generation": false
+}

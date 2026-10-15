@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "rows": 126,
+  "decisions": 144,
+  "bindings": {
+    "runs/bigcode-answer-budget-20261015/plan.json": "0fc7ff0fa0cb9ae03136f0911d3ed25a01df851beb33dd97d0274c1f0a3d127c",
+    "runs/bigcode-answer-budget-20261015/combined-generations.jsonl": "c7bcd41ca974277673c8468d6849f60bcd1b6ab4a470024a59699f9e562dcdea",
+    "runs/bigcode-answer-budget-20261015/cached-generations.json": "c141143e2d65be291dd98266c5fcef1f84763cef107ea9fbe6357654f241ca26",
+    "runs/bigcode-answer-budget-20261015/selected-decisions.json": "0a65425030f7d91569b32316324ada2f48c6ecf8dac0dd952829b88d16e93254",
+    "runs/bigcode-answer-budget-20261015/recovery-01/effective-plan.json": "cb61ab7965cc3b935167b9d22535dddfeef5d94dc784f4dbc180355da29c8110",
+    "runs/bigcode-answer-budget-20261015/recovery-01/recovery-review.json": "989b5a79478efe3fed4af5971ada199a9f7b8b37ee1b1c750ca529b42c13dc42"
+  },
+  "method": "Pinned local tokenizer replay; no program execution or hidden labels"
+}
