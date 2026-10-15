@@ -1,0 +1,33 @@
+{
+  "enrollment_sha256": "05ae5f7baf249cc9e1d08025600cfacced0631f5d9348db0fad04ff85f4c7775",
+  "payload_sha256": {
+    "0": {
+      "canonical": "3b73fb9eaa52d4674480ac618f250d259d2187cdadb0fa1cf75f4aae5880be7d",
+      "file": "2343e3c6fb11152a239577756138dd63632e59c2add4e09f0a22b668dea0525a"
+    },
+    "1": {
+      "canonical": "b4d662966cc6ef8ebe265da46d556130820d3ece245141cab3dbb75edec004d1",
+      "file": "7ab0752820d2954b2c4ef50ef07cbf5154ec50468f41f154acb2f6e3fba06faf"
+    },
+    "2": {
+      "canonical": "92f0c70a39205eba4062837596fa8e75334411d8b25d9ba08e3aa00a10bb88aa",
+      "file": "f777ac4187a30770948904b45985eb6385999634c41ccafc46dc39d1330733b9"
+    },
+    "3": {
+      "canonical": "13cbeaea5b0859333cc192beb52608fe431808c098b4211ff6dddeb17105bdd6",
+      "file": "ee0339e4c5a4f0261c465b77f8ae51ead9b97cd371cc479cc52b80158e003797"
+    }
+  },
+  "logical_task_count": 48,
+  "final_rows_returned": 0,
+  "source_sha256": "73a4270b43feb81abefad7bb1b592937c768ea45c3263bedc1cabd30a9a6ce79",
+  "parent_cache_sha256": {
+    "runs/bigcode-budget-development-20261010/score-inputs/manifest.json": "298550dd36a1dd3fc458b0a8ad5da017502b18074c07495601c191d4969391ce",
+    "runs/bigcode-budget-development-20261010/score-inputs/enrollment.json": "7796fae07a0b15d85e4cc17a94bdadfb1751c13a6dd008543cb82035bda50434",
+    "runs/bigcode-budget-development-20261010/score-inputs/batch-0.json": "e5ac7ffa3a82fdc8d4b4d6497f8a739b4f561c3c6bdccb6eab8d3f215d50c5bd",
+    "runs/bigcode-budget-development-20261010/score-inputs/batch-1.json": "97270f9f364ee3c3a36c9732d6c34aad7b28022c3125a96460981855eb10d969",
+    "runs/bigcode-budget-development-20261010/score-inputs/batch-2.json": "80657137a4058ed51170de58209db7cd3e4aef36866ec2314ce1b9ba907276b4",
+    "runs/bigcode-budget-development-20261010/score-inputs/batch-3.json": "57ac47ca6e6028bbb51fc060d47c4c910948e1f9e6dd852ff41a9d96af07ce0b"
+  },
+  "read_boundary": "Only previously projected, hash-bound 48-development cache; no raw dataset access"
+}

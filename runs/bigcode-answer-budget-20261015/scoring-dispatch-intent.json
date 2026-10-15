@@ -1,0 +1,14 @@
+{
+  "workflow": "answer-budget-score.yml",
+  "max_dispatches": 1,
+  "batches": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "generation_commit": "75e08454a59032be0d79950bd3e4de61b9299b03",
+  "created_utc": "2026-10-15T18:46:13.288569+00:00",
+  "max_programs": 192,
+  "max_driver_seconds": 13200
+}
