@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-10-16T13:17:36.451889+00:00",
+  "ended_utc": "2026-10-16T13:17:39.798254+00:00",
+  "source_commit": "bf7ffc21e21668ae171480b10c9b240f699a8ee8",
+  "python_version": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts/audit_answer_budget_costs.py"
+  ],
+  "wall_seconds": 3.346937700000126,
+  "exit_code": 0,
+  "stdout": "{\"tasks\": 48, \"new_calls\": 0, \"groups\": 6, \"output\": \"C:\\\\Users\\\\Asuka\\\\Documents\\\\ChatGPT\\\\Project Builder\\\\codegen-verifier-study\\\\runs\\\\answer-budget-cost-audit-20261016\\\\summary.json\"}\n",
+  "stderr": "",
+  "new_model_calls": 0,
+  "new_program_evaluations": 0,
+  "new_hidden_label_exposures": 0,
+  "paid_gpu_api_spend": 0,
+  "output_sha256": {
+    "runs/answer-budget-cost-audit-20261016/summary.json": "0a7ff968d19f366b519059c852edc81c365c711762b8d2535257cc42406a6399",
+    "runs/answer-budget-cost-audit-20261016/by-task.json": "f891b0df687e8d58c961da2ed243ffc0001f62ac3a82fd4610a0109d772bd5f2",
+    "docs/answer-budget-cost-audit.md": "1607d6aa8ca01088bcff13af9a8b66f88aa3f81bc3de3dc240641d5ba4a81277"
+  }
+}

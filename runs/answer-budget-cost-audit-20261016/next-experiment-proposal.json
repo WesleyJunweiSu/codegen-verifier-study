@@ -1,0 +1,49 @@
+{
+  "status": "proposal_not_runnable_not_launched",
+  "parent_run": "bigcode-answer-budget-20261015",
+  "decision_source": "answer-budget-cost-audit-20261016",
+  "question": "Does supplied saved-prefix content help beyond an equal-length repetitive filler context, with an exact-deletion empty anchor?",
+  "cohort": "All same 48 exposed BigCodeBench-Hard v0.1.4 development tasks; no correctness, length, closure or reference-validity filter",
+  "cached_anchor": "Reuse 47 saved reserved answers and retain interrupted BigCodeBench/509 as unknown; reuse all 48 saved prefixes without regeneration",
+  "proposed_controls": [
+    {
+      "arm": "filler",
+      "intervention": "Retain original opening and closing boundary token IDs; replace body only with a fixed non-special token repeated to exactly the same ID count. Choose and verify token before generation; pass IDs without re-tokenization."
+    },
+    {
+      "arm": "empty",
+      "intervention": "Delete only the body, preserving exactly the saved-prefix boundary policy. This differs from the native no_trace control template; verify and freeze all token IDs."
+    }
+  ],
+  "comparison": "Primary saved-prefix minus filler; secondary saved-prefix minus exact-deletion empty, full 48 denominator and paired 3x3 success/failure/unknown matrices; retain prior unknowns and separate task-bootstrap uncertainty from identification bounds.",
+  "generation_proposal": {
+    "new_calls_max": 96,
+    "answer_output_tokens_per_call": 1024,
+    "new_output_tokens_max": 98304,
+    "absolute_session_seconds_max": 14400,
+    "soft_call_seconds": 300,
+    "hard_grace_seconds": 15,
+    "free_gpu_mib_guard": 9216,
+    "precision": "BF16 unchanged",
+    "sampling": "Same T0.6/p0.95/k20 and per-task reserved answer_seed, reset RNG/state each call",
+    "retries": "None automatic; any failure requires review, time-budget exhausted remains unknown",
+    "paid_gpu_api_spend": 0
+  },
+  "scoring_gate": "Reuse existing validated 48-task development cache only after committed decisions. Use unchanged isolated scorer; prospectively freeze per-batch and cumulative scoring budgets before launch. No protected labels or new projection needed.",
+  "unknown_policy": "Never regenerate old lost509, rescore old reserved1039 crash, or repair invalid-reference657 from observed outcomes. Preserve each anchor unknown; new controls may be generated for all48 and scoring follows fixed reference validity.",
+  "interpretation_limits": [
+    "Prefill filler is not serial decoding or an equal-compute intervention.",
+    "Repetitive filler is out of distribution; any contrast can reflect distribution shift, not pure semantic content.",
+    "Only9 prefixes naturally closed; others forced or truncated, all remain included.",
+    "Cached anchors and future controls differ in run date/runtime; costs remain charged and latency comparisons descriptive.",
+    "Development exposure and seed reuse do not add independent tasks or establish faithfulness."
+  ],
+  "launch_dependencies": [
+    "Implement input builder in new unbound source files and verify exact prefix/boundary/body length using local pinned tokenizer.",
+    "Freeze all96 input hashes, per-task seeds, source/model/data bindings, scheduling and cumulative generation/scoring ceilings.",
+    "Review meaningful boundary, cost, missingness and resume contracts without another dependency/container-preflight cycle.",
+    "Check actual processes, all active Actions and GPU guard; commit/push freeze before generation."
+  ],
+  "alternatives": "Standalone no_trace1024 seed rerun deprioritized: all48 saved no_trace outputs end at<=819. Budget-limited iid sampling remains unresolved P0; this context control does not substitute for it.",
+  "automatic_launch": false
+}

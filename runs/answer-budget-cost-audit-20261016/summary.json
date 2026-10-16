@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "source_run": "bigcode-answer-budget-20261015",
+  "source_commit": "a009342bcd2caa002c843ea460fe9744fa38ec0b",
+  "source_bindings": {
+    "runs/bigcode-answer-budget-20261015/plan.json": "0fc7ff0fa0cb9ae03136f0911d3ed25a01df851beb33dd97d0274c1f0a3d127c",
+    "runs/bigcode-answer-budget-20261015/combined-generations.jsonl": "c7bcd41ca974277673c8468d6849f60bcd1b6ab4a470024a59699f9e562dcdea",
+    "runs/bigcode-answer-budget-20261015/cached-generations.json": "c141143e2d65be291dd98266c5fcef1f84763cef107ea9fbe6357654f241ca26",
+    "runs/bigcode-answer-budget-20261015/selected-decisions.json": "0a65425030f7d91569b32316324ada2f48c6ecf8dac0dd952829b88d16e93254",
+    "runs/bigcode-answer-budget-20261015/decision-freeze.json": "248a76c1df31d12ea35085de9bd0ebf787828452d52ce1b52b9b436a1650453f",
+    "runs/bigcode-answer-budget-20261015/generation-summary.json": "1bb8afb428bcba194a3b5ef8d9cb0aab2f3f1078ecaa12502bce34c62683c755",
+    "runs/bigcode-answer-budget-20261015/development-analysis.json": "efe0b7a8fde05d3a53e1cbd25e0dcd1496b5e21956de44326431c187da5c0be6",
+    "runs/bigcode-answer-budget-20261015/development-task-matrix.json": "6baa67dea784f89a90c3e8ed6676660102c3fece5ba1151e2baf933cc7537337",
+    "runs/bigcode-answer-budget-20261015/result-audit.json": "a29e8ccf33b4f6b9af1683b08e0e0ced6a9af0bf0c2c9561c9e1d35e0946b616",
+    "runs/bigcode-answer-budget-20261015/scoring-cost.json": "47c28e6804aa04f09f648478e9c33543397d2642e0e95addc46ea21f491328ac",
+    "runs/bigcode-answer-budget-20261015/selection-audit.json": "25100abea2fe02b1cee39e2ad4ebc9f4aa9aae9a1933ea4dbce463290c4ad2f8",
+    "runs/bigcode-answer-budget-20261015/recovery-01/recovery-review.json": "989b5a79478efe3fed4af5971ada199a9f7b8b37ee1b1c750ca529b42c13dc42",
+    "runs/bigcode-answer-budget-20261015/recovery-01/sessions.jsonl": "5e660f81c8a3ac8a293061bb3a9496a29579a198bc2cdd7f9278b67b63f8080f",
+    "runs/bigcode-answer-budget-20261015/session-active.json": "5abfd0ec9105e778118fd937631d63a1d37b5dbd7f69c221f8550987507f8434"
+  },
+  "tasks": 48,
+  "new_model_calls": 0,
+  "new_program_executions": 0,
+  "new_hidden_data_access": false,
+  "groups": {
+    "no_trace/cached": {
+      "recorded_calls": 33,
+      "tasks": 33,
+      "input_tokens": 14669,
+      "output_tokens": 15194,
+      "wall_seconds": 654.1250000000109,
+      "cap_hit": 0,
+      "soft_time_limit_reached": 0,
+      "eos_seen": 33,
+      "max_output_tokens": 819,
+      "max_allocated_bytes": 8943360512,
+      "allocator_peak_above_reported_device_count": 0,
+      "termination_flag_combinations": {
+        "cap=0,soft=0,eos=1": 33
+      }
+    },
+    "no_trace/new": {
+      "recorded_calls": 15,
+      "tasks": 15,
+      "input_tokens": 5382,
+      "output_tokens": 6326,
+      "wall_seconds": 264.51700000000164,
+      "cap_hit": 0,
+      "soft_time_limit_reached": 0,
+      "eos_seen": 15,
+      "max_output_tokens": 631,
+      "max_allocated_bytes": 8280018944,
+      "allocator_peak_above_reported_device_count": 0,
+      "termination_flag_combinations": {
+        "cap=0,soft=0,eos=1": 15
+      }
+    },
+    "original/cached": {
+      "recorded_calls": 32,
+      "tasks": 32,
+      "input_tokens": 14081,
+      "output_tokens": 120876,
+      "wall_seconds": 6433.3589999999895,
+      "cap_hit": 24,
+      "soft_time_limit_reached": 0,
+      "eos_seen": 8,
+      "max_output_tokens": 4096,
+      "max_allocated_bytes": 9175924224,
+      "allocator_peak_above_reported_device_count": 0,
+      "termination_flag_combinations": {
+        "cap=1,soft=0,eos=0": 24,
+        "cap=0,soft=0,eos=1": 8
+      }
+    },
+    "original/new": {
+      "recorded_calls": 16,
+      "tasks": 16,
+      "input_tokens": 5778,
+      "output_tokens": 55818,
+      "wall_seconds": 4376.842999999996,
+      "cap_hit": 0,
+      "soft_time_limit_reached": 12,
+      "eos_seen": 4,
+      "max_output_tokens": 3710,
+      "max_allocated_bytes": 8878137856,
+      "allocator_peak_above_reported_device_count": 0,
+      "termination_flag_combinations": {
+        "cap=0,soft=1,eos=0": 12,
+        "cap=0,soft=0,eos=1": 4
+      }
+    },
+    "reserved_answer/new": {
+      "recorded_calls": 47,
+      "tasks": 47,
+      "input_tokens": 156805,
+      "output_tokens": 19789,
+      "wall_seconds": 4097.0160000000205,
+      "cap_hit": 1,
+      "soft_time_limit_reached": 2,
+      "eos_seen": 44,
+      "max_output_tokens": 1024,
+      "max_allocated_bytes": 13813837824,
+      "allocator_peak_above_reported_device_count": 5,
+      "termination_flag_combinations": {
+        "cap=0,soft=0,eos=1": 44,
+        "cap=1,soft=0,eos=0": 1,
+        "cap=0,soft=1,eos=0": 2
+      }
+    },
+    "reserved_reason/new": {
+      "recorded_calls": 48,
+      "tasks": 48,
+      "input_tokens": 19859,
+      "output_tokens": 140469,
+      "wall_seconds": 7247.749000000003,
+      "cap_hit": 38,
+      "soft_time_limit_reached": 1,
+      "eos_seen": 0,
+      "max_output_tokens": 3072,
+      "max_allocated_bytes": 8937412096,
+      "allocator_peak_above_reported_device_count": 0,
+      "termination_flag_combinations": {
+        "cap=1,soft=0,eos=0": 38,
+        "cap=0,soft=0,eos=0": 9,
+        "cap=0,soft=1,eos=0": 1
+      }
+    }
+  },
+  "arms": {
+    "original": {
+      "recorded_calls": 48,
+      "tasks": 48,
+      "input_tokens": 19859,
+      "output_tokens": 176694,
+      "wall_seconds": 10810.201999999987,
+      "cap_hit": 24,
+      "soft_time_limit_reached": 12,
+      "eos_seen": 12,
+      "max_output_tokens": 4096,
+      "max_allocated_bytes": 9175924224,
+      "allocator_peak_above_reported_device_count": 0,
+      "termination_flag_combinations": {
+        "cap=1,soft=0,eos=0": 24,
+        "cap=0,soft=0,eos=1": 12,
+        "cap=0,soft=1,eos=0": 12
+      }
+    },
+    "no_trace": {
+      "recorded_calls": 48,
+      "tasks": 48,
+      "input_tokens": 20051,
+      "output_tokens": 21520,
+      "wall_seconds": 918.6420000000126,
+      "cap_hit": 0,
+      "soft_time_limit_reached": 0,
+      "eos_seen": 48,
+      "max_output_tokens": 819,
+      "max_allocated_bytes": 8943360512,
+      "allocator_peak_above_reported_device_count": 0,
+      "termination_flag_combinations": {
+        "cap=0,soft=0,eos=1": 48
+      }
+    },
+    "reserved": {
+      "recorded_calls": 95,
+      "tasks": 48,
+      "input_tokens": 176664,
+      "output_tokens": 160258,
+      "wall_seconds": 11344.765000000023,
+      "cap_hit": 39,
+      "soft_time_limit_reached": 3,
+      "eos_seen": 44,
+      "max_output_tokens": 3072,
+      "max_allocated_bytes": 13813837824,
+      "allocator_peak_above_reported_device_count": 5,
+      "termination_flag_combinations": {
+        "cap=1,soft=0,eos=0": 39,
+        "cap=0,soft=0,eos=1": 44,
+        "cap=0,soft=0,eos=0": 9,
+        "cap=0,soft=1,eos=0": 3
+      }
+    }
+  },
+  "eligibility": {
+    "original": {
+      "selected": 12,
+      "generation_complete": 48,
+      "reasons": {
+        "unclosed_thinking": 32,
+        "eligible": 12,
+        "invalid_first_fence": 4
+      }
+    },
+    "no_trace": {
+      "selected": 48,
+      "generation_complete": 48,
+      "reasons": {
+        "eligible": 48
+      }
+    },
+    "reserved": {
+      "selected": 44,
+      "generation_complete": 47,
+      "reasons": {
+        "eligible": 44,
+        "syntax_invalid": 2,
+        "generation_incomplete": 1,
+        "invalid_first_fence": 1
+      }
+    }
+  },
+  "no_trace_observation": {
+    "tasks": 48,
+    "max_output_tokens": 819,
+    "above_1024": 0,
+    "answer_seed_matches": 0
+  },
+  "reserved_closure": {
+    "natural_prefixes": 9,
+    "observed_answer_adaptations": {
+      "forced": 38,
+      "natural": 9
+    }
+  },
+  "prior_cost_accounting": {
+    "enrolled_tasks": 48,
+    "status": "complete_with_interruption",
+    "recorded_new_calls": 126,
+    "interrupted_calls": 1,
+    "new_attempted_calls": 127,
+    "original_attempt_recorded_calls": 31,
+    "recovery_recorded_calls": 95,
+    "cached_calls": 65,
+    "cached_output_tokens": 136070,
+    "observed_new_output_tokens": 222402,
+    "unrecorded_interrupted_output_token_bounds": [
+      0,
+      1024
+    ],
+    "interrupted_input_tokens": 3610,
+    "observed_new_input_tokens": 187824,
+    "recorded_new_model_seconds": 15986.125000000022,
+    "interrupted_call_model_seconds": null,
+    "recovery_session_seconds": 12716.5,
+    "absolute_deadline_utc": "2026-10-15T21:08:32.140130+00:00",
+    "elapsed_seconds_charged_including_downtime": 20221.403952,
+    "arms": {
+      "original": {
+        "cached_calls": 32,
+        "new_recorded_calls": 16,
+        "interrupted_calls": 0,
+        "cached_input_tokens": 14081,
+        "cached_output_tokens": 120876,
+        "cached_model_seconds": 6433.3589999999895,
+        "new_recorded_input_tokens": 5778,
+        "new_recorded_output_tokens": 55818,
+        "new_recorded_model_seconds": 4376.842999999996,
+        "peak_vram_bytes": 9175924224,
+        "selected_answers": 12,
+        "generation_complete_tasks": 48,
+        "selection_reasons": {
+          "unclosed_thinking": 32,
+          "eligible": 12,
+          "invalid_first_fence": 4
+        },
+        "new_cap_hits": 0,
+        "new_soft_wall_stops": 12
+      },
+      "no_trace": {
+        "cached_calls": 33,
+        "new_recorded_calls": 15,
+        "interrupted_calls": 0,
+        "cached_input_tokens": 14669,
+        "cached_output_tokens": 15194,
+        "cached_model_seconds": 654.1250000000109,
+        "new_recorded_input_tokens": 5382,
+        "new_recorded_output_tokens": 6326,
+        "new_recorded_model_seconds": 264.51700000000164,
+        "peak_vram_bytes": 8943360512,
+        "selected_answers": 48,
+        "generation_complete_tasks": 48,
+        "selection_reasons": {
+          "eligible": 48
+        },
+        "new_cap_hits": 0,
+        "new_soft_wall_stops": 0
+      },
+      "reserved": {
+        "cached_calls": 0,
+        "new_recorded_calls": 95,
+        "interrupted_calls": 1,
+        "cached_input_tokens": 0,
+        "cached_output_tokens": 0,
+        "cached_model_seconds": 0,
+        "new_recorded_input_tokens": 176664,
+        "new_recorded_output_tokens": 160258,
+        "new_recorded_model_seconds": 11344.765000000023,
+        "peak_vram_bytes": 13813837824,
+        "selected_answers": 44,
+        "generation_complete_tasks": 47,
+        "selection_reasons": {
+          "eligible": 44,
+          "syntax_invalid": 2,
+          "generation_incomplete": 1,
+          "invalid_first_fence": 1
+        },
+        "new_cap_hits": 39,
+        "new_soft_wall_stops": 3
+      }
+    },
+    "cost_note": "All attempts charged, including failed and truncated outputs; lost output bounded0..1024, exact runtime unknown. Cached control cost separate; previous excluded451-token call remains charged to parent. Calendar downtime consumes original eight-hour ceiling. No paid GPU/API; Actions dollars unmeasured.",
+    "new_output_token_bounds": [
+      222402,
+      223426
+    ],
+    "all_source_output_token_bounds": [
+      358472,
+      359496
+    ],
+    "reserved_stages": {
+      "prefix_calls": 48,
+      "natural_closures": 9,
+      "answer_calls": 47,
+      "forced_closure_answers": 38,
+      "injected_input_tokens": 85,
+      "removed_terminal_eos_tokens": 0,
+      "prefix_output_tokens": 140469,
+      "recorded_answer_output_tokens": 19789
+    }
+  },
+  "reported_device_total_mib": 12227,
+  "memory_metric": "torch.cuda.max_memory_allocated, not physical residency; exceeding reported device bytes does not diagnose spill or OOM",
+  "limitations": [
+    "No new accuracy estimate, model generation, scoring, protected-set access or counterfactual replay.",
+    "Stop flags may co-occur; they describe recorded termination, not exclusive causal stop reasons.",
+    "Cached versus fresh original calls differ in task identities AND dates/runtime; latency is not a randomized contrast.",
+    "All no-trace outputs <=1024 would show a nonbinding cap in these saved trajectories only, not prove a new run identical.",
+    "One lost reserved answer retains unknown runtime and output bounds; allocator peaks do not establish memory residency.",
+    "Stage2 prefill, delimiter forcing and seed reset remain bundled; closure groups are descriptive."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-10-16T13:20:51.537701+00:00",
+  "repository": {
+    "full_name": "WesleyJunweiSu/codegen-verifier-study",
+    "private": true,
+    "default_branch": "main",
+    "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study"
+  },
+  "latest_runs": [
+    {
+      "id": 38788380358,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38788380358",
+      "head_sha": "7654782f80350a27bda3f88281acd0f56712180d",
+      "created_at": "2026-10-15T18:46:19Z"
+    },
+    {
+      "id": 38569088720,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38569088720",
+      "head_sha": "fa0ed8ee6c121e9b9cf216f89df1995841fe43ea",
+      "created_at": "2026-10-14T13:06:41Z"
+    },
+    {
+      "id": 38402499912,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38402499912",
+      "head_sha": "1fa6a7aa716a66babd079ccae99dfa295625a7af",
+      "created_at": "2026-10-13T13:07:39Z"
+    },
+    {
+      "id": 38255005315,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38255005315",
+      "head_sha": "82243ea4105cae4c5b2ac98767df3abd537b3ff5",
+      "created_at": "2026-10-12T13:20:30Z"
+    },
+    {
+      "id": 38253520457,
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38253520457",
+      "head_sha": "440298f83966921919d8923f6b0a7410c43467ca",
+      "created_at": "2026-10-12T13:07:45Z"
+    }
+  ],
+  "active_in_latest_five": 0,
+  "limitation": "Latest-five snapshot, not an exhaustive API status filter",
+  "source_freeze": "bf7ffc21e21668ae171480b10c9b240f699a8ee8"
+}

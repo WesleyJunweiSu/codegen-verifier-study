@@ -1,0 +1,31 @@
+{
+  "updated_utc": "2026-10-16T13:20:15.032399+00:00",
+  "status": "complete_verified",
+  "source_freeze": "bf7ffc21e21668ae171480b10c9b240f699a8ee8",
+  "parent_status": "generation_and_scoring_complete_pushed",
+  "new_model_calls": 0,
+  "new_program_evaluations": 0,
+  "protected_sets_accessed": false,
+  "current_accuracy_unchanged": {
+    "original": [
+      4,
+      43,
+      1
+    ],
+    "no_trace": [
+      12,
+      35,
+      1
+    ],
+    "reserved": [
+      11,
+      34,
+      3
+    ]
+  },
+  "next_proposal": "next-experiment-proposal.json",
+  "resume": "Do not rerun completed October15 generation/scoring or this saved-only audit. Next implement/review/freeze the two-control proposal in new sources; it has not launched. Verify actual processes first; preserve original unknowns and all protected pools.",
+  "review": "result-review.json",
+  "audit_rerun_needed": false,
+  "publication_target": "private origin/main; verify local HEAD against ls-remote when resuming"
+}
