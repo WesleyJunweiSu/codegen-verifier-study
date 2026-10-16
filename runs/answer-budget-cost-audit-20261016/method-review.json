@@ -1,0 +1,20 @@
+{
+  "status": "ready_for_saved_only_analysis",
+  "source_sha256": "8c3a20dda4edf77d90a9a1668bbd7532832fe394a43f21fd4b6e691f9432294f",
+  "literal_checks_passed": [
+    "AST syntax",
+    "Counter preserves overlapping cap/soft flags",
+    "Allocator comparison and empty-group maxima",
+    "Report renders all-arm costs with loss bounds"
+  ],
+  "review": "Two model agents using the same repository, not independent human peer review",
+  "scope": "No new model calls/scoring/hidden-label exposure; analyze existing48 only",
+  "next_gpu_decision": "Propose paired saved-prefix vs length-matched filler with exact-deletion empty anchor; not launched or released by this audit",
+  "cautions": [
+    "Initial metadata findings disclosed before audit source freeze; post-hoc analysis",
+    "Source cohorts differ in tasks and runtime dates",
+    "Allocator bytes do not prove VRAM residency, paging or OOM",
+    "Cached/new call seconds are descriptive, interrupted runtime unknown",
+    "No native no-trace trajectory reaches1024; cap-only rerun lacks observed budget pressure"
+  ]
+}

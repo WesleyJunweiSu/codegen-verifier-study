@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "run_id": "answer-budget-cost-audit-20261016",
+  "source_run": "bigcode-answer-budget-20261015",
+  "source_commit": "a009342bcd2caa002c843ea460fe9744fa38ec0b",
+  "source_bindings": {
+    "runs/bigcode-answer-budget-20261015/plan.json": "0fc7ff0fa0cb9ae03136f0911d3ed25a01df851beb33dd97d0274c1f0a3d127c",
+    "runs/bigcode-answer-budget-20261015/combined-generations.jsonl": "c7bcd41ca974277673c8468d6849f60bcd1b6ab4a470024a59699f9e562dcdea",
+    "runs/bigcode-answer-budget-20261015/cached-generations.json": "c141143e2d65be291dd98266c5fcef1f84763cef107ea9fbe6357654f241ca26",
+    "runs/bigcode-answer-budget-20261015/selected-decisions.json": "0a65425030f7d91569b32316324ada2f48c6ecf8dac0dd952829b88d16e93254",
+    "runs/bigcode-answer-budget-20261015/decision-freeze.json": "248a76c1df31d12ea35085de9bd0ebf787828452d52ce1b52b9b436a1650453f",
+    "runs/bigcode-answer-budget-20261015/generation-summary.json": "1bb8afb428bcba194a3b5ef8d9cb0aab2f3f1078ecaa12502bce34c62683c755",
+    "runs/bigcode-answer-budget-20261015/development-analysis.json": "efe0b7a8fde05d3a53e1cbd25e0dcd1496b5e21956de44326431c187da5c0be6",
+    "runs/bigcode-answer-budget-20261015/development-task-matrix.json": "6baa67dea784f89a90c3e8ed6676660102c3fece5ba1151e2baf933cc7537337",
+    "runs/bigcode-answer-budget-20261015/result-audit.json": "a29e8ccf33b4f6b9af1683b08e0e0ced6a9af0bf0c2c9561c9e1d35e0946b616",
+    "runs/bigcode-answer-budget-20261015/scoring-cost.json": "47c28e6804aa04f09f648478e9c33543397d2642e0e95addc46ea21f491328ac",
+    "runs/bigcode-answer-budget-20261015/selection-audit.json": "25100abea2fe02b1cee39e2ad4ebc9f4aa9aae9a1933ea4dbce463290c4ad2f8",
+    "runs/bigcode-answer-budget-20261015/recovery-01/recovery-review.json": "989b5a79478efe3fed4af5971ada199a9f7b8b37ee1b1c750ca529b42c13dc42",
+    "runs/bigcode-answer-budget-20261015/recovery-01/sessions.jsonl": "5e660f81c8a3ac8a293061bb3a9496a29579a198bc2cdd7f9278b67b63f8080f",
+    "runs/bigcode-answer-budget-20261015/session-active.json": "5abfd0ec9105e778118fd937631d63a1d37b5dbd7f69c221f8550987507f8434"
+  },
+  "reported_device_total_mib": 12227,
+  "hardware_observation": {
+    "time_utc": "2026-10-16T13:12:34.787006+00:00",
+    "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "total_mib": 12227,
+    "free_mib": 9965,
+    "used_mib": 1980,
+    "utilization_percent": 0
+  },
+  "expected_counts": {
+    "tasks": 48,
+    "cached_calls": 65,
+    "recorded_new_calls": 126,
+    "interrupted_calls": 1
+  },
+  "limits": {
+    "new_model_calls": 0,
+    "new_output_tokens": 0,
+    "new_program_evaluations": 0,
+    "new_hidden_label_exposures": 0,
+    "paid_gpu_api_spend": 0
+  },
+  "analysis_type": "Post-hoc operational diagnosis on already exposed development; no new accuracy result or causal mechanism estimate",
+  "initial_exploration_disclosed": {
+    "native_no_trace_max_output": 819,
+    "native_no_trace_calls_above1024": 0,
+    "fresh_original_soft_wall_stops": 12,
+    "fresh_original_calls": 16,
+    "reserved_answer_allocator_peak_bytes": 13813837824
+  },
+  "source_sha256": "8c3a20dda4edf77d90a9a1668bbd7532832fe394a43f21fd4b6e691f9432294f",
+  "created_utc": "2026-10-16T13:12:34.787006+00:00"
+}
