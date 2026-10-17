@@ -1,0 +1,27 @@
+{
+  "plan_sha256": "5e367bcc68f04b67ee98d6d43f35481b7be17339c67bf9c659529964509009ca",
+  "generation_ready": true,
+  "reviewed_utc": "2026-10-17T13:08:20.757457+00:00",
+  "review_type": "Separate same-model-family agent critique plus root exact-ID/source checks; nonblind, not independent human peer review",
+  "checks": {
+    "full_task_ids": 48,
+    "new_inputs": 96,
+    "parent_answers_exact_hashes_and_selection_replay": 47,
+    "lost509_input_hash_verified": true,
+    "natural_prefixes": 9,
+    "forced_prefixes": 39,
+    "same_per_task_answer_seeds": true,
+    "filler_equal_length_and_empty_exact_deletion": true,
+    "old_unknowns_not_replaced": true,
+    "contract_tests_passed": 26,
+    "strict_session_seconds": 14400,
+    "closing_reserve_seconds": 30
+  },
+  "warnings": [
+    "Original combined-test invocation omitted PYTHONPATH and failed before tests; retained alongside successful corrected invocation.",
+    "Preparation preserved9 public/generated-string invalid-escape SyntaxWarnings; no task program was executed.",
+    "Saved prefix may contain code or answer cues; filler is OOD and prefill is not serial compute.",
+    "Cross-date cached anchors, soft stops and unknowns retained; no accuracy gain established by preparation."
+  ],
+  "next": "Commit/push exact source/input/release freeze before local GPU guard; one bounded batch, no automatic retry."
+}

@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-10-17T13:08:22.926207+00:00",
+  "repository": {
+    "full_name": "WesleyJunweiSu/codegen-verifier-study",
+    "private": true,
+    "default_branch": "main",
+    "verified_utc": "2026-10-17T13:08:21.711228+00:00"
+  },
+  "active_actions_status_filters": [
+    "queued",
+    "in_progress",
+    "waiting",
+    "pending",
+    "requested"
+  ],
+  "active_actions_found": 0,
+  "nvidia_smi": "NVIDIA GeForce RTX 5070 Ti Laptop GPU, 12227 MiB, 9616 MiB, 2329 MiB, 0 %",
+  "model_calls": 0,
+  "source_files_bound": 88,
+  "parent_source_hashes_unchanged": true,
+  "visible_prepare_passed": true,
+  "scoring_release_hashes_verified": true
+}

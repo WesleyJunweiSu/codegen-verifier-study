@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-10-17T13:10:31.172947+00:00",
+  "reason": "Initial git diff --cached --check failed on one whitespace-only line and one CR line ending in new source. No generation or source commit had occurred.",
+  "scope": "Whitespace normalization only in two new files; AST identical, plan source hash and review updated; exact96inputs and48anchors unchanged. No repeated preparation or model calls.",
+  "changes": [
+    {
+      "path": "scripts/trace_content_score.py",
+      "old_sha256": "61f2e5a20b2c3591893d70a235652d6db28504fb7ed76aae1c3efb3e7ce2d3ef",
+      "new_sha256": "822a273f2940b13b3bb2d3b826a48707b860cdfe092ba038fb75166ac5ba287f",
+      "ast_unchanged": true
+    },
+    {
+      "path": "src/verifier_study/trace_content.py",
+      "old_sha256": "f7d2854477327294ab25a85fed746ecb0390a46a81a5fdc62c298054cb4286a7",
+      "new_sha256": "b1fa2467b84ed6732dbef819bceebed50de0cf7a9b036cd74e0cacfc53a85e36",
+      "ast_unchanged": true
+    }
+  ],
+  "old_plan_sha256": "5a92d7f3b4d5e22aa1e43df954775cf77143b7193e1f4ed4fafda302bd8a6c21",
+  "new_plan_sha256": "5e367bcc68f04b67ee98d6d43f35481b7be17339c67bf9c659529964509009ca"
+}

@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-10-17T13:07:05.844442+00:00",
+  "ended_utc": "2026-10-17T13:07:21.283113+00:00",
+  "wall_seconds": 15.438378799997736,
+  "returncode": 0,
+  "stdout": "{\"prepared_inputs\": 96, \"anchors\": 48, \"cached_answers\": 47, \"new_calls_max\": 96, \"new_output_tokens_max\": 98304, \"filler_id\": 13, \"preparation_seconds\": 14.656000000002678}\n",
+  "stderr": "<unknown>:6: SyntaxWarning: invalid escape sequence '\\W'\n<unknown>:13: SyntaxWarning: invalid escape sequence '\\W'\n<unknown>:7: SyntaxWarning: invalid escape sequence '\\W'\n<unknown>:5: SyntaxWarning: invalid escape sequence '\\W'\n<unknown>:12: SyntaxWarning: invalid escape sequence '\\W'\n<unknown>:7: SyntaxWarning: invalid escape sequence '\\W'\n<unknown>:8: SyntaxWarning: invalid escape sequence '\\W'\n<unknown>:17: SyntaxWarning: invalid escape sequence '\\W'\n<unknown>:8: SyntaxWarning: invalid escape sequence '\\W'\n",
+  "model_calls": 0,
+  "hidden_projection": false
+}

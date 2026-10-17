@@ -71,3 +71,8 @@ runs/bigcode-answer-budget-20261015/** -text
 
 .github/workflows/answer-budget-score.yml -text
 docker/answer-budget/** -text
+
+# October17 trace-content frozen bytes
+.github/workflows/trace-content-score.yml -text
+docker/trace-content/** -text
+runs/bigcode-trace-content-20261017/** -text

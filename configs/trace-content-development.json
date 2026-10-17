@@ -1,0 +1,43 @@
+{
+  "run_id": "bigcode-trace-content-20261017",
+  "parent_run": "bigcode-answer-budget-20261015",
+  "arms": [
+    "saved_prefix",
+    "filler",
+    "empty"
+  ],
+  "new_arms": [
+    "filler",
+    "empty"
+  ],
+  "answer_cap": 1024,
+  "filler_text": ".",
+  "cumulative_session_seconds": 14400,
+  "soft_call_seconds": 300,
+  "hard_grace_seconds": 15,
+  "gpu_minimum_free_mib": 9216,
+  "paid_gpu_api_spend": 0,
+  "automatic_retries": 0,
+  "scoring": {
+    "task_count": 48,
+    "new_arms": 2,
+    "cached_anchor_arm": "saved_prefix",
+    "reference_first": true,
+    "cached_invalid_reference_tasks": [
+      "BigCodeBench/657"
+    ],
+    "batches": 4,
+    "tasks_per_batch": 12,
+    "max_programs_per_batch": 36,
+    "max_driver_seconds_per_batch": 2400,
+    "max_programs_total": 144,
+    "max_driver_seconds_total": 9600,
+    "native_timeout_seconds": 240,
+    "outer_timeout_seconds": 255,
+    "max_attempts": 1,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261017,
+    "release": "Closed until generation decisions committed and thin scoring source/payload/review frozen; use existing48 development cache only"
+  },
+  "closing_reserve_seconds": 30
+}
