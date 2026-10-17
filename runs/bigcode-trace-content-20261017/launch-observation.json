@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-10-17T13:12:38.208290+00:00",
+  "generation_session": {
+    "pid": 47256,
+    "started_utc": "2026-10-17T13:11:10.307393+00:00",
+    "absolute_deadline_utc": "2026-10-17T17:11:10.307393+00:00",
+    "source_commit": "5ad778a0a1e783d3b2de8d80505fe5b5c758378d"
+  },
+  "completion_status": {
+    "status": "waiting_for_existing_generation_seal",
+    "time_utc": "2026-10-17T13:11:51.782030+00:00",
+    "generation_limit_seconds": 14400
+  },
+  "active_call": {
+    "task_id": "BigCodeBench/199",
+    "arm": "filler",
+    "seed": 2893397403,
+    "max_new_tokens": 1024,
+    "input_tokens": 3817,
+    "input_ids_sha256": "59f91a3ce0a4a2141540606cce8331f285d42a91f1cd7b1bd9ef2a3c44c081c9",
+    "started_utc": "2026-10-17T13:11:25.236221+00:00"
+  },
+  "progress": null,
+  "protected_sets_accessed": false,
+  "new_accuracy_available": false,
+  "note": "Historical launch snapshot only; inspect live journals/process before resuming."
+}

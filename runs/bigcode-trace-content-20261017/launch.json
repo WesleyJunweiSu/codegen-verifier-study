@@ -1,0 +1,14 @@
+{
+  "source_commit": "5ad778a0a1e783d3b2de8d80505fe5b5c758378d",
+  "command": "python -B -X utf8 -u scripts/trace_content.py generate",
+  "limits": {
+    "calls": 96,
+    "session_seconds": 14400,
+    "output_tokens": 98304,
+    "gpu_guard_mib": 9216,
+    "paid_gpu_api_spend": 0
+  },
+  "launcher_pid": 41832,
+  "automatic_retries": 0,
+  "started_utc": "2026-10-17T13:11:07.9429598Z"
+}

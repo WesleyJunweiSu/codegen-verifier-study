@@ -1,0 +1,6 @@
+{
+  "started_utc": "2026-10-17T13:11:50.9424320Z",
+  "scope": "Wait for this sealed generation, commit before cached-development export, one isolated scoring dispatch, audit and private push; no retries or new experiments.",
+  "source_commit": "5ad778a0a1e783d3b2de8d80505fe5b5c758378d",
+  "pid": 8232
+}
