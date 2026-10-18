@@ -1,0 +1,82 @@
+[
+  {
+    "id": 12126060280,
+    "node_id": "MDg6QXJ0aWZhY3QxMjEyNjA2MDI4MA==",
+    "name": "trace-content-3",
+    "size_in_bytes": 40537,
+    "url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/12126060280",
+    "archive_download_url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/12126060280/zip",
+    "expired": false,
+    "digest": "sha256:f3a7944a81cac768d4c9f525d9edfba343fcedb8b6c7d816e788389a4bd1d304",
+    "created_at": "2026-10-18T04:50:22Z",
+    "updated_at": "2026-10-18T04:50:22Z",
+    "expires_at": "2027-01-16T04:47:46Z",
+    "workflow_run": {
+      "id": 39098326687,
+      "repository_id": 1357849064,
+      "head_repository_id": 1357849064,
+      "head_branch": "main",
+      "head_sha": "2404e4461d03763a87d6d352671b8cdd9f5d91b3"
+    }
+  },
+  {
+    "id": 12126015529,
+    "node_id": "MDg6QXJ0aWZhY3QxMjEyNjAxNTUyOQ==",
+    "name": "trace-content-2",
+    "size_in_bytes": 43623,
+    "url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/12126015529",
+    "archive_download_url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/12126015529/zip",
+    "expired": false,
+    "digest": "sha256:a022a7a49de1b9262958e2621c2df354c20b0d51dfe94f3ad622293d2c4ece03",
+    "created_at": "2026-10-18T04:50:29Z",
+    "updated_at": "2026-10-18T04:50:29Z",
+    "expires_at": "2027-01-16T04:47:46Z",
+    "workflow_run": {
+      "id": 39098326687,
+      "repository_id": 1357849064,
+      "head_repository_id": 1357849064,
+      "head_branch": "main",
+      "head_sha": "2404e4461d03763a87d6d352671b8cdd9f5d91b3"
+    }
+  },
+  {
+    "id": 12125990712,
+    "node_id": "MDg6QXJ0aWZhY3QxMjEyNTk5MDcxMg==",
+    "name": "trace-content-1",
+    "size_in_bytes": 61034,
+    "url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/12125990712",
+    "archive_download_url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/12125990712/zip",
+    "expired": false,
+    "digest": "sha256:5f8faf6f09889c4e45678a500d64dec9fd82871b50e231a3bc4ecdd1d3f4055e",
+    "created_at": "2026-10-18T04:52:02Z",
+    "updated_at": "2026-10-18T04:52:02Z",
+    "expires_at": "2027-01-16T04:47:46Z",
+    "workflow_run": {
+      "id": 39098326687,
+      "repository_id": 1357849064,
+      "head_repository_id": 1357849064,
+      "head_branch": "main",
+      "head_sha": "2404e4461d03763a87d6d352671b8cdd9f5d91b3"
+    }
+  },
+  {
+    "id": 12125104755,
+    "node_id": "MDg6QXJ0aWZhY3QxMjEyNTEwNDc1NQ==",
+    "name": "trace-content-0",
+    "size_in_bytes": 58883,
+    "url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/12125104755",
+    "archive_download_url": "https://api.github.com/repos/WesleyJunweiSu/codegen-verifier-study/actions/artifacts/12125104755/zip",
+    "expired": false,
+    "digest": "sha256:41477e98291dd00bde5590fde7890bd50bd3aaa6888f091c2bf1f8beec8479bd",
+    "created_at": "2026-10-18T04:51:08Z",
+    "updated_at": "2026-10-18T04:51:08Z",
+    "expires_at": "2027-01-16T04:47:46Z",
+    "workflow_run": {
+      "id": 39098326687,
+      "repository_id": 1357849064,
+      "head_repository_id": 1357849064,
+      "head_branch": "main",
+      "head_sha": "2404e4461d03763a87d6d352671b8cdd9f5d91b3"
+    }
+  }
+]

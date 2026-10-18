@@ -1,6 +1,36 @@
 {
-  "status": "payload_prepared",
-  "time_utc": "2026-10-18T04:47:40.231470+00:00",
+  "status": "scoring_audited",
+  "time_utc": "2026-10-18T04:52:33.756444+00:00",
+  "workflow_id": 39098326687,
+  "accuracy": {
+    "saved_prefix": {
+      "success": 11,
+      "failure": 34,
+      "unknown": 3,
+      "bounds": [
+        0.22916666666666666,
+        0.2916666666666667
+      ]
+    },
+    "filler": {
+      "success": 2,
+      "failure": 22,
+      "unknown": 24,
+      "bounds": [
+        0.041666666666666664,
+        0.5416666666666666
+      ]
+    },
+    "empty": {
+      "success": 2,
+      "failure": 23,
+      "unknown": 23,
+      "bounds": [
+        0.041666666666666664,
+        0.5208333333333334
+      ]
+    }
+  },
   "completion_pid": 55248,
   "generation_progress_path": "progress.json",
   "completion_status_path": "completion/status.json",

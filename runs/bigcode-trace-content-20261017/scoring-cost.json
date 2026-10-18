@@ -1,0 +1,538 @@
+{
+  "batches": [
+    {
+      "batch_index": 0,
+      "recorded_program_runs": 25,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 0,
+        "task_count": 12,
+        "program_runs": 25,
+        "driver_seconds": 100.14775026499998,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 100.1099056409999,
+      "unattached_program_records": [],
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 1,
+      "recorded_program_runs": 26,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 1,
+        "task_count": 12,
+        "program_runs": 26,
+        "driver_seconds": 127.650802398,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 127.55119329500008,
+      "unattached_program_records": [],
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 2,
+      "recorded_program_runs": 15,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 2,
+        "task_count": 12,
+        "program_runs": 15,
+        "driver_seconds": 59.113019845999986,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 59.08782396800004,
+      "unattached_program_records": [],
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 3,
+      "recorded_program_runs": 12,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 3,
+        "task_count": 12,
+        "program_runs": 12,
+        "driver_seconds": 47.21802826999999,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 47.0962197019999,
+      "unattached_program_records": [],
+      "build_exit": "0",
+      "container_exit": "0"
+    }
+  ],
+  "recorded_program_runs": 78,
+  "summed_completed_driver_seconds": 334.12960077899993,
+  "batches_without_driver_summary": [],
+  "workflow_jobs": {
+    "available": true,
+    "jobs": [
+      {
+        "job_id": 117589276406,
+        "conclusion": "success",
+        "span_seconds": 163.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "span_seconds": 2.0
+          },
+          {
+            "name": "Validate fixed protocol and record job metadata",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Build fixed selected scorer and preserve build outcome",
+            "conclusion": "success",
+            "span_seconds": 97.0
+          },
+          {
+            "name": "Score one fixed development batch in restricted Docker",
+            "conclusion": "success",
+            "span_seconds": 60.0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success",
+            "span_seconds": 1.0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          }
+        ]
+      },
+      {
+        "job_id": 117589276497,
+        "conclusion": "success",
+        "span_seconds": 256.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "span_seconds": 1.0
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "span_seconds": 2.0
+          },
+          {
+            "name": "Validate fixed protocol and record job metadata",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Build fixed selected scorer and preserve build outcome",
+            "conclusion": "success",
+            "span_seconds": 120.0
+          },
+          {
+            "name": "Score one fixed development batch in restricted Docker",
+            "conclusion": "success",
+            "span_seconds": 128.0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success",
+            "span_seconds": 2.0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          }
+        ]
+      },
+      {
+        "job_id": 117589276504,
+        "conclusion": "success",
+        "span_seconds": 156.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "span_seconds": 2.0
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "span_seconds": 1.0
+          },
+          {
+            "name": "Validate fixed protocol and record job metadata",
+            "conclusion": "success",
+            "span_seconds": 1.0
+          },
+          {
+            "name": "Build fixed selected scorer and preserve build outcome",
+            "conclusion": "success",
+            "span_seconds": 102.0
+          },
+          {
+            "name": "Score one fixed development batch in restricted Docker",
+            "conclusion": "success",
+            "span_seconds": 48.0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success",
+            "span_seconds": 1.0
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          }
+        ]
+      },
+      {
+        "job_id": 117589276526,
+        "conclusion": "success",
+        "span_seconds": 202.0,
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "span_seconds": 2.0
+          },
+          {
+            "name": "Validate fixed protocol and record job metadata",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Build fixed selected scorer and preserve build outcome",
+            "conclusion": "success",
+            "span_seconds": 95.0
+          },
+          {
+            "name": "Score one fixed development batch in restricted Docker",
+            "conclusion": "success",
+            "span_seconds": 101.0
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success",
+            "span_seconds": 1.0
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "span_seconds": 0.0
+          }
+        ]
+      }
+    ],
+    "summed_job_span_seconds": 777.0,
+    "note": "Sum of parallel job spans, not elapsed wall time or billed minutes; dollar cost unmeasured."
+  },
+  "cached_parent_all_arm_scoring_cost": {
+    "batches": [
+      {
+        "batch_index": 0,
+        "recorded_program_runs": 35,
+        "unresolved_active_program": null,
+        "driver_summary": {
+          "batch_index": 0,
+          "task_count": 12,
+          "program_runs": 35,
+          "driver_seconds": 168.431626472,
+          "max_attempts": 1
+        },
+        "recorded_program_seconds": 168.37381087700007,
+        "unattached_program_records": [],
+        "build_exit": "0",
+        "container_exit": "0"
+      },
+      {
+        "batch_index": 1,
+        "recorded_program_runs": 36,
+        "unresolved_active_program": null,
+        "driver_summary": {
+          "batch_index": 1,
+          "task_count": 12,
+          "program_runs": 36,
+          "driver_seconds": 207.52461199000004,
+          "max_attempts": 1
+        },
+        "recorded_program_seconds": 207.4641016380002,
+        "unattached_program_records": [],
+        "build_exit": "0",
+        "container_exit": "0"
+      },
+      {
+        "batch_index": 2,
+        "recorded_program_runs": 40,
+        "unresolved_active_program": null,
+        "driver_summary": {
+          "batch_index": 2,
+          "task_count": 12,
+          "program_runs": 40,
+          "driver_seconds": 144.340925503,
+          "max_attempts": 1
+        },
+        "recorded_program_seconds": 144.27357073499985,
+        "unattached_program_records": [],
+        "build_exit": "0",
+        "container_exit": "0"
+      },
+      {
+        "batch_index": 3,
+        "recorded_program_runs": 39,
+        "unresolved_active_program": null,
+        "driver_summary": {
+          "batch_index": 3,
+          "task_count": 12,
+          "program_runs": 39,
+          "driver_seconds": 154.73077011700002,
+          "max_attempts": 1
+        },
+        "recorded_program_seconds": 154.676212175,
+        "unattached_program_records": [],
+        "build_exit": "0",
+        "container_exit": "0"
+      }
+    ],
+    "recorded_program_runs": 150,
+    "summed_completed_driver_seconds": 675.027934082,
+    "batches_without_driver_summary": [],
+    "workflow_jobs": {
+      "available": true,
+      "jobs": [
+        {
+          "job_id": 116606215267,
+          "conclusion": "success",
+          "span_seconds": 243.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Validate fixed protocol and record job metadata",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Build fixed selected scorer and preserve build outcome",
+              "conclusion": "success",
+              "span_seconds": 92.0
+            },
+            {
+              "name": "Score one fixed development batch in restricted Docker",
+              "conclusion": "success",
+              "span_seconds": 144.0
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "job_id": 116606215570,
+          "conclusion": "success",
+          "span_seconds": 278.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success",
+              "span_seconds": 2.0
+            },
+            {
+              "name": "Validate fixed protocol and record job metadata",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Build fixed selected scorer and preserve build outcome",
+              "conclusion": "success",
+              "span_seconds": 103.0
+            },
+            {
+              "name": "Score one fixed development batch in restricted Docker",
+              "conclusion": "success",
+              "span_seconds": 169.0
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "job_id": 116606215645,
+          "conclusion": "success",
+          "span_seconds": 260.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success",
+              "span_seconds": 2.0
+            },
+            {
+              "name": "Validate fixed protocol and record job metadata",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            },
+            {
+              "name": "Build fixed selected scorer and preserve build outcome",
+              "conclusion": "success",
+              "span_seconds": 97.0
+            },
+            {
+              "name": "Score one fixed development batch in restricted Docker",
+              "conclusion": "success",
+              "span_seconds": 155.0
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            }
+          ]
+        },
+        {
+          "job_id": 116606215654,
+          "conclusion": "success",
+          "span_seconds": 317.0,
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success",
+              "span_seconds": 2.0
+            },
+            {
+              "name": "Validate fixed protocol and record job metadata",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            },
+            {
+              "name": "Build fixed selected scorer and preserve build outcome",
+              "conclusion": "success",
+              "span_seconds": 103.0
+            },
+            {
+              "name": "Score one fixed development batch in restricted Docker",
+              "conclusion": "success",
+              "span_seconds": 208.0
+            },
+            {
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            },
+            {
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success",
+              "span_seconds": 1.0
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success",
+              "span_seconds": 0.0
+            }
+          ]
+        }
+      ],
+      "summed_job_span_seconds": 1098.0,
+      "note": "Sum of parallel job spans, not elapsed wall time or billed minutes; dollar cost unmeasured."
+    },
+    "paid_gpu_api_spend": 0,
+    "actions_dollar_cost": null
+  },
+  "new_anchor_program_runs": 0,
+  "cached_invalid_reference_657_retries": 0,
+  "paid_gpu_api_spend": 0,
+  "actions_dollar_cost": null
+}

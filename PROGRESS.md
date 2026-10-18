@@ -435,3 +435,8 @@ C. Six skills (new interruption-recovery) at version 2 with shared boundaries in
 Open for the user: review recovery-review.json; decide the daily heartbeat automation; approve one scoring dispatch of the 51 saved calls; later a new run id for the 45 missing controls if still wanted.
 
 Decision 2026-10-18 02:47 UTC: the user chose to pause the daily heartbeat automation from the original chat (single-executor rule). Recorded in state/current.json; its last run time and written files are still to be posted and reconciled before the seal.
+
+
+## 2026-10-17 paired trace-content scoring attempt and evidence audit
+
+saved_prefix: 11 success/34 failure/3 unknown; filler: 2 success/22 failure/24 unknown; empty: 2 success/23 failure/23 unknown. saved_prefix_minus_filler: 4 known wins/2 losses; full48 bounds [-31.25,25.00] percentage points. saved_prefix_minus_empty: 4 known wins/2 losses; full48 bounds [-29.17,25.00] percentage points. All48 scoring rows received. All48 retained; saved-prefix509/1039/657 unknowns unchanged. Filler and exact-deletion empty use paired answer seeds; repetitive filler is OOD and prefill does not match serial compute. Adaptive exposed development, cached anchor across dates, not independent replication or faithfulness. Bounds are identification bounds, not confidence intervals; bootstrap endpoint sensitivity is separate. All cached/new and interrupted costs retained. See docs/trace-content-results.md and runs/bigcode-trace-content-20261017/development-analysis.json. Original final100/reserve78/confirmation remain protected. No automatic model/scoring retry or additional experiment.
