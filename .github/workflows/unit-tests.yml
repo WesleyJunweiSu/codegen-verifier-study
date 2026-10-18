@@ -1,0 +1,32 @@
+name: CPU contract tests
+
+# Pure-Python literal/mock contracts only: no Docker, no model, no runs/ writes,
+# no hidden data. Separate concurrency group so it never queues behind scoring.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Static packaging checks
+        run: python -B scripts/check_research_setup.py
+      - name: Contract tests
+        run: python -B scripts/run_tests.py

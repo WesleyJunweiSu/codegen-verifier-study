@@ -33,15 +33,31 @@ REQUIRED_SOURCES = {
     "scripts/analyze_trace_content.py", "scripts/analyze_answer_budget.py",
     "scripts/finish_trace_content.py", "tests/test_finish_trace_content.py",
     "runs/bigcode-trace-content-20261017/experiment-card.md",
+    "scripts/trace_content_recovery.py", "scripts/run_state.py",
+    "src/verifier_study/journal.py", "tests/test_trace_content_recovery.py",
 }
 
 
-def verify_generation(root):
-    # The generation audit is JSON/hash-only and refuses unsealed or live work.
-    from trace_content import audit_seal
+def verify_generation(root, require_committed=False):
+    """JSON/hash-only generation audit; refuses unsealed or live work.
+
+    Accepts either the original normal seal (trace_content.audit_seal) or the
+    separately reviewed interrupted partial seal under recovery-01/. The result
+    always carries 'seal', 'session' and 'mode' for scoring and analysis.
+    """
+    from trace_content import OUT, audit_seal
     if Path(root).resolve() != ROOT.resolve():
         raise ValueError("unexpected_repository_root")
-    return audit_seal(require_committed=False)
+    try:
+        verified = audit_seal(require_committed=require_committed)
+    except ValueError as exc:
+        if str(exc) != "generation_not_sealed":
+            raise
+        from trace_content_recovery import audit_interrupted_seal
+        return audit_interrupted_seal(require_committed=require_committed)
+    sessions = [json.loads(line) for line in (OUT / "sessions.jsonl").read_text(encoding="utf-8").splitlines() if line]
+    return dict(verified, seal=json.loads((OUT / "decision-freeze.json").read_text(encoding="utf-8")),
+                session=sessions[0], mode="sealed", tokenizer_replay_verified=True)
 
 
 def verify_release(root):

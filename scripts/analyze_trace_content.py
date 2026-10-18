@@ -97,9 +97,10 @@ def audit_batch(folder, batch, decisions, hidden, workflow_id, source_commit):
 
 def generation_summary(verified):
     records = lines(RUN / "generations.jsonl")
-    sessions = lines(RUN / "sessions.jsonl")
-    seal = read(RUN / "decision-freeze.json")
-    require(len(sessions) == 1, "single_closed_session_required")
+    seal, session = verified["seal"], verified["session"]
+    interrupted = verified.get("mode") == "interrupted_partial"
+    if not interrupted:
+        require(len(lines(RUN / "sessions.jsonl")) == 1, "single_closed_session_required")
     choices = {(d["task_id"], d["arm"]): d for d in verified["decisions"]}
     parent = read(PARENT / "generation-summary.json")
     arms = {}
@@ -123,7 +124,13 @@ def generation_summary(verified):
         "new_input_tokens": sum(r["input_tokens"] for r in records),
         "new_output_tokens": sum(r["output_tokens"] for r in records),
         "new_recorded_model_seconds": sum(r["wall_seconds"] for r in records),
-        "new_session_seconds": sessions[0]["wall_seconds"], "new_arms": arms,
+        "new_session_seconds": session["wall_seconds"], "new_arms": arms,
+        "interruption": ({"attempted_lost_calls": seal["attempted_lost_calls"], "never_started_calls": seal["never_started_calls"],
+                          "lost_output_token_bounds": seal["lost_output_token_bounds"],
+                          "last_recorded_session_seconds": session.get("last_recorded_session_seconds"),
+                          "tokenizer_replay_verified": verified.get("tokenizer_replay_verified", False),
+                          "note": "Original session ended by host loss before sealing; unreached controls are unknown, never regenerated."}
+                         if interrupted else None),
         "cached_anchor_generation": cached,
         "parent_all_arm_generation": parent,
         "paid_gpu_api_spend": 0,
@@ -147,6 +154,9 @@ def write_report(path, analysis, costs, audit):
             row = contrast["matrix"][state]
             report.append("| %s | %d | %d | %d |" % (state, row["success"], row["failure"], row["unknown"]))
     generation = analysis["generation"]
+    if generation.get("interruption"):
+        gap = generation["interruption"]
+        report += ["", "**Interrupted generation.** The original session was lost before sealing after %d saved calls; %d attempted call lost (output unknown within %s tokens) and %d calls never started. Those controls are unknown, not failures, and were never regenerated or retried under the expired budget. Known-pair counts are therefore small; bounds remain wide." % (generation["new_recorded_calls"], gap["attempted_lost_calls"], gap["lost_output_token_bounds"], gap["never_started_calls"])]
     report += ["", "Frozen task bootstrap:10000 draws, seed20261017. Endpoint intervals in development-analysis.json describe sensitivity; they do not supply missing-at-random estimates or guaranteed coverage.", "",
         "Old saved-prefix unknowns509(lost answer),1039(child crash),657(invalid reference) remain unknown. Reference657 is not rerun or repaired; new controls remain unknown there. Other new reference failures affect new controls; cached historical outcomes remain unchanged. No anchor was rescored.", "",
         "New generation:%d calls,%d output tokens,%d input tokens,%.3f recorded model seconds. Cached anchor costs remain separate, including the lost-call0..1024 output-token bound and3610 input tokens. New scoring:%d recorded programs. Parent scoring costs describe its entire comparison and are not billed again." % (generation["new_recorded_calls"], generation["new_output_tokens"], generation["new_input_tokens"], generation["new_recorded_model_seconds"], costs["recorded_program_runs"]), "",
@@ -164,9 +174,8 @@ def main():
     parser.add_argument("--jobs", type=Path, default=RUN / "scoring-jobs.json")
     parser.add_argument("--report", action="store_true")
     args = parser.parse_args()
-    from trace_content import audit_seal
-    from trace_content_score import validate, load_batch
-    verified = audit_seal(require_committed=True)
+    from trace_content_score import validate, load_batch, verify_generation
+    verified = verify_generation(ROOT, require_committed=True)
     require(all((args.artifacts / ("batch%d" % i) / "workflow.json").exists() for i in range(4)), "all_four_artifacts_required")
     validate(ROOT)
     anchors = read(PARENT / "development-task-matrix.json")

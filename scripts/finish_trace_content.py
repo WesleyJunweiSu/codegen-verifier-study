@@ -17,10 +17,16 @@ import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from trace_content import OUT,audit_seal
+from trace_content import OUT
 from bigcode_budget import save,sha,utc
+from verifier_study.journal import pid_alive
 
 def read(path):return json.loads(path.read_text(encoding="utf-8"))
+
+def audit_seal(require_committed=False):
+    """Normal seal or the separately reviewed interrupted partial seal."""
+    from trace_content_score import verify_generation
+    return verify_generation(ROOT,require_committed=require_committed)
 
 FIN=OUT/'completion'
 REPO='WesleyJunweiSu/codegen-verifier-study'
@@ -80,6 +86,9 @@ def commit_push(api,message,paths):
 
 def wait_generation():
     active=OUT/'session-active.json'
+    if (OUT/'recovery-01'/'decision-freeze.json').exists():
+        # Reviewed interrupted partial seal: the original session never closes.
+        return audit_seal()
     if active.exists():
         deadline=datetime.fromisoformat(read(active)['started_utc']).timestamp()+14400+120
     elif (OUT/'decision-freeze.json').exists():
@@ -90,6 +99,27 @@ def wait_generation():
         if (OUT/'decision-freeze.json').exists() and not active.exists():return audit_seal()
         time.sleep(30)
     raise TimeoutError('generation_not_closed_by_absolute_deadline')
+
+
+def claim_handoff():
+    """Re-entrant start: refuse while a previous helper is alive, else record the restart.
+
+    Side effects further down keep their own idempotency files (dispatch-started.json,
+    scoring-dispatch-intent.json, score-inputs/), so restarting the process never
+    repeats a commit, export or dispatch.
+    """
+    FIN.mkdir(exist_ok=True)
+    record={'pid':os.getpid(),'started_utc':utc(),'source_commit':git('rev-parse','HEAD'),'max_dispatches':1,'no_automatic_retries':True}
+    started=FIN/'started.json'
+    if started.exists():
+        previous=read(started)
+        alive=pid_alive(previous.get('pid'))
+        if alive is not False:
+            raise ValueError('handoff_already_running_or_unverifiable:'+str(previous.get('pid')))
+        restarts=sorted(FIN.glob('restart-*.json'))
+        save(FIN/('restart-%02d.json'%(len(restarts)+1)),{**record,'previous':previous,'reason':'previous helper process absent'})
+        return
+    with started.open('x',encoding='utf-8') as f:json.dump(record,f)
 
 
 def verify_no_active_actions(api):
@@ -124,10 +154,7 @@ def append_result_notes(analysis):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--start',action='store_true');args=parser.parse_args()
     if not args.start:raise ValueError('explicit_start_required')
-    FIN.mkdir(exist_ok=True)
-    # A second launch, including after uncertainty, is refused.
-    with (FIN/'started.json').open('x',encoding='utf-8') as f:
-        json.dump({'pid':os.getpid(),'started_utc':utc(),'source_commit':git('rev-parse','HEAD'),'max_dispatches':1,'no_automatic_retries':True},f)
+    claim_handoff()
     api=None
     try:
         api=GitHub();save(FIN/'private-visibility.json',api.private())
@@ -139,22 +166,29 @@ def main():
         generation_commit=commit_push(api,'Seal paired trace-content generations before scoring',['runs/'+RUN])
         audit_seal(require_committed=True)
         event('generation_committed',commit=generation_commit)
-        command('scripts/prepare_trace_content_scores.py')
+        if not (OUT/'score-inputs'/'manifest.json').exists():
+            command('scripts/prepare_trace_content_scores.py')
         command('scripts/trace_content_score.py','validate','--root',str(ROOT))
-        with (OUT/'scoring-dispatch-intent.json').open('x',encoding='utf-8') as f:
-            json.dump({'workflow':WORKFLOW,'max_dispatches':1,'batches':[0,1,2,3],'generation_commit':generation_commit,'created_utc':utc(),'max_programs':144,'max_driver_seconds':9600},f,indent=2)
+        if not (OUT/'scoring-dispatch-intent.json').exists():
+            with (OUT/'scoring-dispatch-intent.json').open('x',encoding='utf-8') as f:
+                json.dump({'workflow':WORKFLOW,'max_dispatches':1,'batches':[0,1,2,3],'generation_commit':generation_commit,'created_utc':utc(),'max_programs':144,'max_driver_seconds':9600},f,indent=2)
         event('payload_prepared')
         source=commit_push(api,'Freeze paired trace-content scoring payload and one dispatch',['runs/'+RUN])
-        verify_no_active_actions(api)
-        recent=await_workflow_registered(api)
-        if recent:raise ValueError('workflow_already_dispatched_no_retry')
-        api.private()
-        event('dispatch_in_progress',source_commit=source)
-        # Mark intent durably before the mutation. An uncertain response is fatal.
-        with (FIN/'dispatch-started.json').open('x',encoding='utf-8') as f:json.dump({'source_commit':source,'time_utc':utc()},f)
-        response=api.call('/actions/workflows/'+WORKFLOW+'/dispatches',{'ref':'main','inputs':{'input_run':RUN}})
-        save(FIN/'dispatch-response.json',response)
-        if response!={'status':204}:raise ValueError('dispatch_response_unexpected')
+        if (FIN/'dispatch-started.json').exists():
+            # A dispatch was already attempted; never POST again, only look for its run.
+            source=read(FIN/'dispatch-started.json')['source_commit']
+            event('dispatch_previously_attempted_no_retry',source_commit=source)
+        else:
+            verify_no_active_actions(api)
+            recent=await_workflow_registered(api)
+            if recent:raise ValueError('workflow_already_dispatched_no_retry')
+            api.private()
+            event('dispatch_in_progress',source_commit=source)
+            # Mark intent durably before the mutation. An uncertain response is fatal.
+            with (FIN/'dispatch-started.json').open('x',encoding='utf-8') as f:json.dump({'source_commit':source,'time_utc':utc()},f)
+            response=api.call('/actions/workflows/'+WORKFLOW+'/dispatches',{'ref':'main','inputs':{'input_run':RUN}})
+            save(FIN/'dispatch-response.json',response)
+            if response!={'status':204}:raise ValueError('dispatch_response_unexpected')
         run=None;discover_deadline=time.monotonic()+600
         while time.monotonic()<discover_deadline:
             choices=[r for r in api.call('/actions/workflows/'+WORKFLOW+'/runs?per_page=10')['workflow_runs'] if r['head_sha']==source]
