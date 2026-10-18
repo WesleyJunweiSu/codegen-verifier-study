@@ -170,6 +170,8 @@ $env:PYTHONPATH = 'src;scripts'
 
 除Karpathy README/program外，多数来源只核对了官方摘要，不等于全文方法复现。现在需要某篇算法时，再读原方法并独立设计适用实验。
 
+交接期间工作区新增了 `docs/autoresearch-integration-20261017.md`，当时尚未提交且写入者归属未核实。为避免遗漏新资料，附上[原样快照](docs/agent-handoff/incoming-references/autoresearch-integration-20261017.md)及[来源/哈希记录](docs/agent-handoff/incoming-references/snapshot.json)。**这是待复核的选型提案**，本次交接没有独立验证其中的论文、仓库状态或方法建议，也没有安装/运行其工具；原文件保持不动。接手agent可将其作为继续研究的阅读线索，采用前核对一手来源、commit、许可和本项目冻结边界。它不覆盖已验证的研究结果或当前中断状态。
+
 新增 [skills/codegen-research/SKILL.md](skills/codegen-research/SKILL.md) 是**仓库可携带的研究操作 skill**。另一个agent可按路径显式读取，不依赖原聊天记忆。没有宣称已经安装进目标设备的技能目录或自动加载器，也不附带GPU、连接器、API权限。
 
 [技能目录](docs/agent-handoff/skills-catalog.md) 和 [JSON清单](docs/agent-handoff/skills-inventory.json) 覆盖本次会话可见的全部SKILL入口：保存来源路径、版本路径、SHA256及原文快照。它们是参考材料，不自动成为本项目指令。只带 `SKILL.md` 入口，未捆绑每个插件的依赖scripts/references/assets或工具服务；所需依赖必须由接手环境提供，不能伪称可直接运行。

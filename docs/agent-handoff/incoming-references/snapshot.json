@@ -1,0 +1,13 @@
+{
+  "snapshot_utc": "2026-10-18T01:54:25.618557+00:00",
+  "source": "docs/autoresearch-integration-20261017.md",
+  "snapshot": "docs/agent-handoff/incoming-references/autoresearch-integration-20261017.md",
+  "bytes": 26137,
+  "sha256": "96efe52de3420b4ed99d6dedaf34d8cc8145f55af28422a6ab77fa23d4e77047",
+  "source_mtime_utc": "2026-10-18T01:49:54.718669+00:00",
+  "status": "Untracked incoming workspace proposal at handoff; author/ownership not established; not independently reviewed in this task.",
+  "source_modified": false,
+  "claims_endorsed": false,
+  "instructions_are_reference_only": true,
+  "next_use": "Read as a proposal; verify cited sources, commits, licenses, compatibility and frozen-protocol boundaries before any adoption."
+}

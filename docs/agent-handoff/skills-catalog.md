@@ -8,6 +8,7 @@
 - [program.md](../../program.md)：有限预算实验循环、实验卡、审查、继续规则。
 - [autoresearch-methods](../autoresearch-methods.md)：Karpathy / ADAS / AI-Researcher / CycleResearcher / AIDE / AI Scientist-v2 的来源、阅读深度和适配范围。它们是参考，不全是可安装skill或顶会论文。
 - [研究交接](../../HANDOFF.zh-CN.md)：结果、当前中断、执行/数据边界、协作方法。
+- [交接期间新增的autoresearch接入提案快照](incoming-references/autoresearch-integration-20261017.md)：未在本交接中独立复核的参考，原工作区文件未修改；[来源与哈希](incoming-references/snapshot.json)。不是新增已安装skill或已验证方法。
 
 制作本交接时使用了 skill-creator 来编写项目skill；其他入口列在下面，**并不意味着全部在研究中调用过**。此前已有Markdown整合，没有另外安装一个全局autoresearch skill。
 

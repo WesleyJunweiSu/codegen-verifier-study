@@ -781,6 +781,16 @@
     },
     {
       "document": "HANDOFF.zh-CN.md",
+      "target": "docs/agent-handoff/incoming-references/autoresearch-integration-20261017.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/agent-handoff/incoming-references/snapshot.json",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
       "target": "skills/codegen-research/SKILL.md",
       "ok": true
     },
@@ -852,6 +862,16 @@
     {
       "document": "docs/agent-handoff/skills-catalog.md",
       "target": "../../HANDOFF.zh-CN.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "incoming-references/autoresearch-integration-20261017.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "incoming-references/snapshot.json",
       "ok": true
     },
     {
@@ -1225,5 +1245,12 @@
     ],
     "passed": true,
     "note": "Initial index normalization changed 12 upstream skill entrypoints; a scoped -text attribute and restaging preserved original bytes. No original skill or experimental record modified. Two source spreadsheet entrypoints retain pre-existing trailing spaces and are excluded from authored-file whitespace check."
+  },
+  "incoming_reference_validation": {
+    "checked_at_utc": "2026-10-18T01:54:52.901428+00:00",
+    "snapshot": "docs/agent-handoff/incoming-references/autoresearch-integration-20261017.md",
+    "raw_hash_valid": true,
+    "external_claims_reviewed": false,
+    "original_modified": false
   }
 }
