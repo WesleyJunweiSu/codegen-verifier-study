@@ -1,0 +1,68 @@
+{
+  "observed_at_utc": "2026-10-18T01:47:58.4919100+00:00",
+  "observed_at_local": "2026-10-17T21:47:58.8475299-04:00",
+  "last_boot_utc": "2026-10-17T19:33:56.5000000Z",
+  "python_or_expected_processes": [],
+  "expected_pids": [
+    47256,
+    8232
+  ],
+  "process_query_succeeded": true,
+  "interpretation": "No matching worker or helper at this observation. Reboot occurred after launch, but exact exit time and cause are unknown. Snapshot only.",
+  "github_observed_at_utc": "2026-10-18T01:49:15.222763+00:00",
+  "github": {
+    "private": true,
+    "default_branch": "main",
+    "repository": "WesleyJunweiSu/codegen-verifier-study",
+    "active_state_counts": {
+      "queued": 0,
+      "in_progress": 0,
+      "waiting": 0,
+      "pending": 0,
+      "requested": 0
+    },
+    "active_runs_first_page_each_state": [],
+    "recent_runs": [
+      {
+        "id": 38788380358,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "7654782f80350a27bda3f88281acd0f56712180d",
+        "created_at": "2026-10-15T18:46:19Z",
+        "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38788380358"
+      },
+      {
+        "id": 38569088720,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "fa0ed8ee6c121e9b9cf216f89df1995841fe43ea",
+        "created_at": "2026-10-14T13:06:41Z",
+        "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38569088720"
+      },
+      {
+        "id": 38402499912,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "1fa6a7aa716a66babd079ccae99dfa295625a7af",
+        "created_at": "2026-10-13T13:07:39Z",
+        "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38402499912"
+      },
+      {
+        "id": 38255005315,
+        "status": "completed",
+        "conclusion": "success",
+        "head_sha": "82243ea4105cae4c5b2ac98767df3abd537b3ff5",
+        "created_at": "2026-10-12T13:20:30Z",
+        "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38255005315"
+      },
+      {
+        "id": 38253520457,
+        "status": "completed",
+        "conclusion": "failure",
+        "head_sha": "440298f83966921919d8923f6b0a7410c43467ca",
+        "created_at": "2026-10-12T13:07:45Z",
+        "html_url": "https://github.com/WesleyJunweiSu/codegen-verifier-study/actions/runs/38253520457"
+      }
+    ]
+  }
+}

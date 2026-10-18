@@ -1,5 +1,7 @@
 # Research agent operating program
 
+October17 handoff update: read [HANDOFF.zh-CN.md](HANDOFF.zh-CN.md) and [skills/codegen-research/SKILL.md](skills/codegen-research/SKILL.md). Current generation is interrupted at51/96 saved calls with the original deadline expired; no new scores. A separate reviewed partial-seal/missingness path is required, not direct restart of generator/helper. [Status snapshot](docs/agent-handoff/status-20261017.json). The dated priorities below are historical context; latest PROGRESS and run-specific frozen rules govern the actual next action. Generic resume advice never overrides no-retry or budget rules. Coordinate one runtime owner when multiple agents work in parallel.
+
 Updated 2026-10-09. Read this with [AGENTS.md](AGENTS.md). This is a repository-specific Markdown operating guide, adapted from [Karpathy autoresearch](https://github.com/karpathy/autoresearch) and the research-agent sources in [autoresearch-methods.md](docs/autoresearch-methods.md). It is not a new agent framework, an installed global skill, or evidence that our research is fully autonomous. User instructions and frozen experimental protocols govern execution.
 
 ## Objective and scarce resources

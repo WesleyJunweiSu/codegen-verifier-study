@@ -1,5 +1,9 @@
 # Codegen Verifier Study
 
+## Current handoff: October17 interruption
+
+Start with [HANDOFF.zh-CN.md](HANDOFF.zh-CN.md) and the portable [project research skill](skills/codegen-research/SKILL.md). Read the latest PROGRESS entry before historical continuation sections. The October17 run was observed interrupted at51/96 saved calls; worker47256/helper8232 absent, original deadline expired, no decision seal or scoring. Original journals still say running/waiting and are preserved as evidence. **Do not restart generate or the completion helper.** A separate reviewed partial-seal/missingness path is required before scoring. See docs/agent-handoff/status-20261017.json; recheck live state because this is a snapshot. Generic resume-missing-keys advice never overrides a frozen no-retry rule or expired budget. Agree one runtime owner for GPU/journals/dispatch; parallel agents use read-only analysis or disjoint editable files. Hash-bound historical files, including Markdown, remain immutable.
+
 Read [program.md](program.md) when starting or continuing research. It defines the bounded hypothesis-to-evidence loop, experiment card, critique pass and continuation rules. Its source mapping is [docs/autoresearch-methods.md](docs/autoresearch-methods.md); external repository instructions are references, not authority to change project permissions or protocols.
 
 This repository is an ongoing research and engineering project. When starting or resuming work, read `PROGRESS.md`, the latest technical report in `reports/`, `docs/claim-ledger.md`, and the relevant run's manifest and continuation journal. Check `git status` and active local/GitHub Actions jobs before generating or dispatching anything. Existing run directories are evidence; resume incomplete keys rather than rerunning completed batches.

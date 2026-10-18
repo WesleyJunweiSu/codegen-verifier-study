@@ -76,3 +76,5 @@ docker/answer-budget/** -text
 .github/workflows/trace-content-score.yml -text
 docker/trace-content/** -text
 runs/bigcode-trace-content-20261017/** -text
+# Preserve copied upstream skill entrypoint bytes for portable SHA256 verification.
+docs/agent-handoff/skill-entrypoints/** -text

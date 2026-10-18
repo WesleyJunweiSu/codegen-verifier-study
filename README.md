@@ -1,5 +1,7 @@
 # Reasoning Content and Computation in Code Generation
 
+**Agent handoff:** [Chinese research handoff](HANDOFF.zh-CN.md), [portable project skill](skills/codegen-research/SKILL.md), and [all current skill entrypoint snapshots](docs/agent-handoff/skills-catalog.md). October17's content-control run is interrupted at51/96 saved calls, with no seal or new scores; the old running flag is stale and its original deadline has passed. Review partial sealing/missingness before any scoring; do not restart the old generator/helper. Latest completed accuracy remains the October15 comparison below. [Observed status](docs/agent-handoff/status-20261017.json).
+
 **Motivating evidence: frozen 180-task confirmation complete.** Conditional reasoning resampling reaches **118/180 (65.56%)**, versus **107/180 (59.44%)** for selected baseline and nonthinking resampling: **+6.11 percentage points, 11 rescues and zero observed regressions**. The prespecified exact paired test gives p=0.0009766; bootstrap 95% interval [2.78, 10.00] points. Both extension arms make 41 calls, with substantially different token costs. Small development routing, cap and prompt ablations are underpowered and inconclusive; no additional gain was established. See [report v0.9](reports/technical-report-v0.9.md) for matrices, costs and limitations.
 
 **Research question:** when does additional serial reasoning contribute useful information beyond additional computation?

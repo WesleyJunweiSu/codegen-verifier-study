@@ -1,0 +1,187 @@
+{
+  "snapshot_utc": "2026-10-18T01:49:15.331863+00:00",
+  "local_date_label": "2026-10-17 America/New_York",
+  "source_head_before_handoff": "80f2bc000915dacf6bf3d8bf64db7b6f3f291865",
+  "generation_source_freeze": "5ad778a0a1e783d3b2de8d80505fe5b5c758378d",
+  "run_id": "bigcode-trace-content-20261017",
+  "observed_status": "interrupted_unsealed_no_live_worker_at_observation",
+  "original_journals_modified_by_handoff": false,
+  "new_generation_or_scoring_started": false,
+  "completed_calls": 51,
+  "output_tokens": 22043,
+  "per_arm": {
+    "filler": {
+      "calls": 25,
+      "output_tokens": 10006
+    },
+    "empty": {
+      "calls": 26,
+      "output_tokens": 12037
+    }
+  },
+  "planned_new_calls": 96,
+  "lost_active_attempts": 1,
+  "never_started_calls": 44,
+  "unmatched_active_call": {
+    "task_id": "BigCodeBench/963",
+    "arm": "filler",
+    "seed": 1869788463,
+    "max_new_tokens": 1024,
+    "input_tokens": 3338,
+    "input_ids_sha256": "cc6b36bc8a8e208ac720c5c940b5e55b0336676aeb48e78d800aaaedbdba8926",
+    "started_utc": "2026-10-17T15:03:22.953988+00:00"
+  },
+  "lost_output_token_bounds": [
+    0,
+    1024
+  ],
+  "lost_runtime_seconds": null,
+  "original_deadline_utc": "2026-10-17T17:11:10.307393+00:00",
+  "missing_artifacts": {
+    "decision-freeze.json": true,
+    "failure.json": true,
+    "sessions.jsonl": true,
+    "score-inputs": true
+  },
+  "last_verified_scores": "docs/answer-budget-results.md",
+  "failure_cause": "unknown; host boot is after launch/deadline but does not identify exact process exit time or cause",
+  "next_gate": "Review a separate partial-seal/missingness recovery; preserve all evidence and expired budget; do not restart old generator/helper.",
+  "runtime_observation": "docs/agent-handoff/runtime-observation-20261017.json",
+  "evidence_files": [
+    {
+      "path": "runs/bigcode-trace-content-20261017/active-call.json",
+      "bytes": 270,
+      "sha256": "2d2a14ff747bfa4a91e144e40c8db1d9998740ee9f2c9d41cd031d7c221f259e"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/cached-anchors.json",
+      "bytes": 2384913,
+      "sha256": "c81ce6287bcecc62820a23612498bc8be53106e291a8fa32994ef35269d976a2"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion/private-visibility.json",
+      "bytes": 160,
+      "sha256": "344e74813dd51b17c9282f56feda9ba154a3f1270b9e76cb77b2bddef2795365"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion/started.json",
+      "bytes": 176,
+      "sha256": "c159b5cabc83f284dcf021c9749ceb2a610e64ff6efba36a8ce78daf3e086936"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion/status.json",
+      "bytes": 142,
+      "sha256": "bc84f0b410a32b58c8ca97925dfa5a3f2575dc9f5d2e06815b3f11923802bda5"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion-launch.json",
+      "bytes": 310,
+      "sha256": "15de84334850ad2b9f67f1faad469d9de338401698da37fcc0d916295860a448"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion.stdout.log",
+      "bytes": 135,
+      "sha256": "638e98ca80667085275073cdbc3547aefd2ddbf6f3b95586ae36ef1de00cdb14"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/continuation-state.json",
+      "bytes": 523,
+      "sha256": "16fd63db5889417eceec5865314ffffc7544f9b00b1f625ea4fd3e3e8a424f0f"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/contract-tests-corrected-invocation.json",
+      "bytes": 8005,
+      "sha256": "332259caeac91dc0b480da5b9e872116fdd02fd0fc1ed27f9ce46fc28208f00c"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/contract-tests.json",
+      "bytes": 1491,
+      "sha256": "62572ab36fe8b8d771a94e6bb47daca246a06ad211b69c4da0039d62b4beaa29"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/execution.lock",
+      "bytes": 5,
+      "sha256": "5f4688adb1678ae0a092061d4a1c3cb791ef6428d2286f93581bb5c6c522cde8"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/experiment-card.md",
+      "bytes": 4855,
+      "sha256": "69f507fdca1c5096b4ff23393d5f74d938fcdd342f99c4b9a6659a319abaaa62"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/generation.stderr.log",
+      "bytes": 15167,
+      "sha256": "202518166cee634605f107b061400510c92c963dede47dc489c614929bd8bdaa"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/generation.stdout.log",
+      "bytes": 1601,
+      "sha256": "bdd31b22b6521eced9d764d43a9005bdf4a06a09fd0d0098cf27336914973557"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/generations.jsonl",
+      "bytes": 326852,
+      "sha256": "5dd5de4ed9b64f22baf59b94ee2be603467ea43653a18485d66c6640d154109d"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/inputs.json",
+      "bytes": 2095706,
+      "sha256": "9881f5f392c3ed84c414c6fc74198cfc627f8b74371f8eafb0f736f4b430c775"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/launch-observation.json",
+      "bytes": 952,
+      "sha256": "ecf52a45d97f72d20b21153ce0c75f4e52ad7264aced24cc4dead4f69f29610c"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/launch-preflight.json",
+      "bytes": 653,
+      "sha256": "6a6923640e664964357cb7fa754078140c19971efae9e963d88d021f417d18a6"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/launch.json",
+      "bytes": 400,
+      "sha256": "179db3e404d9c298087638bc643c75f3111eec9e6f5198a0961bedd6064f7c72"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/method-review.json",
+      "bytes": 1381,
+      "sha256": "456cb8879913b5a9d1320617836b37fc457a2cd6b2a7cd51664bf7ac6f84b21c"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/plan.json",
+      "bytes": 39771,
+      "sha256": "5e367bcc68f04b67ee98d6d43f35481b7be17339c67bf9c659529964509009ca"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/precommit-format-amendment.json",
+      "bytes": 1148,
+      "sha256": "808eab10a53125cf4c64e8777f0879aa1c7e6cf7dd06d330c031281f96710028"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/preparation-execution.json",
+      "bytes": 969,
+      "sha256": "b3676d459f46223d626915771dd63f4c6ded1ef11302ba6222a070e1f44357cd"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/progress.json",
+      "bytes": 201,
+      "sha256": "592c3058828fa52fb3517887823cef3427b5ad5d6c8c88eb0263970bf2af839e"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/resource-checks.jsonl",
+      "bytes": 86,
+      "sha256": "57e05f518c388ff5c60d75f5b5d65919c9237ba217726810d05f1877b4abc6c8"
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/session-active.json",
+      "bytes": 198,
+      "sha256": "a5903b723276d52e424af723470de3ea5eca11e545fa45e91bd83384b1498ac8"
+    }
+  ]
+}

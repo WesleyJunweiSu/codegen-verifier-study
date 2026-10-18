@@ -1,0 +1,254 @@
+{
+  "observed_at_utc": "2026-10-18T01:49:13.041828+00:00",
+  "scope": "All available skill entries in the current conversation catalog, not all plugins or historical skills ever installed.",
+  "entry_count": 27,
+  "copied_count": 27,
+  "dependencies_bundled": false,
+  "globally_installed_by_handoff": false,
+  "project_adapter": "skills/codegen-research/SKILL.md",
+  "entries": [
+    {
+      "name": "imagegen",
+      "source_path": "C:/Users/Asuka/.codex/skills/.system/imagegen/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 19516,
+      "sha256": "706d4d96e1d5c9e6023fe3ccabba1bb34b364024d344fd25b8515ec7d28fe3c4",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/imagegen/SKILL.md"
+    },
+    {
+      "name": "openai-docs",
+      "source_path": "C:/Users/Asuka/.codex/skills/.system/openai-docs/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 5475,
+      "sha256": "8ce8021101bcea594ff92ee6cfd8ca7641a49ee66d7bc6070555f1a33fc239d9",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/openai-docs/SKILL.md"
+    },
+    {
+      "name": "skill-creator",
+      "source_path": "C:/Users/Asuka/.codex/skills/.system/skill-creator/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 15540,
+      "sha256": "cccd291077ec57c6f50ca6529f0f3fb93212da09473effb2fcec808e81b21288",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/skill-creator/SKILL.md"
+    },
+    {
+      "name": "skill-installer",
+      "source_path": "C:/Users/Asuka/.codex/skills/.system/skill-installer/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 3425,
+      "sha256": "2892d8b2fb11631132118f340aed80ae17e59d5a571fc2c4f4a4a7e73f139d52",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/skill-installer/SKILL.md"
+    },
+    {
+      "name": "computer-use:computer-use",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-bundled/computer-use/26.1013.40934/skills/computer-use/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 1497,
+      "sha256": "8211e4b11a19a0dc4f0ace91096c74c5b36037ca4cb2c8988f0f535bb209e951",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/computer-use--computer-use/SKILL.md"
+    },
+    {
+      "name": "defense-factory:open-defense-factory",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/defense-factory/0.1.1/skills/open-defense-factory/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 766,
+      "sha256": "fb9781bec62eff3a67f54b55b705e28d26cdadd7e19a0420ba497ea508c42db4",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/defense-factory--open-defense-factory/SKILL.md"
+    },
+    {
+      "name": "documents:documents",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-primary-runtime/documents/26.1011.51657/skills/documents/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 42118,
+      "sha256": "e3e5486c9e9f8c59ec89dd9de997bb76a4b65db7960d72437df2f5ed26a4df7f",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/documents--documents/SKILL.md"
+    },
+    {
+      "name": "google-drive:google-docs",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.22/skills/google-docs/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 10185,
+      "sha256": "1c4f8e6477a61d45370731143fd926d2b8917594982f9cb39677909d645625c1",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/google-drive--google-docs/SKILL.md"
+    },
+    {
+      "name": "google-drive:google-drive",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.22/skills/google-drive/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 8383,
+      "sha256": "dabae8a192c861b76cf7b5742bdf14f8ed35e67d8e6cacfd5f746ffbefd6da5c",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/google-drive--google-drive/SKILL.md"
+    },
+    {
+      "name": "google-drive:google-drive-comments",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.22/skills/google-drive-comments/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 4315,
+      "sha256": "a3077375a8f7558b9e052c98047747b8a4a1a90a9a90b552009c28fcdadfe94a",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/google-drive--google-drive-comments/SKILL.md"
+    },
+    {
+      "name": "google-drive:google-sheets",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.22/skills/google-sheets/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 9420,
+      "sha256": "1851109d8f2c182236d28db136fb161d30c85287e5bc4fa79cf137673184c58d",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/google-drive--google-sheets/SKILL.md"
+    },
+    {
+      "name": "google-drive:google-slides",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.22/skills/google-slides/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 15959,
+      "sha256": "f85bd1d7080becf8c043a3646b6c3a53fbcd6d2a77c62a15112b8d89e01a4b83",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/google-drive--google-slides/SKILL.md"
+    },
+    {
+      "name": "pages:maintain-space",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/pages/0.1.23/skills/maintain-space/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 6600,
+      "sha256": "53570e6cb8663d370dce15ed0d67208876c3b13015832c352daa759213e7378e",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/pages--maintain-space/SKILL.md"
+    },
+    {
+      "name": "pages:manage-schedules",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/pages/0.1.23/skills/manage-schedules/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 7719,
+      "sha256": "e0a464a83f15a6e896c5536cab775f667ebd0dd61eb64fe3c877a41935d64bd9",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/pages--manage-schedules/SKILL.md"
+    },
+    {
+      "name": "pages:organize-space",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/pages/0.1.23/skills/organize-space/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 6605,
+      "sha256": "dfa8bfae86785a98e43b1ca0af67a9c89b90c658eee7fc7ad4ccfe8cc84a267b",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/pages--organize-space/SKILL.md"
+    },
+    {
+      "name": "pages:write-page",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/pages/0.1.23/skills/write-page/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 10051,
+      "sha256": "7a997ccee8cc3214cb1e9af4a5569bddb74499796aff808e94561109e148a658",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/pages--write-page/SKILL.md"
+    },
+    {
+      "name": "pdf:pdf",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-primary-runtime/pdf/26.1011.51657/skills/pdf/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 7978,
+      "sha256": "5e14b4b8f944dc5e678ee703dfacf583010431d64d5d829902c5b2541f736c89",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/pdf--pdf/SKILL.md"
+    },
+    {
+      "name": "plugin-management:plugin-management",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/plugin-management/0.1.0/skills/plugin-management/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 2983,
+      "sha256": "653841cc21205269f08b0ce135891e1518dac616a766bcfb0b57d788d3f68b10",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/plugin-management--plugin-management/SKILL.md"
+    },
+    {
+      "name": "presentations:Presentations",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-primary-runtime/presentations/26.1011.51657/skills/presentations/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 33557,
+      "sha256": "aff4d98d964c625697ced28c0ad142a5a3c06c59f434596755216dfa5213e8f4",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/presentations--presentations/SKILL.md"
+    },
+    {
+      "name": "sites:sites",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/sites/1.0.0/skills/sites/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 11890,
+      "sha256": "5a942cda3c1a22a94b71f24ace3e3489b6e5dd72b1ec9da69d17fd400031647a",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/sites--sites/SKILL.md"
+    },
+    {
+      "name": "spreadsheets:Spreadsheets",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.1011.51657/skills/spreadsheets/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 66538,
+      "sha256": "b8290a0c6a18182dc1fbb9432aae518a25bf5354978b7d4c60a834d0e79821aa",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/spreadsheets--spreadsheets/SKILL.md"
+    },
+    {
+      "name": "spreadsheets:excel-live-control",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.1011.51657/skills/excel-live-control/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 72454,
+      "sha256": "55335802aeb641f8819f0020d4fa172b069376aaa00ab7934f3426d8a121509a",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/spreadsheets--excel-live-control/SKILL.md"
+    },
+    {
+      "name": "template-creator:template-creator",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-primary-runtime/template-creator/26.1011.51657/skills/template-creator/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 19242,
+      "sha256": "244bfef01d3e17c6013952ccf34621a90ddfee9c7828058245c3c46f51114944",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/template-creator--template-creator/SKILL.md"
+    },
+    {
+      "name": "visualize:visualize",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-bundled/visualize/1.0.50/skills/visualize/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 33630,
+      "sha256": "e99b3dbd273d81a42ba20ed4b6e574435bdfa8ef4782f71f177a02fbe3871309",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/visualize--visualize/SKILL.md"
+    },
+    {
+      "name": "work-pets:create-pet",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/create-pet/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 17353,
+      "sha256": "841354fb8116f8fdfd3b643b30828f5180196c594d3fed9b669b948b88892af1",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/work-pets--create-pet/SKILL.md"
+    },
+    {
+      "name": "work-pets:pets",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/pets/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 3552,
+      "sha256": "1bf5d45fd6a6390aab777229293fb05cef7cf898aac882f8955e40c378e52fcd",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/work-pets--pets/SKILL.md"
+    },
+    {
+      "name": "work-pets:update-pet",
+      "source_path": "C:/Users/Asuka/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/update-pet/SKILL.md",
+      "snapshot_scope": "SKILL.md entrypoint only; dependencies and tools not bundled",
+      "status": "copied",
+      "bytes": 4272,
+      "sha256": "c63c98d67b6ad781a72a8f9837ba1fb5e2d2a8054a2562e4025890a97d8a0e67",
+      "snapshot_path": "docs/agent-handoff/skill-entrypoints/work-pets--update-pet/SKILL.md"
+    }
+  ]
+}

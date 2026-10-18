@@ -1,0 +1,9 @@
+{
+  "task_id": "BigCodeBench/963",
+  "arm": "filler",
+  "seed": 1869788463,
+  "max_new_tokens": 1024,
+  "input_tokens": 3338,
+  "input_ids_sha256": "cc6b36bc8a8e208ac720c5c940b5e55b0336676aeb48e78d800aaaedbdba8926",
+  "started_utc": "2026-10-17T15:03:22.953988+00:00"
+}

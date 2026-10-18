@@ -1,0 +1,8 @@
+{
+  "status": "running",
+  "new_calls": 51,
+  "planned_new_calls": 96,
+  "output_tokens": 22043,
+  "session_seconds": 6732.640999999996,
+  "absolute_deadline_utc": "2026-10-17T17:11:10.307393+00:00"
+}

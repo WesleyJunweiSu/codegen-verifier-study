@@ -1,0 +1,1229 @@
+{
+  "checked_at_utc": "2026-10-18T01:51:28.227184+00:00",
+  "scope": "Handoff integrity and guidance validation; no generation, scoring or benchmark code execution.",
+  "checks": [
+    {
+      "category": "frozen_source",
+      "path": "configs/trace-content-development.json",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "scripts/trace_content.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "src/verifier_study/trace_content.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "tests/test_trace_content.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "runs/bigcode-trace-content-20261017/experiment-card.md",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "scripts/answer_budget_recovery.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "src/verifier_study/answer_budget.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "configs/bigcode-budget-development.json",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "scripts/bigcode_budget.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "src/verifier_study/bigcode_budget.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "tests/test_bigcode_budget.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "src/verifier_study/generation.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "runs/bigcode-public-enrollment-20261007/enrollment.json",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "configs/model-fingerprint.json",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "configs/bigcode-assets.json",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "docker/bigcode-assets/Dockerfile",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "scripts/bigcode_asset_build.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "docker/bigcode-libraries/Dockerfile",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "docker/bigcode-libraries/requirements.txt",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "docker/bigcode-libraries/constraints.txt",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "vendor/bigcodebench/SOURCE.json",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "vendor/bigcodebench/bigcodebench/eval/__init__.py",
+      "ok": true
+    },
+    {
+      "category": "frozen_source",
+      "path": "vendor/bigcodebench/bigcodebench/eval/utils.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/plan.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/combined-generations.jsonl",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/cached-generations.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/selected-decisions.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/effective-plan.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/recovery-review.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "scripts/answer_budget_recovery.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "tests/test_answer_budget_recovery.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/generations.jsonl",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/active-call.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/execution.lock",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/session-active.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/progress.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/launch.stdout.log",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/launch.stderr.log",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/launch.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/launcher.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/method-review.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/experiment-card.md",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/interruption-observation.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/README.md",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/decision-freeze.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/selection-audit.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/generations.jsonl",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/sessions.jsonl",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "configs/answer-budget-development.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "scripts/answer_budget.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "src/verifier_study/answer_budget.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "tests/test_answer_budget.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "configs/bigcode-budget-development.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "scripts/bigcode_budget.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "src/verifier_study/bigcode_budget.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "tests/test_bigcode_budget.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "src/verifier_study/generation.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-public-enrollment-20261007/enrollment.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "configs/model-fingerprint.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "configs/bigcode-assets.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "docker/bigcode-assets/Dockerfile",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "scripts/bigcode_asset_build.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "docker/bigcode-libraries/Dockerfile",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "docker/bigcode-libraries/requirements.txt",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "docker/bigcode-libraries/constraints.txt",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "vendor/bigcodebench/SOURCE.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "vendor/bigcodebench/bigcodebench/eval/__init__.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "vendor/bigcodebench/bigcodebench/eval/utils.py",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-budget-development-20261010/decision-freeze.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-budget-development-20261010/plan.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-budget-development-20261010/inputs.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-budget-development-20261010/selected-decisions.json",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-budget-development-20261010/sessions.jsonl",
+      "ok": true
+    },
+    {
+      "category": "parent_binding",
+      "path": "runs/bigcode-budget-development-20261010/generations.jsonl",
+      "ok": true
+    },
+    {
+      "category": "exact_inputs",
+      "path": "inputs.json",
+      "ok": true
+    },
+    {
+      "category": "exact_inputs",
+      "path": "cached-anchors.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/active-call.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/cached-anchors.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/completion/private-visibility.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/completion/started.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/completion/status.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/completion-launch.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/completion.stderr.log",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/completion.stdout.log",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/continuation-state.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/contract-tests-corrected-invocation.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/contract-tests.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/execution.lock",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/experiment-card.md",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/generation.stderr.log",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/generation.stdout.log",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/generations.jsonl",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/inputs.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/launch-observation.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/launch-preflight.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/launch.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/method-review.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/plan.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/precommit-format-amendment.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/preparation-execution.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/progress.json",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/resource-checks.jsonl",
+      "ok": true
+    },
+    {
+      "category": "unchanged_run_snapshot",
+      "path": "runs/bigcode-trace-content-20261017/session-active.json",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/imagegen/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/openai-docs/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/skill-creator/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/skill-installer/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/computer-use--computer-use/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/defense-factory--open-defense-factory/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/documents--documents/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-docs/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-drive/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-drive-comments/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-sheets/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-slides/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/pages--maintain-space/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/pages--manage-schedules/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/pages--organize-space/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/pages--write-page/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/pdf--pdf/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/plugin-management--plugin-management/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/presentations--presentations/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/sites--sites/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/spreadsheets--spreadsheets/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/spreadsheets--excel-live-control/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/template-creator--template-creator/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/visualize--visualize/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/work-pets--create-pet/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/work-pets--pets/SKILL.md",
+      "ok": true
+    },
+    {
+      "category": "skill_entrypoint_snapshot",
+      "path": "docs/agent-handoff/skill-entrypoints/work-pets--update-pet/SKILL.md",
+      "ok": true
+    }
+  ],
+  "relative_links": [
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/agent-handoff/status-20261017.json",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/agent-handoff/runtime-observation-20261017.json",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "AGENTS.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "PROGRESS.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/claim-ledger.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "runs/bigcode-trace-content-20261017/experiment-card.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "runs/bigcode-trace-content-20261017/plan.json",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "runs/bigcode-trace-content-20261017/method-review.json",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/answer-budget-results.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/answer-budget-cost-audit.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "program.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "skills/codegen-research/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/autoresearch-methods.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/research-direction-v3.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/related-work.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "reports/technical-report-v0.9.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/matched-budget-development-results.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/temperature-budget-results.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/trace-replay-results.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/trace-edits-results.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/bigcode-development-results.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "configs/reserve-policy.json",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "configs/model-fingerprint.json",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "program.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/autoresearch-methods.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "skills/codegen-research/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/agent-handoff/skills-catalog.md",
+      "ok": true
+    },
+    {
+      "document": "HANDOFF.zh-CN.md",
+      "target": "docs/agent-handoff/skills-inventory.json",
+      "ok": true
+    },
+    {
+      "document": "skills/codegen-research/SKILL.md",
+      "target": "../../AGENTS.md",
+      "ok": true
+    },
+    {
+      "document": "skills/codegen-research/SKILL.md",
+      "target": "../../HANDOFF.zh-CN.md",
+      "ok": true
+    },
+    {
+      "document": "skills/codegen-research/SKILL.md",
+      "target": "../../PROGRESS.md",
+      "ok": true
+    },
+    {
+      "document": "skills/codegen-research/SKILL.md",
+      "target": "../../docs/claim-ledger.md",
+      "ok": true
+    },
+    {
+      "document": "skills/codegen-research/SKILL.md",
+      "target": "../../program.md",
+      "ok": true
+    },
+    {
+      "document": "skills/codegen-research/SKILL.md",
+      "target": "../../docs/research-direction-v3.md",
+      "ok": true
+    },
+    {
+      "document": "skills/codegen-research/SKILL.md",
+      "target": "../../docs/autoresearch-methods.md",
+      "ok": true
+    },
+    {
+      "document": "skills/codegen-research/SKILL.md",
+      "target": "../../docs/agent-handoff/skills-catalog.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "../../skills/codegen-research/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "../../program.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "../autoresearch-methods.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "../../HANDOFF.zh-CN.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skills-inventory.json",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/imagegen/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/openai-docs/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/skill-creator/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/skill-installer/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/computer-use--computer-use/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/defense-factory--open-defense-factory/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/documents--documents/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/google-drive--google-docs/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/google-drive--google-drive/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/google-drive--google-drive-comments/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/google-drive--google-sheets/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/google-drive--google-slides/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/pages--maintain-space/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/pages--manage-schedules/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/pages--organize-space/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/pages--write-page/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/pdf--pdf/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/plugin-management--plugin-management/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/presentations--presentations/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/sites--sites/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/spreadsheets--spreadsheets/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/spreadsheets--excel-live-control/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/template-creator--template-creator/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/visualize--visualize/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/work-pets--create-pet/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/work-pets--pets/SKILL.md",
+      "ok": true
+    },
+    {
+      "document": "docs/agent-handoff/skills-catalog.md",
+      "target": "skill-entrypoints/work-pets--update-pet/SKILL.md",
+      "ok": true
+    }
+  ],
+  "skill_validation": {
+    "exit_code": 0,
+    "stdout": "Skill is valid!",
+    "stderr": "",
+    "initial_attempt_note": "Bundled CPU Python lacked PyYAML; reran using existing research environment. No package installation or runtime change."
+  },
+  "review": "Two same-family nonblind read-only agents reviewed facts and continuation guidance; not independent scientific validation. CLI audit name corrected; AGENTS/program latest-state entrypoints added.",
+  "passed": true,
+  "index_raw_byte_verification": {
+    "checked_at_utc": "2026-10-18T01:52:55.922494+00:00",
+    "checks": [
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/imagegen/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/openai-docs/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/skill-creator/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/skill-installer/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/computer-use--computer-use/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/defense-factory--open-defense-factory/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/documents--documents/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-docs/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-drive/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-drive-comments/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-sheets/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/google-drive--google-slides/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/pages--maintain-space/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/pages--manage-schedules/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/pages--organize-space/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/pages--write-page/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/pdf--pdf/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/plugin-management--plugin-management/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/presentations--presentations/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/sites--sites/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/spreadsheets--spreadsheets/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/spreadsheets--excel-live-control/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/template-creator--template-creator/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/visualize--visualize/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/work-pets--create-pet/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/work-pets--pets/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "docs/agent-handoff/skill-entrypoints/work-pets--update-pet/SKILL.md",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/active-call.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/cached-anchors.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion/private-visibility.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion/started.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion/status.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion-launch.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion.stderr.log",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion.stdout.log",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/continuation-state.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/contract-tests-corrected-invocation.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/contract-tests.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/execution.lock",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/experiment-card.md",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/generation.stderr.log",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/generation.stdout.log",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/generations.jsonl",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/inputs.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/launch-observation.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/launch-preflight.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/launch.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/method-review.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/plan.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/precommit-format-amendment.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/preparation-execution.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/progress.json",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/resource-checks.jsonl",
+        "ok": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/session-active.json",
+        "ok": true
+      }
+    ],
+    "passed": true,
+    "note": "Initial index normalization changed 12 upstream skill entrypoints; a scoped -text attribute and restaging preserved original bytes. No original skill or experimental record modified. Two source spreadsheet entrypoints retain pre-existing trailing spaces and are excluded from authored-file whitespace check."
+  }
+}
