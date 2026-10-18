@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "purpose": "Single machine-readable statement of where the project is. Update it in the same commit as any change to runtime ownership, the current run, or the next gate. Narrative history stays in PROGRESS.md; dated rules stay in docs/history/.",
-  "updated_utc": "2026-10-18T03:20:00+00:00",
-  "updated_by": "thread session after PR #1 merge",
+  "updated_utc": "2026-10-18T05:10:00+00:00",
+  "updated_by": "thread session after October17 scoring",
   "research_question": "When does additional serial reasoning contribute useful information beyond additional computation?",
-  "current_run": "bigcode-trace-content-20261017",
-  "current_run_status": "interrupted_partial seal committed 6fb034e (51 saved / 1 lost / 44 never started); scoring not yet dispatched",
+  "current_run": null,
+  "current_run_status": "No run active. bigcode-trace-content-20261017 is closed: reviewed partial seal 6fb034e, one scoring dispatch 39098326687, analysis 0c21c45 (docs/trace-content-results.md). Inconclusive: 4 known wins / 2 losses over 22-23 known pairs; 11/25 filler calls hit the 300 s soft wall.",
   "runtime_owner": null,
   "runtime_owner_note": "Nobody holds the Windows GPU, journals or dispatch. A cloud thread may only do read-only analysis or new unbound files. Agree one owner before any seal/score/generate.",
-  "next_gate": "Runtime owner on the Windows host runs `python -B scripts/finish_trace_content.py --start` once (re-entrant; single dispatch) after pulling main; then analysis lands in runs/bigcode-trace-content-20261017/ and docs.",
-  "latest_verified_scores": "docs/answer-budget-results.md (October15: original 4/43/1, no_trace 12/35/1, reserved 11/34/3)",
+  "next_gate": "User chooses the next bounded experiment (default per research-direction-v3: P0 budget-matched independent-sampling pool on development48, built on BoundedSession). No GPU work starts before an experiment card is reviewed.",
+  "latest_verified_scores": "docs/trace-content-results.md (October17 partial: saved_prefix 11/34/3, filler 2/22/24, empty 2/23/23) and docs/answer-budget-results.md (October15)",
   "protected": [
     "MBPP reserve78",
     "BigCodeBench final100",
@@ -22,10 +22,10 @@
     "edit hash-bound files in place"
   ],
   "last_verified_remote": {
-    "commit": "6fb034e",
+    "commit": "0c21c45",
     "private": true,
     "active_actions": 0,
-    "checked_utc": "2026-10-18T02:53:37+00:00"
+    "checked_utc": "2026-10-18T05:05:00+00:00"
   },
   "heartbeat_automation": {
     "decision": "pause",
@@ -36,5 +36,6 @@
     "files_written": null
   },
   "task_queue": "docs/research-agent/task-queue.json",
-  "how_to_print": "python -B scripts/run_state.py summary"
+  "how_to_print": "python -B scripts/run_state.py summary",
+  "last_closed_run": "bigcode-trace-content-20261017"
 }

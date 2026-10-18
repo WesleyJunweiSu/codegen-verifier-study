@@ -9,7 +9,7 @@
   "tasks": [
     {
       "id": "interruption-disposition",
-      "status": "proposal_written_pending_user_review",
+      "status": "done",
       "depends_on": [],
       "skills": [
         "codegen-research",
@@ -37,7 +37,7 @@
     },
     {
       "id": "partial-seal-adapter",
-      "status": "implemented_pending_user_review",
+      "status": "done",
       "depends_on": [
         "interruption-disposition"
       ],
@@ -66,7 +66,7 @@
     },
     {
       "id": "score-existing-partial-evidence",
-      "status": "gated_by_committed_seal_and_runtime_owner",
+      "status": "done",
       "depends_on": [
         "partial-seal-adapter"
       ],
@@ -89,7 +89,8 @@
         "Missing outputs retained in the denominator",
         "No protected final/reserve/confirmation use"
       ],
-      "next_decision": "Select one informative next experiment using the completed evidence"
+      "next_decision": "Select one informative next experiment using the completed evidence",
+      "note_2026_10_18": "Sealed 6fb034e; dispatch 39098326687; analysis 0c21c45, docs/trace-content-results.md. Inconclusive; filler arm confounded by 11/25 soft-wall stops."
     },
     {
       "id": "nearest-method-comparison",
@@ -117,7 +118,7 @@
     },
     {
       "id": "next-bounded-experiment",
-      "status": "gated_by_results_and_protocol",
+      "status": "awaiting_user_choice",
       "depends_on": [
         "score-existing-partial-evidence",
         "nearest-method-comparison"
@@ -139,7 +140,8 @@
         "No automatic multi-framework/seed/cap sweep",
         "If prior evidence is unscorable, document disposition and revise queue explicitly instead of waiting forever"
       ],
-      "next_decision": "Freeze and implement only the chosen authorized experiment"
+      "next_decision": "Freeze and implement only the chosen authorized experiment",
+      "note_2026_10_18": "Default: P0 budget-matched independent-sampling pool on development48 via BoundedSession. Alternatives: finish the empty arm only under a new run id; redesign filler so prefill cannot hit the soft wall."
     },
     {
       "id": "audited-paper-sections",
@@ -166,5 +168,5 @@
     }
   ],
   "state": "state/current.json",
-  "updated_utc": "2026-10-18T04:00:00+00:00"
+  "updated_utc": "2026-10-18T05:10:00+00:00"
 }

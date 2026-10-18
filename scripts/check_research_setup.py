@@ -82,12 +82,13 @@ def audit(root: Path) -> dict:
                 checked["commands"] += 1
     if registry.get("state"):
         state = read_json(registry["state"])
-        for field in ("updated_utc", "current_run", "current_run_status", "next_gate", "protected", "never", "how_to_print"):
+        for field in ("updated_utc", "current_run_status", "next_gate", "protected", "never", "how_to_print"):
             if not state.get(field):
                 errors.append(f"state file missing field: {field}")
-        if "runtime_owner" not in state:
-            errors.append("state file missing field: runtime_owner")
-        if state.get("current_run") and check_file(f"runs/{state['current_run']}/plan.json") is not None:
+        for field in ("current_run", "runtime_owner"):  # null is valid: no active run / no owner
+            if field not in state:
+                errors.append(f"state file missing field: {field}")
+        if not state.get("current_run") or check_file(f"runs/{state['current_run']}/plan.json") is not None:
             checked["state"] = 1
 
     queue = read_json(registry.get("task_queue", "docs/research-agent/task-queue.json"))
