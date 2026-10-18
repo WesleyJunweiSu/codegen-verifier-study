@@ -105,6 +105,7 @@ class GeneratorTests(unittest.TestCase):
     """Real parent artifacts (pure JSON) plus a fake backend; no model or GPU."""
 
     def setUp(self):
+        script.configure()
         self.tmp = tempfile.TemporaryDirectory()
         self.out = Path(self.tmp.name) / script.CFG['run_id']
 
@@ -174,6 +175,71 @@ class GeneratorTests(unittest.TestCase):
             status = script.generate(backend_factory=lambda: None, free_mib=lambda: 8000, require_committed=False, out=self.out)
         self.assertEqual(status, 'deferred_insufficient_vram')
         self.assertFalse((self.out / 'session-active.json').exists())
+
+
+def fake_factory():
+    def backend(call, inp, deadline):
+        tokens = min(1500, call['max_new_tokens'])
+        raw = '```python\ndef %s(*args, **kwargs):\n    return %d\n```' % (inp['entry_point'], call['call_index'] % 2)
+        return {'output_ids': [7] * (tokens - 1) + [151645], 'raw_output': raw, 'peak_vram_bytes': 0}
+    return backend
+
+
+class ContinuationTests(unittest.TestCase):
+    """The c1 config reuses the committed interrupted run's 64 rows as a frozen prefix."""
+
+    CONFIG = 'configs/iid-pool-development-c1.json'
+
+    def setUp(self):
+        script.configure(self.CONFIG)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name) / script.CFG['run_id']
+
+    def tearDown(self):
+        self.tmp.cleanup()
+        script.configure()
+
+    def test_prepare_freezes_the_prior_rows_and_resumes_after_them(self):
+        plan = script.prepare(out=self.out)
+        self.assertEqual((plan['cached_samples'], plan['prior_samples'], plan['prior_output_tokens']), (33, 64, 28167))
+        self.assertEqual(plan['prior_run'], 'bigcode-iid-pool-20261018')
+        self.assertEqual({k: plan['first_new_call'][k] for k in ('task_id', 'call_index', 'max_new_tokens')},
+                         {'task_id': 'BigCodeBench/579', 'call_index': 2, 'max_new_tokens': 3221})
+        prior = json.loads((self.out / 'prior-pool.json').read_text())
+        self.assertEqual(len(prior), 64)
+        self.assertEqual((prior[-1]['task_id'], prior[-1]['call_index'], prior[-1]['output_tokens']), ('BigCodeBench/199', 2, 354))
+        self.assertIn('scripts/keep_awake.py', plan['source_sha256'])
+        script.verified(require_committed=False, out=self.out)
+        prior[0]['output_tokens'] -= 1
+        (self.out / 'prior-pool.json').write_text(json.dumps(prior))
+        with self.assertRaisesRegex(ValueError, 'frozen_prior_changed'):
+            script.verified(require_committed=False, out=self.out)
+
+    def test_generation_continues_after_the_prior_rows_and_seals_the_whole_pool(self):
+        script.prepare(out=self.out)
+
+        def no_exit(code):
+            raise SystemExit(code)
+        with patch.object(script, 'runtime_matches', lambda plan: None):
+            status = script.generate(backend_factory=fake_factory, free_mib=lambda: 12000, require_committed=False,
+                                     out=self.out, exit=no_exit)
+        self.assertEqual(status, 'complete')
+        rows = [json.loads(l) for l in (self.out / 'generations.jsonl').read_text().splitlines()]
+        prior = json.loads((self.out / 'prior-pool.json').read_text())
+        self.assertEqual((rows[0]['task_id'], rows[0]['call_index']), ('BigCodeBench/579', 2))
+        self.assertFalse({(r['task_id'], r['call_index']) for r in rows} & {(r['task_id'], r['call_index']) for r in prior})
+        freeze = json.loads((self.out / 'decision-freeze.json').read_text())
+        self.assertEqual((freeze['status'], freeze['complete_pools'], freeze['prior_calls'], freeze['remaining_calls_exist']),
+                         ('complete', 48, 64, False))
+        self.assertEqual(freeze['prior_sha256'], script.sha(self.out / 'prior-pool.json'))
+        manifest = json.loads((self.out / 'pool-manifest.json').read_text())
+        eligible_prior = sum(1 for r in prior if r['selection']['eligible'])
+        self.assertEqual(sum(1 for m in manifest if m['call_index'] < 2), eligible_prior + 33)
+        # Every task budget is spent exactly once over cached + prior + new rows.
+        spent = {}
+        for r in json.loads((self.out / 'cached-pool.json').read_text()) + prior + rows:
+            spent[r['task_id']] = spent.get(r['task_id'], 0) + r['output_tokens']
+        self.assertTrue(all(v == 4096 for v in spent.values()), sorted(spent.values())[:3])
 
 
 if __name__ == '__main__':

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "purpose": "Single machine-readable statement of where the project is. Update it in the same commit as any change to runtime ownership, the current run, or the next gate. Narrative history stays in PROGRESS.md; dated rules stay in docs/history/.",
-  "updated_utc": "2026-10-18T05:10:00+00:00",
-  "updated_by": "thread session after October17 scoring",
+  "updated_utc": "2026-10-18T23:47:01+00:00",
+  "updated_by": "thread session after the October18 iid pool interruption",
   "research_question": "When does additional serial reasoning contribute useful information beyond additional computation?",
-  "current_run": null,
-  "current_run_status": "No run active. bigcode-trace-content-20261017 is closed: reviewed partial seal 6fb034e, one scoring dispatch 39098326687, analysis 0c21c45 (docs/trace-content-results.md). Inconclusive: 4 known wins / 2 losses over 22-23 known pairs; 11/25 filler calls hit the 300 s soft wall.",
-  "runtime_owner": null,
-  "runtime_owner_note": "Nobody holds the Windows GPU, journals or dispatch. A cloud thread may only do read-only analysis or new unbound files. Agree one owner before any seal/score/generate.",
-  "next_gate": "User chooses the next bounded experiment (default per research-direction-v3: P0 budget-matched independent-sampling pool on development48, built on BoundedSession). No GPU work starts before an experiment card is reviewed.",
+  "current_run": "bigcode-iid-pool-20261018-c1",
+  "current_run_status": "Prepared, not launched. Continuation of bigcode-iid-pool-20261018 (interrupted 2026-10-18 by host sleep during call 64; failed_recorded, 64 rows + 33 cached reused as frozen prefix). Awaiting the owner approve record, preflight and one keep_awake + launch_bounded generate on the Windows host.",
+  "runtime_owner": "Junwei (Windows host terminal, research venv python)",
+  "runtime_owner_note": "The owner launches and watches generation in their own terminal. Cloud threads do read-only analysis, scoring export after the committed seal, and new unbound files only.",
+  "next_gate": "Owner runs approve --config configs/iid-pool-development-c1.json --by Junwei, commits, preflight ready:true, then keep_awake + launch_bounded generate. After the committed seal: iid_pool_score.py export, one iid-pool-score.yml dispatch, analysis against the October15 anchors.",
   "latest_verified_scores": "docs/trace-content-results.md (October17 partial: saved_prefix 11/34/3, filler 2/22/24, empty 2/23/23) and docs/answer-budget-results.md (October15)",
   "protected": [
     "MBPP reserve78",
@@ -19,7 +19,8 @@
     "restart scripts/trace_content.py generate or finish_trace_content.py --start for the October17 run without the reviewed partial seal",
     "reset an expired budget",
     "retry a lost call",
-    "edit hash-bound files in place"
+    "edit hash-bound files in place",
+    "restart or re-seal bigcode-iid-pool-20261018; its rows are reused only through the c1 prior-pool.json"
   ],
   "last_verified_remote": {
     "commit": "0c21c45",
@@ -37,5 +38,8 @@
   },
   "task_queue": "docs/research-agent/task-queue.json",
   "how_to_print": "python -B scripts/run_state.py summary",
-  "last_closed_run": "bigcode-trace-content-20261017"
+  "last_closed_run": "bigcode-trace-content-20261017",
+  "interrupted_runs": [
+    "bigcode-iid-pool-20261018"
+  ]
 }

@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""Budget-matched iid pool on BigCodeBench development48 (run bigcode-iid-pool-20261018).
+"""Budget-matched iid pool on BigCodeBench development48.
+
+--config selects the frozen config (default configs/iid-pool-development.json,
+the October18 run). A continuation config names a prior interrupted run of the
+same schedule; its saved rows are reused as a hash-bound prefix (prior-pool.json)
+and the new run makes only the calls that remain. The prior run itself is never
+restarted and its journals are never modified.
 
 prepare   Pure JSON: reuse the parent's hash-checked iid inputs and its index-0
-          samples, freeze plan.json / inputs.json / cached-pool.json. No model.
+          samples (plus any prior run's rows), freeze plan.json / inputs.json /
+          cached-pool.json (/ prior-pool.json). No model.
 verify    Check sources, config, inputs and cache against the frozen plan.
 approve   The owner records launch approval: writes method-review.json bound to
           the current plan hash. Commit it before generate.
@@ -14,7 +21,8 @@ generate  Windows host only: one BoundedSession, round-major sampling until each
           the three prespecified selectors and the pool manifest. No retries,
           no candidate execution, no hidden data.
 
-Launch through scripts/launch_bounded.py so a crash leaves a failure record.
+Launch through scripts/keep_awake.py and scripts/launch_bounded.py so the host
+does not sleep mid-session and a crash leaves a failure record.
 """
 from __future__ import annotations
 
@@ -36,15 +44,26 @@ from verifier_study.bounded_session import BoundedSession  # noqa: E402
 from verifier_study.iid_pool import ARM, decisions, next_call, pool_manifest, validate_cached, validate_rows  # noqa: E402
 from verifier_study.journal import append, git, read, rel, rows, save, sha, utc  # noqa: E402
 
-CONFIG = ROOT / 'configs' / 'iid-pool-development.json'
-CFG = read(CONFIG)
-OUT = ROOT / 'runs' / CFG['run_id']
-PARENT = ROOT / 'runs' / CFG['parent_run']
-SOURCES = ['configs/iid-pool-development.json', 'scripts/iid_pool.py', 'src/verifier_study/iid_pool.py',
-           'src/verifier_study/bigcode_budget.py', 'src/verifier_study/bounded_session.py',
-           'src/verifier_study/journal.py', 'src/verifier_study/generation.py', 'scripts/launch_bounded.py',
-           'tests/test_iid_pool.py', CFG['parent_config'], CFG['fingerprint']]
+DEFAULT_CONFIG = 'configs/iid-pool-development.json'
+BASE_SOURCES = ['scripts/iid_pool.py', 'src/verifier_study/iid_pool.py', 'src/verifier_study/bigcode_budget.py',
+                'src/verifier_study/bounded_session.py', 'src/verifier_study/journal.py',
+                'src/verifier_study/generation.py', 'scripts/launch_bounded.py', 'scripts/keep_awake.py',
+                'tests/test_iid_pool.py']
 INHERITED = ('seed_namespace', 'model', 'model_path', 'fingerprint', 'dtype', 'sampling', 'packages')
+
+
+def configure(config=DEFAULT_CONFIG, root=ROOT):
+    """Select the frozen config; every operation below reads these module globals."""
+    global CONFIG, CFG, OUT, PARENT, SOURCES
+    CONFIG = Path(config).as_posix()
+    CFG = read(root / CONFIG)
+    OUT = root / 'runs' / CFG['run_id']
+    PARENT = root / 'runs' / CFG['parent_run']
+    SOURCES = [CONFIG] + BASE_SOURCES + [CFG['parent_config'], CFG['fingerprint']]
+    return CFG
+
+
+configure()
 
 
 def _parent_checks(root=ROOT):
@@ -63,7 +82,27 @@ def _parent_checks(root=ROOT):
     return read(root / 'runs' / CFG['parent_run'] / 'plan.json')
 
 
-def prepare(root=ROOT, out=OUT):
+def _prior_run_checks(root):
+    """The interrupted earlier run this config continues: hashes fixed, never sealed, never restarted."""
+    spec = CFG['prior_run']
+    run = root / 'runs' / spec['run_id']
+    for name, key in (('plan.json', 'plan_sha256'), ('generations.jsonl', 'generations_sha256'),
+                      ('failure.json', 'failure_sha256')):
+        if sha(run / name) != spec[key]:
+            raise ValueError('prior_artifact_changed:' + name)
+    if (run / 'decision-freeze.json').exists():
+        raise ValueError('prior_run_is_sealed_not_interrupted')
+    return read(run / 'plan.json'), rows(run / 'generations.jsonl')
+
+
+def prior_rows(out):
+    """Validated prefix rows frozen at prepare, or [] for a run without a prior run."""
+    path = Path(out) / 'prior-pool.json'
+    return read(path) if path.exists() else []
+
+
+def prepare(root=ROOT, out=None):
+    out = out or OUT
     if (out / 'plan.json').exists():
         raise ValueError('prepared_plan_exists_use_verify')
     parent_plan = _parent_checks(root)
@@ -87,12 +126,24 @@ def prepare(root=ROOT, out=OUT):
     out.mkdir(parents=True, exist_ok=True)
     save(out / 'inputs.json', inputs)
     save(out / 'cached-pool.json', cached)
+    prior = []
+    if CFG.get('prior_run'):
+        prior_plan, prior = _prior_run_checks(root)
+        if prior_plan['task_ids'] != ids or prior_plan['cached_sha256'] != sha(out / 'cached-pool.json'):
+            raise ValueError('prior_run_schedule_differs')
+        if sha(root / prior_plan['config']['card']) != prior_plan['card_sha256_at_prepare']:
+            raise ValueError('prior_card_changed')
+        validate_rows(CFG, ids, cached, prior)  # the saved rows are exactly this schedule's first calls
+        save(out / 'prior-pool.json', prior)
     plan = {'schema_version': 1, 'run_id': CFG['run_id'], 'config': CFG, 'task_ids': ids,
             'inputs_sha256': sha(out / 'inputs.json'), 'cached_sha256': sha(out / 'cached-pool.json'),
             'cached_samples': len(cached), 'cached_output_tokens': sum(r['output_tokens'] for r in cached),
+            'prior_run': CFG.get('prior_run', {}).get('run_id'),
+            'prior_sha256': sha(out / 'prior-pool.json') if prior else None,
+            'prior_samples': len(prior), 'prior_output_tokens': sum(r['output_tokens'] for r in prior),
             'expected_python': CFG['python'], 'expected_packages': CFG['packages'],
             'source_sha256': {s: sha(root / s) for s in SOURCES},
-            'first_new_call': next_call(CFG, ids, cached, []), 'generation_calls': 0,
+            'first_new_call': next_call(CFG, ids, cached, prior), 'generation_calls': 0,
             'card_sha256_at_prepare': sha(root / CFG['card']),
             'scoring_release_sha256_at_prepare': sha(root / 'configs' / 'iid-pool-scoring-release.json'),
             'protected_data_read': False, 'prepared_utc': utc()}
@@ -100,7 +151,8 @@ def prepare(root=ROOT, out=OUT):
     return plan
 
 
-def verified(require_committed=False, root=ROOT, out=OUT):
+def verified(require_committed=False, root=ROOT, out=None):
+    out = out or OUT
     plan = read(out / 'plan.json')
     if plan['config'] != CFG:
         raise ValueError('config_changed')
@@ -112,8 +164,15 @@ def verified(require_committed=False, root=ROOT, out=OUT):
     _parent_checks(root)
     inputs, cached = read(out / 'inputs.json'), read(out / 'cached-pool.json')
     validate_cached(CFG, plan['task_ids'], cached)
+    frozen = ['plan.json', 'inputs.json', 'cached-pool.json', 'method-review.json']
+    if plan.get('prior_run'):
+        if sha(out / 'prior-pool.json') != plan['prior_sha256']:
+            raise ValueError('frozen_prior_changed')
+        _prior_run_checks(root)
+        validate_rows(CFG, plan['task_ids'], cached, prior_rows(out))
+        frozen.append('prior-pool.json')
     if require_committed:
-        names = list(plan['source_sha256']) + [rel(root, out / n) for n in ('plan.json', 'inputs.json', 'cached-pool.json', 'method-review.json')]
+        names = list(plan['source_sha256']) + [rel(root, out / n) for n in frozen]
         for name in names:
             raw = subprocess.check_output(['git', '-c', 'safe.directory=' + root.as_posix(), 'show', 'HEAD:' + name], cwd=root)
             if hashlib.sha256(raw).hexdigest() != sha(root / name):
@@ -172,8 +231,9 @@ def local_backend():
     return backend
 
 
-def approve(by, root=ROOT, out=OUT):
+def approve(by, root=ROOT, out=None):
     """Owner-run approval record; generate refuses without it committed at HEAD."""
+    out = out or OUT
     path = out / 'method-review.json'
     if path.exists():
         raise ValueError('method_review_exists')
@@ -182,6 +242,7 @@ def approve(by, root=ROOT, out=OUT):
               'approved_by': by, 'review_type': 'Owner launch approval of the experiment card; protocol critique is '
               'same-agent and nonblind, not independent human peer review',
               'checks': {'task_ids': len(plan['task_ids']), 'cached_index0_samples': len(cached),
+                         'prior_run': plan.get('prior_run'), 'prior_samples': plan.get('prior_samples', 0),
                          'first_new_call': plan['first_new_call'],
                          'scoring_release_sha256_at_prepare': plan['scoring_release_sha256_at_prepare']},
               'scope': 'One BoundedSession within the card limits; no automatic retry; no paid compute.'}
@@ -189,11 +250,13 @@ def approve(by, root=ROOT, out=OUT):
     return review
 
 
-def preflight(free_mib=free_gpu_mib, root=ROOT, out=OUT):
+def preflight(free_mib=free_gpu_mib, root=ROOT, out=None):
     """Everything generate checks before its session, without writing anything."""
     import bigcode_budget as parent
+    out = out or OUT
     plan, inputs, cached = verified(False, root, out)
-    report = {'tasks': len(plan['task_ids']), 'cached_samples': len(cached)}
+    report = {'run_id': plan['run_id'], 'tasks': len(plan['task_ids']), 'cached_samples': len(cached),
+              'prior_samples': plan.get('prior_samples', 0), 'first_new_call': plan['first_new_call']}
     try:
         runtime_matches(plan)
         report['runtime'] = 'ok'
@@ -212,10 +275,12 @@ def preflight(free_mib=free_gpu_mib, root=ROOT, out=OUT):
     return report
 
 
-def generate(backend_factory=local_backend, free_mib=free_gpu_mib, require_committed=True, root=ROOT, out=OUT,
+def generate(backend_factory=local_backend, free_mib=free_gpu_mib, require_committed=True, root=ROOT, out=None,
              exit=os._exit):
     from verifier_study.bigcode_budget import extract_and_gate
+    out = out or OUT
     plan, inputs, cached = verified(require_committed, root, out)
+    prior = prior_rows(out)  # frozen rows of the interrupted prior run, charged to the same budgets
     runtime_matches(plan)
     free = free_mib()
     append(out / 'resource-checks.jsonl', {'time_utc': utc(), 'pid': os.getpid(), 'free_mib': free,
@@ -234,7 +299,7 @@ def generate(backend_factory=local_backend, free_mib=free_gpu_mib, require_commi
         backend = backend_factory()
         status = 'complete'
         while True:
-            call = next_call(CFG, ids, cached, session.records)
+            call = next_call(CFG, ids, cached, prior + session.records)
             if call is None:
                 break
             if session.should_stop():
@@ -251,15 +316,17 @@ def generate(backend_factory=local_backend, free_mib=free_gpu_mib, require_commi
                             cap_hit=len(output_ids) == call['max_new_tokens'], eos_seen=output_ids[-1] in eos,
                             selection=extract_and_gate(fields['raw_output'], ARM, inp['prelude'], inp['entry_point']))
             record = session.call(call, len(inp['input_ids']), inp['input_ids_sha256'], run)
-            session.record(record, validate=lambda new: validate_rows(CFG, ids, cached, new))
+            session.record(record, validate=lambda new: validate_rows(CFG, ids, cached, prior + new))
             print('%d %s %d tokens=%d' % (len(session.records), call['task_id'], call['call_index'], record['output_tokens']), flush=True)
-        chosen = decisions(CFG, ids, cached, session.records)
+        everything = prior + session.records
+        chosen = decisions(CFG, ids, cached, everything)
         save(out / 'selected-decisions.json', chosen)
-        save(out / 'pool-manifest.json', pool_manifest(CFG, ids, cached, session.records))
+        save(out / 'pool-manifest.json', pool_manifest(CFG, ids, cached, everything))
         seal = {'plan_sha256': sha(out / 'plan.json'), 'cached_sha256': plan['cached_sha256'],
+                'prior_sha256': plan.get('prior_sha256'), 'prior_calls': len(prior),
                 'decisions_sha256': sha(out / 'selected-decisions.json'), 'pool_manifest_sha256': sha(out / 'pool-manifest.json'),
                 'complete_pools': sum(1 for d in chosen if d['selector'] == 's2_ast_cluster' and d['pool_complete']),
-                'remaining_calls_exist': next_call(CFG, ids, cached, session.records) is not None,
+                'remaining_calls_exist': next_call(CFG, ids, cached, everything) is not None,
                 'hidden_labels_read': False}
     except BaseException as exc:
         session.fail(exc)
@@ -270,15 +337,19 @@ def generate(backend_factory=local_backend, free_mib=free_gpu_mib, require_commi
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('operation', choices=['prepare', 'verify', 'approve', 'preflight', 'generate'])
+    parser.add_argument('--config', default=DEFAULT_CONFIG, help='frozen run config (repository-relative path)')
     parser.add_argument('--uncommitted', action='store_true', help='verify only: skip HEAD checks and method review')
     parser.add_argument('--by', help='approve only: who approves the launch')
     args = parser.parse_args()
+    configure(args.config)
     if args.operation == 'prepare':
         plan = prepare()
-        print(json.dumps({k: plan[k] for k in ('cached_samples', 'cached_output_tokens', 'first_new_call')}, indent=2))
+        print(json.dumps({k: plan[k] for k in ('run_id', 'cached_samples', 'cached_output_tokens', 'prior_run',
+                                               'prior_samples', 'prior_output_tokens', 'first_new_call')}, indent=2))
     elif args.operation == 'verify':
         plan, inputs, cached = verified(require_committed=not args.uncommitted)
-        print(json.dumps({'tasks': len(plan['task_ids']), 'inputs': len(inputs), 'cached_samples': len(cached)}))
+        print(json.dumps({'run_id': plan['run_id'], 'tasks': len(plan['task_ids']), 'inputs': len(inputs),
+                          'cached_samples': len(cached), 'prior_samples': plan.get('prior_samples', 0)}))
     elif args.operation == 'approve':
         if not args.by:
             parser.error('approve needs --by')

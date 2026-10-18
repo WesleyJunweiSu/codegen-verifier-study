@@ -82,7 +82,10 @@ class PlanTests(unittest.TestCase):
 class EndToEndTests(unittest.TestCase):
     """Fake generation -> seal audit -> payloads -> fake Docker scoring -> frozen analysis."""
 
+    CONFIG = 'configs/iid-pool-development.json'
+
     def setUp(self):
+        gen.configure(self.CONFIG)
         self.tmp = tempfile.TemporaryDirectory()
         self.out = Path(self.tmp.name) / gen.CFG['run_id']
         gen.prepare(out=self.out)
@@ -102,9 +105,10 @@ class EndToEndTests(unittest.TestCase):
 
     def tearDown(self):
         self.tmp.cleanup()
+        gen.configure()
 
     def test_sealed_pool_scores_and_aggregates(self):
-        verified = scorer.verify_generation(out=self.out)
+        verified = scorer.verify_generation(out=self.out, config=self.CONFIG)
         release = {'anchor_bindings_sha256': {}, 'dataset_source_sha256': 'x', 'parent_cache_sha256': {}}
         enrollment = scorer.expected_enrollment(verified, release)
         ids = verified['plan']['task_ids']
@@ -137,7 +141,31 @@ class EndToEndTests(unittest.TestCase):
         chosen[0]['selected_call_index'] = 99
         path.write_text(json.dumps(chosen))
         with self.assertRaisesRegex(ValueError, 'seal_binding_changed|decision_replay_mismatch'):
-            scorer.verify_generation(out=self.out)
+            scorer.verify_generation(out=self.out, config=self.CONFIG)
+
+
+class ContinuationEndToEndTests(EndToEndTests):
+    """Same pipeline on the c1 config: the 64 frozen prior rows are part of the verified pool."""
+
+    CONFIG = 'configs/iid-pool-development-c1.json'
+
+    def test_release_names_the_continuation_run(self):
+        self.assertEqual((scorer.RUN, scorer.CONFIG), ('bigcode-iid-pool-20261018-c1', self.CONFIG))
+        self.assertIn('runs/bigcode-iid-pool-20261018-c1/experiment-card.md', scorer.REQUIRED_SOURCES)
+
+    def test_prior_rows_are_bound_and_replayed(self):
+        verified = scorer.verify_generation(out=self.out, config=self.CONFIG)
+        self.assertEqual(verified['seal']['prior_calls'], 64)
+        self.assertIn('runs/bigcode-iid-pool-20261018-c1/prior-pool.json', verified['bindings'])
+        prior_eligible = {(r['task_id'], r['call_index']) for r in gen.prior_rows(self.out) if r['selection']['eligible']}
+        in_manifest = {(m['task_id'], m['call_index']) for m in verified['manifest']}
+        self.assertTrue(prior_eligible <= in_manifest)
+        path = self.out / 'prior-pool.json'
+        prior = json.loads(path.read_text())
+        prior[5]['selection']['code'] = 'x = 1\n'
+        path.write_text(json.dumps(prior))
+        with self.assertRaisesRegex(ValueError, 'frozen_prior_changed'):
+            scorer.verify_generation(out=self.out, config=self.CONFIG)
 
 
 if __name__ == '__main__':
