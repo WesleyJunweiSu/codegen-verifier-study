@@ -1,37 +1,56 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "activation": "Read explicit repository-relative entrypoints; no global installation or automatic discovery is implied.",
   "base_skill": "codegen-research",
   "runbook": "docs/research-agent/START_HERE.zh-CN.md",
   "task_queue": "docs/research-agent/task-queue.json",
   "upstream_lock": "docs/research-agent/upstream-lock.json",
+  "state": "state/current.json",
+  "commands_note": "Entries in `commands` are read-only scripts a skill may run without runtime ownership; `writes` are path patterns a skill may create. Anything else needs the runtime owner or user approval. scripts/check_research_setup.py verifies the scripts exist.",
   "skills": [
     {
       "name": "codegen-research",
       "entrypoint": "skills/codegen-research/SKILL.md",
       "use_when": "Starting, resuming or reviewing this repository's research",
       "capabilities": ["repository_read"],
+      "commands": ["scripts/run_state.py summary", "scripts/run_state.py classify <run_id>", "scripts/run_tests.py", "scripts/check_research_setup.py"],
+      "writes": ["state/current.json", "PROGRESS.md", "docs/claim-ledger.md"],
       "output": "Current evidence boundary, runtime ownership and selected bounded task"
+    },
+    {
+      "name": "interruption-recovery",
+      "entrypoint": "skills/interruption-recovery/SKILL.md",
+      "use_when": "A run shows running/waiting with no live process, an expired deadline, a failure record or an unmatched active call",
+      "capabilities": ["repository_read", "agreed_unbound_artifact_write"],
+      "commands": ["scripts/run_state.py classify <run_id>", "scripts/trace_content_recovery.py propose", "scripts/trace_content_recovery.py verify"],
+      "writes": ["runs/<run_id>/recovery-*/interruption-seal.json", "runs/<run_id>/recovery-*/recovery-review.json"],
+      "output": "Reviewed disposition: counts of complete/lost/never-started calls, retained cost, seal path, runtime-owner command sequence"
     },
     {
       "name": "research-landscape",
       "entrypoint": "skills/research-landscape/SKILL.md",
       "use_when": "Choosing nearest methods, baselines or a specific novelty claim",
       "capabilities": ["repository_read", "primary_source_retrieval_or_explicit_unverified_status"],
+      "commands": ["scripts/pin_upstream.py --only <id>"],
+      "writes": ["docs/<comparison>.md", "configs/upstream-sources.json", "docs/research-agent/upstream/**", "docs/research-agent/upstream-lock.json"],
       "output": "Method comparison with source/version/license/reproduction depth and next experimental decision"
     },
     {
       "name": "experiment-design",
       "entrypoint": "skills/experiment-design/SKILL.md",
-      "use_when": "Designing a new bounded experiment or reviewing interruption disposition",
+      "use_when": "Designing a new bounded experiment",
       "capabilities": ["repository_read", "agreed_unbound_artifact_write"],
-      "output": "Existing-format experiment card or separate recovery design, controls, costs and review items"
+      "commands": [],
+      "writes": ["runs/<new-id>/experiment-card.md"],
+      "output": "Existing-format experiment card, controls, costs and review items"
     },
     {
       "name": "evidence-review",
       "entrypoint": "skills/evidence-review/SKILL.md",
       "use_when": "Checking saved evidence, cost accounting, claim support or partial-run uncertainty",
       "capabilities": ["repository_read", "trusted_saved_data_analysis"],
+      "commands": ["scripts/run_state.py classify <run_id>"],
+      "writes": ["runs/<run_id>/review-*/**", "docs/<audit>.md"],
       "output": "Claim-to-artifact audit with recomputed metrics, scope, unknowns and unresolved items"
     },
     {
@@ -39,6 +58,8 @@
       "entrypoint": "skills/paper-synthesis/SKILL.md",
       "use_when": "Writing research sections from audited claims and recorded methods",
       "capabilities": ["repository_read", "agreed_draft_write"],
+      "commands": [],
+      "writes": ["reports/<draft>.md"],
       "output": "Evidence-linked manuscript draft with explicit limitations and missing evidence"
     }
   ]

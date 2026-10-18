@@ -5,56 +5,25 @@ description: Draft or revise Codegen Verifier paper sections from audited experi
 
 # Evidence-bound paper synthesis
 
-Version 1. Original project adapter; writing quality does not upgrade the strength of experimental evidence.
-Read [codegen-research](../codegen-research/SKILL.md) first for current state and shared scientific boundaries.
+Version 2 (2026-10-18). Inherits [codegen-research](../codegen-research/SKILL.md) boundaries. Writing quality never upgrades evidence strength.
 
-## Required inputs
+## Inputs
 
-Use the [claim ledger](../../docs/claim-ledger.md), latest relevant [PROGRESS](../../PROGRESS.md), audited per-run results and protocols, and the current method comparison from [research-landscape](../research-landscape/SKILL.md).
-If evidence review is missing or a numerical discrepancy remains, apply [evidence-review](../evidence-review/SKILL.md) before presenting the affected result as established.
-Read relevant older reports as historical sources; do not overwrite them or let a stale status outrank later artifacts.
-Use the user's requested draft format and destination; absent a specified format, continue the repository's report conventions.
+[Claim ledger](../../docs/claim-ledger.md), latest [PROGRESS](../../PROGRESS.md), audited per-run results and protocols, the current method comparison from [research-landscape](../research-landscape/SKILL.md). If evidence review is missing or a numerical discrepancy remains, run [evidence-review](../evidence-review/SKILL.md) first. Older reports are historical sources; a stale status never outranks later artifacts. Use the user's requested format; otherwise follow `reports/` conventions.
 
-## Build the argument from supported claims
+## Build the argument
 
-1. State the scientific question and the precise gap relative to the nearest code-generation methods.
-2. Map each proposed contribution to a ledger claim, actual run, control and scope. Mark unsupported contributions as research questions.
-3. Describe implemented methods from versioned code and frozen protocols, including selection, fallback, parsing, runtime and evaluator behavior that can change conclusions.
-4. Build numerical tables from audited outputs. Preserve all arms, full cohort denominators, unknowns, paired comparisons and failed-attempt costs.
-5. Explain results against the strongest alternative explanation; retain negative and inconclusive findings when they constrain the argument.
-6. List limitations and the smallest missing experiment that could change the conclusion. A writing pass does not authorize that experiment.
+1. State the scientific question and the precise gap relative to the nearest code-generation methods (execution agreement, independent sampling, test generation, self-repair, trace intervention, agentic verification).
+2. Map each contribution to a ledger claim, run, control and scope; unsupported contributions become research questions.
+3. Describe methods from versioned code and frozen protocols, including selection, fallback, parsing, runtime and evaluator behavior that can change conclusions.
+4. Build tables from audited outputs: all arms, full-cohort denominators, unknowns, paired comparisons, failed-attempt costs. Use `NOT MEASURED` / `NOT VERIFIED`, never plausible placeholders.
+5. Argue against the strongest alternative explanation; keep negative and inconclusive findings that constrain the argument.
+6. List limitations and the smallest missing experiment that could change the conclusion; a writing pass does not authorize it.
 
-Do not insert plausible numerical placeholders into result tables. Use explicit `NOT MEASURED`, `NOT VERIFIED`, or a plainly labelled planned-analysis note.
+Cite primary papers and official implementations; verify bibliographic fields and publication status (ARIS citation-audit / integrity-forensics ideas, see the [landscape](../../docs/autoresearch-landscape-20261018.md)). Distinguish using a tool, reproducing a method, and transferring a principle. A collection of agents/skills is engineering integration, not algorithmic novelty, unless a method-level distinction is supported.
 
-## Related work and provenance
+## Deliverable
 
-Use primary papers and official implementations for factual descriptions and citations. Verify bibliographic fields and publication status before adding a reference.
-Compare mechanisms relevant to codegen: execution agreement, independent sampling, test generation, self-repair, trace intervention and agentic verification.
-Use recent leads in the [integration source map](../../docs/autoresearch-integration-20261017.md), including VeriHarness and ReVeal when applicable; verify current sources rather than asserting completeness from that dated list.
-Distinguish using a tool, reproducing its published method, and transferring one principle to this harness. Cite the actual adopted idea and record material deviations.
-Do not frame a collection of agents/skills as algorithmic novelty without a supported method-level distinction.
+The draft plus a traceability table: each substantive sentence/row → ledger claim, run id, artifact, source version; cohort/exposure and whether the result is original confirmation, adaptive development, diagnostic or independent replication; costs, missingness, uncertainty, treatment confounds; references checked and statements removed; remaining gaps ranked by effect on the central conclusion.
 
-## Required draft package
-
-Return the draft and a compact traceability appendix or companion table containing:
-
-- Each substantive result sentence/table row and its ledger claim, run ID, saved artifact and source version.
-- Exact cohort/exposure status and whether the result is original confirmation, adaptive development, diagnostic, or independent replication.
-- Reported costs, missingness, uncertainty and known treatment confounds.
-- References actually checked, unresolved citations and unsupported statements removed or narrowed.
-- Remaining evidence gaps ranked by their effect on the paper's central conclusion.
-
-Keep scientific findings separate from infrastructure checks. A successful install, contract test or automated review does not establish a model gain.
-Do not convert output-token matching into equal compute, an oracle union into selected accuracy, or post-treatment completion groups into causal evidence.
-Preserve original confirmation claims at their original scope; writing them again does not create new replication evidence.
-
-## Failure and completion
-
-Use `DRAFT_WITH_GAPS` when core experiments or citations remain unavailable, `READY_FOR_SCIENTIFIC_REVIEW` when every substantive claim is traceable, or `NEEDS_EVIDENCE_CORRECTION` for contradictions.
-These statuses concern the draft, not submission readiness or acceptance. Do not promise ICLR, ICML, NeurIPS or AAAI acceptance from tools or prose quality.
-An additional model critic may identify omissions, but is not independent peer review. Submission, publication and paid external review require their own applicable authorization.
-
-## Method inspiration
-
-[ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) motivates result-to-claim writing, and [AI-Scientist-v3](https://github.com/SakanaAI/AI-Scientist-v3) motivates keeping final evaluation and evidence separate from manuscript generation.
-This adapter contains original project instructions and does not bundle upstream runtimes, claim reproduced upstream results, or copy a third-party writing-skill collection.
+Status: `DRAFT_WITH_GAPS`, `READY_FOR_SCIENTIFIC_REVIEW`, or `NEEDS_EVIDENCE_CORRECTION`. These describe the draft, not submission readiness; no venue acceptance is promised. Preserve original confirmation claims at their original scope; do not convert token matching into equal compute, oracle unions into selected accuracy, or post-treatment completion groups into causal evidence.

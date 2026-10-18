@@ -18,7 +18,7 @@ def within(root: Path, relative: str) -> Path:
 
 def audit(root: Path) -> dict:
     errors = []
-    checked = {"skills": 0, "local_links": 0, "source_files": 0, "tasks": 0}
+    checked = {"skills": 0, "local_links": 0, "source_files": 0, "tasks": 0, "commands": 0, "state": 0}
 
     def check_file(relative):
         try:
@@ -73,6 +73,22 @@ def audit(root: Path) -> dict:
         checked["skills"] += 1
     if registry.get("base_skill") not in names:
         errors.append("Unknown base skill")
+    for skill in registry.get("skills", []):
+        for command in skill.get("commands", []):
+            script = command.split()[0] if command.split() else ""
+            if not script.startswith("scripts/") or check_file(script) is None:
+                errors.append(f"{skill.get('name')}: command script missing: {command}")
+            else:
+                checked["commands"] += 1
+    if registry.get("state"):
+        state = read_json(registry["state"])
+        for field in ("updated_utc", "current_run", "current_run_status", "next_gate", "protected", "never", "how_to_print"):
+            if not state.get(field):
+                errors.append(f"state file missing field: {field}")
+        if "runtime_owner" not in state:
+            errors.append("state file missing field: runtime_owner")
+        if state.get("current_run") and check_file(f"runs/{state['current_run']}/plan.json") is not None:
+            checked["state"] = 1
 
     queue = read_json(registry.get("task_queue", "docs/research-agent/task-queue.json"))
     tasks = queue.get("tasks", [])

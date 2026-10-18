@@ -12,26 +12,37 @@
 
 任何支持读取仓库文本的 agent 都能显式使用这套流程。代码执行、联网、Windows GPU、GitHub 权限来自实际宿主；没有这些能力时报告 `BLOCKED_REQUIRED_BACKEND` 或 `NOT_VERIFIED`，继续不依赖它们的工作。不会因为缺一个 MCP reviewer 就默认为通过。
 
-## 已可用的四个研究 skills
+## 五分钟状态重建（2026-10-18 起）
+
+```bash
+python -B scripts/run_state.py summary          # state/current.json + 当前 run 的实时分类
+python -B scripts/run_state.py classify bigcode-trace-content-20261017
+python -B scripts/run_tests.py                  # 192 个 CPU contract 测试
+python -B scripts/check_research_setup.py       # skills/registry/队列/固定来源/state 静态校验
+```
+
+`classify` 只读 JSON，把冻结 schedule 分成 complete / attempted_lost / never_started 并汇总成本；`running` 字符串、heartbeat 年龄和进程存活分别报告，不互相推断。中断 run 的处置走 [interruption-recovery](../../skills/interruption-recovery/SKILL.md)。
+
+## 已可用的六个研究 skills
 
 | 工作 | 入口 | 交付物 |
 |---|---|---|
+| 接手/恢复状态 | [codegen-research](../../skills/codegen-research/SKILL.md) | 证据边界、runtime owner、选定的有界任务 |
+| 中断处置 | [interruption-recovery](../../skills/interruption-recovery/SKILL.md) | 分类结果、interruption-seal、recovery-review、owner 命令序列 |
 | 定位方法与最强基线 | [research-landscape](../../skills/research-landscape/SKILL.md) | 主源、版本、方法差异、复现深度、会影响实验的对照 |
 | 实验/中断处理设计 | [experiment-design](../../skills/experiment-design/SKILL.md) | 原有格式实验卡，或单独 recovery 设计；预算、替代解释与判定规则 |
 | 核查证据与主张 | [evidence-review](../../skills/evidence-review/SKILL.md) | claim→artifact/hash→指标→未知/成本→允许的结论 |
 | 写作 | [paper-synthesis](../../skills/paper-synthesis/SKILL.md) | 从已审结果生成的段落，缺证据处明确留空 |
 
-四个文件是针对本项目写的适配层；共同限制集中在 `codegen-research` 和现有协议。用户不需要先安装 ARIS、DisCo、pi 或 AI-Scientist runtime 才能使用这些文本 skills。
+六个文件是针对本项目写的适配层；共同限制集中在 `codegen-research` 和现有协议。用户不需要先安装 ARIS、DisCo、pi 或 AI-Scientist runtime 才能使用这些文本 skills。
 
 ## 当前第一项工作
 
-先完成 October17 中断证据的处置审查，具体事实以 [历史快照](../agent-handoff/status-20261017.json) 和重新核对的实时状态为准。保存的原 `running` 字符串不是活进程证明。
+October17 中断的处置方案已经写成文件，等待用户审阅：`runs/bigcode-trace-content-20261017/recovery-01/recovery-review.json`（状态 `proposed_pending_review`）。方案由 `scripts/trace_content_recovery.py propose` 生成，绑定 27 个原始文件哈希；51 次完整调用保留，1 次丢失调用（BigCodeBench/963 filler）按输出 0–1024 tokens 区间记成本，44 次未开始记为 missing。
 
-现有 `scripts/trace_content.py` 的 `audit_seal()` 只接受正常 `complete/time_budget_exhausted` seal，并要求真实 closed session。**它不能直接处理当前中断状态。** 不要启动旧 generator/helper，不要伪造正常 sessions/seal，也不要重置原已过期的四小时预算。
+用户把状态改为 `reviewed_interrupted_partial_seal` 并填 reviewer/authorization 后，runtime owner 在 Windows 上依次执行 `verify`、`seal`、可选 `replay`，提交，再用可重入的 `finish_trace_content.py --start` 做一次评分派发。缺失的对照在 scorer 中记为 `unknown`，保留在分母里。旧 `audit_seal()` 不变；`trace_content_score.verify_generation` 在 `generation_not_sealed` 时转到 recovery 的审计。仍然不要启动旧 generator、不重置过期预算、不重试丢失调用。
 
-下一位执行 agent 的首个可审阅产物应是：一个新文件中的部分封存/缺失处理方案，说明原始哈希、完整/丢失/未开始调用、全部队列及成本如何保留，以及如何用新的窄 adapter 接既有 scorer。审查后才实现、封存并提交；之后才可能在原上限内评分已有可评证据。当前 setup 没有实现这个 recovery adapter，也没有开放评分。
-
-可以同时让研究 agent 完成一份紧凑的最近邻比较。不要把交接变成再装一套框架或重复 dependency preflight。科学主线仍是内容与计算的区别，完整 budgeted-iid 与外部效度仍是 P0。
+科学主线不变：完整 budgeted-iid 与外部效度仍是 P0；上游 harness 没有替代这一步，见 [autoresearch 景观](../autoresearch-landscape-20261018.md)。
 
 ## 上游固定来源与适配方式
 
