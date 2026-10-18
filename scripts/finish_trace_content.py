@@ -19,7 +19,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from trace_content import OUT
 from bigcode_budget import save,sha,utc
-from verifier_study.journal import pid_alive
+from verifier_study.journal import pid_alive,process_image
 
 def read(path):return json.loads(path.read_text(encoding="utf-8"))
 
@@ -114,10 +114,13 @@ def claim_handoff():
     if started.exists():
         previous=read(started)
         alive=pid_alive(previous.get('pid'))
+        image=process_image(previous['pid']) if alive else None
+        if alive and image and 'python' not in image.lower():
+            alive=False  # PID reused by an unrelated process after the original host loss.
         if alive is not False:
             raise ValueError('handoff_already_running_or_unverifiable:'+str(previous.get('pid')))
         restarts=sorted(FIN.glob('restart-*.json'))
-        save(FIN/('restart-%02d.json'%(len(restarts)+1)),{**record,'previous':previous,'reason':'previous helper process absent'})
+        save(FIN/('restart-%02d.json'%(len(restarts)+1)),{**record,'previous':previous,'reason':'previous helper process absent','pid_now_held_by':image})
         return
     with started.open('x',encoding='utf-8') as f:json.dump(record,f)
 

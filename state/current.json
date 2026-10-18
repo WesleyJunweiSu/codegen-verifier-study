@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "purpose": "Single machine-readable statement of where the project is. Update it in the same commit as any change to runtime ownership, the current run, or the next gate. Narrative history stays in PROGRESS.md; dated rules stay in docs/history/.",
-  "updated_utc": "2026-10-18T02:58:00+00:00",
+  "updated_utc": "2026-10-18T03:20:00+00:00",
   "updated_by": "thread session after PR #1 merge",
   "research_question": "When does additional serial reasoning contribute useful information beyond additional computation?",
   "current_run": "bigcode-trace-content-20261017",
-  "current_run_status": "interrupted_unsealed; 51/96 calls saved, 1 lost, 44 never started; original 4h deadline expired 2026-10-17T17:11:10Z",
+  "current_run_status": "interrupted_partial seal committed 6fb034e (51 saved / 1 lost / 44 never started); scoring not yet dispatched",
   "runtime_owner": null,
   "runtime_owner_note": "Nobody holds the Windows GPU, journals or dispatch. A cloud thread may only do read-only analysis or new unbound files. Agree one owner before any seal/score/generate.",
-  "next_gate": "recovery-review.json is reviewed_interrupted_partial_seal (user delegated judgment 2026-10-18 02:56 UTC). Runtime owner on the Windows host: confirm no worker/helper process, `python -B scripts/trace_content_recovery.py verify`, `seal`, optional `replay`, `audit`, commit recovery-01/, then `python -B scripts/finish_trace_content.py --start` for the single scoring dispatch.",
+  "next_gate": "Runtime owner on the Windows host runs `python -B scripts/finish_trace_content.py --start` once (re-entrant; single dispatch) after pulling main; then analysis lands in runs/bigcode-trace-content-20261017/ and docs.",
   "latest_verified_scores": "docs/answer-budget-results.md (October15: original 4/43/1, no_trace 12/35/1, reserved 11/34/3)",
   "protected": [
     "MBPP reserve78",
@@ -22,7 +22,7 @@
     "edit hash-bound files in place"
   ],
   "last_verified_remote": {
-    "commit": "bb96a2b28e80fae63b5a95b63b210866173fed19",
+    "commit": "6fb034e",
     "private": true,
     "active_actions": 0,
     "checked_utc": "2026-10-18T02:53:37+00:00"

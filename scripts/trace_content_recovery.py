@@ -91,15 +91,42 @@ def propose(reviewer='', user_authorization=''):
     return review
 
 
-def verify_review(require_committed=False):
+def _helper_owned(name):
+    """Paths the completion helper rewrites after the seal (status, restarts, receipts).
+
+    They describe the old helper process, not generation evidence. Their original
+    hashes stay recorded in interruption-seal.json; post-seal audits skip them so a
+    restarted helper or the scorer can write without invalidating the seal.
+    """
+    prefix = rel(ROOT, OUT) + '/'
+    if not name.startswith(prefix):
+        return False
+    local = name[len(prefix):]
+    return local.startswith('completion/') or local == 'continuation-state.json'
+
+
+def verify_review(require_committed=False, sealed=False):
+    """Before the seal every recorded file must be unchanged; after it, only generation evidence.
+
+    sealed=True ignores helper-owned paths and files created after the proposal
+    (score inputs, receipts, analysis); every other recorded file must still match.
+    """
     _frozen_interruption_evidence()
     review = read(REC / 'recovery-review.json')
     if review['automatic_retries'] != 0 or review['new_generation'] is not False or review['original_deadline_reset'] is not False:
         raise ValueError('recovery_policy_changed')
-    check_bindings(ROOT, review['bindings'], require_committed)
+    check_bindings(ROOT, {k: v for k, v in review['bindings'].items() if not (sealed and _helper_owned(k))}, require_committed)
     recorded = read(REC / 'interruption-seal.json')
-    current = run_state.classify(OUT, root=ROOT)
-    if {k: v for k, v in recorded['evidence'].items()} != current['evidence']:
+    current = run_state.classify(OUT, root=ROOT)['evidence']
+    if sealed:
+        now = {f['path']: f['sha256'] for f in current['evidence_files']}
+        for f in recorded['evidence']['evidence_files']:
+            if not _helper_owned(f['path']) and now.get(f['path']) != f['sha256']:
+                raise ValueError('interruption_evidence_changed:' + f['path'])
+        same = all(recorded['evidence'][k] == current[k] for k in recorded['evidence'] if k != 'evidence_files')
+    else:
+        same = recorded['evidence'] == current
+    if not same:
         raise ValueError('interruption_evidence_changed')
     session = recorded['evidence']['original_session']
     expected = datetime.fromisoformat(session['started_utc']) + timedelta(seconds=ORIGINAL_LIMIT_SECONDS)
@@ -177,7 +204,7 @@ def audit_interrupted_seal(require_committed=False):
     """
     if not (REC / 'decision-freeze.json').exists():
         raise ValueError('generation_not_sealed')
-    review, recorded = verify_review(require_committed)
+    review, recorded = verify_review(require_committed, sealed=True)
     if review['status'] != REVIEWED:
         raise ValueError('review_not_approved')
     plan, inputs, anchors = _verified_plan(require_committed)
@@ -206,7 +233,7 @@ def audit_interrupted_seal(require_committed=False):
     bindings = {rel(ROOT, path): sha(path) for path in files}
     bindings.update(plan['source_sha256'])
     bindings.update(plan['parent_bindings'])
-    bindings.update(review['bindings'])
+    bindings.update({k: v for k, v in review['bindings'].items() if not _helper_owned(k)})
     for name in ('decision-freeze.json', 'selection-audit.json', 'tokenizer-replay.json'):
         if (REC / name).exists():
             bindings[rel(ROOT, REC / name)] = sha(REC / name)
@@ -231,7 +258,7 @@ def main():
         review = propose(args.reviewer, args.user_authorization)
         print(json.dumps({k: review[k] for k in ('status', 'completed_calls', 'attempted_lost_calls', 'never_started_calls', 'recorded_output_tokens')}, indent=2))
     elif args.operation == 'verify':
-        review, _ = verify_review(committed)
+        review, _ = verify_review(committed, sealed=(REC / 'decision-freeze.json').exists())
         print(json.dumps({'status': review['status'], 'bindings_verified': len(review['bindings'])}, indent=2))
     elif args.operation == 'seal':
         print(json.dumps(seal(committed), indent=2))

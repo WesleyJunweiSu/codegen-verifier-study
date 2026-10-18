@@ -35,7 +35,9 @@ python -B scripts/trace_content_recovery.py verify           # bindings unchange
 # user edits recovery-review.json: status=reviewed_interrupted_partial_seal, reviewer, user_authorization
 python -B scripts/trace_content_recovery.py seal             # runtime owner, committed tree: selected-decisions, selection-audit, decision-freeze under recovery-01/
 python -B scripts/trace_content_recovery.py replay           # optional, Windows host: pinned-tokenizer replay of saved output_ids
-python -B scripts/trace_content_recovery.py audit
+python -B scripts/trace_content_recovery.py audit --uncommitted   # before the commit
+# git add runs/<run>/recovery-01 && git commit && git push origin HEAD:main
+python -B scripts/trace_content_recovery.py audit                 # committed tree
 ```
 
 `scripts/trace_content_score.py verify_generation` and the completion helper accept either the normal seal or this reviewed partial seal. Scoring ceilings are unchanged; missing controls are unknown through the unchanged `candidate_outcome`.

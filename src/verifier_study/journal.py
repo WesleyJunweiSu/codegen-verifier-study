@@ -102,10 +102,12 @@ def pid_alive(pid):
     try:
         if os.name == 'nt':
             import ctypes
-            handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, pid)
+            kernel32 = ctypes.WinDLL('kernel32', use_last_error=True)
+            handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
             if not handle:
-                return False
-            ctypes.windll.kernel32.CloseHandle(handle)
+                # ERROR_ACCESS_DENIED means the process exists under another account.
+                return ctypes.get_last_error() == 5
+            kernel32.CloseHandle(handle)
             return True
         os.kill(pid, 0)
         return True
@@ -113,5 +115,23 @@ def pid_alive(pid):
         return False
     except PermissionError:
         return True
+    except Exception:
+        return None
+
+
+def process_image(pid):
+    """Executable name of a live process, or None when it cannot be read.
+
+    Lets a caller tell a recorded helper PID from an unrelated process that
+    reused the number after a reboot.
+    """
+    try:
+        if os.name == 'nt':
+            out = subprocess.run(['tasklist', '/FI', 'PID eq %d' % pid, '/FO', 'CSV', '/NH'],
+                                 capture_output=True, text=True, timeout=30).stdout.strip()
+            if not out.startswith('"'):
+                return None
+            return out.split('","', 1)[0].strip('"')
+        return Path('/proc/%d/comm' % pid).read_text().strip()
     except Exception:
         return None

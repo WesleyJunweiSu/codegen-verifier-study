@@ -138,6 +138,28 @@ class TraceContentRecoveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'seal_status'):
                 score.verify_generation(Path(self.tmp.name))
 
+    def test_sealed_audit_tolerates_helper_owned_writes_but_not_evidence_edits(self):
+        """After the seal the completion helper rewrites its own status files; the seal must survive that."""
+        (self.out / 'completion').mkdir()
+        save(self.out / 'completion' / 'status.json', {'status': 'waiting_for_existing_generation_seal'})
+        save(self.out / 'continuation-state.json', {'status': 'waiting_for_existing_generation_seal'})
+        recovery.propose()
+        self.approve()
+        recovery.seal(require_committed=False)
+        save(self.out / 'completion' / 'status.json', {'status': 'generation_sealed'})
+        save(self.out / 'completion' / 'restart-01.json', {'pid': 1})
+        save(self.out / 'continuation-state.json', {'status': 'generation_sealed'})
+        (self.out / 'score-inputs').mkdir()
+        save(self.out / 'score-inputs' / 'manifest.json', {'batches': 4})
+        verified = recovery.audit_interrupted_seal(require_committed=False)
+        self.assertNotIn(recovery.rel(recovery.ROOT, self.out / 'continuation-state.json'), verified['bindings'])
+        recovery.verify_review(require_committed=False, sealed=True)
+        with self.assertRaisesRegex(ValueError, 'changed:.*completion/status.json'):
+            recovery.verify_review(require_committed=False)  # pre-seal strictness is unchanged
+        save(self.out / 'progress.json', {'status': 'running', 'session_seconds': 999.0})
+        with self.assertRaisesRegex(ValueError, 'changed:'):
+            recovery.audit_interrupted_seal(require_committed=False)
+
 
 if __name__ == '__main__':
     unittest.main()
