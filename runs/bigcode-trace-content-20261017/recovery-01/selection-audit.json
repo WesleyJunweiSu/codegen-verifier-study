@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "records": 51,
+  "decisions": 144,
+  "missing_decisions": 45,
+  "generation_sha256": "5dd5de4ed9b64f22baf59b94ee2be603467ea43653a18485d66c6640d154109d",
+  "decisions_sha256": "3a81c9c1c7872fd4e05be81d776aa190951879148c3ef33f3c614f4bb76409b7",
+  "method": "CPU selection replay (extract_and_gate) against saved raw_output; tokenizer replay is a separate optional record",
+  "tokenizer_replay_verified": false
+}

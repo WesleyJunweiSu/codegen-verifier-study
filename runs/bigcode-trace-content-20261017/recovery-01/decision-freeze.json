@@ -1,0 +1,22 @@
+{
+  "status": "interrupted_partial",
+  "time_utc": "2026-10-18T03:06:45.364067+00:00",
+  "new_calls": 51,
+  "new_output_tokens": 22043,
+  "attempted_lost_calls": 1,
+  "never_started_calls": 44,
+  "lost_output_token_bounds": [
+    0,
+    1024
+  ],
+  "hidden_labels_read_by_generation": false,
+  "generation_sha256": "5dd5de4ed9b64f22baf59b94ee2be603467ea43653a18485d66c6640d154109d",
+  "plan_sha256": "5e367bcc68f04b67ee98d6d43f35481b7be17339c67bf9c659529964509009ca",
+  "inputs_sha256": "9881f5f392c3ed84c414c6fc74198cfc627f8b74371f8eafb0f736f4b430c775",
+  "anchors_sha256": "c81ce6287bcecc62820a23612498bc8be53106e291a8fa32994ef35269d976a2",
+  "decisions_sha256": "3a81c9c1c7872fd4e05be81d776aa190951879148c3ef33f3c614f4bb76409b7",
+  "interruption_seal_sha256": "43e79e55a969451eafe9989b132c6a2162d43c7ea343fa2795bace66cbe6d7d9",
+  "recovery_review_sha256": "adc9a648af5f99d4e43f3640f5a7a7ed8db56d52c451ebd8d63615ae556e22c8",
+  "original_absolute_deadline_utc": "2026-10-17T17:11:10.307393+00:00",
+  "original_journals_modified": false
+}
