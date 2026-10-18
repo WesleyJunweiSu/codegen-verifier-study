@@ -1,0 +1,33 @@
+{
+  "enrollment_sha256": "9092b00fd36211d64066fc4078e940ac70a7524a82a6ba2796dfedbc950c6239",
+  "payload_sha256": {
+    "0": {
+      "canonical": "d9b4fa7f61d48d0ea258a3a5f7a7352d976403243e5b5cfd50c74a601da6a422",
+      "file": "6408293054b161be6116a3c41d143f8c481bb5a2c016660a045139be10e27259"
+    },
+    "1": {
+      "canonical": "9f1b9f154ca11920a6954a24ef993a4818678bcc847e183ab03545331f5ab3c4",
+      "file": "34b8b62e1036eea1bebe3b2c6c200b765c6e4c338795e040296de9b2f2c1c0d5"
+    },
+    "2": {
+      "canonical": "de108685cbef9400da482c3dddef4dca693ace9cae3ccc5759b52a1dca1a21ec",
+      "file": "445ffde7326e61c97d3ac9e7adeac8c39e3519097eba84b35083045ccffec28a"
+    },
+    "3": {
+      "canonical": "44a88aa51a44c86a5a4b60d007c99af08d5b233ab14b6d86c271e9b75d40d5c6",
+      "file": "e1b58c45fae0c91e4b1698441ba8980d7deefdb63ed53015362f339d1ad6a3a2"
+    }
+  },
+  "logical_task_count": 48,
+  "final_rows_returned": 0,
+  "source_sha256": "73a4270b43feb81abefad7bb1b592937c768ea45c3263bedc1cabd30a9a6ce79",
+  "parent_cache_sha256": {
+    "runs/bigcode-answer-budget-20261015/score-inputs/manifest.json": "42cfd66ecb63a15a545fb54dd8c6ab639053ff1b84e530000b8ef0bca7147257",
+    "runs/bigcode-answer-budget-20261015/score-inputs/enrollment.json": "2297ee3e221c77e918c500b16eca68c07272f51ce50b6eb518e685c4cc2c2721",
+    "runs/bigcode-answer-budget-20261015/score-inputs/batch-0.json": "2343e3c6fb11152a239577756138dd63632e59c2add4e09f0a22b668dea0525a",
+    "runs/bigcode-answer-budget-20261015/score-inputs/batch-1.json": "7ab0752820d2954b2c4ef50ef07cbf5154ec50468f41f154acb2f6e3fba06faf",
+    "runs/bigcode-answer-budget-20261015/score-inputs/batch-2.json": "f777ac4187a30770948904b45985eb6385999634c41ccafc46dc39d1330733b9",
+    "runs/bigcode-answer-budget-20261015/score-inputs/batch-3.json": "ee0339e4c5a4f0261c465b77f8ae51ead9b97cd371cc479cc52b80158e003797"
+  },
+  "read_boundary": "Only previously projected, hash-bound 48-development cache; no raw dataset access"
+}

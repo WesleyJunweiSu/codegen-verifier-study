@@ -1,0 +1,14 @@
+{
+  "workflow": "trace-content-score.yml",
+  "max_dispatches": 1,
+  "batches": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "generation_commit": "578d288a0707b6effbd2f1080df60c477b2abcd6",
+  "created_utc": "2026-10-18T04:47:40.231065+00:00",
+  "max_programs": 144,
+  "max_driver_seconds": 9600
+}
