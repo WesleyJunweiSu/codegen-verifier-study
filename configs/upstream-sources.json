@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "purpose": "Manifest for scripts/pin_upstream.py: which public reference texts to snapshot into docs/research-agent/upstream/. Snapshots are reading material for project adapters; nothing here is installed, executed or treated as instructions.",
+  "sources": [
+    {
+      "id": "aris",
+      "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
+      "pinned_commit": "15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee",
+      "reported_root_license": "MIT",
+      "role": "outer research-loop skills: experiment queue, ablation planning, result-to-claim, review loop, citation/integrity audits",
+      "files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "globs": [
+        "skills/experiment-bridge/SKILL.md",
+        "skills/ablation-planner/SKILL.md",
+        "skills/result-to-claim/SKILL.md",
+        "skills/auto-review-loop/SKILL.md",
+        "skills/experiment-queue/SKILL.md",
+        "skills/meta-optimize/SKILL.md",
+        "skills/citation-audit/SKILL.md",
+        "skills/integrity-forensics/SKILL.md",
+        "skills/research-pipeline/SKILL.md",
+        "skills/rebuttal/SKILL.md"
+      ]
+    },
+    {
+      "id": "arex",
+      "repo": "VectorSpaceLab/AREX-Skill",
+      "pinned_commit": "ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6",
+      "reported_root_license": "Apache-2.0 (library); CLI subcomponents MIT, not fully audited",
+      "role": "repo-to-skill reproduction verdicts: PASS / SKILL_GAP / NATIVE_FAIL / BLOCKED_REQUIRED_BACKEND",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "docs/disco-meta-skills.md"
+      ],
+      "globs": [
+        "cli/packages/coding-agent/src/disco/skills/*/SKILL.md"
+      ]
+    },
+    {
+      "id": "veriharness",
+      "repo": "google-research/veriharness",
+      "pinned_commit": "0f10db9818920f8d79641b23d9311c4877f67702",
+      "reported_root_license": "Apache-2.0",
+      "role": "inner evidence-based verifier: evidence / resolve / falsify / repair skill split, dual-investigation ledgers, driver contract",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "harness/driver.py"
+      ],
+      "globs": [
+        "harness/skills/*/SKILL.md",
+        "harness/skills/*/LEDGER_*.md",
+        "harness/prompts/*.md"
+      ]
+    },
+    {
+      "id": "ai-scientist-v3",
+      "repo": "SakanaAI/AI-Scientist-v3",
+      "pinned_commit": "2b8aa39285c35aaca3b0e06dd121061ef8a2d854",
+      "reported_root_license": "Apache-2.0",
+      "role": "six-stage pipeline with sealed final evaluation and evaluator-computed evidence contract",
+      "files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "globs": [
+        "docs/*.md"
+      ]
+    },
+    {
+      "id": "karpathy-autoresearch",
+      "repo": "karpathy/autoresearch",
+      "pinned_commit": null,
+      "reported_root_license": "NOT_FOUND: repository carries no LICENSE file at pinned commit; README terms govern; quoted ideas only",
+      "role": "minimal bounded keep/discard experiment loop; origin of program.md",
+      "files": [
+        "README.md",
+        "program.md"
+      ],
+      "globs": []
+    },
+    {
+      "id": "orchestra-ai-research-skills",
+      "repo": "Orchestra-Research/AI-Research-SKILLs",
+      "pinned_commit": null,
+      "reported_root_license": "MIT",
+      "role": "autoresearch orchestration skill and BigCode evaluation-harness usage notes; loop/heartbeat semantics are NOT adopted",
+      "files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "globs": [
+        "0-autoresearch-skill/SKILL.md",
+        "11-evaluation/bigcode-evaluation-harness/SKILL.md",
+        "11-evaluation/lm-evaluation-harness/SKILL.md"
+      ]
+    },
+    {
+      "id": "kdense-scientific-agent-skills",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "pinned_commit": null,
+      "reported_root_license": "MIT (root); per-skill terms not audited",
+      "role": "statistical-analysis and critical-thinking review checklists",
+      "files": [
+        "LICENSE.md",
+        "README.md"
+      ],
+      "globs": [
+        "skills/statistical-analysis/SKILL.md",
+        "skills/scientific-critical-thinking/SKILL.md",
+        "skills/scientific-writing/SKILL.md"
+      ]
+    },
+    {
+      "id": "meta-harness",
+      "repo": "stanford-iris-lab/meta-harness",
+      "pinned_commit": null,
+      "reported_root_license": "MIT",
+      "role": "harness search with fixed base model; development-trace versus inaccessible final-test boundary",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "ONBOARDING.md"
+      ],
+      "globs": []
+    },
+    {
+      "id": "shinka-evolve",
+      "repo": "SakanaAI/ShinkaEvolve",
+      "pinned_commit": null,
+      "reported_root_license": "Apache-2.0",
+      "role": "program evolution with executable evaluator; candidate archive and skill entrypoints",
+      "files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "globs": [
+        "skills/*/SKILL.md"
+      ]
+    },
+    {
+      "id": "autoresearchclaw",
+      "repo": "aiming-lab/AutoResearchClaw",
+      "pinned_commit": null,
+      "reported_root_license": "MIT",
+      "role": "staged pipeline reference; its simulated/fake-data mode must be refused in any integration",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "config.researchclaw.example.yaml"
+      ],
+      "globs": []
+    },
+    {
+      "id": "agent-laboratory",
+      "repo": "SamuelSchmidgall/AgentLaboratory",
+      "pinned_commit": null,
+      "reported_root_license": "MIT",
+      "role": "human-in-the-loop staged research reference (EMNLP 2025 Findings)",
+      "files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "globs": []
+    },
+    {
+      "id": "station",
+      "repo": "dualverse-ai/station",
+      "pinned_commit": null,
+      "reported_root_license": "Apache-2.0",
+      "role": "multi-agent open research environment reference; not a replacement for the bounded runner",
+      "files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "globs": []
+    },
+    {
+      "id": "academic-research-skills",
+      "repo": "Imbad0202/academic-research-skills",
+      "pinned_commit": null,
+      "reported_root_license": "CC-BY-NC-4.0 (non-commercial; read-only reference, not adapted into distributable project skills)",
+      "role": "writing / simulated-review / integrity-check pipeline reference",
+      "files": [
+        "LICENSE",
+        "README.md"
+      ],
+      "globs": []
+    }
+  ],
+  "sha_only_leads": [
+    {
+      "id": "lingzhi227-agent-research-skills",
+      "repo": "lingzhi227/agent-research-skills",
+      "reason": "no license statement found; not vendored"
+    },
+    {
+      "id": "brycewang-auto-research-skills",
+      "repo": "brycewang-stanford/Auto-Research-Skills",
+      "reason": "CC0 aggregator of 87 submodules with name collisions; use as index only"
+    },
+    {
+      "id": "metaskill-ai4ai",
+      "repo": "qiancheng-apodex/MetaSkill-AI4AI",
+      "reason": "no clear root license at last check; observation only"
+    },
+    {
+      "id": "self-harness",
+      "repo": "qzzqzzb/Self-Harness",
+      "reason": "no clear license or install material at last check"
+    },
+    {
+      "id": "reveal",
+      "repo": "Shimly-2/ReVeal",
+      "reason": "multi-turn RL method; related work, not a harness to adapt"
+    }
+  ]
+}
