@@ -433,3 +433,5 @@ B. New `src/verifier_study/journal.py`, `src/verifier_study/bounded_session.py` 
 C. Six skills (new interruption-recovery) at version 2 with shared boundaries in codegen-research; registry schema 2 with commands/writes. 13 upstream sources pinned (105 files) by `scripts/pin_upstream.py` from `configs/upstream-sources.json`; comparison in docs/autoresearch-landscape-20261018.md: nothing on the list runs on the 12 GB Windows host, four mechanisms transfer, none supplies the missing P0 controls. Dated AGENTS/program sections moved to docs/history/. Scoring release re-frozen with the 5ad778a copy archived as configs/trace-content-scoring-release-v1-20261017.json.
 
 Open for the user: review recovery-review.json; decide the daily heartbeat automation; approve one scoring dispatch of the 51 saved calls; later a new run id for the 45 missing controls if still wanted.
+
+Decision 2026-10-18 02:47 UTC: the user chose to pause the daily heartbeat automation from the original chat (single-executor rule). Recorded in state/current.json; its last run time and written files are still to be posted and reconciled before the seal.
