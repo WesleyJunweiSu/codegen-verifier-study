@@ -149,6 +149,25 @@ class GeneratorTests(unittest.TestCase):
         for name in ('execution.lock', 'session-active.json', 'active-call.json', 'heartbeat.json'):
             self.assertFalse((self.out / name).exists(), name)
 
+    def test_preflight_reports_without_writing(self):
+        script.prepare(out=self.out)
+        before = sorted(p.name for p in self.out.iterdir())
+        with patch.object(script, 'runtime_matches', lambda plan: None), \
+                patch('bigcode_budget.fingerprints', lambda: {}):
+            report = script.preflight(free_mib=lambda: 8000, out=self.out)
+        self.assertEqual((report['runtime'], report['checkpoint'], report['ready']), ('ok', 'ok', False))
+        self.assertFalse(report['method_review_ready'])
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), before)
+
+    def test_approve_binds_the_plan_once(self):
+        plan = script.prepare(out=self.out)
+        review = script.approve('owner', out=self.out)
+        self.assertEqual(review['plan_sha256'], script.sha(self.out / 'plan.json'))
+        self.assertTrue(review['generation_ready'])
+        self.assertEqual(review['checks']['first_new_call'], plan['first_new_call'])
+        with self.assertRaisesRegex(ValueError, 'method_review_exists'):
+            script.approve('owner', out=self.out)
+
     def test_vram_guard_defers_without_a_session(self):
         script.prepare(out=self.out)
         with patch.object(script, 'runtime_matches', lambda plan: None):

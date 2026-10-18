@@ -4,6 +4,11 @@
 prepare   Pure JSON: reuse the parent's hash-checked iid inputs and its index-0
           samples, freeze plan.json / inputs.json / cached-pool.json. No model.
 verify    Check sources, config, inputs and cache against the frozen plan.
+approve   The owner records launch approval: writes method-review.json bound to
+          the current plan hash. Commit it before generate.
+preflight Windows host, read-only, about a minute: verify plus Python/package
+          versions, checkpoint fingerprint and free GPU memory. No model load,
+          no session, no journal writes.
 generate  Windows host only: one BoundedSession, round-major sampling until each
           task spends 4096 output tokens or 32 calls, then freeze decisions for
           the three prespecified selectors and the pool manifest. No retries,
@@ -89,6 +94,7 @@ def prepare(root=ROOT, out=OUT):
             'source_sha256': {s: sha(root / s) for s in SOURCES},
             'first_new_call': next_call(CFG, ids, cached, []), 'generation_calls': 0,
             'card_sha256_at_prepare': sha(root / CFG['card']),
+            'scoring_release_sha256_at_prepare': sha(root / 'configs' / 'iid-pool-scoring-release.json'),
             'protected_data_read': False, 'prepared_utc': utc()}
     save(out / 'plan.json', plan)
     return plan
@@ -166,6 +172,46 @@ def local_backend():
     return backend
 
 
+def approve(by, root=ROOT, out=OUT):
+    """Owner-run approval record; generate refuses without it committed at HEAD."""
+    path = out / 'method-review.json'
+    if path.exists():
+        raise ValueError('method_review_exists')
+    plan, _, cached = verified(False, root, out)
+    review = {'plan_sha256': sha(out / 'plan.json'), 'generation_ready': True, 'reviewed_utc': utc(),
+              'approved_by': by, 'review_type': 'Owner launch approval of the experiment card; protocol critique is '
+              'same-agent and nonblind, not independent human peer review',
+              'checks': {'task_ids': len(plan['task_ids']), 'cached_index0_samples': len(cached),
+                         'first_new_call': plan['first_new_call'],
+                         'scoring_release_sha256_at_prepare': plan['scoring_release_sha256_at_prepare']},
+              'scope': 'One BoundedSession within the card limits; no automatic retry; no paid compute.'}
+    save(path, review)
+    return review
+
+
+def preflight(free_mib=free_gpu_mib, root=ROOT, out=OUT):
+    """Everything generate checks before its session, without writing anything."""
+    import bigcode_budget as parent
+    plan, inputs, cached = verified(False, root, out)
+    report = {'tasks': len(plan['task_ids']), 'cached_samples': len(cached)}
+    try:
+        runtime_matches(plan)
+        report['runtime'] = 'ok'
+    except ValueError as exc:
+        report['runtime'] = str(exc)
+    try:
+        parent.fingerprints()
+        report['checkpoint'] = 'ok'
+    except (ValueError, OSError) as exc:
+        report['checkpoint'] = type(exc).__name__ + ':' + str(exc)
+    report['free_mib'] = free_mib()
+    report['guard_mib'] = CFG['limits']['gpu_minimum_free_mib']
+    review = out / 'method-review.json'
+    report['method_review_ready'] = review.exists() and read(review).get('generation_ready') is True
+    report['ready'] = report['runtime'] == 'ok' and report['checkpoint'] == 'ok' and report['free_mib'] >= report['guard_mib']
+    return report
+
+
 def generate(backend_factory=local_backend, free_mib=free_gpu_mib, require_committed=True, root=ROOT, out=OUT,
              exit=os._exit):
     from verifier_study.bigcode_budget import extract_and_gate
@@ -223,8 +269,9 @@ def generate(backend_factory=local_backend, free_mib=free_gpu_mib, require_commi
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('operation', choices=['prepare', 'verify', 'generate'])
+    parser.add_argument('operation', choices=['prepare', 'verify', 'approve', 'preflight', 'generate'])
     parser.add_argument('--uncommitted', action='store_true', help='verify only: skip HEAD checks and method review')
+    parser.add_argument('--by', help='approve only: who approves the launch')
     args = parser.parse_args()
     if args.operation == 'prepare':
         plan = prepare()
@@ -232,6 +279,14 @@ def main():
     elif args.operation == 'verify':
         plan, inputs, cached = verified(require_committed=not args.uncommitted)
         print(json.dumps({'tasks': len(plan['task_ids']), 'inputs': len(inputs), 'cached_samples': len(cached)}))
+    elif args.operation == 'approve':
+        if not args.by:
+            parser.error('approve needs --by')
+        print(json.dumps(approve(args.by), indent=2))
+    elif args.operation == 'preflight':
+        report = preflight()
+        print(json.dumps(report, indent=2))
+        raise SystemExit(0 if report['ready'] else 1)
     else:
         print(json.dumps({'status': generate()}))
 

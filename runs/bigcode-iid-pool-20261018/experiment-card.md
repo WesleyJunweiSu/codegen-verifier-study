@@ -1,6 +1,6 @@
 # P0: complete budget-matched independent-sampling pool on BigCodeBench development48
 
-Status: **PROPOSAL** (2026-10-18). Not frozen, not launched. Written with the [experiment-design](../../skills/experiment-design/SKILL.md) skill; needs user review before any implementation freeze or GPU work.
+Status: **READY_FOR_LAUNCH** (2026-10-18). Frozen, not launched. Written with the [experiment-design](../../skills/experiment-design/SKILL.md) skill. The owner chose this experiment; launch needs the owner's own `python -B scripts/iid_pool.py approve --by <name>` record committed at HEAD.
 
 ## Card
 
@@ -37,7 +37,7 @@ Status: **PROPOSAL** (2026-10-18). Not frozen, not launched. Written with the [e
 
 **Implementation (written 2026-10-18, CPU-verified, not launched).** New files only: `configs/iid-pool-development.json`, `src/verifier_study/iid_pool.py` (pure schedule replay, budget checks, S1/S2/S3), `scripts/iid_pool.py` (`prepare` / `verify` / `generate` on `BoundedSession`, reusing the parent's frozen inputs, `extract_and_gate` and fingerprint check), `tests/test_iid_pool.py` (schedule, selectors, real-artifact `prepare`, fake-backend generation to seal, VRAM guard). Selectors run inside `generate` and are frozen in `selected-decisions.json` and `pool-manifest.json` together with the seal, so no separate selection script exists. `generate` refuses to start unless sources, plan, inputs, cache and `method-review.json` (`generation_ready: true`, matching `plan_sha256`) are committed at HEAD and the Python/package versions equal the parent's. The complete-pool scoring release and workflow are a separate later step, written before any hidden projection. No edits to frozen generators, parent journals or the existing scoring release. Interruption follows [interruption-recovery](../../skills/interruption-recovery/SKILL.md); with round-major order an interrupted run leaves S1 decided for every task that has an eligible sample and S2/S3 unknown for unfinished pools.
 
-**Freeze boundary.** Generation, all three selectors' decisions and the pool manifest are hashed and committed before any reference/test projection. Scoring reads only frozen decisions and the frozen pool.
+**Freeze boundary.** Generation, all three selectors' decisions and the pool manifest are hashed and committed before any reference/test projection. Scoring reads only frozen decisions and the frozen pool. The scoring release (`configs/iid-pool-scoring-release.json`, `scripts/iid_pool_score.py`, `src/verifier_study/iid_pool_scoring.py`, `docker/iid-pool/Dockerfile`, `.github/workflows/iid-pool-score.yml`) was written and hashed before generation; its hash is recorded in `plan.json` as `scoring_release_sha256_at_prepare`. Program order within each batch: every task's reference and selected candidates first, then the remaining pool, so the selector outcomes are protected if a batch runs out of its 75-program or 2400 s budget; such leftovers make only the oracle diagnostic unknown. Payloads are repacked from the October15 projected cache (eight batches of six), never from a new dataset read.
 
 **Uncertainty and denominators.** Full-48 success/failure/unknown per arm and selector; paired wins/losses; sharp identification bounds with unknowns; task bootstrap (10,000 draws, seed 20261018) as descriptive endpoint sensitivity only. Three selectors and one diagnostic are prespecified; no additional selector is added after seeing labels. Every call, failed or truncated, stays in the cost table.
 
@@ -50,4 +50,4 @@ Status: **PROPOSAL** (2026-10-18). Not frozen, not launched. Written with the [e
 - n = 48 exposed tasks gives wide bounds; a positive result is a reason to replicate, not a finding.
 - S2 is non-executing by design. An execution-based selector would be stronger but is the next experiment, not this one.
 
-Next authorized action: **NEEDS_REVISION or READY_FOR_FREEZE after user review.** Neither is execution permission.
+Next authorized action: **owner `approve`, commit, `preflight`, then one `launch_bounded` generate on the Windows host.** No automatic retry.
