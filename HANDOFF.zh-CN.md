@@ -4,6 +4,8 @@
 
 **研究 skills 已落地：**接手 agent 可直接读取 [项目启动入口](docs/research-agent/START_HERE.zh-CN.md) 和 [技能注册表](skills/registry.json)，按需加载四个项目适配 skills。ARIS、AREX、VeriHarness、AI-Scientist-v3 的选定来源已固定 commit/哈希并随仓库保存；未安装上游 runtime 或改变实验。下文第9节的 incoming-reference 描述是较早交接时的来源状态，原快照继续保留；原选型文档已由其编写 agent 纳入本次配置，具体实施状态以启动入口为准。下一科研任务仍是当前中断的审查与部分封存，不是重启旧进程。
 
+**2026-10-18 更新（harness 优化分支 `claude/harness-optimization`）：**状态的唯一机器可读入口改为 [state/current.json](state/current.json)（`python -B scripts/run_state.py summary`）。中断处置工具已落地：`scripts/run_state.py` 分类、`scripts/trace_content_recovery.py` 审阅式部分封存、scorer 对 `recovery-01/` 的兼容；October17 的方案文件在 `runs/bigcode-trace-content-20261017/recovery-01/recovery-review.json`，等用户审阅。新 run 一律用 `src/verifier_study/bounded_session.py` + `scripts/launch_bounded.py`。六个 skills 见 [registry](skills/registry.json)；上游 13 个来源固定在 [upstream-lock](docs/research-agent/upstream-lock.json)。设计说明：[harness-optimization-20261018](docs/harness-optimization-20261018.md)。下文第 1、9 节的旧状态描述保留为历史。
+
 ## 1. 接手时首先知道的事
 
 我们研究的是：**额外串行推理何时提供有用信息，而不只是增加计算？** 用户希望尽快得到可信、可面试讲解的科研与工程成果。可以立即推进已授权工作；不能承诺正结果、顶会录用或把开发集最好成绩包装成独立验证。

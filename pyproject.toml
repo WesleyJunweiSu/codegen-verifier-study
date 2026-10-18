@@ -1,0 +1,10 @@
+[project]
+name = "verifier-study"
+version = "0.0.0"
+description = "Codegen verifier research harness; experiments are frozen per run, this file only configures tooling."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "scripts", "tests"]
+addopts = "-q"

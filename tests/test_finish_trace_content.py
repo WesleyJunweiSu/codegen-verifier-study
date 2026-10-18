@@ -1,5 +1,6 @@
 """Mocked completion handoff tests: no credentials, network, Git or task execution."""
 from datetime import datetime, timezone
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -128,6 +129,8 @@ class FinishTraceContentTests(unittest.TestCase):
         def read(path):
             if Path(path).name == 'development-analysis.json':
                 return analysis
+            if Path(path).name in ('started.json', 'dispatch-started.json'):
+                return json.loads(Path(path).read_text(encoding='utf-8'))
             raise AssertionError('unexpected file read: ' + str(path))
         def commit(api, message, paths):
             log.append(('commit', message, paths))
@@ -158,7 +161,8 @@ class FinishTraceContentTests(unittest.TestCase):
             if uncertain_dispatch or generation_failure:
                 expected = TimeoutError if uncertain_dispatch else ValueError
                 with self.assertRaises(expected): finish.main()
-                with self.assertRaises(FileExistsError): finish.main()
+                # The recorded helper pid is this live process: a second start is refused.
+                with self.assertRaisesRegex(ValueError, 'handoff_already_running'): finish.main()
             else:
                 finish.main()
             return log, api, completion
@@ -197,6 +201,64 @@ class FinishTraceContentTests(unittest.TestCase):
             self.assertTrue((completion/'failure.json').exists())
             self.assertTrue((completion/'dispatch-started.json').exists())
             self.assertFalse(any(x[0] == 'command' and x[1][0] == 'scripts/analyze_trace_content.py' for x in log))
+
+    def test_restart_after_dead_helper_never_dispatches_twice(self):
+        with tempfile.TemporaryDirectory(dir=TEMP_ROOT) as tmp:
+            log, api, completion = self.run_handoff(Path(tmp), uncertain_dispatch=True)
+            self.assertEqual(api.dispatches, 1)
+            # Helper process is gone (host restart); the same files are re-entered.
+            with patch.object(finish, 'pid_alive', return_value=False):
+                log2, api2, completion2 = self.run_handoff_existing(Path(tmp))
+            self.assertEqual(api2.dispatches, 0)
+            self.assertTrue((completion2 / 'restart-01.json').exists())
+            self.assertTrue(any(x[0] == 'command' and x[1][0] == 'scripts/analyze_trace_content.py' for x in log2))
+            self.assertFalse(any(x[0] == 'command' and x[1][0] == 'scripts/prepare_trace_content_scores.py' for x in log2)
+                             or not (Path(tmp) / 'runs' / finish.RUN / 'score-inputs' / 'manifest.json').exists())
+
+    def run_handoff_existing(self, root):
+        """Second entry into an existing completion directory with a payload already exported."""
+        out = root / 'runs' / finish.RUN
+        (out / 'score-inputs').mkdir(exist_ok=True)
+        (out / 'score-inputs' / 'manifest.json').write_text('{}')
+        return self._handoff_in_place(root, out, out / 'completion')
+
+    def _handoff_in_place(self, root, out, completion):
+        log = []
+        run = {'id': 123, 'head_sha': 'b' * 40, 'status': 'completed', 'conclusion': 'success', 'html_url': 'u',
+               'created_at': 'l', 'updated_at': 'l', 'run_attempt': 1}
+        analysis = {'aggregate': {'accuracy': {}, 'contrasts': {}}}
+        class API:
+            dispatches = 0
+            def private(self): return {'full_name': finish.REPO, 'private': True}
+            def call(self, path, body=None):
+                log.append(('api', path, body))
+                if path.endswith('/dispatches'):
+                    self.dispatches += 1
+                    raise AssertionError('must_not_dispatch_again')
+                if '/actions/workflows/' in path: return {'workflow_runs': [run]}
+                if '/jobs?' in path: return {'jobs': []}
+                if '/artifacts?' in path:
+                    return {'artifacts': [{'id': i + 100, 'name': 'trace-content-' + str(i), 'expired': False} for i in range(4)]}
+                raise AssertionError('unexpected API access: ' + path)
+        api = API()
+        def read(path):
+            if Path(path).name == 'development-analysis.json': return analysis
+            return json.loads(Path(path).read_text(encoding='utf-8'))
+        patches = [patch.object(finish, 'ROOT', root), patch.object(finish, 'OUT', out), patch.object(finish, 'FIN', completion),
+                   patch.object(finish, 'GitHub', return_value=api), patch.object(finish, 'git', return_value='d' * 40),
+                   patch.object(finish, 'read', side_effect=read), patch.object(finish, 'wait_generation', return_value={'passed': True}),
+                   patch.object(finish, 'audit_seal', return_value={'passed': True}),
+                   patch.object(finish, 'commit_push', side_effect=lambda api, message, paths: 'b' * 40),
+                   patch.object(finish, 'command', side_effect=lambda *args: log.append(('command', args))),
+                   patch.object(finish, 'append_result_notes', side_effect=lambda _: log.append(('notes',))),
+                   patch('trace_content_score.verify_release', return_value={}),
+                   patch.object(sys, 'argv', ['finish_trace_content.py', '--start'])]
+        for p in patches: p.start()
+        try:
+            finish.main()
+            return log, api, completion
+        finally:
+            for p in reversed(patches): p.stop()
 
     def test_unsealed_generation_failure_never_exports_or_dispatches(self):
         with tempfile.TemporaryDirectory(dir=TEMP_ROOT) as tmp:

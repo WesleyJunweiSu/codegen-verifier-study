@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "purpose": "Single machine-readable statement of where the project is. Update it in the same commit as any change to runtime ownership, the current run, or the next gate. Narrative history stays in PROGRESS.md; dated rules stay in docs/history/.",
+  "updated_utc": "2026-10-18T02:50:00+00:00",
+  "updated_by": "harness optimization PR (claude/harness-optimization)",
+  "research_question": "When does additional serial reasoning contribute useful information beyond additional computation?",
+  "current_run": "bigcode-trace-content-20261017",
+  "current_run_status": "interrupted_unsealed; 51/96 calls saved, 1 lost, 44 never started; original 4h deadline expired 2026-10-17T17:11:10Z",
+  "runtime_owner": null,
+  "runtime_owner_note": "Nobody holds the Windows GPU, journals or dispatch. A cloud thread may only do read-only analysis or new unbound files. Agree one owner before any seal/score/generate.",
+  "next_gate": "User reviews runs/bigcode-trace-content-20261017/recovery-01/recovery-review.json, sets status to reviewed_interrupted_partial_seal, then the runtime owner runs `python -B scripts/trace_content_recovery.py seal`, commits, and the completion helper scores the 51 saved calls once.",
+  "latest_verified_scores": "docs/answer-budget-results.md (October15: original 4/43/1, no_trace 12/35/1, reserved 11/34/3)",
+  "protected": [
+    "MBPP reserve78",
+    "BigCodeBench final100",
+    "MBPP confirmation180 (completed, not for tuning)"
+  ],
+  "never": [
+    "restart scripts/trace_content.py generate or finish_trace_content.py --start for the October17 run without the reviewed partial seal",
+    "reset an expired budget",
+    "retry a lost call",
+    "edit hash-bound files in place"
+  ],
+  "last_verified_remote": {
+    "commit": "c4e7f4680895305f682a54c98d855fa8b8d75a1f",
+    "private": true,
+    "active_actions": 0,
+    "checked_utc": "2026-10-18T02:15:00+00:00"
+  },
+  "heartbeat_automation": {
+    "decision": "pause",
+    "decided_by": "user",
+    "decided_utc": "2026-10-18T02:47:32+00:00",
+    "note": "User decided in the project chat to pause the daily 09:00 heartbeat automation that lives in the original chat; only the user can stop it. Its last run time and the files it wrote are to be posted to the thread and reconciled against the original hashes before the October17 seal. Until that record arrives, treat the heartbeat as a possible second executor and re-verify bindings (trace_content_recovery.py verify) before seal.",
+    "last_run_utc": null,
+    "files_written": null
+  },
+  "task_queue": "docs/research-agent/task-queue.json",
+  "how_to_print": "python -B scripts/run_state.py summary"
+}

@@ -1,16 +1,18 @@
 {
   "schema_version": 1,
-  "retrieved_at_utc": "2026-10-18T01:57:51.410742+00:00",
+  "retrieved_at_utc": "2026-10-18T02:31:37.056035+00:00",
   "purpose": "Pinned reference texts for original project adaptations; no upstream runtime installed or executed.",
+  "manifest": "configs/upstream-sources.json",
   "sources": [
     {
       "id": "aris",
       "repo": "wanshuiyin/Auto-claude-code-research-in-sleep",
       "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
       "commit": "15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee",
-      "commit_date": "2026-10-17T09:13:21Z",
+      "commit_date": "2026-10-17T17:13:21+08:00",
       "default_branch_at_fetch": "main",
       "reported_root_license": "MIT",
+      "role": "outer research-loop skills: experiment queue, ablation planning, result-to-claim, review loop, citation/integrity audits",
       "verification": "source_snapshot_only_not_executed",
       "files": [
         {
@@ -19,6 +21,13 @@
           "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/LICENSE",
           "bytes": 1067,
           "sha256": "e30cf5dd5f49b4f9b656590e23d782b4756c924a9f0ff0162b3e7b5d87006bf5"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/aris/README.md",
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/README.md",
+          "bytes": 232799,
+          "sha256": "444bcdd4db6c79e142717a13ff497916d0e07f072d460e5cf91316d5b7b28409"
         },
         {
           "upstream_path": "skills/experiment-bridge/SKILL.md",
@@ -40,17 +49,68 @@
           "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/skills/result-to-claim/SKILL.md",
           "bytes": 16705,
           "sha256": "ba53865e333fb05271ad116b94879d567d1e681f592dec2a7e8ae7eac6ef13d6"
+        },
+        {
+          "upstream_path": "skills/auto-review-loop/SKILL.md",
+          "local_path": "docs/research-agent/upstream/aris/skills/auto-review-loop/SKILL.md",
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/skills/auto-review-loop/SKILL.md",
+          "bytes": 70309,
+          "sha256": "071a28ed4653dd20604b0933cee34eb1337e272ecbe6b93fc86ee698a327d298"
+        },
+        {
+          "upstream_path": "skills/experiment-queue/SKILL.md",
+          "local_path": "docs/research-agent/upstream/aris/skills/experiment-queue/SKILL.md",
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/skills/experiment-queue/SKILL.md",
+          "bytes": 20108,
+          "sha256": "6da32285f905d77664334bba7f7bbc2c069814ff5c3bc266ecc00f6c77d77208"
+        },
+        {
+          "upstream_path": "skills/meta-optimize/SKILL.md",
+          "local_path": "docs/research-agent/upstream/aris/skills/meta-optimize/SKILL.md",
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/skills/meta-optimize/SKILL.md",
+          "bytes": 23816,
+          "sha256": "0599dcc7eec1b7204e67bb7960487c652b5034af8b2d18323f0a3ff057580fd2"
+        },
+        {
+          "upstream_path": "skills/citation-audit/SKILL.md",
+          "local_path": "docs/research-agent/upstream/aris/skills/citation-audit/SKILL.md",
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/skills/citation-audit/SKILL.md",
+          "bytes": 31067,
+          "sha256": "7f68355f009a93077c76ba8d999cc00df0a3a87fbe3e4cba1b5f5e0df0810c2e"
+        },
+        {
+          "upstream_path": "skills/integrity-forensics/SKILL.md",
+          "local_path": "docs/research-agent/upstream/aris/skills/integrity-forensics/SKILL.md",
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/skills/integrity-forensics/SKILL.md",
+          "bytes": 17170,
+          "sha256": "33cdf3f4fd2a8dea073a73e2cba870576c576b1d201efa3d0a4bde2e7e7256ed"
+        },
+        {
+          "upstream_path": "skills/research-pipeline/SKILL.md",
+          "local_path": "docs/research-agent/upstream/aris/skills/research-pipeline/SKILL.md",
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/skills/research-pipeline/SKILL.md",
+          "bytes": 23560,
+          "sha256": "293aa4e1d2402221600a95dd11c7778c8c184fc899a69321eb6122ea2d56ffa0"
+        },
+        {
+          "upstream_path": "skills/rebuttal/SKILL.md",
+          "local_path": "docs/research-agent/upstream/aris/skills/rebuttal/SKILL.md",
+          "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/15c0b799e6cd5fbc4da381a5786dd0bc2cdf15ee/skills/rebuttal/SKILL.md",
+          "bytes": 24627,
+          "sha256": "36b9f570181c5afcf4149e4a911613f421733d4f3fcb84579709c8097d514f02"
         }
-      ]
+      ],
+      "requested_but_absent": []
     },
     {
       "id": "arex",
       "repo": "VectorSpaceLab/AREX-Skill",
       "url": "https://github.com/VectorSpaceLab/AREX-Skill",
       "commit": "ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6",
-      "commit_date": "2026-09-03T02:25:16Z",
+      "commit_date": "2026-09-03T10:25:16+08:00",
       "default_branch_at_fetch": "main",
-      "reported_root_license": "Apache-2.0",
+      "reported_root_license": "Apache-2.0 (library); CLI subcomponents MIT, not fully audited",
+      "role": "repo-to-skill reproduction verdicts: PASS / SKILL_GAP / NATIVE_FAIL / BLOCKED_REQUIRED_BACKEND",
       "verification": "source_snapshot_only_not_executed",
       "files": [
         {
@@ -61,23 +121,150 @@
           "sha256": "53ec4f1fc089929231324592f7cb091c5ed66c242a1083610f27e4d7304d16c9"
         },
         {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/arex/README.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/README.md",
+          "bytes": 17378,
+          "sha256": "04846135417b4d0b53450ccb756ffe8aa107c177b49ae93b0238b7b78f4b58f9"
+        },
+        {
+          "upstream_path": "docs/disco-meta-skills.md",
+          "local_path": "docs/research-agent/upstream/arex/docs/disco-meta-skills.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/docs/disco-meta-skills.md",
+          "bytes": 11972,
+          "sha256": "4509434b976bd49c2052d5d038ef9876cd44dc8bee100b986acee679739d2f18"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/analyze-paper-recovery/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/analyze-paper-recovery/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/analyze-paper-recovery/SKILL.md",
+          "bytes": 7124,
+          "sha256": "d51e0eca69db9837034629dc106fe5b846e8a6b68b5e2c538e7a87b48baa278b"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/create-paper-module-skill/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/create-paper-module-skill/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/create-paper-module-skill/SKILL.md",
+          "bytes": 5140,
+          "sha256": "e0848b762498fefe0b06ba75d9bf58367d9d91e4205f1247acf20caed670d717"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/create-paper-skills/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/create-paper-skills/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/create-paper-skills/SKILL.md",
+          "bytes": 13187,
+          "sha256": "9088e76ae8c4ce6265e45ed5d36611cdc722a3c535a0cee73e4caf540030f8db"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/create-repo-skill/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/create-repo-skill/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/create-repo-skill/SKILL.md",
+          "bytes": 31224,
+          "sha256": "aa0b8d6c9ceb1d5a65e412a08640c7a236aceb8fcfd03517b0679d23a47f2da4"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/design-meta-skill/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/design-meta-skill/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/design-meta-skill/SKILL.md",
+          "bytes": 6376,
+          "sha256": "c1832ff063025b81cd569afed71f03b5b770deb1589b388d8a4a6af32740ec9c"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/distill-ml-knowledge/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/distill-ml-knowledge/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/distill-ml-knowledge/SKILL.md",
+          "bytes": 6401,
+          "sha256": "6dd18e210086cc652b716e5dded4c90bf2db1b0c4d01ec8c5440fea4ab6572f4"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/extend-repo-skill/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/extend-repo-skill/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/extend-repo-skill/SKILL.md",
+          "bytes": 11161,
+          "sha256": "5627a9604abda3878eba258297b59dc599add0521a3d83e06064c797a4921e49"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/import-repo-skills-to-agent/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/import-repo-skills-to-agent/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/import-repo-skills-to-agent/SKILL.md",
+          "bytes": 9535,
+          "sha256": "a87b3c19e950d33b105fd400f2549338a428231a56bc8e5931ebaa509a7e64d7"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/paper-skills-distiller/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/paper-skills-distiller/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/paper-skills-distiller/SKILL.md",
+          "bytes": 18796,
+          "sha256": "f8f840b225ba4f3131c976a878861d1cd65e69ef075c0ae4e73dfa17118f894c"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/plan-paper-skill-modules/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/plan-paper-skill-modules/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/plan-paper-skill-modules/SKILL.md",
+          "bytes": 4062,
+          "sha256": "eebfbbb1fe80f8cedbedd401a5ea65b0354dd406d51feecb6bf8ca745a80c08c"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/prepare-paper-recovery-env/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/prepare-paper-recovery-env/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/prepare-paper-recovery-env/SKILL.md",
+          "bytes": 11154,
+          "sha256": "d607cde44fda4b5c87f3418d334d8348b91b5a42f97f9f373dba710d917d4842"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/prepare-repo-skill-env/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/prepare-repo-skill-env/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/prepare-repo-skill-env/SKILL.md",
+          "bytes": 21109,
+          "sha256": "d98fa8a503e37e85283b8d9603de4c1b5ca616304738383d235cf6df94110a6b"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/recover-paper-result/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/recover-paper-result/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/recover-paper-result/SKILL.md",
+          "bytes": 12367,
+          "sha256": "a248c58d7a28961c57f0c9f96f96baceece7a007ec3fb09602ae8af15b37a9eb"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/refresh-repo-skill/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/refresh-repo-skill/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/refresh-repo-skill/SKILL.md",
+          "bytes": 12952,
+          "sha256": "b5202fcad19b1b3ee70dcdb7f3943605485ba73fc47b4e3b5cb6409a5bb3ca78"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/repo-skills-router/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/repo-skills-router/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/repo-skills-router/SKILL.md",
+          "bytes": 3263,
+          "sha256": "adfcb4b87577aec84cabecc2e9216307d11d3da65fadc3c24a4ea52b91437eaa"
+        },
+        {
           "upstream_path": "cli/packages/coding-agent/src/disco/skills/verify-repo-skill/SKILL.md",
           "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/verify-repo-skill/SKILL.md",
           "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/verify-repo-skill/SKILL.md",
           "bytes": 19201,
           "sha256": "3146b0a967ea53efbd3aa5e463af3be05fdfff1015da9e0a473e4a54889f3d19"
+        },
+        {
+          "upstream_path": "cli/packages/coding-agent/src/disco/skills/workflow-authoring/SKILL.md",
+          "local_path": "docs/research-agent/upstream/arex/cli/packages/coding-agent/src/disco/skills/workflow-authoring/SKILL.md",
+          "url": "https://github.com/VectorSpaceLab/AREX-Skill/blob/ac3fe1afa80fb9a09775ecfb2b6cc3ba850a2db6/cli/packages/coding-agent/src/disco/skills/workflow-authoring/SKILL.md",
+          "bytes": 5346,
+          "sha256": "b34b31dde6e585fbbe1deb15801ace211f00e709cc30cda161c311d4caad1c58"
         }
       ],
-      "optional_nested_license_fetch": "HTTPError"
+      "requested_but_absent": []
     },
     {
       "id": "veriharness",
       "repo": "google-research/veriharness",
       "url": "https://github.com/google-research/veriharness",
       "commit": "0f10db9818920f8d79641b23d9311c4877f67702",
-      "commit_date": "2026-10-02T19:44:17Z",
+      "commit_date": "2026-10-02T12:44:17-07:00",
       "default_branch_at_fetch": "main",
       "reported_root_license": "Apache-2.0",
+      "role": "inner evidence-based verifier: evidence / resolve / falsify / repair skill split, dual-investigation ledgers, driver contract",
       "verification": "source_snapshot_only_not_executed",
       "files": [
         {
@@ -88,11 +275,172 @@
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
         },
         {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/veriharness/README.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/README.md",
+          "bytes": 25285,
+          "sha256": "9038b209baf6997e8a235ff5a2c487f377cd45be86b1787b1cf5ffe23f37a7b0"
+        },
+        {
+          "upstream_path": "harness/driver.py",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/driver.py",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/driver.py",
+          "bytes": 30225,
+          "sha256": "f713e8e7427f1c4448d0d8e95456564df1744f1d4d5cdaf0527bc57dd47329a8"
+        },
+        {
+          "upstream_path": "harness/skills/evidence-bundle/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/evidence-bundle/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/evidence-bundle/SKILL.md",
+          "bytes": 2527,
+          "sha256": "f7880c278167ceea98214833a8b4c44f57945523de5ef4923df92277959270d9"
+        },
+        {
+          "upstream_path": "harness/skills/evidence-docx/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/evidence-docx/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/evidence-docx/SKILL.md",
+          "bytes": 1770,
+          "sha256": "73dde086bff626936f81bc60c8ae25b365207aa6011498ce1a5fe86916baa6fc"
+        },
+        {
+          "upstream_path": "harness/skills/evidence-patch/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/evidence-patch/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/evidence-patch/SKILL.md",
+          "bytes": 8909,
+          "sha256": "c6910ac06305b32e87383261cc107b20ecc5bb685d74294131acbbabdd455edd"
+        },
+        {
+          "upstream_path": "harness/skills/evidence-pdf/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/evidence-pdf/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/evidence-pdf/SKILL.md",
+          "bytes": 2168,
+          "sha256": "7abf2c3319425ef0a7426909a4ec7f03059dfebbb35da601a714b665fde3f3c7"
+        },
+        {
+          "upstream_path": "harness/skills/evidence-pptx/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/evidence-pptx/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/evidence-pptx/SKILL.md",
+          "bytes": 1923,
+          "sha256": "5c09a2a03596dd7bd5d07dbe2e21679e09ef91265ba8ab2af510cca40785a2b7"
+        },
+        {
+          "upstream_path": "harness/skills/evidence-xlsx/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/evidence-xlsx/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/evidence-xlsx/SKILL.md",
+          "bytes": 6773,
+          "sha256": "3f2af5f4768c4176c3467f66bf38b83b4b5f5d0808d98bb938c4f1ed7596e724"
+        },
+        {
+          "upstream_path": "harness/skills/falsify-answer/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/falsify-answer/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/falsify-answer/SKILL.md",
+          "bytes": 7406,
+          "sha256": "ab1915e7995fa30c4361c04684112cbfc89db920ef42bd4e282f02ebc84f9c32"
+        },
+        {
+          "upstream_path": "harness/skills/falsify-bundle/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/falsify-bundle/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/falsify-bundle/SKILL.md",
+          "bytes": 3904,
+          "sha256": "b2ca97f658c63226629527ce00cfedbc5dcd58fec53851e1afa4792cb6af5d4c"
+        },
+        {
+          "upstream_path": "harness/skills/falsify-workbook/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/falsify-workbook/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/falsify-workbook/SKILL.md",
+          "bytes": 5582,
+          "sha256": "d185586fe9779e77f75dd6f7e1685444a4b39a48c60d481857299ed5ba5600fd"
+        },
+        {
+          "upstream_path": "harness/skills/repair-bundle/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/repair-bundle/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/repair-bundle/SKILL.md",
+          "bytes": 4953,
+          "sha256": "532e254b954d07151bfcea072c4760257037ea7ca21376e30add5721528272ca"
+        },
+        {
+          "upstream_path": "harness/skills/repair-patch/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/repair-patch/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/repair-patch/SKILL.md",
+          "bytes": 2791,
+          "sha256": "0cf078b6cddbff4419b689043469f0b3a9fd28a41d4924aafb781a024934be57"
+        },
+        {
+          "upstream_path": "harness/skills/repair-prose/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/repair-prose/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/repair-prose/SKILL.md",
+          "bytes": 3652,
+          "sha256": "98cd9d3e3d9c9257ca790c1e36713b79dcc5f8568d677824f95313683d3b9223"
+        },
+        {
+          "upstream_path": "harness/skills/repair-record/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/repair-record/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/repair-record/SKILL.md",
+          "bytes": 2973,
+          "sha256": "aa75ce72c28ec56ffaad61ae06fc466cd7f9e803d2c382839fb1cd666e0564bd"
+        },
+        {
+          "upstream_path": "harness/skills/repair-xlsx/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/repair-xlsx/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/repair-xlsx/SKILL.md",
+          "bytes": 6765,
+          "sha256": "b2f9be2de5ac3b3cdf057e1d64597dec58b268b15a519634ad6101fde9f97b5d"
+        },
+        {
+          "upstream_path": "harness/skills/resolve-answer/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/resolve-answer/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/resolve-answer/SKILL.md",
+          "bytes": 3051,
+          "sha256": "bf05168985840ed18fd5fa866c944120ff8958b7e65d97a2de39d93c0127ceb3"
+        },
+        {
+          "upstream_path": "harness/skills/resolve-bundle/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/resolve-bundle/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/resolve-bundle/SKILL.md",
+          "bytes": 4052,
+          "sha256": "a34d6ddd2a1a7d5f86add356e24a173d0285d7b4892d2dadd34b4d448951afa6"
+        },
+        {
           "upstream_path": "harness/skills/resolve-patch/SKILL.md",
           "local_path": "docs/research-agent/upstream/veriharness/harness/skills/resolve-patch/SKILL.md",
           "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/resolve-patch/SKILL.md",
           "bytes": 2106,
           "sha256": "28c03f49f39364b5df669fb8b92552110cabb7299fc322c5d0b037b085c13ffc"
+        },
+        {
+          "upstream_path": "harness/skills/resolve-workbook/SKILL.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/skills/resolve-workbook/SKILL.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/skills/resolve-workbook/SKILL.md",
+          "bytes": 1965,
+          "sha256": "cdec78d8092842f8e01015fd22b664a89e5ac2e806ccf11c16cf010a19551857"
+        },
+        {
+          "upstream_path": "harness/prompts/ADJUDICATE.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/prompts/ADJUDICATE.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/prompts/ADJUDICATE.md",
+          "bytes": 3019,
+          "sha256": "699a57d9e8ba3552562845d6217f69d0b3173a3af21850d0a8f3255cf9a024fe"
+        },
+        {
+          "upstream_path": "harness/prompts/CHARTER.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/prompts/CHARTER.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/prompts/CHARTER.md",
+          "bytes": 2928,
+          "sha256": "bb11e5acc605785ff96bd34c1a237f64ec929d8a20e01d4c92e9d3e9bfc61f53"
+        },
+        {
+          "upstream_path": "harness/prompts/INVESTIGATE_ELIM.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/prompts/INVESTIGATE_ELIM.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/prompts/INVESTIGATE_ELIM.md",
+          "bytes": 1924,
+          "sha256": "a8e6d6209b2f20ea494fdab9c757003d4db6466376d0a1849aabda94755648a4"
+        },
+        {
+          "upstream_path": "harness/prompts/INVESTIGATE_FALS.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/prompts/INVESTIGATE_FALS.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/prompts/INVESTIGATE_FALS.md",
+          "bytes": 2254,
+          "sha256": "52e78e85c33c1eb4a740b8b9dc40319d4e3e033093864f10f3ebd60c34b671ed"
         },
         {
           "upstream_path": "harness/prompts/LEDGER_ELIM.md",
@@ -107,17 +455,33 @@
           "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/prompts/LEDGER_FALS.md",
           "bytes": 884,
           "sha256": "82a1c9279cec4e494eee12f5c67219ed522daa508110127aad85292d1df10be5"
+        },
+        {
+          "upstream_path": "harness/prompts/MISSION.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/prompts/MISSION.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/prompts/MISSION.md",
+          "bytes": 85,
+          "sha256": "c387117a8fa72761f0935893b8b2bb97013f393d2de207cf58e2e2c9b803f915"
+        },
+        {
+          "upstream_path": "harness/prompts/REPAIR.md",
+          "local_path": "docs/research-agent/upstream/veriharness/harness/prompts/REPAIR.md",
+          "url": "https://github.com/google-research/veriharness/blob/0f10db9818920f8d79641b23d9311c4877f67702/harness/prompts/REPAIR.md",
+          "bytes": 2982,
+          "sha256": "17a9b8f8b1e23e3621934a451b9d52b6d1dcf33865e53fc6ce4801c89aa31139"
         }
-      ]
+      ],
+      "requested_but_absent": []
     },
     {
       "id": "ai-scientist-v3",
       "repo": "SakanaAI/AI-Scientist-v3",
       "url": "https://github.com/SakanaAI/AI-Scientist-v3",
       "commit": "2b8aa39285c35aaca3b0e06dd121061ef8a2d854",
-      "commit_date": "2026-10-15T08:53:34Z",
+      "commit_date": "2026-10-15T08:53:34+00:00",
       "default_branch_at_fetch": "main",
       "reported_root_license": "Apache-2.0",
+      "role": "six-stage pipeline with sealed final evaluation and evaluator-computed evidence contract",
       "verification": "source_snapshot_only_not_executed",
       "files": [
         {
@@ -128,13 +492,473 @@
           "sha256": "420f6e94d4266a7628735be654b7a99ead74976feb9e99f50bd834d92d03b6e5"
         },
         {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/README.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/README.md",
+          "bytes": 14397,
+          "sha256": "d60f6b9f99400988cf2e75eed6c0deb321cac997589324898f244368f878d74c"
+        },
+        {
+          "upstream_path": "docs/agent_billing.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/agent_billing.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/agent_billing.md",
+          "bytes": 3993,
+          "sha256": "7eefa412b656937b7b8e6feaaea3ce8c090787522e9a44ed9775d419ebe95055"
+        },
+        {
           "upstream_path": "docs/evaluation_evidence.md",
           "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/evaluation_evidence.md",
           "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/evaluation_evidence.md",
           "bytes": 6161,
           "sha256": "1a7c826c7cb3286be60fe55f6117208fe712f821febc2f9b65c2202fc6f2ef7f"
+        },
+        {
+          "upstream_path": "docs/gpu_quarantine.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/gpu_quarantine.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/gpu_quarantine.md",
+          "bytes": 7617,
+          "sha256": "ec9b08cb5c24da4a1972e85cb095174b3ab673081f51866aa398565b3b15a446"
+        },
+        {
+          "upstream_path": "docs/install.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/install.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/install.md",
+          "bytes": 7643,
+          "sha256": "51ddf9d8dff7a8fdf4d36ba149f5a60a21eb3f1c0f140547e8656a77c830d560"
+        },
+        {
+          "upstream_path": "docs/no_winner_studies.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/no_winner_studies.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/no_winner_studies.md",
+          "bytes": 4525,
+          "sha256": "6eb4c9aa746914b20ed643959f4a565d82c519a9f46f8ef5a10c073c06272359"
+        },
+        {
+          "upstream_path": "docs/paper_final_outcomes.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/paper_final_outcomes.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/paper_final_outcomes.md",
+          "bytes": 2414,
+          "sha256": "fe8e7acf3a8eca2ed9a1fa0e781ef373c8d703c74af27c79822ff3e06d50b94c"
+        },
+        {
+          "upstream_path": "docs/pipeline.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/pipeline.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/pipeline.md",
+          "bytes": 16063,
+          "sha256": "c6f905d663d4b16274d5f6a8e1acb5bf70addaff82b6316be9ddc3c9e446c4f4"
+        },
+        {
+          "upstream_path": "docs/posthoc_pipeline.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/posthoc_pipeline.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/posthoc_pipeline.md",
+          "bytes": 15232,
+          "sha256": "f383354171651428c57fc127f347d9c807d2163c57d26595a618aa2ed0b0de93"
+        },
+        {
+          "upstream_path": "docs/run_inspector.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/run_inspector.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/run_inspector.md",
+          "bytes": 1557,
+          "sha256": "69a2c85cc320608ad735847a77f39dc4d7c67fbb2e5f1eb832264dc86aef902c"
+        },
+        {
+          "upstream_path": "docs/scripts.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/scripts.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/scripts.md",
+          "bytes": 11835,
+          "sha256": "86acb96dd722b64f2328d8c07dfbcf294b231b164f7fcdffdc059132ace41568"
+        },
+        {
+          "upstream_path": "docs/task_drafting.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/task_drafting.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/task_drafting.md",
+          "bytes": 20198,
+          "sha256": "46507123e36072b9e5d92960bc291dc2aa6d418b339a79fe3f06f098d1b0ab95"
+        },
+        {
+          "upstream_path": "docs/temporary_storage.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/temporary_storage.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/temporary_storage.md",
+          "bytes": 7542,
+          "sha256": "fb9415c269ad3c2452da0839c2179739041d5de94b5ed905e44779be732062c1"
+        },
+        {
+          "upstream_path": "docs/usage.md",
+          "local_path": "docs/research-agent/upstream/ai-scientist-v3/docs/usage.md",
+          "url": "https://github.com/SakanaAI/AI-Scientist-v3/blob/2b8aa39285c35aaca3b0e06dd121061ef8a2d854/docs/usage.md",
+          "bytes": 34554,
+          "sha256": "5c87136dc83e738c2741b0718cc01d34a1ccd7711312ea7f0067353c060d16ab"
         }
-      ]
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "karpathy-autoresearch",
+      "repo": "karpathy/autoresearch",
+      "url": "https://github.com/karpathy/autoresearch",
+      "commit": "228791fb499afffb54b46200aca536f79142f117",
+      "commit_date": "2026-03-25T17:07:37-07:00",
+      "default_branch_at_fetch": "master",
+      "reported_root_license": "NOT_FOUND: repository carries no LICENSE file at pinned commit; README terms govern; quoted ideas only",
+      "role": "minimal bounded keep/discard experiment loop; origin of program.md",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/karpathy-autoresearch/README.md",
+          "url": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/README.md",
+          "bytes": 8039,
+          "sha256": "3958fd4195ac2f98ed35c4eaa4f3028a335165ee24945e96426c408d25793a41"
+        },
+        {
+          "upstream_path": "program.md",
+          "local_path": "docs/research-agent/upstream/karpathy-autoresearch/program.md",
+          "url": "https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/program.md",
+          "bytes": 7039,
+          "sha256": "86cf987a5c381e46eefe0d0a82765223fd766d8d7acdc2afacfbbce15ecacece"
+        }
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "orchestra-ai-research-skills",
+      "repo": "Orchestra-Research/AI-Research-SKILLs",
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+      "commit_date": "2026-06-15T21:36:40-04:00",
+      "default_branch_at_fetch": "main",
+      "reported_root_license": "MIT",
+      "role": "autoresearch orchestration skill and BigCode evaluation-harness usage notes; loop/heartbeat semantics are NOT adopted",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "local_path": "docs/research-agent/upstream/orchestra-ai-research-skills/LICENSE",
+          "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/LICENSE",
+          "bytes": 1095,
+          "sha256": "80b5899a9ab121a2d4aae63724f0c11defba7f23da487086932bb9abfb0f2a00"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/orchestra-ai-research-skills/README.md",
+          "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/README.md",
+          "bytes": 46673,
+          "sha256": "d5442649de72ecd33a9e90e820d76d5d5fe658777d39f1f8977641e1d264f3bb"
+        },
+        {
+          "upstream_path": "0-autoresearch-skill/SKILL.md",
+          "local_path": "docs/research-agent/upstream/orchestra-ai-research-skills/0-autoresearch-skill/SKILL.md",
+          "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/0-autoresearch-skill/SKILL.md",
+          "bytes": 24945,
+          "sha256": "b7ca0d7a6e905da85a8b494d3fe398ac78eaa278854f67b50a34f2b37a9a2b78"
+        },
+        {
+          "upstream_path": "11-evaluation/bigcode-evaluation-harness/SKILL.md",
+          "local_path": "docs/research-agent/upstream/orchestra-ai-research-skills/11-evaluation/bigcode-evaluation-harness/SKILL.md",
+          "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/11-evaluation/bigcode-evaluation-harness/SKILL.md",
+          "bytes": 11696,
+          "sha256": "7c46e8eb3ca8d4f51769162d16d87a7dff5ec0c4609131fd3c62fcb463522874"
+        },
+        {
+          "upstream_path": "11-evaluation/lm-evaluation-harness/SKILL.md",
+          "local_path": "docs/research-agent/upstream/orchestra-ai-research-skills/11-evaluation/lm-evaluation-harness/SKILL.md",
+          "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/11-evaluation/lm-evaluation-harness/SKILL.md",
+          "bytes": 11895,
+          "sha256": "891b77bc09118393f9bd1235404ee3f0cf412f56e57dc4b454e2fbd8fd507bc3"
+        }
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "kdense-scientific-agent-skills",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "commit": "a1043ef544e3a100c28e70a736b6cf32554d0677",
+      "commit_date": "2026-10-12T09:43:29+00:00",
+      "default_branch_at_fetch": "main",
+      "reported_root_license": "MIT (root); per-skill terms not audited",
+      "role": "statistical-analysis and critical-thinking review checklists",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "LICENSE.md",
+          "local_path": "docs/research-agent/upstream/kdense-scientific-agent-skills/LICENSE.md",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a1043ef544e3a100c28e70a736b6cf32554d0677/LICENSE.md",
+          "bytes": 1068,
+          "sha256": "09b02a3c9df3053c55531d503357a9c7cde275970e6c3ceaa1ddf5f0e90b40c1"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/kdense-scientific-agent-skills/README.md",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a1043ef544e3a100c28e70a736b6cf32554d0677/README.md",
+          "bytes": 84156,
+          "sha256": "2d4a9f2268c6ed70fc0d0d769921963da6b82966bd71c4b0225e35b0779b2447"
+        },
+        {
+          "upstream_path": "skills/statistical-analysis/SKILL.md",
+          "local_path": "docs/research-agent/upstream/kdense-scientific-agent-skills/skills/statistical-analysis/SKILL.md",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a1043ef544e3a100c28e70a736b6cf32554d0677/skills/statistical-analysis/SKILL.md",
+          "bytes": 23585,
+          "sha256": "e112848726b3713267cac65e4e2c15491a0a26ee1ed628db01195f7e43f97997"
+        },
+        {
+          "upstream_path": "skills/scientific-critical-thinking/SKILL.md",
+          "local_path": "docs/research-agent/upstream/kdense-scientific-agent-skills/skills/scientific-critical-thinking/SKILL.md",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a1043ef544e3a100c28e70a736b6cf32554d0677/skills/scientific-critical-thinking/SKILL.md",
+          "bytes": 13146,
+          "sha256": "563af70571b7dcd6a96bf2e303bedfdcba623b4e9f082d58f04aacbc961fdae4"
+        },
+        {
+          "upstream_path": "skills/scientific-writing/SKILL.md",
+          "local_path": "docs/research-agent/upstream/kdense-scientific-agent-skills/skills/scientific-writing/SKILL.md",
+          "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/a1043ef544e3a100c28e70a736b6cf32554d0677/skills/scientific-writing/SKILL.md",
+          "bytes": 14897,
+          "sha256": "511a2096bebecd8cf0f8212b9d262d37154ae1ba566eb385d93ac968682edbd1"
+        }
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "meta-harness",
+      "repo": "stanford-iris-lab/meta-harness",
+      "url": "https://github.com/stanford-iris-lab/meta-harness",
+      "commit": "8123ccabe2b19fa1123090b2e5f1bacc20963ce8",
+      "commit_date": "2026-10-01T10:29:42-07:00",
+      "default_branch_at_fetch": "main",
+      "reported_root_license": "MIT",
+      "role": "harness search with fixed base model; development-trace versus inaccessible final-test boundary",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "local_path": "docs/research-agent/upstream/meta-harness/LICENSE",
+          "url": "https://github.com/stanford-iris-lab/meta-harness/blob/8123ccabe2b19fa1123090b2e5f1bacc20963ce8/LICENSE",
+          "bytes": 1067,
+          "sha256": "6fda8a33f4381e19a48a6a597ff8353cc9fbe97eccc1377a5fb6dd6f9ed49f76"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/meta-harness/README.md",
+          "url": "https://github.com/stanford-iris-lab/meta-harness/blob/8123ccabe2b19fa1123090b2e5f1bacc20963ce8/README.md",
+          "bytes": 5142,
+          "sha256": "4f8c70a0e19127198d7165a7f2f4db1c41710dfbce485f4302ab1f8aec2d5584"
+        },
+        {
+          "upstream_path": "ONBOARDING.md",
+          "local_path": "docs/research-agent/upstream/meta-harness/ONBOARDING.md",
+          "url": "https://github.com/stanford-iris-lab/meta-harness/blob/8123ccabe2b19fa1123090b2e5f1bacc20963ce8/ONBOARDING.md",
+          "bytes": 7069,
+          "sha256": "47f0071dae73937b23ea24c48580b5e07381224764ea3e3aeb8a8c9721ac96b3"
+        }
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "shinka-evolve",
+      "repo": "SakanaAI/ShinkaEvolve",
+      "url": "https://github.com/SakanaAI/ShinkaEvolve",
+      "commit": "8adc053a2ce4511ad2ac310e004c530a73fb974a",
+      "commit_date": "2026-10-05T06:18:27+02:00",
+      "default_branch_at_fetch": "main",
+      "reported_root_license": "Apache-2.0",
+      "role": "program evolution with executable evaluator; candidate archive and skill entrypoints",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "local_path": "docs/research-agent/upstream/shinka-evolve/LICENSE",
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/blob/8adc053a2ce4511ad2ac310e004c530a73fb974a/LICENSE",
+          "bytes": 10237,
+          "sha256": "c3e5b1c26607caf7208d5a105c113fe240630bb873fdb8ca5b4c2e32c721ddaf"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/shinka-evolve/README.md",
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/blob/8adc053a2ce4511ad2ac310e004c530a73fb974a/README.md",
+          "bytes": 31860,
+          "sha256": "59479b30a6292024ee0d32ccf156e96539d7221ca259402b1dc41aa59ebb666c"
+        },
+        {
+          "upstream_path": "skills/shinka-convert/SKILL.md",
+          "local_path": "docs/research-agent/upstream/shinka-evolve/skills/shinka-convert/SKILL.md",
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/blob/8adc053a2ce4511ad2ac310e004c530a73fb974a/skills/shinka-convert/SKILL.md",
+          "bytes": 6465,
+          "sha256": "88daa14d50f5a89abdf9aafe4aa87612794fd7bbc2e0def443d24750f40b6c1c"
+        },
+        {
+          "upstream_path": "skills/shinka-inspect/SKILL.md",
+          "local_path": "docs/research-agent/upstream/shinka-evolve/skills/shinka-inspect/SKILL.md",
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/blob/8adc053a2ce4511ad2ac310e004c530a73fb974a/skills/shinka-inspect/SKILL.md",
+          "bytes": 2274,
+          "sha256": "1ed7c5c1cd1727c4c8d177673a2c5b5831972a4852dd26734e51e4cee3aaf1ff"
+        },
+        {
+          "upstream_path": "skills/shinka-run/SKILL.md",
+          "local_path": "docs/research-agent/upstream/shinka-evolve/skills/shinka-run/SKILL.md",
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/blob/8adc053a2ce4511ad2ac310e004c530a73fb974a/skills/shinka-run/SKILL.md",
+          "bytes": 5439,
+          "sha256": "b730e37e7ed5d70aeedb181329011f4d12bd052990cfee6ea14c0c36d439a5be"
+        },
+        {
+          "upstream_path": "skills/shinka-setup/SKILL.md",
+          "local_path": "docs/research-agent/upstream/shinka-evolve/skills/shinka-setup/SKILL.md",
+          "url": "https://github.com/SakanaAI/ShinkaEvolve/blob/8adc053a2ce4511ad2ac310e004c530a73fb974a/skills/shinka-setup/SKILL.md",
+          "bytes": 8859,
+          "sha256": "6f8176e18eb730174bd63bf069ac2909f92163474d47dc6a43c927cb4dc7565a"
+        }
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "autoresearchclaw",
+      "repo": "aiming-lab/AutoResearchClaw",
+      "url": "https://github.com/aiming-lab/AutoResearchClaw",
+      "commit": "be4ba4755bf1b52220f25e13b2293b5956590070",
+      "commit_date": "2026-08-19T11:24:41+08:00",
+      "default_branch_at_fetch": "main",
+      "reported_root_license": "MIT",
+      "role": "staged pipeline reference; its simulated/fake-data mode must be refused in any integration",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "local_path": "docs/research-agent/upstream/autoresearchclaw/LICENSE",
+          "url": "https://github.com/aiming-lab/AutoResearchClaw/blob/be4ba4755bf1b52220f25e13b2293b5956590070/LICENSE",
+          "bytes": 1067,
+          "sha256": "4242d33ac3c0a44060197a8d4c5e1c923c613c9aadd873001dcc73389161ac99"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/autoresearchclaw/README.md",
+          "url": "https://github.com/aiming-lab/AutoResearchClaw/blob/be4ba4755bf1b52220f25e13b2293b5956590070/README.md",
+          "bytes": 46468,
+          "sha256": "e83d072a1dc975d01127d07657d97c82b9aaa0ed8260618f0adb1b43a9170db7"
+        },
+        {
+          "upstream_path": "config.researchclaw.example.yaml",
+          "local_path": "docs/research-agent/upstream/autoresearchclaw/config.researchclaw.example.yaml",
+          "url": "https://github.com/aiming-lab/AutoResearchClaw/blob/be4ba4755bf1b52220f25e13b2293b5956590070/config.researchclaw.example.yaml",
+          "bytes": 9510,
+          "sha256": "8dc8a07094910430da03d3783902a4be9e485a73daeb2bcca9b794abea5238fc"
+        }
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "agent-laboratory",
+      "repo": "SamuelSchmidgall/AgentLaboratory",
+      "url": "https://github.com/SamuelSchmidgall/AgentLaboratory",
+      "commit": "d9017d90e329112d2a80b7712f37ee9094d2cd27",
+      "commit_date": "2025-08-20T14:46:42-07:00",
+      "default_branch_at_fetch": "main",
+      "reported_root_license": "MIT",
+      "role": "human-in-the-loop staged research reference (EMNLP 2025 Findings)",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "local_path": "docs/research-agent/upstream/agent-laboratory/LICENSE",
+          "url": "https://github.com/SamuelSchmidgall/AgentLaboratory/blob/d9017d90e329112d2a80b7712f37ee9094d2cd27/LICENSE",
+          "bytes": 1073,
+          "sha256": "bf38a159d01e82d58f986c2d6dd06e03ba0b9cd59a6d286dd94109aac358e583"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/agent-laboratory/README.md",
+          "url": "https://github.com/SamuelSchmidgall/AgentLaboratory/blob/d9017d90e329112d2a80b7712f37ee9094d2cd27/README.md",
+          "bytes": 10123,
+          "sha256": "8e1d25ccec75959f18d9326656cba4cf041b7e45eb06a2c0d8999ef516a2edeb"
+        }
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "station",
+      "repo": "dualverse-ai/station",
+      "url": "https://github.com/dualverse-ai/station",
+      "commit": "f2603c817694145610b4a1057eeee7fb6f31d516",
+      "commit_date": "2026-10-14T21:23:30+08:00",
+      "default_branch_at_fetch": "main",
+      "reported_root_license": "Apache-2.0",
+      "role": "multi-agent open research environment reference; not a replacement for the bounded runner",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "local_path": "docs/research-agent/upstream/station/LICENSE",
+          "url": "https://github.com/dualverse-ai/station/blob/f2603c817694145610b4a1057eeee7fb6f31d516/LICENSE",
+          "bytes": 11539,
+          "sha256": "ac7c91145158935971c68da4f6deb6afacd666680429c3221a16df01ad993966"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/station/README.md",
+          "url": "https://github.com/dualverse-ai/station/blob/f2603c817694145610b4a1057eeee7fb6f31d516/README.md",
+          "bytes": 20951,
+          "sha256": "6dd1fc921b1dd635a740cfa35e7ca7fae8a94e3456129a28d99fd7e14c5a749b"
+        }
+      ],
+      "requested_but_absent": []
+    },
+    {
+      "id": "academic-research-skills",
+      "repo": "Imbad0202/academic-research-skills",
+      "url": "https://github.com/Imbad0202/academic-research-skills",
+      "commit": "cfd081d8f309ec65254d9f9f04c845ee78b1ec1d",
+      "commit_date": "2026-10-18T09:25:36+08:00",
+      "default_branch_at_fetch": "main",
+      "reported_root_license": "CC-BY-NC-4.0 (non-commercial; read-only reference, not adapted into distributable project skills)",
+      "role": "writing / simulated-review / integrity-check pipeline reference",
+      "verification": "source_snapshot_only_not_executed",
+      "files": [
+        {
+          "upstream_path": "LICENSE",
+          "local_path": "docs/research-agent/upstream/academic-research-skills/LICENSE",
+          "url": "https://github.com/Imbad0202/academic-research-skills/blob/cfd081d8f309ec65254d9f9f04c845ee78b1ec1d/LICENSE",
+          "bytes": 19584,
+          "sha256": "b3848009d12a173f549ef98d9ee486e64459e8eb5d9f895bff53782b4aa86d7c"
+        },
+        {
+          "upstream_path": "README.md",
+          "local_path": "docs/research-agent/upstream/academic-research-skills/README.md",
+          "url": "https://github.com/Imbad0202/academic-research-skills/blob/cfd081d8f309ec65254d9f9f04c845ee78b1ec1d/README.md",
+          "bytes": 45611,
+          "sha256": "52fbdb9c6f1b32d38bee48e122fe9b0257c4fd232f03233442ab38c1ca9a0a51"
+        }
+      ],
+      "requested_but_absent": []
+    }
+  ],
+  "sha_only_leads": [
+    {
+      "id": "lingzhi227-agent-research-skills",
+      "repo": "lingzhi227/agent-research-skills",
+      "reason": "no license statement found; not vendored",
+      "head_at_check": "9e6c085d65e313e475e921fdfe795ac11eb7589e"
+    },
+    {
+      "id": "brycewang-auto-research-skills",
+      "repo": "brycewang-stanford/Auto-Research-Skills",
+      "reason": "CC0 aggregator of 87 submodules with name collisions; use as index only",
+      "head_at_check": "f3daef3fa7bd74f1e25fec4a16b6eeb23303c083"
+    },
+    {
+      "id": "metaskill-ai4ai",
+      "repo": "qiancheng-apodex/MetaSkill-AI4AI",
+      "reason": "no clear root license at last check; observation only",
+      "head_at_check": "72a7b02df9820c629b11c881b4b060ecef7c0ddb"
+    },
+    {
+      "id": "self-harness",
+      "repo": "qzzqzzb/Self-Harness",
+      "reason": "no clear license or install material at last check",
+      "head_at_check": "2720dbb3f52283684f4b85a1065d642df1779dd8"
+    },
+    {
+      "id": "reveal",
+      "repo": "Shimly-2/ReVeal",
+      "reason": "multi-turn RL method; related work, not a harness to adapt",
+      "head_at_check": "5424e018b5b3baee3284c3e1daf3dfdd3169ee23"
     }
   ]
 }

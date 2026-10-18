@@ -37,7 +37,7 @@
     "runs/bigcode-scoring-gates-20261012/repair-plan.json": "82edcd4992f3723d0d137d0c40d6fa022a855e25cf8104eb60a8c8581e9cad48",
     "runs/bigcode-trace-content-20261017/experiment-card.md": "69f507fdca1c5096b4ff23393d5f74d938fcdd342f99c4b9a6659a319abaaa62",
     "scripts/analyze_answer_budget.py": "fa72acf1b144254d1882a632df955cfa118c8371f3e918fcda525bba383c805c",
-    "scripts/analyze_trace_content.py": "152402905662c0eca8578e34858d950c40111c9bcf53918fd49b85d4953d4878",
+    "scripts/analyze_trace_content.py": "89e0fc7fe60ecedd3206bfc89ac2305c8b1015edca57a1916578d61fe5c3a0ca",
     "scripts/answer_budget_real_score.py": "d3ff5698efc891ec3ad48dd893b77c4c7b6b7e8c5ebf6db7dd5415a4b468ec3c",
     "scripts/answer_budget_recovery.py": "64f7b45a01c3743888e725c82caa8ef374e9b179f943046ffa8818ad2141ca04",
     "scripts/answer_budget_score_batch.py": "99a3a84f103e37a01fe6510672f1bf9dd6ae161991fc6c43b56f5cb836bc2cb0",
@@ -53,18 +53,21 @@
     "scripts/bigcode_synthetic_preflight.py": "35b57f5c49e609d76a6c7671e8ce936dfa9b98aad7412e262d162fc8fecf5e28",
     "scripts/bigcode_transport.py": "54c74ec76ad0d529ad3669b875ebd3d306b1373ac36d564e8c7e8e47ac1fc4de",
     "scripts/finish_answer_budget.py": "2e2c7b5305f0b9756d219ea01391ca37db1ccda28cd16a756422808e8e75061a",
-    "scripts/finish_trace_content.py": "45ac65b12fa24d41bd31cececca549263ec8ee855e60366cc1a4266dcb575148",
+    "scripts/finish_trace_content.py": "1932583624fab52cb5630b57218bdadb47e54210a669e457d32fc67e6143c1fd",
     "scripts/github_ops.py": "a208f910d4c4389110f3eef2ffa3d36e6d8a89af56b070c8625b5aa2b8edf0cb",
     "scripts/import_artifact.py": "b409847fb6c6453d35547a755a590f4a3cb644cf693d24d1a463006c9e48a3c3",
     "scripts/prepare_answer_budget_scores.py": "8b2381006b1106ad5400684a5684f8c73a616209922ecb1ac6f58c91bfa511c3",
     "scripts/prepare_bigcode_scores.py": "5a77d9316eec42ac4d072aa05957808c9b7935c32ce2c41aaa09b737e22d9e31",
     "scripts/prepare_trace_content_scores.py": "b76bdbd88364fb86f2c49e9b4a6fb4aea7ff78cc375874dd7da7473421e8c9a3",
+    "scripts/run_state.py": "c4e8047c522e9a7bd922166d01f74ba42cdc6e19b28cbd1a80b3b2c9f68d4c25",
     "scripts/trace_content.py": "58b8d06ebbd98f563acbd85ff7b38975761ddaf53f4415622e185a48fd8b691c",
-    "scripts/trace_content_score.py": "822a273f2940b13b3bb2d3b826a48707b860cdfe092ba038fb75166ac5ba287f",
+    "scripts/trace_content_recovery.py": "d498c51305444b1446946d45320bd9a2e7b75494fa13467b5e62257705c613fa",
+    "scripts/trace_content_score.py": "d89c0e6cf845f144aa31f9f91f16b2d5094d7544bc8c8ab6a1be422d3ac93bd9",
     "src/verifier_study/answer_budget.py": "762d1222c3b92148f650d6f7481987285777d678086c554fca96cb90c37589f1",
     "src/verifier_study/answer_budget_scoring.py": "a6d1fd85abef627126c1ae4af90c9f8504dfd62602acc935c7097f81da74b93e",
     "src/verifier_study/bigcode_budget.py": "8c9c5211efb8219cb82233f696bf9bae274c84c82cd219760dfdd66e3ae14ea5",
     "src/verifier_study/bigcode_scoring.py": "22de3a5ad266bfa1eb34203d811b550b1b48c3c7400babb7462c1d3e835828fe",
+    "src/verifier_study/journal.py": "dd1d3436e4aaadb43b6099f6fc62beba58c0134aad9fe91de13a7d65bea92102",
     "src/verifier_study/trace_content.py": "b1fa2467b84ed6732dbef819bceebed50de0cf7a9b036cd74e0cacfc53a85e36",
     "src/verifier_study/trace_content_scoring.py": "db4ce14da192b76453ef919dbee78425008dcabffe7be778d0dbde86be0b75c0",
     "tests/test_analyze_answer_budget.py": "709580aa351c0cffc0b8c6b532b45fdfa6d8e2be3fc1c00f88194cf590c54e44",
@@ -76,8 +79,9 @@
     "tests/test_bigcode_selected_scorer.py": "b52f64241f25e09c71a53be284cebfd15fb52ccfb8e5293ff859128cb97df767",
     "tests/test_bigcode_transport.py": "73b7a7a7170585024f3c3f4088f24b6a2461e3e8299d1403bac6d397dc7a3789",
     "tests/test_finish_answer_budget.py": "610c10ae320ba1535db152502185d452e6700bd92977309045ce1658306739ab",
-    "tests/test_finish_trace_content.py": "ce0b6d1c072ea1838b65fbd834ec9072afca0f2213c00776cb9ea3bb82625510",
+    "tests/test_finish_trace_content.py": "816c74a15a7f27413df25418eb5563a98ef1bb177c274ff1f3015f2775ae67b1",
     "tests/test_trace_content.py": "4966887c7909c41f92d18bffd0cf072db0679e2073f50a0d2f4821450f0fcb34",
+    "tests/test_trace_content_recovery.py": "0f686d7c5bdb5a3b0fc719315ee876be1aeb3787431212a11e8f5effa5169eab",
     "tests/test_trace_content_scoring.py": "00114ac33a2974dd9e301b88e28b03014fce4764badc40b40cf745f5e8022628",
     "vendor/bigcodebench/Docker/Evaluate.Dockerfile": "a0d56d681c9eeaf0c6d780309aab31b6df422bad21ad1a3de2c3da0598e05b12",
     "vendor/bigcodebench/LICENSE": "a858540b8dfd0c74db6953edaae85bde0b671643a7e2fb04a065f4dfd25fc28c",
@@ -115,5 +119,24 @@
     "workflow_dispatches_max": 1,
     "automatic_retries": 0,
     "paid_gpu_api_spend": 0
+  },
+  "refrozen": {
+    "utc": "2026-10-18T02:44:34+00:00",
+    "archive": "configs/trace-content-scoring-release-v1-20261017.json",
+    "archive_sha256": "79bc10105cd3d3a745fbb812cfb2108ab1e789db158e273a3dd9e4bd422bf36d",
+    "previous_head": "c4e7f4680895305f682a54c98d855fa8b8d75a1f",
+    "changed": [
+      "scripts/analyze_trace_content.py",
+      "scripts/finish_trace_content.py",
+      "scripts/trace_content_score.py",
+      "tests/test_finish_trace_content.py"
+    ],
+    "added": [
+      "scripts/run_state.py",
+      "scripts/trace_content_recovery.py",
+      "src/verifier_study/journal.py",
+      "tests/test_trace_content_recovery.py"
+    ],
+    "reason": "2026-10-18 harness optimization: verify_generation accepts the reviewed interrupted partial seal; analyze/finish updated; recovery, run_state, journal and their tests added to the bound set. Archive is the 5ad778a freeze, byte-identical."
   }
 }
