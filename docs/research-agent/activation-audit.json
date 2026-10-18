@@ -1,0 +1,1446 @@
+{
+  "schema_version": 1,
+  "kind": "repository_research_agent_activation_audit",
+  "language": "zh-CN",
+  "audit_scope": {
+    "requested_task": "接手仓库，依据当前已保存证据判断哪些研究结论能说、哪些不能说，并给出接下来一个能实际推进研究的任务。",
+    "status": "COMPLETED_SAVED_EVIDENCE_AUDIT",
+    "repository": "codegen-verifier-study",
+    "local_head_observed": "7d43e99c7bddb2a13c9353180042b9251f6c02dd",
+    "source_context": "仅使用分派请求、仓库入口、项目 skills 与已保存证据；未依赖原研究聊天。",
+    "allowed_write": "docs/research-agent/activation-audit.json",
+    "performed": [
+      "读取仓库 Markdown、Python 源码文本及 JSON/JSONL",
+      "只读 git status/rev-parse",
+      "用可信内联 Python 标准库重算 JSON 指标与原始字节 SHA256",
+      "只读子 agent 复核 October15/16 已保存结果"
+    ],
+    "not_performed": [
+      "网络或远端 API 调用",
+      "模型调用或 GPU 作业",
+      "评分、隐藏数据导出或候选/测试/参考程序运行",
+      "实验或源码修改",
+      "提交、推送或自动任务修改",
+      "实际进程/Actions/当前私有性核查"
+    ],
+    "working_tree_note": "接手时已存在协调 agent 的未提交 setup 文件；本 agent 仅创建本审计文件，不把该工作树视为干净或已发布。"
+  },
+  "activation": {
+    "entrypoint": "docs/research-agent/START_HERE.zh-CN.md",
+    "loaded_skills": [
+      {
+        "name": "codegen-research",
+        "path": "skills/codegen-research/SKILL.md",
+        "purpose": "接手、冻结边界、资源与证据规则"
+      },
+      {
+        "name": "evidence-review",
+        "path": "skills/evidence-review/SKILL.md",
+        "purpose": "已保存记录的指标、哈希与主张审计"
+      },
+      {
+        "name": "experiment-design",
+        "path": "skills/experiment-design/SKILL.md",
+        "purpose": "明确中断处置的下一任务和执行门槛"
+      }
+    ],
+    "loading_method": "按 skills/registry.json 显式读取文件；不依赖全局安装、自动发现、上游 runtime 或额外连接器。",
+    "read_entrypoints_and_hashes": [
+      {
+        "path": "docs/research-agent/START_HERE.zh-CN.md",
+        "sha256": "b0a4f30ebbc1d41736eb0c44ed92f8592ee7fb8ace9a90c7b0c3b4eede04ac10",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "e2e2f3c2e434a2a97eeef1fbf663c1ea76d9b38ca6f0a681c107b9ceed61256e",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "HANDOFF.zh-CN.md",
+        "sha256": "b9e52cf452de9daff730eb8c19b6aeea6182be788944680f35ad31b2431185eb",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "PROGRESS.md",
+        "sha256": "07823cb45ee8ef6f1d0fe200b15583dcecb0ad59261b58f614ae8a0340b1d9ec",
+        "read_extent": "最新 October15–17 段"
+      },
+      {
+        "path": "skills/registry.json",
+        "sha256": "c94e18f33596ca8c3f0a20781f5cf93d24b7bf10f4725c7734f589c0496b8de7",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "docs/research-agent/task-queue.json",
+        "sha256": "2ebc7ae0937072a4e182517bca12985655785c9d683af3921b70ccae2c85e383",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "skills/codegen-research/SKILL.md",
+        "sha256": "0aabed9e6b577a827d73471b5042ee210c03a4c911603d6403c7fc825df00c88",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "skills/evidence-review/SKILL.md",
+        "sha256": "846560dcd9f4b8761e545130d4b02f73351abd03f90c7276086fd077e9d94d92",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "skills/experiment-design/SKILL.md",
+        "sha256": "2dc0de72b250efed19aab002ae143b8f8f62bba65dd90cf4e9544e2193946dfa",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "program.md",
+        "sha256": "a69066ea59fc0583cf94ae053fbdb4eba6235ed814f16ea8780eb209fcb0189e",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "docs/research-direction-v3.md",
+        "sha256": "cb8f6a143874a201cf522145c3da23489332adc1cf6761cf98d2ef844d3e6fff",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "docs/claim-ledger.md",
+        "sha256": "d4b70c2833fba2fc5f19356258775a6fcec0aac8949f2edcb61e61fe43bbf1b8",
+        "read_extent": "最新结果、限制与 October17 段"
+      },
+      {
+        "path": "reports/technical-report-v0.9.md",
+        "sha256": "d1c88f192ed9d96a3bbced48cc0b73a61cd57d2d488ad6c6241e04f2ad3b1054",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "docs/answer-budget-results.md",
+        "sha256": "8feb690be2f0d2b7bc8a3acf29b61e3b2aae4ce2e55e05d28b4fab4d7d4b0b58",
+        "read_extent": "全文或与当前决策相关部分"
+      },
+      {
+        "path": "docs/answer-budget-cost-audit.md",
+        "sha256": "1607d6aa8ca01088bcff13af9a8b66f88aa3f81bc3de3dc240641d5ba4a81277",
+        "read_extent": "全文或与当前决策相关部分"
+      }
+    ],
+    "tool_or_context_gaps": {
+      "required_for_this_audit": [],
+      "assessment": "仓库包含足够入口、协议、原始记录和解释来完成本次有限审计；无须原聊天或新基础设施。",
+      "execution_readiness": "NOT_VERIFIED",
+      "missing_or_unchecked_for_execution": [
+        "当前实际进程、GPU/模型环境和运行位置未核查",
+        "当前 GitHub 私有性、全部活动 Actions、远端同步未核查",
+        "未取得或交接唯一 runtime owner",
+        "尚无已审查的中断部分封存 adapter/评分 bridge",
+        "未重放 tokenizer/selection；未逐一重审历史评分归档"
+      ],
+      "reason": "本轮被明确限定为仓库及可信保存数据分析；这些未核查项不是已完成验证，也不意味着相关工具不可用。"
+    }
+  },
+  "live_state_boundary": {
+    "status": "NOT_VERIFIED",
+    "static_observation_sources": [
+      "docs/agent-handoff/status-20261017.json",
+      "docs/agent-handoff/runtime-observation-20261017.json"
+    ],
+    "historical_observation_utc": "2026-10-18T01:47:58.4919100+00:00",
+    "historical_github_observation_utc": "2026-10-18T01:49:15.222763+00:00",
+    "permitted_statement": "历史快照记录当时 worker47256/helper8232 不存在、Actions 无活动状态、private=true；本次仅复核保存文件与原始记录。",
+    "prohibited_inference": "不能据快照或旧 running/waiting 字符串断言现在无活进程、无活动 Actions、仍私有、GPU空闲或可以重启。",
+    "runtime_owner": "not_acquired; read-only research role only",
+    "failure_cause": "具体进程退出时刻/原因未知；快照中的重启时间不能单独确定因果。"
+  },
+  "artifact_verification": {
+    "method": "SHA256 对原始 bytes 计算，未换行归一化；仅比较当前文件与保存的 snapshot/plan 绑定，不宣称对抗性防篡改或独立实验复现。",
+    "snapshot_file_count": 27,
+    "snapshot_mismatch_count": 0,
+    "snapshot_files": [
+      {
+        "path": "runs/bigcode-trace-content-20261017/active-call.json",
+        "sha256": "2d2a14ff747bfa4a91e144e40c8db1d9998740ee9f2c9d41cd031d7c221f259e",
+        "bytes": 270,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/cached-anchors.json",
+        "sha256": "c81ce6287bcecc62820a23612498bc8be53106e291a8fa32994ef35269d976a2",
+        "bytes": 2384913,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion/private-visibility.json",
+        "sha256": "344e74813dd51b17c9282f56feda9ba154a3f1270b9e76cb77b2bddef2795365",
+        "bytes": 160,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion/started.json",
+        "sha256": "c159b5cabc83f284dcf021c9749ceb2a610e64ff6efba36a8ce78daf3e086936",
+        "bytes": 176,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion/status.json",
+        "sha256": "bc84f0b410a32b58c8ca97925dfa5a3f2575dc9f5d2e06815b3f11923802bda5",
+        "bytes": 142,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion-launch.json",
+        "sha256": "15de84334850ad2b9f67f1faad469d9de338401698da37fcc0d916295860a448",
+        "bytes": 310,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/completion.stdout.log",
+        "sha256": "638e98ca80667085275073cdbc3547aefd2ddbf6f3b95586ae36ef1de00cdb14",
+        "bytes": 135,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/continuation-state.json",
+        "sha256": "16fd63db5889417eceec5865314ffffc7544f9b00b1f625ea4fd3e3e8a424f0f",
+        "bytes": 523,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/contract-tests-corrected-invocation.json",
+        "sha256": "332259caeac91dc0b480da5b9e872116fdd02fd0fc1ed27f9ce46fc28208f00c",
+        "bytes": 8005,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/contract-tests.json",
+        "sha256": "62572ab36fe8b8d771a94e6bb47daca246a06ad211b69c4da0039d62b4beaa29",
+        "bytes": 1491,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/execution.lock",
+        "sha256": "5f4688adb1678ae0a092061d4a1c3cb791ef6428d2286f93581bb5c6c522cde8",
+        "bytes": 5,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/experiment-card.md",
+        "sha256": "69f507fdca1c5096b4ff23393d5f74d938fcdd342f99c4b9a6659a319abaaa62",
+        "bytes": 4855,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/generation.stderr.log",
+        "sha256": "202518166cee634605f107b061400510c92c963dede47dc489c614929bd8bdaa",
+        "bytes": 15167,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/generation.stdout.log",
+        "sha256": "bdd31b22b6521eced9d764d43a9005bdf4a06a09fd0d0098cf27336914973557",
+        "bytes": 1601,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/generations.jsonl",
+        "sha256": "5dd5de4ed9b64f22baf59b94ee2be603467ea43653a18485d66c6640d154109d",
+        "bytes": 326852,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/inputs.json",
+        "sha256": "9881f5f392c3ed84c414c6fc74198cfc627f8b74371f8eafb0f736f4b430c775",
+        "bytes": 2095706,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/launch-observation.json",
+        "sha256": "ecf52a45d97f72d20b21153ce0c75f4e52ad7264aced24cc4dead4f69f29610c",
+        "bytes": 952,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/launch-preflight.json",
+        "sha256": "6a6923640e664964357cb7fa754078140c19971efae9e963d88d021f417d18a6",
+        "bytes": 653,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/launch.json",
+        "sha256": "179db3e404d9c298087638bc643c75f3111eec9e6f5198a0961bedd6064f7c72",
+        "bytes": 400,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/method-review.json",
+        "sha256": "456cb8879913b5a9d1320617836b37fc457a2cd6b2a7cd51664bf7ac6f84b21c",
+        "bytes": 1381,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/plan.json",
+        "sha256": "5e367bcc68f04b67ee98d6d43f35481b7be17339c67bf9c659529964509009ca",
+        "bytes": 39771,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/precommit-format-amendment.json",
+        "sha256": "808eab10a53125cf4c64e8777f0879aa1c7e6cf7dd06d330c031281f96710028",
+        "bytes": 1148,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/preparation-execution.json",
+        "sha256": "b3676d459f46223d626915771dd63f4c6ded1ef11302ba6222a070e1f44357cd",
+        "bytes": 969,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/progress.json",
+        "sha256": "592c3058828fa52fb3517887823cef3427b5ad5d6c8c88eb0263970bf2af839e",
+        "bytes": 201,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/resource-checks.jsonl",
+        "sha256": "57e05f518c388ff5c60d75f5b5d65919c9237ba217726810d05f1877b4abc6c8",
+        "bytes": 86,
+        "matches_snapshot": true
+      },
+      {
+        "path": "runs/bigcode-trace-content-20261017/session-active.json",
+        "sha256": "a5903b723276d52e424af723470de3ea5eca11e545fa45e91bd83384b1498ac8",
+        "bytes": 198,
+        "matches_snapshot": true
+      }
+    ],
+    "plan_binding_count": 74,
+    "plan_binding_mismatch_count": 0,
+    "plan_bindings": [
+      {
+        "category": "source_sha256",
+        "path": "configs/trace-content-development.json",
+        "sha256": "9edf1f4c10ccf61de184d926adee80614498774393f271fd794cab16de15b1ce",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "scripts/trace_content.py",
+        "sha256": "58b8d06ebbd98f563acbd85ff7b38975761ddaf53f4415622e185a48fd8b691c",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "src/verifier_study/trace_content.py",
+        "sha256": "b1fa2467b84ed6732dbef819bceebed50de0cf7a9b036cd74e0cacfc53a85e36",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "tests/test_trace_content.py",
+        "sha256": "4966887c7909c41f92d18bffd0cf072db0679e2073f50a0d2f4821450f0fcb34",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "runs/bigcode-trace-content-20261017/experiment-card.md",
+        "sha256": "69f507fdca1c5096b4ff23393d5f74d938fcdd342f99c4b9a6659a319abaaa62",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "scripts/answer_budget_recovery.py",
+        "sha256": "64f7b45a01c3743888e725c82caa8ef374e9b179f943046ffa8818ad2141ca04",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "src/verifier_study/answer_budget.py",
+        "sha256": "762d1222c3b92148f650d6f7481987285777d678086c554fca96cb90c37589f1",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "configs/bigcode-budget-development.json",
+        "sha256": "5f0981674a2841065b64d42975dbc020bf056c5e2f6035b91071651cc19481a7",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "scripts/bigcode_budget.py",
+        "sha256": "3798f57af86e0ac7013fdabf37e8aa8c465e6f15ed829d2e93cb36c5555bb995",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "src/verifier_study/bigcode_budget.py",
+        "sha256": "8c9c5211efb8219cb82233f696bf9bae274c84c82cd219760dfdd66e3ae14ea5",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "tests/test_bigcode_budget.py",
+        "sha256": "d20065a62d73882fe8f1297bc6fcd9a776da4acbce8b745c3865ba57a6809195",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "src/verifier_study/generation.py",
+        "sha256": "639213725d2f28311a93a48c460fe9c6f29f9267ad8fba66a51ee279a9c2edc4",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "runs/bigcode-public-enrollment-20261007/enrollment.json",
+        "sha256": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "configs/model-fingerprint.json",
+        "sha256": "0766a780dbefbb7104882c0a61be9a99d8a94787fac5467420c95d19fd00cbc6",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "configs/bigcode-assets.json",
+        "sha256": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "docker/bigcode-assets/Dockerfile",
+        "sha256": "9ef4bf9c5bfc5fe2f940eb50194c1f5191894aed3ae1276952beacaa97193639",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "scripts/bigcode_asset_build.py",
+        "sha256": "538754680683e4f1ddaca7d6439f7647d4005707e70f6cd9310f276764f91888",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "docker/bigcode-libraries/Dockerfile",
+        "sha256": "6f178e15746db61110a1542fb0db35b686b945e4bb8fb361424da348c459564f",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "docker/bigcode-libraries/requirements.txt",
+        "sha256": "33c432562efe14e0177be0678bc904a5a49668f9e759bdddfff2505319d1cc5d",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "docker/bigcode-libraries/constraints.txt",
+        "sha256": "eaec342123b04d20af217ba9771534b99a60f9f6d5920419139fd6d4ee002f14",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "vendor/bigcodebench/SOURCE.json",
+        "sha256": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "vendor/bigcodebench/bigcodebench/eval/__init__.py",
+        "sha256": "d5fd553559ac1b76659ebc32ae30e3e779449ecd31c5201f2301319ceeee01fe",
+        "matches_plan": true
+      },
+      {
+        "category": "source_sha256",
+        "path": "vendor/bigcodebench/bigcodebench/eval/utils.py",
+        "sha256": "9061f74fe937c4eb7a1b2bc423f7acab547ae01804d5e25933e2aa8a3cc2d685",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/plan.json",
+        "sha256": "0fc7ff0fa0cb9ae03136f0911d3ed25a01df851beb33dd97d0274c1f0a3d127c",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/combined-generations.jsonl",
+        "sha256": "c7bcd41ca974277673c8468d6849f60bcd1b6ab4a470024a59699f9e562dcdea",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/cached-generations.json",
+        "sha256": "c141143e2d65be291dd98266c5fcef1f84763cef107ea9fbe6357654f241ca26",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/selected-decisions.json",
+        "sha256": "0a65425030f7d91569b32316324ada2f48c6ecf8dac0dd952829b88d16e93254",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/recovery-01/effective-plan.json",
+        "sha256": "cb61ab7965cc3b935167b9d22535dddfeef5d94dc784f4dbc180355da29c8110",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/recovery-01/recovery-review.json",
+        "sha256": "989b5a79478efe3fed4af5971ada199a9f7b8b37ee1b1c750ca529b42c13dc42",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "scripts/answer_budget_recovery.py",
+        "sha256": "64f7b45a01c3743888e725c82caa8ef374e9b179f943046ffa8818ad2141ca04",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "tests/test_answer_budget_recovery.py",
+        "sha256": "9acb4fbe7e930b5f78f4b825288cc2bee1f9d363f095ce4372f243b5c9d4ba01",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/generations.jsonl",
+        "sha256": "c2ad4c449e16bd4662297fc05700cfda15f81a2c3e38ea7a5e8698324b9cc7f0",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/active-call.json",
+        "sha256": "a65e132aa96135ccc1ef8b8539c993110ddae7cc0d3dc06c5aa0cba7ebe8d1e7",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/execution.lock",
+        "sha256": "035a71140dd9d1b8c0181bfe04ace89218fc2c8fa8dd4e5082b23f22caa84b40",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/session-active.json",
+        "sha256": "5abfd0ec9105e778118fd937631d63a1d37b5dbd7f69c221f8550987507f8434",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/progress.json",
+        "sha256": "c033ef561c892e90bae9992fb0488ac708907e575f7bca67491813c16cbff28e",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/launch.stdout.log",
+        "sha256": "ba8860a6372aef37952719aa1204ac43f69ff2886972b0fbc2f01df5670a3643",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/launch.stderr.log",
+        "sha256": "79f50a5b397f68b2223623606dc3bb6f8917035be2ef3f1634ae98ffd343f7c1",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/launch.json",
+        "sha256": "4f56d3a478d3861ba2029a3bf6ad9399b591b032c31701ea5ce63f3f13f52de8",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/launcher.json",
+        "sha256": "6ff28af6855ccd4b61ae15041222b15c96b7a97c8e92ea43985864bf8a72c49b",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/method-review.json",
+        "sha256": "2eedaf338e63aab8c449c94dd2b0ef348ee8d4a2e57edd4de48c796e3065fc63",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/experiment-card.md",
+        "sha256": "157be6bb470adebe6d9e6a16c61563fbec36e4c882688492f90f38054de44773",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/recovery-01/interruption-observation.json",
+        "sha256": "e0ae66607c85da65982112f63e7f8584f56caa280e9545be0b2e9eacb0ebc5f6",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/recovery-01/README.md",
+        "sha256": "34b4db0f65b9aeff21ef6ec92fa3010610be6b2d0e5480bdeb6845382e3abf2b",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/decision-freeze.json",
+        "sha256": "248a76c1df31d12ea35085de9bd0ebf787828452d52ce1b52b9b436a1650453f",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/selection-audit.json",
+        "sha256": "25100abea2fe02b1cee39e2ad4ebc9f4aa9aae9a1933ea4dbce463290c4ad2f8",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/recovery-01/generations.jsonl",
+        "sha256": "468caeac5043c7314180abe98ea06f8259826a78bd6e3e5ac12c8f9591fdecd8",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-answer-budget-20261015/recovery-01/sessions.jsonl",
+        "sha256": "5e660f81c8a3ac8a293061bb3a9496a29579a198bc2cdd7f9278b67b63f8080f",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "configs/answer-budget-development.json",
+        "sha256": "764f12b529716d32118e17eb23c6250c5f882333f9c24b1b2c9bee47dd43702d",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "scripts/answer_budget.py",
+        "sha256": "1a606d0ca24bee0f7cfe38a55494b1471eb776a8987f82f182a3f6c6db0f955a",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "src/verifier_study/answer_budget.py",
+        "sha256": "762d1222c3b92148f650d6f7481987285777d678086c554fca96cb90c37589f1",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "tests/test_answer_budget.py",
+        "sha256": "5e2e6e40039284ebf3bd4f20d6083da823ddf5b685724801bb80d8c6f526bf02",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "configs/bigcode-budget-development.json",
+        "sha256": "5f0981674a2841065b64d42975dbc020bf056c5e2f6035b91071651cc19481a7",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "scripts/bigcode_budget.py",
+        "sha256": "3798f57af86e0ac7013fdabf37e8aa8c465e6f15ed829d2e93cb36c5555bb995",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "src/verifier_study/bigcode_budget.py",
+        "sha256": "8c9c5211efb8219cb82233f696bf9bae274c84c82cd219760dfdd66e3ae14ea5",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "tests/test_bigcode_budget.py",
+        "sha256": "d20065a62d73882fe8f1297bc6fcd9a776da4acbce8b745c3865ba57a6809195",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "src/verifier_study/generation.py",
+        "sha256": "639213725d2f28311a93a48c460fe9c6f29f9267ad8fba66a51ee279a9c2edc4",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-public-enrollment-20261007/enrollment.json",
+        "sha256": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "configs/model-fingerprint.json",
+        "sha256": "0766a780dbefbb7104882c0a61be9a99d8a94787fac5467420c95d19fd00cbc6",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "configs/bigcode-assets.json",
+        "sha256": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "docker/bigcode-assets/Dockerfile",
+        "sha256": "9ef4bf9c5bfc5fe2f940eb50194c1f5191894aed3ae1276952beacaa97193639",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "scripts/bigcode_asset_build.py",
+        "sha256": "538754680683e4f1ddaca7d6439f7647d4005707e70f6cd9310f276764f91888",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "docker/bigcode-libraries/Dockerfile",
+        "sha256": "6f178e15746db61110a1542fb0db35b686b945e4bb8fb361424da348c459564f",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "docker/bigcode-libraries/requirements.txt",
+        "sha256": "33c432562efe14e0177be0678bc904a5a49668f9e759bdddfff2505319d1cc5d",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "docker/bigcode-libraries/constraints.txt",
+        "sha256": "eaec342123b04d20af217ba9771534b99a60f9f6d5920419139fd6d4ee002f14",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "vendor/bigcodebench/SOURCE.json",
+        "sha256": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "vendor/bigcodebench/bigcodebench/eval/__init__.py",
+        "sha256": "d5fd553559ac1b76659ebc32ae30e3e779449ecd31c5201f2301319ceeee01fe",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "vendor/bigcodebench/bigcodebench/eval/utils.py",
+        "sha256": "9061f74fe937c4eb7a1b2bc423f7acab547ae01804d5e25933e2aa8a3cc2d685",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-budget-development-20261010/decision-freeze.json",
+        "sha256": "ea9d9118df05b9a3d1c5bb5f2dcaff1e25f546166a9d497766f80d3179a85e98",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-budget-development-20261010/plan.json",
+        "sha256": "7bff98b91fd089ca4dafd501200bebacd8d77d7d46876d47f6dfe9fff5caad8b",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-budget-development-20261010/inputs.json",
+        "sha256": "56538e261109327460cc9f287424a1a5df10ca2dd1f0c10bd59da11023e2a785",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-budget-development-20261010/selected-decisions.json",
+        "sha256": "b1fc8495b7d55fec6511527d41ee4588c60ceec8ae6a63e5ee7592c09fba0ab0",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-budget-development-20261010/sessions.jsonl",
+        "sha256": "126da2daf521ae097040acc6a3efa236bbbbdd3d9ebd52a4543dbd704f2b67d7",
+        "matches_plan": true
+      },
+      {
+        "category": "parent_bindings",
+        "path": "runs/bigcode-budget-development-20261010/generations.jsonl",
+        "sha256": "a81bf4986f8f5d1ba9c3869d7c17e99182b0a6d085bd213ea3b26434e8609842",
+        "matches_plan": true
+      }
+    ],
+    "other_artifacts": [
+      {
+        "path": "docs/agent-handoff/status-20261017.json",
+        "sha256": "1ea92f50029568a06951046d0389c5b4cb02dd4ff03879c26fe922545675f51f",
+        "bytes": 7162
+      },
+      {
+        "path": "docs/agent-handoff/runtime-observation-20261017.json",
+        "sha256": "558c5f2fe84ef5f26a8c2149402529051c777379c50504f30b546b5ea8d3cef8",
+        "bytes": 2534
+      },
+      {
+        "path": "scripts/trace_content.py",
+        "sha256": "58b8d06ebbd98f563acbd85ff7b38975761ddaf53f4415622e185a48fd8b691c",
+        "bytes": 23211
+      },
+      {
+        "path": "scripts/prepare_trace_content_scores.py",
+        "sha256": "b76bdbd88364fb86f2c49e9b4a6fb4aea7ff78cc375874dd7da7473421e8c9a3",
+        "bytes": 4179
+      },
+      {
+        "path": "scripts/trace_content_score.py",
+        "sha256": "822a273f2940b13b3bb2d3b826a48707b860cdfe092ba038fb75166ac5ba287f",
+        "bytes": 12887
+      },
+      {
+        "path": "src/verifier_study/trace_content.py",
+        "sha256": "b1fa2467b84ed6732dbef819bceebed50de0cf7a9b036cd74e0cacfc53a85e36",
+        "bytes": 4689
+      }
+    ],
+    "cohort_and_payload_checks": {
+      "plan_inputs_binding_matches": true,
+      "plan_anchors_binding_matches": true,
+      "anchors_count": 48,
+      "anchor_keys": [
+        "task_id",
+        "input",
+        "decision",
+        "parent_answer_present",
+        "parent_answer_soft_stop"
+      ],
+      "anchor_task_set_matches": true,
+      "input_task_set_matches": true,
+      "cohort_task_count": 48,
+      "enrollment_sha256": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a"
+    }
+  },
+  "raw_record_recomputation": {
+    "run_id": "bigcode-trace-content-20261017",
+    "sources": [
+      "runs/bigcode-trace-content-20261017/generations.jsonl",
+      "runs/bigcode-trace-content-20261017/plan.json",
+      "runs/bigcode-trace-content-20261017/inputs.json",
+      "runs/bigcode-trace-content-20261017/active-call.json",
+      "runs/bigcode-trace-content-20261017/session-active.json"
+    ],
+    "method": "逐行 json.loads；以(task_id,arm,seed)核对计划顺序/重复/缺失；逐条对照 input hash、输入长度、输出 ID 数与输出 token 数；重算输入 ID compact JSON SHA256；按 arm 求和。未 import 仓库运行模块或执行 raw_output。",
+    "formulas": {
+      "completion_fraction": "len(saved_rows) / len(plan.schedule) = 51/96 = 0.53125",
+      "never_started": "96 planned - 51 saved - 1 unmatched active intent = 44",
+      "output_tokens": "sum(row.output_tokens) = 22043",
+      "output_bounds": "22043 + lost_output[0,1024] = [22043,23067]",
+      "input_charge": "sum(saved.input_tokens) + active.input_tokens = 95830 + 3338 = 99168"
+    },
+    "values": {
+      "planned_tasks": 48,
+      "planned_calls": 96,
+      "saved_calls": 51,
+      "completion_fraction": 0.53125,
+      "saved_unique_tasks": 26,
+      "duplicate_saved_keys": 0,
+      "records_match_schedule_prefix": true,
+      "input_and_metadata_errors": [],
+      "unmatched_active": {
+        "task_id": "BigCodeBench/963",
+        "arm": "filler",
+        "seed": 1869788463,
+        "max_new_tokens": 1024,
+        "input_tokens": 3338,
+        "input_ids_sha256": "cc6b36bc8a8e208ac720c5c940b5e55b0336676aeb48e78d800aaaedbdba8926",
+        "started_utc": "2026-10-17T15:03:22.953988+00:00"
+      },
+      "active_is_next_scheduled_key": true,
+      "missing_calls_total": 45,
+      "lost_attempt_count": 1,
+      "never_started_calls": 44,
+      "never_started_keys": [
+        {
+          "task_id": "BigCodeBench/1124",
+          "arm": "empty",
+          "seed": 2158977105,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/1124",
+          "arm": "filler",
+          "seed": 2158977105,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/458",
+          "arm": "filler",
+          "seed": 1413221091,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/458",
+          "arm": "empty",
+          "seed": 1413221091,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/302",
+          "arm": "filler",
+          "seed": 4104856742,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/302",
+          "arm": "empty",
+          "seed": 4104856742,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/1013",
+          "arm": "empty",
+          "seed": 2116957978,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/1013",
+          "arm": "filler",
+          "seed": 2116957978,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/409",
+          "arm": "filler",
+          "seed": 3678833014,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/409",
+          "arm": "empty",
+          "seed": 3678833014,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/752",
+          "arm": "empty",
+          "seed": 1651621242,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/752",
+          "arm": "filler",
+          "seed": 1651621242,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/530",
+          "arm": "empty",
+          "seed": 3097043682,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/530",
+          "arm": "filler",
+          "seed": 3097043682,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/82",
+          "arm": "filler",
+          "seed": 2018540320,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/82",
+          "arm": "empty",
+          "seed": 2018540320,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "arm": "empty",
+          "seed": 1893281115,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "arm": "filler",
+          "seed": 1893281115,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "arm": "filler",
+          "seed": 3872894456,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "arm": "empty",
+          "seed": 3872894456,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/374",
+          "arm": "empty",
+          "seed": 1028178179,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/374",
+          "arm": "filler",
+          "seed": 1028178179,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/443",
+          "arm": "empty",
+          "seed": 523877965,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/443",
+          "arm": "filler",
+          "seed": 523877965,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/274",
+          "arm": "filler",
+          "seed": 3673642661,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/274",
+          "arm": "empty",
+          "seed": 3673642661,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/857",
+          "arm": "empty",
+          "seed": 952200967,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/857",
+          "arm": "filler",
+          "seed": 952200967,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "arm": "filler",
+          "seed": 3765328199,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "arm": "empty",
+          "seed": 3765328199,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/445",
+          "arm": "empty",
+          "seed": 3834464665,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/445",
+          "arm": "filler",
+          "seed": 3834464665,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/1019",
+          "arm": "filler",
+          "seed": 3130639090,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/1019",
+          "arm": "empty",
+          "seed": 3130639090,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/618",
+          "arm": "empty",
+          "seed": 4219203174,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/618",
+          "arm": "filler",
+          "seed": 4219203174,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/870",
+          "arm": "filler",
+          "seed": 1580760074,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/870",
+          "arm": "empty",
+          "seed": 1580760074,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/401",
+          "arm": "filler",
+          "seed": 777947660,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/401",
+          "arm": "empty",
+          "seed": 777947660,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/399",
+          "arm": "empty",
+          "seed": 2985500033,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/399",
+          "arm": "filler",
+          "seed": 2985500033,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/928",
+          "arm": "filler",
+          "seed": 3777983672,
+          "max_new_tokens": 1024
+        },
+        {
+          "task_id": "BigCodeBench/928",
+          "arm": "empty",
+          "seed": 3777983672,
+          "max_new_tokens": 1024
+        }
+      ],
+      "saved_output_tokens": 22043,
+      "saved_input_tokens": 95830,
+      "attempted_input_tokens_including_active_intent": 99168,
+      "all_attempt_new_output_bounds": [
+        22043,
+        23067
+      ],
+      "recorded_call_seconds": 6717.031999999985,
+      "lost_call_seconds": null,
+      "per_arm": {
+        "filler": {
+          "calls": 25,
+          "input_tokens": 84091,
+          "output_tokens": 10006,
+          "recorded_call_seconds": 6193.437999999973,
+          "eligible_saved_selections": 14
+        },
+        "empty": {
+          "calls": 26,
+          "input_tokens": 11739,
+          "output_tokens": 12037,
+          "recorded_call_seconds": 523.5940000000119,
+          "eligible_saved_selections": 18
+        }
+      },
+      "absent_artifacts": [
+        "decision-freeze.json",
+        "failure.json",
+        "sessions.jsonl",
+        "score-inputs",
+        "selected-decisions.json",
+        "selection-audit.json"
+      ],
+      "source_commit": "5ad778a0a1e783d3b2de8d80505fe5b5c758378d",
+      "original_absolute_deadline_utc": "2026-10-17T17:11:10.307393+00:00"
+    },
+    "interpretation": [
+      "51 是完整落盘记录数；只覆盖26个独立任务，不是51个独立任务，也不是全48结果。",
+      "active intent 对应计划第52项，已进入尝试但输出未落盘；0..1024为丢失输出界限，真实调用时长未知。",
+      "active-call 在 model.generate 之前保存，输入3338按尝试记账不证明全部prefill或decode完成。",
+      "44个无记录且不是active intent的后续计划项按保存的顺序执行证据标作未开始；这不是本轮实时进程检查。",
+      "6717.032秒是51条已记录调用时长之和，排除丢失调用、加载及其他开销，不是完整总耗时。",
+      "saved selection eligible计数仅描述保存的选择标记；本轮未tokenizer/selection重放、未评分，不可用来推断正确率。",
+      "除完整/丢失/未开始账本外，未来分析仍须保留全48任务及saved_prefix/filler/empty三臂共144个决策。"
+    ]
+  },
+  "completed_evidence_review": {
+    "reviewer": "只读子 agent saved_claim_check；同项目/同模型家族复核，不是独立同行评审",
+    "evidence": [
+      {
+        "path": "runs/bigcode-answer-budget-20261015/development-task-matrix.json",
+        "sha256": "6baa67dea784f89a90c3e8ed6676660102c3fece5ba1151e2baf933cc7537337"
+      },
+      {
+        "path": "runs/bigcode-answer-budget-20261015/combined-generations.jsonl",
+        "sha256": "c7bcd41ca974277673c8468d6849f60bcd1b6ab4a470024a59699f9e562dcdea"
+      },
+      {
+        "path": "runs/bigcode-answer-budget-20261015/cached-generations.json",
+        "sha256": "c141143e2d65be291dd98266c5fcef1f84763cef107ea9fbe6357654f241ca26"
+      },
+      {
+        "path": "runs/bigcode-answer-budget-20261015/decision-freeze.json",
+        "sha256": "248a76c1df31d12ea35085de9bd0ebf787828452d52ce1b52b9b436a1650453f"
+      }
+    ],
+    "raw_metric_sources": {
+      "accuracy": "development-task-matrix.json: $[i].arms.{original,no_trace,reserved}.outcome；48行/48唯一ID，与plan.task_ids一致",
+      "cost": "cached-generations.json中arm=iid的33条 + combined-generations.jsonl中stage=no_trace的15条；reserved两阶段95条；decision-freeze中的lost-call bounds",
+      "additional_hash_review": "October16 manifest.json的14项source_bindings全部与当前bytes匹配；其记录来源commit=a009342bcd2caa002c843ea460fe9744fa38ec0b"
+    },
+    "recomputed": {
+      "independent_exposed_tasks": 48,
+      "counts": {
+        "original": {
+          "success": 4,
+          "failure": 43,
+          "unknown": 1
+        },
+        "no_trace": {
+          "success": 12,
+          "failure": 35,
+          "unknown": 1
+        },
+        "reserved": {
+          "success": 11,
+          "failure": 34,
+          "unknown": 3
+        }
+      },
+      "reserved_minus_original": {
+        "known_pairs": 45,
+        "wins": 7,
+        "losses": 0,
+        "difference_count_bounds": [
+          6,
+          10
+        ],
+        "difference_percentage_point_bounds": [
+          12.5,
+          20.833333333333336
+        ],
+        "matrix_rows_reserved_SFU_columns_control_SFU": [
+          [
+            4,
+            7,
+            0
+          ],
+          [
+            0,
+            34,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      "reserved_minus_no_trace": {
+        "known_pairs": 45,
+        "wins": 6,
+        "losses": 7,
+        "difference_count_bounds": [
+          -2,
+          2
+        ],
+        "difference_percentage_point_bounds": [
+          -4.166666666666666,
+          4.166666666666666
+        ],
+        "matrix_rows_reserved_SFU_columns_control_SFU": [
+          [
+            5,
+            6,
+            0
+          ],
+          [
+            7,
+            27,
+            0
+          ],
+          [
+            0,
+            2,
+            1
+          ]
+        ]
+      },
+      "no_trace": {
+        "calls": 48,
+        "output_tokens": 21520,
+        "maximum_output_tokens": 819,
+        "eos_seen_count": 48,
+        "over_1024_count": 0
+      },
+      "reserved": {
+        "recorded_stage_calls": 95,
+        "recorded_output_tokens": 160258,
+        "all_attempt_output_token_bounds": [
+          160258,
+          161282
+        ],
+        "output_ratio_to_no_trace_bounds": [
+          7.4469330855018585,
+          7.494516728624535
+        ]
+      },
+      "cached_controls": {
+        "calls": 65,
+        "output_tokens": 136070
+      },
+      "new_generation": {
+        "recorded_calls": 126,
+        "recorded_output_tokens": 222402,
+        "lost_attempts": 1,
+        "lost_output_bounds": [
+          0,
+          1024
+        ]
+      }
+    },
+    "formula": "success=[1,1], failure=[0,0], unknown=[0,1]；每任务差界限=[reserved低-control高,reserved高-control低]，全48求和/48。输出成本比=[160258,160258+1024]/21520。",
+    "limitations": [
+      "本次未重算bootstrap",
+      "未重评候选代码或逐一复核评分归档；准确率基于已保存评估标签",
+      "识别界限不是置信区间",
+      "未知657/509/1039保留；丢失运行时间仍未知",
+      "跨日期缓存及联合处理因子使成本和机制解释受到限制"
+    ]
+  },
+  "claim_audit": [
+    {
+      "claim_id": "oct17-partial-record-accounting",
+      "verdict": "SUPPORTED_WITH_SCOPE",
+      "permitted_wording": "October17保存51/96条完整记录、22043输出tokens；1条未匹配active intent、44条后续计划未开始；尚无decision seal或本轮评分结果。",
+      "evidence": "raw_record_recomputation + artifact_verification",
+      "scope": "保存记录的运行账本；不是当前活进程状态、准确率或科研负结果"
+    },
+    {
+      "claim_id": "oct15-delivery-gain-over-original",
+      "verdict": "SUPPORTED_WITH_SCOPE",
+      "permitted_wording": "同48个已暴露BigCodeBench开发任务上，reserved相对original的全队列观察差异界限为+12.50至+20.83个百分点，保留未知后仍为正。",
+      "evidence": "completed_evidence_review",
+      "scope": "自适应开发、Qwen3-4B BF16、固定评估器；token分配、重新prefill和RNG reset为联合处理"
+    },
+    {
+      "claim_id": "oct15-superiority-over-direct-answer",
+      "verdict": "OVERCLAIMED",
+      "permitted_wording": "reserved相对no_trace为6胜7负，全48差异识别界限[-4.17,+4.17]个百分点，优势未建立。",
+      "evidence": "completed_evidence_review",
+      "required_next_evidence": "预先冻结的、更有辨别力且有足够独立任务的比较；不能把单次直接回答称完整budgeted-iid"
+    },
+    {
+      "claim_id": "oct16-cost-diagnosis",
+      "verdict": "SUPPORTED_WITH_SCOPE",
+      "permitted_wording": "既有no_trace48条均在819输出tokens内EOS；reserved输出成本约7.447至7.495倍，未建立其相对直接回答优势。",
+      "evidence": "completed_evidence_review",
+      "scope": "输出token记账；不是等FLOPs、完整延迟或因果延迟比较"
+    },
+    {
+      "claim_id": "oct17-content-or-faithfulness",
+      "verdict": "NOT_VERIFIED",
+      "permitted_wording": "本轮尚未封存评分，没有新的准确率、配对矩阵或faithfulness结论。",
+      "evidence": "raw_record_recomputation.values.absent_artifacts",
+      "required_next_evidence": "已审查兼容的部分封存与缺失处理、完整队列决策、提交后的有界评分；其后仍须排除filler OOD、复制答案线索和日期/运行时混杂"
+    },
+    {
+      "claim_id": "historical-mbpp-confirmation",
+      "verdict": "SUPPORTED_BY_SAVED_REPORT_NOT_RECOMPUTED_HERE",
+      "permitted_wording": "历史冻结180题报告为reasoning118/180、对照107/180，+6.11pp；只能作为单模型、单benchmark、非等计算的已有确认结果引用。",
+      "evidence": [
+        "reports/technical-report-v0.9.md",
+        "AGENTS.md",
+        "docs/claim-ledger.md"
+      ],
+      "scope": "本次未回到该轮逐题原始评分重算；不能称新确认、外部复现、普遍优势、SOTA或机制创新"
+    },
+    {
+      "claim_id": "engineering-and-skill-setup",
+      "verdict": "SUPPORTED_WITH_SCOPE",
+      "permitted_wording": "入口、registry和项目skills足以让接手agent完成仓库证据审查。",
+      "scope": "文本加载和保存数据审查已实际完成；不能推出上游runtime已安装、论文已复现或运行后端已验证"
+    }
+  ],
+  "next_action": {
+    "queue_id": "interruption-disposition",
+    "status": "READY_FOR_BOUNDED_READ_ONLY_DESIGN; EXECUTION_NOT_READY",
+    "task": "撰写并单独审查 October17 中断的部分封存/缺失处理方案，决定现有部分证据能否在不新增生成的情况下进入既有评分。",
+    "suggested_new_artifact": "docs/research-agent/interruption-disposition-proposal.json",
+    "permitted_scope": "下一任务只写经协调的新方案文件；本轮没有创建该文件或实现adapter。",
+    "estimand": "保留原all48、saved_prefix−filler primary、saved_prefix−empty secondary；不按已完成、闭合或成功筛题。",
+    "deliverables": [
+      "绑定本审计所列27个raw artifacts、冻结plan/source/parent hashes；原文件字节不变。",
+      "将96新调用逐key分类为51完整、1丢失intent、44未开始，并为全48三臂144个决策定义可审阅状态。",
+      "原始完整输出的选择结果须按固定规则重放审查；已完成但无可选答案保留失败规则，丢失/未开始保留未知。",
+      "继承saved_prefix509、1039以及657参考无效导致的旧未知，不重试、不重评cached anchor。",
+      "保留新输出[22043,23067]、已记录调用时间和丢失时长未知、重复输入及独立缓存历史成本；不得用完整子组替代全尝试成本。",
+      "定义新interrupt/partial状态和独立只读auditor/最小scoring bridge，拒绝伪造complete/time_budget_exhausted或正常closed session。",
+      "明确 review→新adapter与相关literal/mock contracts→全队列决策封存提交→唯一执行者在原4×12批/144程序/9600driver秒/一次dispatch上限内评分的后续门槛。",
+      "若无法建立可信可评分路径，明确哪些结果不可用并记录处置，避免永久等待或启动新基础设施循环。"
+    ],
+    "compatibility_gap": {
+      "evidence": [
+        "scripts/trace_content.py:audit_seal (lines183–222)",
+        "scripts/trace_content_score.py:verify_generation",
+        "scripts/prepare_trace_content_scores.py:main"
+      ],
+      "finding": "audit_seal要求decision-freeze、无active/session/lock、一个真实closed session，且仅接受complete/time_budget_exhausted及原deadline时间检查；当前这些必要产物缺失。export通过verify_generation调用该audit，因此不能直接消费中断记录。",
+      "implication": "当前旧generator/helper/audit/export没有可直接用的中断封存路径。须另审新adapter；不能修改冻结源码或删日志让旧审计通过。"
+    },
+    "before_any_execution": [
+      "在实际授权Windows宿主重新核查进程、GPU、Git/全部活动Actions和当前私有性",
+      "与现有agent/heartbeat明确唯一执行者和文件所有权",
+      "完成并审查新部分封存方案与兼容bridge；提交决策后才可开放评分"
+    ],
+    "scientific_followup": "完成该证据链后按结果选一个有辨别力的实验；完整budgeted-iid和外部效度仍是P0，本任务不自动授权下一实验。"
+  },
+  "cannot_execute": [
+    {
+      "action": "重启October17 generator/helper、重做丢失或未开始调用、重置四小时预算",
+      "reason": "原绝对deadline已过、no-retry冻结；本轮无模型执行授权。"
+    },
+    {
+      "action": "删除execution.lock/active journals或伪造正常session/seal",
+      "reason": "原始证据有hash绑定；真实closed session不存在，造正常状态会损害证据链。"
+    },
+    {
+      "action": "现在评分或导出隐藏cache",
+      "reason": "本轮明确禁止评分；当前缺committed generation seal和中断兼容路径。"
+    },
+    {
+      "action": "在host执行候选、生成测试或参考程序",
+      "reason": "本轮禁止且仓库规定只能在批准的受限Linux Docker evaluator执行。"
+    },
+    {
+      "action": "访问BigCode final100、MBPP reserve78，或把旧confirmation用于调参/新确认",
+      "reason": "受保护集合与已使用确认集边界仍有效；本次只审计已保存开发证据。"
+    },
+    {
+      "action": "声称当前无进程/无Actions/private=true已验证",
+      "reason": "只读取历史观察，未做本轮实时核查。"
+    },
+    {
+      "action": "新框架、cap/seed sweep、依赖preflight、paid API/GPU或自动任务",
+      "reason": "非当前任务必要步骤且无新增授权；保存数据足够完成本审计。"
+    },
+    {
+      "action": "修改中央PROGRESS/claim ledger/实验源码、提交或推送",
+      "reason": "本轮唯一允许写入为activation-audit.json；集成工作由协调agent处理。"
+    }
+  ],
+  "acceptance": {
+    "explicit_skill_loading": true,
+    "raw_saved_metric_recomputed": true,
+    "immutable_hashes_verified": true,
+    "full_cohort_and_lost_cost_retained": true,
+    "supported_and_unsupported_claims_distinguished": true,
+    "concrete_next_task_identified": true,
+    "live_snapshot_not_treated_as_current_verification": true,
+    "no_missing_tool_block_for_saved_only_audit": true,
+    "execution_or_scoring_authorized_by_this_audit": false
+  }
+}

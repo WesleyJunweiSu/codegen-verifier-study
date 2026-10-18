@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "kind": "manual_handoff_queue_not_a_scheduler",
+  "canonical_progress": "PROGRESS.md",
+  "canonical_handoff": "HANDOFF.zh-CN.md",
+  "runtime_owner": null,
+  "runtime_owner_note": "Agree one owner with existing agents/heartbeat after live checks; this queue does not acquire a runtime lock.",
+  "snapshot_reference": "docs/agent-handoff/status-20261017.json",
+  "tasks": [
+    {
+      "id": "interruption-disposition",
+      "status": "ready_for_read_only_review",
+      "depends_on": [],
+      "skills": ["codegen-research", "experiment-design", "evidence-review"],
+      "inputs": ["runs/bigcode-trace-content-20261017/plan.json", "docs/agent-handoff/status-20261017.json"],
+      "owner_capability": "Repository reader and trusted saved-data analyst; no GPU required",
+      "permitted_edit_scope": "New, agreed recovery proposal/audit files; no original journals, plan, card or frozen source edits",
+      "output": "A separate reviewed partial-seal and missingness design bound to original evidence hashes",
+      "acceptance": ["Recheck current host/Actions/ownership", "Account for complete, lost and never-started calls separately", "Preserve full enrolled cohort and lost-cost uncertainty", "No old generator/helper restart, new budget or fabricated normal seal", "State compatibility gap with existing audit_seal and scoring export"],
+      "next_decision": "Whether existing partial evidence can be sealed and scored without new generation"
+    },
+    {
+      "id": "partial-seal-adapter",
+      "status": "gated_by_review",
+      "depends_on": ["interruption-disposition"],
+      "skills": ["codegen-research", "evidence-review"],
+      "inputs": ["scripts/trace_content.py", "scripts/prepare_trace_content_scores.py"],
+      "owner_capability": "Implementation agent with agreed file ownership",
+      "permitted_edit_scope": "New unbound adapter/auditor, relevant tests and separately reviewed scoring bridge",
+      "output": "Compatible interrupted-run evidence contract and full-cohort decisions, reviewed and committed",
+      "acceptance": ["Original source and raw artifact hashes unchanged", "No fake complete/time_budget_exhausted session", "Meaningful literal/mock contracts for missingness, source binding and scoring gate", "No generated code execution on host and no new model calls"],
+      "next_decision": "Whether the existing bounded scoring workflow can consume the reviewed committed seal"
+    },
+    {
+      "id": "score-existing-partial-evidence",
+      "status": "gated_by_committed_seal_and_runtime_owner",
+      "depends_on": ["partial-seal-adapter"],
+      "skills": ["codegen-research", "evidence-review"],
+      "inputs": ["configs/trace-content-development.json", ".github/workflows/trace-content-score.yml"],
+      "owner_capability": "Single authorized Windows/GitHub execution owner",
+      "permitted_edit_scope": "New reviewed dispatch receipts, scoring outputs and analysis; preserve historical evidence",
+      "output": "All-task S/F/U matrices, paired contrasts, cost/unknown bounds and audited claim updates",
+      "acceptance": ["Recheck authorization, private visibility, active runs and fixed ceilings", "One dispatch, no silent retry", "Only eligible existing development cache", "Missing outputs retained in the denominator", "No protected final/reserve/confirmation use"],
+      "next_decision": "Select one informative next experiment using the completed evidence"
+    },
+    {
+      "id": "nearest-method-comparison",
+      "status": "ready_parallel_read_only_research",
+      "depends_on": [],
+      "skills": ["codegen-research", "research-landscape"],
+      "inputs": ["docs/related-work.md", "docs/autoresearch-integration-20261017.md", "docs/research-agent/upstream-lock.json"],
+      "owner_capability": "Read-only researcher with primary-source access",
+      "permitted_edit_scope": "One agreed new comparison document",
+      "output": "Focused comparison of budgeted sampling, self-repair and evidence-guided verification",
+      "acceptance": ["Actual source/version and method/reproduction depth", "Distinguish evidence acquisition from extra compute", "Identify a baseline or control that changes the next experiment", "No claim of novelty from repository assembly alone"],
+      "next_decision": "Choose the strongest feasible control for the existing content-versus-compute question"
+    },
+    {
+      "id": "next-bounded-experiment",
+      "status": "gated_by_results_and_protocol",
+      "depends_on": ["score-existing-partial-evidence", "nearest-method-comparison"],
+      "skills": ["codegen-research", "experiment-design"],
+      "inputs": ["program.md", "docs/research-direction-v3.md"],
+      "owner_capability": "Research planner; execution assigned separately",
+      "permitted_edit_scope": "New experiment card and future unbound implementation only",
+      "output": "One discriminating experiment with explicit budget, controls and stopping conditions",
+      "acceptance": ["Address unresolved complete budgeted-iid comparison or another justified higher-value decision", "Preserve protected sets", "No automatic multi-framework/seed/cap sweep", "If prior evidence is unscorable, document disposition and revise queue explicitly instead of waiting forever"],
+      "next_decision": "Freeze and implement only the chosen authorized experiment"
+    },
+    {
+      "id": "audited-paper-sections",
+      "status": "available_for_existing_audited_claims",
+      "depends_on": [],
+      "skills": ["codegen-research", "evidence-review", "paper-synthesis"],
+      "inputs": ["docs/claim-ledger.md", "reports/technical-report-v0.9.md"],
+      "owner_capability": "Research writer",
+      "permitted_edit_scope": "New manuscript draft; no historical report rewrite",
+      "output": "Methods/results/limitations draft tied to audited evidence",
+      "acceptance": ["Latest progress overrides historical next-step prose", "No new scores or acceptance claims", "Missing evidence labeled explicitly"],
+      "next_decision": "Identify the smallest remaining evidence gap for the intended claim"
+    }
+  ]
+}

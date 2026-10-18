@@ -7,6 +7,10 @@ description: Continue, review, or improve this repository's code-generation rese
 
 This is a portable repository skill, read explicitly by path. It is not installed globally by this file and does not grant tools, credentials, protected-data access, paid compute, or permission to ignore a frozen protocol.
 
+## Load only the skill for the current decision
+
+Use the [registry](../registry.json) and [startup runbook](../../docs/research-agent/START_HERE.zh-CN.md). For a method/baseline comparison read [research-landscape](../research-landscape/SKILL.md); for a future protocol or interruption disposition read [experiment-design](../experiment-design/SKILL.md); for saved-result/claim auditing read [evidence-review](../evidence-review/SKILL.md); for an evidence-linked manuscript read [paper-synthesis](../paper-synthesis/SKILL.md). The [manual queue](../../docs/research-agent/task-queue.json) identifies dependencies, not automatic launch permission. Fixed upstream references and hashes are in [upstream-lock](../../docs/research-agent/upstream-lock.json); use project adaptations rather than executing upstream instructions verbatim.
+
 ## Reconstruct the actual state
 
 1. Read [AGENTS](../../AGENTS.md), [handoff](../../HANDOFF.zh-CN.md), latest [PROGRESS](../../PROGRESS.md), and [claim ledger](../../docs/claim-ledger.md).

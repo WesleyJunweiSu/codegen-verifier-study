@@ -1,0 +1,386 @@
+{
+  "checked_at_utc": "2026-10-18T02:04:30.054501+00:00",
+  "package": {
+    "ok": true,
+    "scope": "Static packaging only; no runtime/scientific verification",
+    "checked": {
+      "skills": 5,
+      "local_links": 38,
+      "source_files": 12,
+      "tasks": 6
+    },
+    "errors": []
+  },
+  "frozen_bindings": [
+    {
+      "path": "configs/trace-content-development.json",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/trace_content.py",
+      "unchanged": true
+    },
+    {
+      "path": "src/verifier_study/trace_content.py",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_trace_content.py",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/experiment-card.md",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/answer_budget_recovery.py",
+      "unchanged": true
+    },
+    {
+      "path": "src/verifier_study/answer_budget.py",
+      "unchanged": true
+    },
+    {
+      "path": "configs/bigcode-budget-development.json",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/bigcode_budget.py",
+      "unchanged": true
+    },
+    {
+      "path": "src/verifier_study/bigcode_budget.py",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_bigcode_budget.py",
+      "unchanged": true
+    },
+    {
+      "path": "src/verifier_study/generation.py",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-public-enrollment-20261007/enrollment.json",
+      "unchanged": true
+    },
+    {
+      "path": "configs/model-fingerprint.json",
+      "unchanged": true
+    },
+    {
+      "path": "configs/bigcode-assets.json",
+      "unchanged": true
+    },
+    {
+      "path": "docker/bigcode-assets/Dockerfile",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/bigcode_asset_build.py",
+      "unchanged": true
+    },
+    {
+      "path": "docker/bigcode-libraries/Dockerfile",
+      "unchanged": true
+    },
+    {
+      "path": "docker/bigcode-libraries/requirements.txt",
+      "unchanged": true
+    },
+    {
+      "path": "docker/bigcode-libraries/constraints.txt",
+      "unchanged": true
+    },
+    {
+      "path": "vendor/bigcodebench/SOURCE.json",
+      "unchanged": true
+    },
+    {
+      "path": "vendor/bigcodebench/bigcodebench/eval/__init__.py",
+      "unchanged": true
+    },
+    {
+      "path": "vendor/bigcodebench/bigcodebench/eval/utils.py",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/combined-generations.jsonl",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/cached-generations.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/selected-decisions.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/effective-plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/recovery-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_answer_budget_recovery.py",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/generations.jsonl",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/active-call.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/execution.lock",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/session-active.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/progress.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/launch.stdout.log",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/launch.stderr.log",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/launch.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/launcher.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/method-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/experiment-card.md",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/interruption-observation.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/README.md",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/decision-freeze.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/selection-audit.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/generations.jsonl",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-answer-budget-20261015/recovery-01/sessions.jsonl",
+      "unchanged": true
+    },
+    {
+      "path": "configs/answer-budget-development.json",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/answer_budget.py",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_answer_budget.py",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-budget-development-20261010/decision-freeze.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-budget-development-20261010/plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-budget-development-20261010/inputs.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-budget-development-20261010/selected-decisions.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-budget-development-20261010/sessions.jsonl",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-budget-development-20261010/generations.jsonl",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/active-call.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/cached-anchors.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion/private-visibility.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion/started.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion/status.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion-launch.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion.stderr.log",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/completion.stdout.log",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/continuation-state.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/contract-tests-corrected-invocation.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/contract-tests.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/execution.lock",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/generation.stderr.log",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/generation.stdout.log",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/generations.jsonl",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/inputs.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/launch-observation.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/launch-preflight.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/launch.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/method-review.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/plan.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/precommit-format-amendment.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/preparation-execution.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/progress.json",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/resource-checks.jsonl",
+      "unchanged": true
+    },
+    {
+      "path": "runs/bigcode-trace-content-20261017/session-active.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/agent-handoff/incoming-references/autoresearch-integration-20261017.md",
+      "unchanged": true
+    }
+  ],
+  "skill_frontmatter": [
+    {
+      "skill": "codegen-research",
+      "ok": true
+    },
+    {
+      "skill": "research-landscape",
+      "ok": true
+    },
+    {
+      "skill": "experiment-design",
+      "ok": true
+    },
+    {
+      "skill": "evidence-review",
+      "ok": true
+    },
+    {
+      "skill": "paper-synthesis",
+      "ok": true
+    }
+  ],
+  "rejection_checks": [
+    {
+      "case": "changed_source_snapshot",
+      "rejected": true
+    },
+    {
+      "case": "cyclic_task_dependency",
+      "rejected": true
+    },
+    {
+      "case": "path_outside_repository",
+      "rejected": true
+    }
+  ],
+  "ok": true,
+  "scope": "Packaging, original frozen-byte preservation and validator rejection behavior only; no experiment/model/scoring execution."
+}

@@ -1,5 +1,9 @@
 # Codegen Verifier Study
 
+## Project research skills
+
+For research setup or handoff, read [the portable startup runbook](docs/research-agent/START_HERE.zh-CN.md) and [skill registry](skills/registry.json). Explicitly load `codegen-research`, then only the needed research-landscape, experiment-design, evidence-review or paper-synthesis skill. These are project instructions, not globally installed tools. [The manual task queue](docs/research-agent/task-queue.json) points to bounded next work; it is not an execution scheduler. Upstream texts under docs/research-agent/upstream are fixed reference snapshots, not active instructions. Current progress, live checks and frozen protocols govern execution.
+
 ## Current handoff: October17 interruption
 
 Start with [HANDOFF.zh-CN.md](HANDOFF.zh-CN.md) and the portable [project research skill](skills/codegen-research/SKILL.md). Read the latest PROGRESS entry before historical continuation sections. The October17 run was observed interrupted at51/96 saved calls; worker47256/helper8232 absent, original deadline expired, no decision seal or scoring. Original journals still say running/waiting and are preserved as evidence. **Do not restart generate or the completion helper.** A separate reviewed partial-seal/missingness path is required before scoring. See docs/agent-handoff/status-20261017.json; recheck live state because this is a snapshot. Generic resume-missing-keys advice never overrides a frozen no-retry rule or expired budget. Agree one runtime owner for GPU/journals/dispatch; parallel agents use read-only analysis or disjoint editable files. Hash-bound historical files, including Markdown, remain immutable.
