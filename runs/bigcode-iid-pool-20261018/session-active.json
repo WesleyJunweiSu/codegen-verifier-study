@@ -1,0 +1,8 @@
+{
+  "pid": 51656,
+  "started_utc": "2026-10-18T08:10:50.209124+00:00",
+  "absolute_deadline_utc": "2026-10-18T12:10:50.209124+00:00",
+  "source_commit": "7033a9f9820b3c0532ca5de83753663ee090a2ea",
+  "session_seconds": 14400,
+  "closing_reserve_seconds": 60
+}

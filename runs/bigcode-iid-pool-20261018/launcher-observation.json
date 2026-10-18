@@ -1,0 +1,17 @@
+{
+  "launcher_pid": 1364,
+  "worker_pid": 34124,
+  "command": [
+    "C:/Users/Asuka/Documents/techblog/.venv/Scripts/python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "scripts\\iid_pool.py",
+    "generate"
+  ],
+  "started_utc": "2026-10-18T08:10:49.536221+00:00",
+  "ended_utc": "2026-10-18T20:13:53.362329+00:00",
+  "exit_code": 1,
+  "failure_record_present": true,
+  "seal_present": false
+}
