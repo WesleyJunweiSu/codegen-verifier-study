@@ -1,8 +1,7 @@
 {
-  "status": "waiting_for_existing_generation_seal",
-  "time_utc": "2026-10-17T13:11:51.782030+00:00",
-  "generation_limit_seconds": 14400,
-  "completion_pid": 8232,
+  "status": "generation_sealed",
+  "time_utc": "2026-10-18T04:47:23.540515+00:00",
+  "completion_pid": 55248,
   "generation_progress_path": "progress.json",
   "completion_status_path": "completion/status.json",
   "no_automatic_retries": true,
