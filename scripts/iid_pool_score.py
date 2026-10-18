@@ -26,21 +26,26 @@ from bigcode_transport import digest  # noqa: E402
 from verifier_study.iid_pool_scoring import (BATCHES, DRIVER_SECONDS, INVALID_REFERENCE, MAX_PROGRAM_RUNS,  # noqa: E402
                                              SELECTORS, ORACLE, TASKS_PER_BATCH, batches, schedule, task_outcomes)
 
-RUN = "bigcode-iid-pool-20261018"
 WORKFLOW = "iid-pool-score.yml"
 RELEASE = "configs/iid-pool-scoring-release.json"
 PARENT_SCORES = "runs/bigcode-answer-budget-20261015/score-inputs"
+# The release names the run it scores and that run's generator config (inside Docker there is no
+# release file: `run` only needs the payloads).
+_RELEASE = json.loads((ROOT / RELEASE).read_text(encoding="utf-8")) if (ROOT / RELEASE).exists() else {}
+RUN = _RELEASE.get("run_id", "bigcode-iid-pool-20261018")
+CONFIG = _RELEASE.get("config", "configs/iid-pool-development.json")
 REQUIRED_SOURCES = {
-    "scripts/iid_pool.py", "scripts/iid_pool_score.py", "src/verifier_study/iid_pool.py",
-    "src/verifier_study/iid_pool_scoring.py", "src/verifier_study/bigcode_budget.py",
-    "src/verifier_study/bigcode_scoring.py", "src/verifier_study/journal.py",
-    "src/verifier_study/bounded_session.py", "configs/iid-pool-development.json",
+    "scripts/iid_pool.py", "scripts/iid_pool_score.py", "scripts/keep_awake.py", "scripts/launch_bounded.py",
+    "src/verifier_study/iid_pool.py", "src/verifier_study/iid_pool_scoring.py",
+    "src/verifier_study/bigcode_budget.py", "src/verifier_study/bigcode_scoring.py",
+    "src/verifier_study/journal.py", "src/verifier_study/bounded_session.py",
+    "configs/iid-pool-development.json", CONFIG,
     "scripts/bigcode_transport.py", "scripts/bigcode_scoring_runtime.py",
     "scripts/bigcode_selected_scorer.py", "scripts/bigcode_synthetic_preflight.py",
     "scripts/answer_budget_real_score.py", "configs/answer-budget-scoring-release.json",
     "tests/test_iid_pool.py", "tests/test_iid_pool_scoring.py",
     "docker/iid-pool/Dockerfile", ".github/workflows/iid-pool-score.yml",
-    "runs/bigcode-iid-pool-20261018/experiment-card.md",
+    "runs/bigcode-iid-pool-20261018/experiment-card.md", "runs/%s/experiment-card.md" % RUN,
 }
 SEALED = ("plan.json", "inputs.json", "cached-pool.json", "method-review.json", "generations.jsonl",
           "sessions.jsonl", "selected-decisions.json", "pool-manifest.json", "decision-freeze.json")
@@ -62,26 +67,30 @@ def _lines(path):
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x] if path.exists() else []
 
 
-def verify_generation(root=ROOT, require_committed=False, out=None):
+def verify_generation(root=ROOT, require_committed=False, out=None, config=None):
     """Hash and replay audit of a normally sealed generation; no tokenizer, no hidden data.
 
     An interrupted run (no seal, or a failure record) is refused here and needs
-    the separately reviewed recovery path in skills/interruption-recovery.
+    the separately reviewed recovery path in skills/interruption-recovery. A
+    continuation run's frozen prior rows are verified and replayed with its own.
     """
     import iid_pool as gen
     from verifier_study.iid_pool import decisions, pool_manifest
-    out = Path(out or Path(root) / "runs" / RUN)
+    gen.configure(config or CONFIG, Path(root))
+    out = Path(out or Path(root) / "runs" / gen.CFG["run_id"])
     if not (out / "decision-freeze.json").exists():
         raise ValueError("generation_not_sealed")
     for name in LIVE:
         if (out / name).exists():
             raise ValueError("live_or_failed_generation:" + name)
     plan, inputs, cached = gen.verified(require_committed, Path(root), out)
+    prior = gen.prior_rows(out)
     seal = json.loads((out / "decision-freeze.json").read_text(encoding="utf-8"))
     rows = _lines(out / "generations.jsonl")
     if seal["status"] not in ("complete", "time_budget_exhausted") or seal["hidden_labels_read"] is not False:
         raise ValueError("seal_status")
     expected = {"plan_sha256": sha(out / "plan.json"), "cached_sha256": plan["cached_sha256"],
+                "prior_sha256": plan.get("prior_sha256"), "prior_calls": len(prior),
                 "decisions_sha256": sha(out / "selected-decisions.json"),
                 "pool_manifest_sha256": sha(out / "pool-manifest.json"),
                 "generation_sha256": sha(out / "generations.jsonl") if rows else None,
@@ -91,12 +100,14 @@ def verify_generation(root=ROOT, require_committed=False, out=None):
     chosen = json.loads((out / "selected-decisions.json").read_text(encoding="utf-8"))
     manifest = json.loads((out / "pool-manifest.json").read_text(encoding="utf-8"))
     ids = plan["task_ids"]
-    if chosen != decisions(gen.CFG, ids, cached, rows) or manifest != pool_manifest(gen.CFG, ids, cached, rows):
+    everything = prior + rows
+    if chosen != decisions(gen.CFG, ids, cached, everything) or manifest != pool_manifest(gen.CFG, ids, cached, everything):
         raise ValueError("decision_replay_mismatch")
     sessions = _lines(out / "sessions.jsonl")
     if len(sessions) != 1 or sessions[0]["status"] != seal["status"]:
         raise ValueError("session_record")
-    bindings = {"runs/%s/%s" % (RUN, n): sha(out / n) for n in SEALED}
+    sealed = SEALED + (("prior-pool.json",) if prior else ())
+    bindings = {"runs/%s/%s" % (plan["run_id"], n): sha(out / n) for n in sealed}
     if require_committed:
         for name in bindings:
             committed(root, name)

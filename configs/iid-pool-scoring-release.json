@@ -1,10 +1,10 @@
 {
   "status": "iid_pool_scoring_ready",
-  "run_id": "bigcode-iid-pool-20261018",
-  "card": "runs/bigcode-iid-pool-20261018/experiment-card.md",
+  "run_id": "bigcode-iid-pool-20261018-c1",
+  "card": "runs/bigcode-iid-pool-20261018-c1/experiment-card.md",
   "source_sha256": {
     ".dockerignore": "6357fcdd30b77a3140d84533f7c73047b3651d7cf720e9990bc0c558e7fc8439",
-    ".github/workflows/iid-pool-score.yml": "ac3f71d9e0cb28713a52f250ee6416b91373ff129afb7536dbc508f43429cab5",
+    ".github/workflows/iid-pool-score.yml": "adbb7520a1f91786be55c0c414aac79a536da2d4094ab24a585c50a8eaf11dc1",
     "configs/answer-budget-scoring-release.json": "de62ed4d924d2a6617d48e493baa6751dc0870b7cc45f249bfeae608430a4a19",
     "configs/bigcode-assets.json": "4e0fcca2e9611b0e49d3ab5467f2ceb6ff40d43abd80639a6cd4f6fedd17b6a3",
     "configs/bigcode-scoring-release.json": "b3a8715396cfbb7246cc5e7b6fd5c44605c5f19411afed7fdd374fb65b6e3b03",
@@ -20,8 +20,10 @@
     "scripts/bigcode_selected_scorer.py": "74f516ecd2a3971a9a6a8ef06cdacff50ad7b992453a5b58d0263896ffd95988",
     "scripts/bigcode_synthetic_preflight.py": "35b57f5c49e609d76a6c7671e8ce936dfa9b98aad7412e262d162fc8fecf5e28",
     "scripts/bigcode_transport.py": "54c74ec76ad0d529ad3669b875ebd3d306b1373ac36d564e8c7e8e47ac1fc4de",
-    "scripts/iid_pool.py": "d47a2817dfbe315ff73408bcced77dc1372f4ed7f6a0a3a0bc3ed674f88a3a7d",
-    "scripts/iid_pool_score.py": "0371a5682ae489a702431499a9fef8b6a64ed0a11c50c280a87d69ed5a6fb6c2",
+    "scripts/iid_pool.py": "d17330cf9763cca584756b63a2b76ea51be5a029257ee957ba3a547a927dafa2",
+    "scripts/iid_pool_score.py": "5a7f82caa2c25dafa03a7b9f1b94849baa9c029cbc6c095c92cc433d8b0645db",
+    "scripts/keep_awake.py": "e65ca25ec37ba10ee542cda99c37fe0fde8a0fac914512f1fdd09cff6608c4aa",
+    "scripts/launch_bounded.py": "9dfad9a421b98496f217de5c27256b464a98423cd541d797a8346a2a89cfe426",
     "scripts/run_tests.py": "41bbe6e0cba55859745fed620602defa8d15694996755494e3e4a30b7a0b1f25",
     "src/verifier_study/bigcode_budget.py": "8c9c5211efb8219cb82233f696bf9bae274c84c82cd219760dfdd66e3ae14ea5",
     "src/verifier_study/bigcode_scoring.py": "22de3a5ad266bfa1eb34203d811b550b1b48c3c7400babb7462c1d3e835828fe",
@@ -29,8 +31,8 @@
     "src/verifier_study/iid_pool.py": "e5e919bff5204021d28db07a77501d8690efb88d62c93e85b69d6d733aeeccb4",
     "src/verifier_study/iid_pool_scoring.py": "3dbc67899c416148440f0bf3f222d0327ba6ade092518bdd9eaf93eba1088195",
     "src/verifier_study/journal.py": "2b1a0d73b45b9da5a5bedb564382d052ea0674b810da17abe2f7db82e74f1292",
-    "tests/test_iid_pool.py": "f0df63e0777d269767624041f8fc993fe6316e1c554dd99a3755ade4cb4dabad",
-    "tests/test_iid_pool_scoring.py": "075c70d0ac722a62922d4dfa17a87d1eab4006532cab91835e0c593596f70e53",
+    "tests/test_iid_pool.py": "70aa66928971a1354eb697880fc9ccb421eb15efdfffed68a5e73cef15b0ec21",
+    "tests/test_iid_pool_scoring.py": "2c0da4d07a935ea59a17b3aa766cefb336cbd826e993d20312ee99959816a2c5",
     "vendor/bigcodebench/SOURCE.json": "03af67ad7177e01f17c25f395226973c9114765351523f324ae7cf153efdc416"
   },
   "reused_integration_summary": "runs/bigcode-batch-integration-20261013/attempt-1/summary.json",
@@ -64,5 +66,29 @@
     "workflow_dispatches_max": 1,
     "automatic_retries": 0,
     "paid_gpu_api_spend": 0
+  },
+  "config": "configs/iid-pool-development-c1.json",
+  "prior_run": {
+    "run_id": "bigcode-iid-pool-20261018",
+    "state": "failed_recorded (FinalizationDeadline after host sleep)",
+    "rows_reused_as_prior_pool": 64
+  },
+  "refrozen": {
+    "utc": "2026-10-18T23:47:01+00:00",
+    "archive": "configs/iid-pool-scoring-release-v1-20261018-prelaunch.json",
+    "archive_sha256": "b95c9f020916644b13d2d92f6842052940dd5e87a9edddd1ff33e972be5cd23d",
+    "previous_head": "f63948de0f64305c471d16ed21cccb29d67a0b31",
+    "changed": [
+      ".github/workflows/iid-pool-score.yml",
+      "scripts/iid_pool.py",
+      "scripts/iid_pool_score.py",
+      "tests/test_iid_pool.py",
+      "tests/test_iid_pool_scoring.py"
+    ],
+    "added": [
+      "scripts/keep_awake.py",
+      "scripts/launch_bounded.py"
+    ],
+    "reason": "October18 generation interrupted by host sleep (failed_recorded). Release now names the continuation run bigcode-iid-pool-20261018-c1, its config and card; scorer verifies prior-pool.json and replays prior+new rows; keep_awake launcher added. Program ceilings, batches, selectors, analysis and anchors unchanged."
   }
 }

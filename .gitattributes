@@ -83,3 +83,4 @@ docs/research-agent/upstream/** -text
 docker/iid-pool/Dockerfile -text
 .github/workflows/iid-pool-score.yml -text
 runs/bigcode-iid-pool-20261018/** -text
+runs/bigcode-iid-pool-20261018-c1/** -text

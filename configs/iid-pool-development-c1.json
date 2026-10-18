@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-iid-pool-20261018-c1",
+  "card": "runs/bigcode-iid-pool-20261018-c1/experiment-card.md",
+  "parent_run": "bigcode-budget-development-20261010",
+  "parent_config": "configs/bigcode-budget-development.json",
+  "parent_config_sha256": "5f0981674a2841065b64d42975dbc020bf056c5e2f6035b91071651cc19481a7",
+  "parent_plan_sha256": "7bff98b91fd089ca4dafd501200bebacd8d77d7d46876d47f6dfe9fff5caad8b",
+  "parent_inputs_sha256": "56538e261109327460cc9f287424a1a5df10ca2dd1f0c10bd59da11023e2a785",
+  "parent_generations_sha256": "a81bf4986f8f5d1ba9c3869d7c17e99182b0a6d085bd213ea3b26434e8609842",
+  "anchor_run": "bigcode-answer-budget-20261015",
+  "anchor_matrix": "runs/bigcode-answer-budget-20261015/development-task-matrix.json",
+  "anchor_matrix_sha256": "6baa67dea784f89a90c3e8ed6676660102c3fece5ba1151e2baf933cc7537337",
+  "anchor_arms": {
+    "reasoning": "original",
+    "single_shot": "no_trace"
+  },
+  "seed_namespace": "bigcode-hard-v0.1.4/dev-v1",
+  "model": "Qwen/Qwen3-4B",
+  "model_path": "C:/Users/Asuka/Documents/techblog/models/Qwen3-4B",
+  "fingerprint": "configs/model-fingerprint.json",
+  "dtype": "bfloat16",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.13.0",
+    "accelerate": "1.14.0",
+    "tokenizers": "0.22.2"
+  },
+  "python": "3.12.14",
+  "limits": {
+    "output_per_task": 4096,
+    "calls_per_task": 32,
+    "max_new_calls": 1536,
+    "max_new_output_tokens": 196608,
+    "session_seconds": 14400,
+    "closing_reserve_seconds": 60,
+    "soft_call_seconds": 300,
+    "call_hard_grace_seconds": 15,
+    "heartbeat_seconds": 15,
+    "gpu_minimum_free_mib": 9216,
+    "context_tokens": 40960,
+    "paid_gpu_api_spend": 0,
+    "automatic_retries": 0
+  },
+  "order": "Round-major: call index i for every task in enrollment order before index i+1; each task stops at 4096 output tokens or 32 calls. Cached parent index-0 samples count toward the task budget. Selection never stops sampling. Prior-run rows are the first calls of this schedule and count toward every budget.",
+  "selectors": [
+    "s1_first_eligible",
+    "s2_ast_cluster",
+    "s3_seeded_random"
+  ],
+  "selector_notes": "Visible-only, no candidate execution. S1 first eligible by call index; S2 largest cluster by normalized AST (comments/docstrings/formatting removed, identifiers kept), ties to the lowest first call index; S3 seed_for(cfg, task, 'selector-s3', 0) mod eligible count. S1 is fixed once an eligible sample exists; S2/S3 need a finished pool, otherwise generation_incomplete (unknown).",
+  "scoring": {
+    "status": "frozen before generation: configs/iid-pool-scoring-release.json (hash recorded in plan.json)",
+    "primary": "paired success difference anchor reasoning (October15 original) minus S2 over all 48, unknowns retained",
+    "diagnostic": "pool-oracle coverage, never reported as selected accuracy"
+  },
+  "prior_run": {
+    "run_id": "bigcode-iid-pool-20261018",
+    "plan_sha256": "35862bbe203790b8b22be88c34b20f401855c458ff6c7cf91c8849378ca7a899",
+    "generations_sha256": "34436ce1e66e4c727477d46db7d79002b6432d42e5aa50cc35d625da07ad3e9a",
+    "failure_sha256": "5ffa0a9a43cc59d350801b02387a1e01a6b66e190152e3e83ce93a2303ee3d00",
+    "samples": 64,
+    "output_tokens": 28167,
+    "disposition": "Interrupted 2026-10-18: host slept from about 08:31Z to 20:13Z during call 64 (BigCodeBench/199 index 2), the 14400 s session expired, close() recorded FinalizationDeadline. All 64 saved rows are reused as a validated prefix of this schedule, including the sleep-truncated call 64 (354 tokens, ineligible), which stays charged to task 199. The prior run is not restarted and its budget is not reset."
+  }
+}

@@ -3,7 +3,7 @@
   "kind": "manual_handoff_queue_not_a_scheduler",
   "canonical_progress": "PROGRESS.md",
   "canonical_handoff": "HANDOFF.zh-CN.md",
-  "runtime_owner": null,
+  "runtime_owner": "Junwei (Windows host terminal)",
   "runtime_owner_note": "Agree one owner with existing agents/heartbeat after live checks; this queue does not acquire a runtime lock.",
   "snapshot_reference": "docs/agent-handoff/status-20261017.json",
   "tasks": [
@@ -118,7 +118,7 @@
     },
     {
       "id": "next-bounded-experiment",
-      "status": "awaiting_user_choice",
+      "status": "in_progress",
       "depends_on": [
         "score-existing-partial-evidence",
         "nearest-method-comparison"
@@ -141,7 +141,8 @@
         "If prior evidence is unscorable, document disposition and revise queue explicitly instead of waiting forever"
       ],
       "next_decision": "Freeze and implement only the chosen authorized experiment",
-      "note_2026_10_18": "Default: P0 budget-matched independent-sampling pool on development48 via BoundedSession. Alternatives: finish the empty arm only under a new run id; redesign filler so prefill cannot hit the soft wall."
+      "note_2026_10_18": "Default: P0 budget-matched independent-sampling pool on development48 via BoundedSession. Alternatives: finish the empty arm only under a new run id; redesign filler so prefill cannot hit the soft wall.",
+      "note_2026_10_19": "P0 iid pool chosen. First run bigcode-iid-pool-20261018 interrupted by host sleep (64 rows saved). Continuation run bigcode-iid-pool-20261018-c1 prepared with frozen prior rows; awaiting owner approve/launch. Scoring release re-frozen for c1 before generation."
     },
     {
       "id": "audited-paper-sections",
