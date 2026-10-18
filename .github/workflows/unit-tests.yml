@@ -6,6 +6,9 @@ name: CPU contract tests
 on:
   push:
     branches: ["**"]
+    # The completion helpers refuse to dispatch scoring while any Actions run is
+    # active, and their own commits only touch runs/; never queue this suite on them.
+    paths-ignore: ["runs/**"]
   pull_request:
 
 permissions:
