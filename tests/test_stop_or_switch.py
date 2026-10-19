@@ -120,3 +120,22 @@ class RealFormatIntegrationTest(unittest.TestCase):
                 self.assertEqual(sum(r['accuracy']['policy'].values()), 48)
                 continued = [x for x in r['rows'] if x['branch'] == 'continue']
                 self.assertTrue(all(x['arms']['policy'] == x['arms']['reserved'] for x in continued))
+
+
+class SealedPoolConsistencyTest(unittest.TestCase):
+    """At the full 4096 budget the subset S2 must reproduce the sealed c1 S2 decision (no scores read)."""
+
+    def test_full_budget_reproduces_sealed_s2(self):
+        from verifier_study.iid_pool import pool, select
+        run = ROOT / 'runs/bigcode-iid-pool-20261018-c1'
+        if not (run / 'decision-freeze.json').exists():
+            self.skipTest('c1 not sealed')
+        ids = [r['task_id'] for r in json.loads((ROOT / 'runs/bigcode-answer-budget-20261015/development-task-matrix.json').read_text())]
+        rows = [json.loads(l) for l in (run / 'generations.jsonl').read_text().splitlines() if l.strip()]
+        pools = pool(CFG, ids, json.loads((run / 'cached-pool.json').read_text()), json.loads((run / 'prior-pool.json').read_text()) + rows)
+        sealed = {d['task_id']: d for d in json.loads((run / 'selected-decisions.json').read_text()) if d['selector'] == 's2_ast_cluster'}
+        for tid in ids:
+            subset, _, determined = budget_subset(pools[tid]['samples'], 4096, pools[tid]['complete'])
+            self.assertTrue(determined)
+            choice = select(CFG, tid, {'samples': subset, 'complete': True})['s2_ast_cluster']
+            self.assertEqual(choice['selected_call_index'], sealed[tid]['selected_call_index'], tid)

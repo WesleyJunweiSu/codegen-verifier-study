@@ -23,6 +23,11 @@ Written with the [evidence-review](../skills/evidence-review/SKILL.md) and [expe
 4. **c1 input path (prospective amendment).** Set to the per-task matrix that `scripts/analyze_iid_pool.py` (PR #4) writes, before any c1 scoring; contrasts, grid and curves unchanged.
 5. **Correlated cells in bounds (code, fixed).** Bounding policy and `reserved` independently would have widened the primary interval on continued tasks with an unknown outcome. Those rows now contribute exactly zero. Other contrasts stay independently bounded, which is valid but can be wider than sharp; this is documented.
 
+## Re-check after the c1 seal (merge of main cb18ed2)
+
+- The sealed c1 pools load through the frozen `pool()` validation: 406 new rows, 503 samples, all 48 pools complete, so every switched subset at 3072 tokens is determined.
+- At the full 4096 budget, S2 on the budget subset reproduces the sealed c1 S2 decision for all 48 tasks (new test). No c1 score existed or was read.
+
 ## Unresolved
 
 - n is 48 tasks with about 10 expected switches; any phase-2 outcome is adaptive development evidence and likely inconclusive.
