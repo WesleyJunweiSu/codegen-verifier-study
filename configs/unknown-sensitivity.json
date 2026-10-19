@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "purpose": "Prespecified mixture-missingness sensitivity analysis for unknown task-arm outcomes (task C, 2026-10-19). Saved-data only; adds a reporting layer to frozen contrasts and changes no scored outcome, decision or primary bound.",
+  "method": "src/verifier_study/missingness_sensitivity.py; simplified covariate-free adaptation of Rubinstein, Agniel, Han, Horvitz-Lennon, Normand, arXiv:2411.16902",
+  "lambda_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261019,
+    "lambdas": [
+      0.0,
+      0.2,
+      1.0
+    ]
+  },
+  "curves": {
+    "all_unknown_eligible": {
+      "role": "primary",
+      "eligible_reasons": null,
+      "note": "Any unknown cell may be informative."
+    },
+    "generation_unknowns_only": {
+      "role": "secondary",
+      "eligible_reasons": [
+        "incomplete_generation"
+      ],
+      "note": "Evaluator-level unknowns (invalid_reference, scorer_infrastructure_or_missing_result) are forced to stratified MAR; only generation-level unknowns may be informative. Requires per-cell reasons; skipped when the input has none."
+    }
+  },
+  "analyses": [
+    {
+      "id": "october15-answer-budget",
+      "matrix": "runs/bigcode-answer-budget-20261015/development-task-matrix.json",
+      "format": "arms",
+      "contrasts": [
+        [
+          "reserved",
+          "original",
+          "primary"
+        ],
+        [
+          "reserved",
+          "no_trace",
+          "secondary"
+        ]
+      ]
+    },
+    {
+      "id": "october17-trace-content",
+      "matrix": "runs/bigcode-trace-content-20261017/development-task-matrix.json",
+      "format": "arms",
+      "contrasts": [
+        [
+          "saved_prefix",
+          "filler",
+          "primary"
+        ],
+        [
+          "saved_prefix",
+          "empty",
+          "secondary"
+        ]
+      ]
+    },
+    {
+      "id": "iid-pool-c1",
+      "matrix": null,
+      "format": "task_results",
+      "contrasts": [
+        [
+          "original",
+          "s2_ast_cluster",
+          "primary"
+        ],
+        [
+          "original",
+          "s1_first_eligible",
+          "secondary"
+        ],
+        [
+          "original",
+          "s3_seeded_random",
+          "secondary"
+        ],
+        [
+          "no_trace",
+          "s2_ast_cluster",
+          "secondary"
+        ]
+      ],
+      "note": "Frozen before iid pool c1 scoring. Input is the committed output of src/verifier_study/iid_pool_scoring.aggregate (its task_results list); its path is recorded here by an amendment commit before scoring, without changing contrasts, grid or curves. Pending until then."
+    }
+  ],
+  "interpretation_rules": [
+    "lambda = 1 reproduces the existing worst-case identification bounds; lambda = 0 is a stratified missing-at-random point estimate, not a primary result.",
+    "Breakdown lambda is the smallest grid value whose interval contains zero; it is a tipping-point summary, not a significance test.",
+    "Bootstrap endpoints are descriptive task-resampling sensitivity, not confidence-set coverage.",
+    "No grid value, curve or contrast is added or dropped after seeing these curves."
+  ]
+}

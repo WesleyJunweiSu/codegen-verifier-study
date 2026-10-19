@@ -166,8 +166,62 @@
         "Missing evidence labeled explicitly"
       ],
       "next_decision": "Identify the smallest remaining evidence gap for the intended claim"
+    },
+    {
+      "id": "unknown-sensitivity-bounds",
+      "status": "done_saved_only_prospective_for_c1",
+      "depends_on": [
+        "score-existing-partial-evidence"
+      ],
+      "skills": [
+        "codegen-research",
+        "evidence-review"
+      ],
+      "inputs": [
+        "docs/unknown-sensitivity-design.md",
+        "configs/unknown-sensitivity.json",
+        "scripts/analyze_unknown_sensitivity.py"
+      ],
+      "owner_capability": "Saved-data analyst; no GPU",
+      "permitted_edit_scope": "New analysis files only; an amendment recording the c1 input path before c1 scoring",
+      "output": "Mixture-missingness sensitivity curves for every frozen paired contrast",
+      "acceptance": [
+        "lambda = 1 equals the frozen worst-case bounds",
+        "No contrast, grid value or curve added after seeing curves",
+        "October15/17 labelled retrospective",
+        "c1 applied unchanged after its committed analysis"
+      ],
+      "next_decision": "Apply to iid pool c1 once its analysis is committed",
+      "note_2026_10_19": "Owner chose tasks A and C on 2026-10-19 (Larry Han group alignment). Method: simplified Rubinstein-Agniel-Han et al. arXiv:2411.16902."
+    },
+    {
+      "id": "reasoning-stop-or-switch",
+      "status": "phase1_done_phase2_needs_gpu_after_iid_c1",
+      "depends_on": [
+        "next-bounded-experiment"
+      ],
+      "skills": [
+        "codegen-research",
+        "experiment-design"
+      ],
+      "inputs": [
+        "docs/reasoning-survival-design.md",
+        "docs/reasoning-survival-phase1.md",
+        "configs/reasoning-survival-development.json"
+      ],
+      "owner_capability": "Phase 1 and 3 saved-data analyst; phase 2 single Windows runtime owner",
+      "permitted_edit_scope": "New run card, config and unbound generator for phase 2; new analysis files for phase 3",
+      "output": "Censoring-aware conformal stop-or-switch rule and its offline accuracy against fixed allocations at 4096",
+      "acceptance": [
+        "Phase 2 memory measurement before freezing an 8192 cap",
+        "BoundedSession + launch_bounded, owner approval, no retry",
+        "Policy choices cross-fitted by task and frozen before labels",
+        "Full-48 paired outcomes with unknowns; development evidence only"
+      ],
+      "next_decision": "Freeze the phase-2 card after iid pool c1 is sealed and scored",
+      "note_2026_10_19": "Phase 1: 48 unique traces (reserved_reason are exact prefix replays), none close before 1024, 9 by 3072, 16 by 4096. Method link: Wang, Levis, Yang, Han arXiv:2605.06581."
     }
   ],
   "state": "state/current.json",
-  "updated_utc": "2026-10-18T05:10:00+00:00"
+  "updated_utc": "2026-10-19T01:45:00+00:00"
 }

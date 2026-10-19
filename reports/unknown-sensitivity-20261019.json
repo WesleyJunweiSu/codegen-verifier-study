@@ -1,0 +1,873 @@
+{
+ "analyses": [
+  {
+   "arm_bounds": {
+    "no_trace": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.2553191489361702,
+      "tasks": 48,
+      "upper": 0.2553191489361702
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.25,
+      "tasks": 48,
+      "upper": 0.2708333333333333
+     }
+    },
+    "original": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.0851063829787234,
+      "tasks": 48,
+      "upper": 0.0851063829787234
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.08333333333333333,
+      "tasks": 48,
+      "upper": 0.10416666666666667
+     }
+    },
+    "reserved": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.24444444444444444,
+      "tasks": 48,
+      "upper": 0.24444444444444444
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.22916666666666666,
+      "tasks": 48,
+      "upper": 0.2916666666666667
+     }
+    }
+   },
+   "contrasts": [
+    {
+     "curves": {
+      "all_unknown_eligible": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": 0.06382978723404258,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.26962174940898337
+        },
+        "0.2": {
+         "lower_2_5": 0.04786094418915204,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.27728174603174605
+        },
+        "1.0": {
+         "lower_2_5": 0.02083333333333333,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3333333333333333
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 0,
+         "lam": 0.05,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 0,
+         "lam": 0.1,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 0,
+         "lam": 0.2,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 1,
+         "lam": 0.3,
+         "lower": 0.13720641373080397,
+         "tasks": 48,
+         "upper": 0.1735431201829749
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 2,
+         "lam": 0.5,
+         "lower": 0.13211382113821138,
+         "tasks": 48,
+         "upper": 0.19081954294720252
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 3,
+         "lam": 0.75,
+         "lower": 0.1285569105691057,
+         "tasks": 48,
+         "upper": 0.2065602836879433
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 4,
+         "lam": 1.0,
+         "lower": 0.12500000000000003,
+         "tasks": 48,
+         "upper": 0.20833333333333334
+        }
+       ],
+       "breakdown_lambda": null,
+       "role": "primary"
+      },
+      "generation_unknowns_only": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": 0.06382978723404258,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.26962174940898337
+        },
+        "0.2": {
+         "lower_2_5": 0.06382978723404258,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.26962174940898337
+        },
+        "1.0": {
+         "lower_2_5": 0.06382978723404255,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.2916666666666667
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.05,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.1,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.2,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.3,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.5,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.75,
+         "lower": 0.15626669741874724,
+         "tasks": 48,
+         "upper": 0.15626669741874724
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 1,
+         "lam": 1.0,
+         "lower": 0.15270978684964157,
+         "tasks": 48,
+         "upper": 0.1735431201829749
+        }
+       ],
+       "breakdown_lambda": null,
+       "role": "secondary"
+      }
+     },
+     "name": "reserved_minus_original",
+     "role": "primary"
+    },
+    {
+     "curves": {
+      "all_unknown_eligible": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.16666666666666666,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.14331204026325975
+        },
+        "0.2": {
+         "lower_2_5": -0.17021276595744683,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.15241228070175442
+        },
+        "1.0": {
+         "lower_2_5": -0.18750000000000003,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.20833333333333337
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 0,
+         "lam": 0.05,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 0,
+         "lam": 0.1,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 0,
+         "lam": 0.2,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 1,
+         "lam": 0.3,
+         "lower": -0.028998316498316523,
+         "tasks": 48,
+         "upper": 0.003561322444301143
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 2,
+         "lam": 0.5,
+         "lower": -0.034090909090909116,
+         "tasks": 48,
+         "upper": 0.020606776989755687
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 3,
+         "lam": 0.75,
+         "lower": -0.03787878787878791,
+         "tasks": 48,
+         "upper": 0.03634751773049643
+        },
+        {
+         "eligible_unknown_cells": 4,
+         "informative_cells": 4,
+         "lam": 1.0,
+         "lower": -0.041666666666666685,
+         "tasks": 48,
+         "upper": 0.04166666666666664
+        }
+       ],
+       "breakdown_lambda": 0.3,
+       "role": "primary"
+      },
+      "generation_unknowns_only": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.16666666666666666,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.14331204026325975
+        },
+        "0.2": {
+         "lower_2_5": -0.16666666666666666,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.14331204026325975
+        },
+        "1.0": {
+         "lower_2_5": -0.16770094562647755,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.16049469719253526
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.05,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.1,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.2,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.3,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.5,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 0,
+         "lam": 0.75,
+         "lower": -0.013484132101153401,
+         "tasks": 48,
+         "upper": -0.013484132101153401
+        },
+        {
+         "eligible_unknown_cells": 1,
+         "informative_cells": 1,
+         "lam": 1.0,
+         "lower": -0.01727201088903219,
+         "tasks": 48,
+         "upper": 0.003561322444301143
+        }
+       ],
+       "breakdown_lambda": 1.0,
+       "role": "secondary"
+      }
+     },
+     "name": "reserved_minus_no_trace",
+     "role": "secondary"
+    }
+   ],
+   "id": "october15-answer-budget",
+   "input": "runs/bigcode-answer-budget-20261015/development-task-matrix.json",
+   "input_sha256": "6baa67dea784f89a90c3e8ed6676660102c3fece5ba1151e2baf933cc7537337",
+   "status": "analysed",
+   "tasks": 48,
+   "unknown_cells": {
+    "no_trace": 1,
+    "original": 1,
+    "reserved": 3
+   }
+  },
+  {
+   "arm_bounds": {
+    "empty": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.08,
+      "tasks": 48,
+      "upper": 0.08
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.041666666666666664,
+      "tasks": 48,
+      "upper": 0.5208333333333334
+     }
+    },
+    "filler": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.08333333333333333,
+      "tasks": 48,
+      "upper": 0.08333333333333333
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.041666666666666664,
+      "tasks": 48,
+      "upper": 0.5416666666666666
+     }
+    },
+    "saved_prefix": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.24444444444444444,
+      "tasks": 48,
+      "upper": 0.24444444444444444
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.22916666666666666,
+      "tasks": 48,
+      "upper": 0.2916666666666667
+     }
+    }
+   },
+   "contrasts": [
+    {
+     "curves": {
+      "all_unknown_eligible": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.010557045611393473,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3361111111111111
+        },
+        "0.2": {
+         "lower_2_5": -0.11538461538461538,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3905495169082129
+        },
+        "1.0": {
+         "lower_2_5": -0.47916666666666674,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3958333333333335
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 27,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": 0.16215277777777792,
+         "tasks": 48,
+         "upper": 0.16215277777777792
+        },
+        {
+         "eligible_unknown_cells": 27,
+         "informative_cells": 1,
+         "lam": 0.05,
+         "lower": 0.14131944444444458,
+         "tasks": 48,
+         "upper": 0.17881944444444461
+        },
+        {
+         "eligible_unknown_cells": 27,
+         "informative_cells": 2,
+         "lam": 0.1,
+         "lower": 0.12048611111111125,
+         "tasks": 48,
+         "upper": 0.19548611111111125
+        },
+        {
+         "eligible_unknown_cells": 27,
+         "informative_cells": 5,
+         "lam": 0.2,
+         "lower": 0.05798611111111126,
+         "tasks": 48,
+         "upper": 0.21585648148148162
+        },
+        {
+         "eligible_unknown_cells": 27,
+         "informative_cells": 8,
+         "lam": 0.3,
+         "lower": -0.0027777777777776382,
+         "tasks": 48,
+         "upper": 0.22280092592592607
+        },
+        {
+         "eligible_unknown_cells": 27,
+         "informative_cells": 13,
+         "lam": 0.5,
+         "lower": -0.09537037037037022,
+         "tasks": 48,
+         "upper": 0.23437500000000014
+        },
+        {
+         "eligible_unknown_cells": 27,
+         "informative_cells": 20,
+         "lam": 0.75,
+         "lower": -0.22499999999999984,
+         "tasks": 48,
+         "upper": 0.25000000000000017
+        },
+        {
+         "eligible_unknown_cells": 27,
+         "informative_cells": 27,
+         "lam": 1.0,
+         "lower": -0.31249999999999983,
+         "tasks": 48,
+         "upper": 0.25000000000000017
+        }
+       ],
+       "breakdown_lambda": 0.3,
+       "role": "primary"
+      },
+      "generation_unknowns_only": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.010557045611393473,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3361111111111111
+        },
+        "0.2": {
+         "lower_2_5": -0.10051406926406929,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3584314408452338
+        },
+        "1.0": {
+         "lower_2_5": -0.4583333333333333,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3666419631093545
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 24,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": 0.16215277777777792,
+         "tasks": 48,
+         "upper": 0.16215277777777792
+        },
+        {
+         "eligible_unknown_cells": 24,
+         "informative_cells": 1,
+         "lam": 0.05,
+         "lower": 0.14131944444444458,
+         "tasks": 48,
+         "upper": 0.17881944444444461
+        },
+        {
+         "eligible_unknown_cells": 24,
+         "informative_cells": 2,
+         "lam": 0.1,
+         "lower": 0.12048611111111125,
+         "tasks": 48,
+         "upper": 0.1811342592592594
+        },
+        {
+         "eligible_unknown_cells": 24,
+         "informative_cells": 4,
+         "lam": 0.2,
+         "lower": 0.0788194444444446,
+         "tasks": 48,
+         "upper": 0.18576388888888903
+        },
+        {
+         "eligible_unknown_cells": 24,
+         "informative_cells": 7,
+         "lam": 0.3,
+         "lower": 0.01631944444444459,
+         "tasks": 48,
+         "upper": 0.19270833333333348
+        },
+        {
+         "eligible_unknown_cells": 24,
+         "informative_cells": 12,
+         "lam": 0.5,
+         "lower": -0.076273148148148,
+         "tasks": 48,
+         "upper": 0.20428240740740755
+        },
+        {
+         "eligible_unknown_cells": 24,
+         "informative_cells": 18,
+         "lam": 0.75,
+         "lower": -0.18738425925925914,
+         "tasks": 48,
+         "upper": 0.21585648148148162
+        },
+        {
+         "eligible_unknown_cells": 24,
+         "informative_cells": 24,
+         "lam": 1.0,
+         "lower": -0.2841435185185183,
+         "tasks": 48,
+         "upper": 0.21585648148148162
+        }
+       ],
+       "breakdown_lambda": 0.5,
+       "role": "secondary"
+      }
+     },
+     "name": "saved_prefix_minus_filler",
+     "role": "primary"
+    },
+    {
+     "curves": {
+      "all_unknown_eligible": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.01253488835725672,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.33860930735930744
+        },
+        "0.2": {
+         "lower_2_5": -0.10870927318295742,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3946078431372553
+        },
+        "1.0": {
+         "lower_2_5": -0.4583333333333333,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.41666666666666613
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 26,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": 0.1659676970203288,
+         "tasks": 48,
+         "upper": 0.1659676970203288
+        },
+        {
+         "eligible_unknown_cells": 26,
+         "informative_cells": 1,
+         "lam": 0.05,
+         "lower": 0.14513436368699545,
+         "tasks": 48,
+         "upper": 0.18283277638540815
+        },
+        {
+         "eligible_unknown_cells": 26,
+         "informative_cells": 2,
+         "lam": 0.1,
+         "lower": 0.12430103035366212,
+         "tasks": 48,
+         "upper": 0.1996978557504875
+        },
+        {
+         "eligible_unknown_cells": 26,
+         "informative_cells": 5,
+         "lam": 0.2,
+         "lower": 0.06180103035366211,
+         "tasks": 48,
+         "upper": 0.21982456140350895
+        },
+        {
+         "eligible_unknown_cells": 26,
+         "informative_cells": 7,
+         "lam": 0.3,
+         "lower": 0.02013436368699545,
+         "tasks": 48,
+         "upper": 0.22421052631578964
+        },
+        {
+         "eligible_unknown_cells": 26,
+         "informative_cells": 13,
+         "lam": 0.5,
+         "lower": -0.09223405736563615,
+         "tasks": 48,
+         "upper": 0.23736842105263176
+        },
+        {
+         "eligible_unknown_cells": 26,
+         "informative_cells": 19,
+         "lam": 0.75,
+         "lower": -0.20407616262879405,
+         "tasks": 48,
+         "upper": 0.25000000000000017
+        },
+        {
+         "eligible_unknown_cells": 26,
+         "informative_cells": 26,
+         "lam": 1.0,
+         "lower": -0.2916666666666665,
+         "tasks": 48,
+         "upper": 0.25000000000000017
+        }
+       ],
+       "breakdown_lambda": 0.5,
+       "role": "primary"
+      },
+      "generation_unknowns_only": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.01253488835725672,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.33860930735930744
+        },
+        "0.2": {
+         "lower_2_5": -0.09692982456140353,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3589170692431564
+        },
+        "1.0": {
+         "lower_2_5": -0.435630980861244,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.3741678801747453
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 23,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": 0.1659676970203288,
+         "tasks": 48,
+         "upper": 0.1659676970203288
+        },
+        {
+         "eligible_unknown_cells": 23,
+         "informative_cells": 1,
+         "lam": 0.05,
+         "lower": 0.14513436368699545,
+         "tasks": 48,
+         "upper": 0.18283277638540815
+        },
+        {
+         "eligible_unknown_cells": 23,
+         "informative_cells": 2,
+         "lam": 0.1,
+         "lower": 0.12430103035366212,
+         "tasks": 48,
+         "upper": 0.18502575884154848
+        },
+        {
+         "eligible_unknown_cells": 23,
+         "informative_cells": 4,
+         "lam": 0.2,
+         "lower": 0.08263436368699545,
+         "tasks": 48,
+         "upper": 0.1894117237538292
+        },
+        {
+         "eligible_unknown_cells": 23,
+         "informative_cells": 6,
+         "lam": 0.3,
+         "lower": 0.040967697020328785,
+         "tasks": 48,
+         "upper": 0.1937976886661099
+        },
+        {
+         "eligible_unknown_cells": 23,
+         "informative_cells": 11,
+         "lam": 0.5,
+         "lower": -0.05442703982177649,
+         "tasks": 48,
+         "upper": 0.20476260094681165
+        },
+        {
+         "eligible_unknown_cells": 23,
+         "informative_cells": 17,
+         "lam": 0.75,
+         "lower": -0.16626914508493437,
+         "tasks": 48,
+         "upper": 0.2157275132275134
+        },
+        {
+         "eligible_unknown_cells": 23,
+         "informative_cells": 23,
+         "lam": 1.0,
+         "lower": -0.2634391534391533,
+         "tasks": 48,
+         "upper": 0.2157275132275134
+        }
+       ],
+       "breakdown_lambda": 0.5,
+       "role": "secondary"
+      }
+     },
+     "name": "saved_prefix_minus_empty",
+     "role": "secondary"
+    }
+   ],
+   "id": "october17-trace-content",
+   "input": "runs/bigcode-trace-content-20261017/development-task-matrix.json",
+   "input_sha256": "c932308eaa218991beefc83141c0fe0b8c677ea4f50213ce4db267ac2930b10d",
+   "status": "analysed",
+   "tasks": 48,
+   "unknown_cells": {
+    "empty": 23,
+    "filler": 24,
+    "saved_prefix": 3
+   }
+  },
+  {
+   "id": "iid-pool-c1",
+   "note": "Frozen before iid pool c1 scoring. Input is the committed output of src/verifier_study/iid_pool_scoring.aggregate (its task_results list); its path is recorded here by an amendment commit before scoring, without changing contrasts, grid or curves. Pending until then.",
+   "status": "pending_input"
+  }
+ ],
+ "config": "configs/unknown-sensitivity.json",
+ "config_sha256": "dd0db39a2f3f7627c5f2f52b08f6d2559be543c85e887a60302e90ec2a60b265",
+ "method_sha256": "33b597396daaa8392cd2219decf9342973e10fb52bd310adb5eea1b5d5f15d90",
+ "scope": "Reporting layer on frozen adaptive development contrasts; no outcome, decision or primary bound changes."
+}

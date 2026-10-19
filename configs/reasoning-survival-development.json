@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "Task A phase 1 (2026-10-19): saved-only time-to-close analysis of existing BigCodeBench development reasoning traces and a cross-fitted conformal stop-or-switch bound. Pipeline and feasibility check; no correctness labels, no new generation, not a result.",
+  "open_id": 151667,
+  "close_id": 151668,
+  "sources": [
+    {"name": "october10-reasoning", "path": "runs/bigcode-budget-development-20261010/generations.jsonl", "field": "arm", "values": ["reasoning"]},
+    {"name": "october15-original", "path": "runs/bigcode-answer-budget-20261015/combined-generations.jsonl", "field": "stage", "values": ["original"]},
+    {"name": "october15-reserved-reason", "path": "runs/bigcode-answer-budget-20261015/combined-generations.jsonl", "field": "stage", "values": ["reserved_reason"]}
+  ],
+  "decision_times": [256, 512, 1024, 2048],
+  "horizon": 3072,
+  "budget": 3072,
+  "alpha": 0.1,
+  "folds": 2,
+  "km_horizon": 4096,
+  "notes": [
+    "horizon = budget = 3072 is the thinking budget of the October15 reserved design (4096 total minus a 1024-token answer reserve) and the smallest cap among the sources, so every at-risk trace has an identified label.",
+    "Only BigCodeBench development48 traces; no MBPP confirmation180, reserve78 or BigCodeBench final100 data."
+  ]
+}
