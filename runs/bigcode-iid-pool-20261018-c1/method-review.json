@@ -1,0 +1,22 @@
+{
+  "plan_sha256": "7217af3ca570a08b3570320abde476c3966b27a5763099a0662c4359dc70c7b7",
+  "generation_ready": true,
+  "reviewed_utc": "2026-10-19T01:02:17.479921+00:00",
+  "approved_by": "Junwei",
+  "review_type": "Owner launch approval of the experiment card; protocol critique is same-agent and nonblind, not independent human peer review",
+  "checks": {
+    "task_ids": 48,
+    "cached_index0_samples": 33,
+    "prior_run": "bigcode-iid-pool-20261018",
+    "prior_samples": 64,
+    "first_new_call": {
+      "task_id": "BigCodeBench/579",
+      "arm": "iid",
+      "call_index": 2,
+      "seed": 4202520291,
+      "max_new_tokens": 3221
+    },
+    "scoring_release_sha256_at_prepare": "a072ef633785c5dbc72714deb8661a3fab32751c7c181af4320058aca26c202f"
+  },
+  "scope": "One BoundedSession within the card limits; no automatic retry; no paid compute."
+}
