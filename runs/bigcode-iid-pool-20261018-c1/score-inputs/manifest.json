@@ -1,0 +1,49 @@
+{
+  "enrollment_sha256": "5718f2146bc2280fd902f5d413f9799ca1365b3444dd842195ca6383f7f049ab",
+  "payload_sha256": {
+    "0": {
+      "canonical": "82a5afddf39ba9f60339d9131b9458dcf6f292ee636f04ce9707624f57d8217d",
+      "file": "6a2225719d69f6a28ee55f295f3bf3ea0195d6c8630aafa15a5c71babc6d7283"
+    },
+    "1": {
+      "canonical": "94be13442482ea657cbb3b37800332ec7adc9183b9f131e87582739034154844",
+      "file": "d3bcb5637f0699c2a8b3fc2f050ee7a0518f772b4a0ab1fd3025f2c03c614659"
+    },
+    "2": {
+      "canonical": "b748c3dc56c717f7a254f8b16d755dbe888d4aaa6c156d9ced41df193981b8e2",
+      "file": "db00b63e230fd811974b0cae432d92cbd829834cce190a5d553c784c4e6b9519"
+    },
+    "3": {
+      "canonical": "f22be7d6eb7f399fdfa551f262c8e60de7e2a0d8ff31fbe9de1d86e87cbc0728",
+      "file": "c04c8a28cf7f784f7b86de61118025ad68b215ff5628a8f814cd918ec6941679"
+    },
+    "4": {
+      "canonical": "8adac75ea7aac76268c28c0f086f49fc9d72897ea92b2b79470f5b27c91a7896",
+      "file": "f0c82f23c9e44768a8cd941cf9980ebebd8ecbcc8008807c42a61f211f822059"
+    },
+    "5": {
+      "canonical": "9e204069fb74e0cc625c42a15612ddcafe1d6323d4a3061913500f0b77c907e5",
+      "file": "692e0ff22d749249302d739da0ea52149b5ac5541b00954ae42e9bd70b429ab6"
+    },
+    "6": {
+      "canonical": "9eaffec15830732af72261ca8d3e0791ae7c78b5d4d7087aeae8e55f28ea1a71",
+      "file": "51a3e539c4df7eaf84175609bbfbd28384d87f8c8ac310fa3e94b4b751438dd0"
+    },
+    "7": {
+      "canonical": "b6c93114accdaf4ce176d4a41ede17549232dd71a5ada96280a3b97871800ff9",
+      "file": "ddc933d59bfb99539d026377b7bdf24dd54be51acad3a66b8287ab272f2b9248"
+    }
+  },
+  "logical_task_count": 48,
+  "final_rows_returned": 0,
+  "source_sha256": "73a4270b43feb81abefad7bb1b592937c768ea45c3263bedc1cabd30a9a6ce79",
+  "parent_cache_sha256": {
+    "runs/bigcode-answer-budget-20261015/score-inputs/manifest.json": "42cfd66ecb63a15a545fb54dd8c6ab639053ff1b84e530000b8ef0bca7147257",
+    "runs/bigcode-answer-budget-20261015/score-inputs/enrollment.json": "2297ee3e221c77e918c500b16eca68c07272f51ce50b6eb518e685c4cc2c2721",
+    "runs/bigcode-answer-budget-20261015/score-inputs/batch-0.json": "2343e3c6fb11152a239577756138dd63632e59c2add4e09f0a22b668dea0525a",
+    "runs/bigcode-answer-budget-20261015/score-inputs/batch-1.json": "7ab0752820d2954b2c4ef50ef07cbf5154ec50468f41f154acb2f6e3fba06faf",
+    "runs/bigcode-answer-budget-20261015/score-inputs/batch-2.json": "f777ac4187a30770948904b45985eb6385999634c41ccafc46dc39d1330733b9",
+    "runs/bigcode-answer-budget-20261015/score-inputs/batch-3.json": "ee0339e4c5a4f0261c465b77f8ae51ead9b97cd371cc479cc52b80158e003797"
+  },
+  "read_boundary": "Only previously projected, hash-bound 48-development cache; no raw dataset access"
+}
