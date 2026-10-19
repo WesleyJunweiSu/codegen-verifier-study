@@ -1,0 +1,15 @@
+{
+  "workflow": "iid-pool-score.yml",
+  "max_dispatches": 1,
+  "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "automatic_retries": 0
+}
