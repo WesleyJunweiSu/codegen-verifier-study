@@ -66,7 +66,7 @@ Tasks: 48. Unknown cells per arm: empty 23, filler 24, saved_prefix 3.
 
 ## iid-pool-c1
 
-Pending: input not committed yet. Frozen before iid pool c1 scoring. Input is the committed output of src/verifier_study/iid_pool_scoring.aggregate (its task_results list); its path is recorded here by an amendment commit before scoring, without changing contrasts, grid or curves. Pending until then.
+Pending: input not committed yet. Frozen before iid pool c1 scoring. Amendment 2026-10-19 (review pass, still before any c1 scoring): input set to the per-task matrix that scripts/analyze_iid_pool.py (PR #4) writes; contrasts, grid and curves unchanged. Selector cells there carry no unknown reason, so the reason-based curve is skipped for contrasts with selector unknowns. Pending until the committed analysis exists.
 
 ## Interpretation rules
 

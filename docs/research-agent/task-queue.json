@@ -192,11 +192,12 @@
         "c1 applied unchanged after its committed analysis"
       ],
       "next_decision": "Apply to iid pool c1 once its analysis is committed",
-      "note_2026_10_19": "Owner chose tasks A and C on 2026-10-19 (Larry Han group alignment). Method: simplified Rubinstein-Agniel-Han et al. arXiv:2411.16902."
+      "note_2026_10_19": "Owner chose tasks A and C on 2026-10-19 (Larry Han group alignment). Method: simplified Rubinstein-Agniel-Han et al. arXiv:2411.16902.",
+      "note_2026_10_19_review": "Reason-based curve now skipped when any unknown lacks a reason; c1 input set to runs/bigcode-iid-pool-20261018-c1/development-task-matrix.json before scoring."
     },
     {
       "id": "reasoning-stop-or-switch",
-      "status": "phase1_done_phase2_needs_gpu_after_iid_c1",
+      "status": "phase2_frozen_waiting_for_iid_c1_scoring",
       "depends_on": [
         "next-bounded-experiment"
       ],
@@ -207,19 +208,22 @@
       "inputs": [
         "docs/reasoning-survival-design.md",
         "docs/reasoning-survival-phase1.md",
-        "configs/reasoning-survival-development.json"
+        "configs/reasoning-survival-development.json",
+        "configs/stop-or-switch-development.json",
+        "docs/review-larry-han-tasks-20261019.md"
       ],
       "owner_capability": "Phase 1 and 3 saved-data analyst; phase 2 single Windows runtime owner",
       "permitted_edit_scope": "New run card, config and unbound generator for phase 2; new analysis files for phase 3",
       "output": "Censoring-aware conformal stop-or-switch rule and its offline accuracy against fixed allocations at 4096",
       "acceptance": [
-        "Phase 2 memory measurement before freezing an 8192 cap",
-        "BoundedSession + launch_bounded, owner approval, no retry",
-        "Policy choices cross-fitted by task and frozen before labels",
-        "Full-48 paired outcomes with unknowns; development evidence only"
+        "Primary contrast is policy minus reserved at t = 1024",
+        "Config frozen before any c1 score is read",
+        "Full-48 paired outcomes with unknowns; development evidence only",
+        "Phase 3 GPU traces only if phase 2 is promising and underpowered; owner approval, BoundedSession + launch_bounded, no retry"
       ],
-      "next_decision": "Freeze the phase-2 card after iid pool c1 is sealed and scored",
-      "note_2026_10_19": "Phase 1: 48 unique traces (reserved_reason are exact prefix replays), none close before 1024, 9 by 3072, 16 by 4096. Method link: Wang, Levis, Yang, Han arXiv:2605.06581."
+      "next_decision": "Run scripts/stop_or_switch.py once c1 is sealed and its scoring and per-task matrix are committed",
+      "note_2026_10_19": "Phase 1: 48 unique traces (reserved_reason are exact prefix replays), none close before 1024, 9 by 3072, 16 by 4096. Method link: Wang, Levis, Yang, Han arXiv:2605.06581.",
+      "note_2026_10_19_review": "Review pass reordered phases (offline policy evaluation before new GPU traces) and added the October15 reserved arm as the primary control."
     }
   ],
   "state": "state/current.json",

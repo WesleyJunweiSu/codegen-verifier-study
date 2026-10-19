@@ -35,4 +35,4 @@ At each decision time, a cross-fitted split-conformal lower bound on min(T, 3072
 - Traces of one task (different seeds or runs) are not independent tasks; folds are by task, but n is far too small for a coverage or policy estimate.
 - Exchangeability across the October10 and October15 sources is assumed, not tested.
 - Non-cap stops are excluded; if they depend on the trace, a modelled censoring weight is needed.
-- Whether switching improves accuracy needs the scored iid pool (task card, phase 2), not this file.
+- Whether switching improves accuracy is phase 2 (`scripts/stop_or_switch.py`), which needs the scored iid pool.

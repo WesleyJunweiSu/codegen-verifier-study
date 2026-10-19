@@ -862,12 +862,12 @@
   },
   {
    "id": "iid-pool-c1",
-   "note": "Frozen before iid pool c1 scoring. Input is the committed output of src/verifier_study/iid_pool_scoring.aggregate (its task_results list); its path is recorded here by an amendment commit before scoring, without changing contrasts, grid or curves. Pending until then.",
+   "note": "Frozen before iid pool c1 scoring. Amendment 2026-10-19 (review pass, still before any c1 scoring): input set to the per-task matrix that scripts/analyze_iid_pool.py (PR #4) writes; contrasts, grid and curves unchanged. Selector cells there carry no unknown reason, so the reason-based curve is skipped for contrasts with selector unknowns. Pending until the committed analysis exists.",
    "status": "pending_input"
   }
  ],
  "config": "configs/unknown-sensitivity.json",
- "config_sha256": "dd0db39a2f3f7627c5f2f52b08f6d2559be543c85e887a60302e90ec2a60b265",
+ "config_sha256": "01cf550137c119d3a43c1aab3dd7f9829f025e534bf96055b34ce39b8b4f774f",
  "method_sha256": "33b597396daaa8392cd2219decf9342973e10fb52bd310adb5eea1b5d5f15d90",
  "scope": "Reporting layer on frozen adaptive development contrasts; no outcome, decision or primary bound changes."
 }

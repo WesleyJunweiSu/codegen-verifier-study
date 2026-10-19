@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Task A phase 2 (frozen 2026-10-19, before any iid pool c1 scoring): offline evaluation of the conformal stop-or-switch policy on fixed, already generated samples. No new generation, no program execution.",
+  "survival_config": "configs/reasoning-survival-development.json",
+  "pool_config": "configs/iid-pool-development-c1.json",
+  "pool_run": "runs/bigcode-iid-pool-20261018-c1",
+  "pool_matrix": "runs/bigcode-iid-pool-20261018-c1/development-task-matrix.json",
+  "pool_scores_glob": "scoring-artifacts/batch*/scores/task-results.jsonl",
+  "anchor_matrix": "runs/bigcode-answer-budget-20261015/development-task-matrix.json",
+  "anchor_generations": "runs/bigcode-answer-budget-20261015/combined-generations.jsonl",
+  "total_budget": 4096,
+  "decision_times": [1024, 2048],
+  "primary_decision_time": 1024,
+  "contrasts": [["policy", "reserved", "primary"], ["policy", "pool_s2", "secondary"], ["policy", "original", "secondary"]],
+  "rules": [
+    "Continue branch = October15 reserved outcome (its thinking stage is a prefix replay of the same trace).",
+    "Switch branch = frozen S2 on the c1 pool samples that fit 4096 - t output tokens in call order; a cut sample is ineligible and charged.",
+    "Switch decisions come from the phase-1 cross-fitted conformal bound (alpha 0.1, horizon = budget = 3072, two task folds); no correctness label enters them.",
+    "The decision time 1024 is primary. It was chosen after phase 1 showed closure counts (no correctness labels); this adaptivity is disclosed.",
+    "Full-48 outcomes with unknowns; worst-case bounds and the task-C sensitivity method; adaptive exposed development evidence only.",
+    "No decision time, feature, alpha or contrast is changed after any c1 score is read."
+  ]
+}

@@ -90,6 +90,13 @@ class SensitivityTests(unittest.TestCase):
                 self.assertAlmostEqual(b['lower'], frozen[0])
                 self.assertAlmostEqual(b['upper'], frozen[1])
 
+    def test_reason_curve_requires_reasons_on_every_unknown(self):
+        from analyze_unknown_sensitivity import reasons_complete
+        m = matrix([(cell('success'), {'outcome': 'unknown'}), (cell('unknown', 'incomplete_generation'), cell('failure'))])
+        self.assertFalse(reasons_complete(m, 'a', 'b', True))
+        self.assertTrue(reasons_complete(m[1:], 'a', 'b', True))
+        self.assertFalse(reasons_complete(m[1:], 'a', 'b', False))
+
     def test_saved_report_matches_recomputation(self):
         from analyze_unknown_sensitivity import OUT_JSON, analyse
         saved = (ROOT / OUT_JSON).read_text(encoding='utf-8')

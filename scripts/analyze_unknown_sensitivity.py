@@ -38,6 +38,14 @@ def load_matrix(root, entry):
     raise ValueError('unknown matrix format %r' % entry['format'])
 
 
+def reasons_complete(matrix, left, right, has_reasons):
+    """True when every unknown cell of both arms carries a recorded reason."""
+    if not has_reasons:
+        return False
+    return all(r['arms'][a].get('reason') for r in matrix for a in (left, right)
+               if r['arms'][a]['outcome'] == 'unknown')
+
+
 def analyse(root=ROOT, config_path=CONFIG):
     config = json.loads((root / config_path).read_text(encoding='utf-8'))
     grid = config['lambda_grid']
@@ -57,8 +65,9 @@ def analyse(root=ROOT, config_path=CONFIG):
             contrast = {'name': '%s_minus_%s' % (left, right), 'role': role, 'curves': {}}
             for name, curve in config['curves'].items():
                 eligible = curve['eligible_reasons']
-                if eligible is not None and not has_reasons:
-                    contrast['curves'][name] = {'status': 'skipped_no_reasons'}
+                if eligible is not None and not reasons_complete(matrix, left, right, has_reasons):
+                    # A reason-based curve would silently force reasonless unknowns to MAR.
+                    contrast['curves'][name] = {'status': 'skipped_missing_reasons'}
                     continue
                 eligible = None if eligible is None else set(eligible)
                 contrast['curves'][name] = {
