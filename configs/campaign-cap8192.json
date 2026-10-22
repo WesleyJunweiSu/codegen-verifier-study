@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "campaign_id": "bigcode-cap8192-20261022",
+  "adapter": "cap8192",
+  "generator": "cap8192.py",
+  "card": "runs/bigcode-cap8192-20261022/experiment-card.md",
+  "probe": true,
+  "max_sessions": 5,
+  "progress_branch": "campaign/bigcode-cap8192-20261022",
+  "stop_rule": "Continue only after a session sealed with time_budget_exhausted, or after the owner acknowledged how a closed session ended; stop on schedule_complete and on anything else."
+}
