@@ -84,3 +84,7 @@ docker/iid-pool/Dockerfile -text
 .github/workflows/iid-pool-score.yml -text
 runs/bigcode-iid-pool-20261018/** -text
 runs/bigcode-iid-pool-20261018-c1/** -text
+.github/workflows/cap8192-score.yml -text
+docker/cap8192/** -text
+runs/bigcode-cap8192-20261022/** -text
+runs/bigcode-cap8192-20261022-s*/** -text

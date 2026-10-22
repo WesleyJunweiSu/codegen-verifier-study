@@ -122,3 +122,9 @@ original: 4 success/43 failure/1 unknown; no_trace: 12/35/1; S1 first eligible: 
 ## 2026-10-22 execution-evidence selectors on the fixed c1 pool
 
 E1 (most matched public docstring examples, then behaviour vote, then S2): 13 success/34 failure/1 unknown; E2 (behaviour vote only): 12/35/1; S2 12/35/1; oracle 18/29/1. Primary E1_minus_S2: 2 known wins/1 loss of 47; full48 bounds [0.00,4.17] pp; frozen decision null. E2_minus_S2 1/1, [-2.08,2.08]. 393/393 unique programs probed in restricted Docker (iid-evidence.yml run 39729887433, single dispatch), 389 reported; probes split behaviours on 21 tasks and matched an expected output on 20. Selection written before the join; local re-run reproduced both files. Adaptive exposed development48 with per-candidate hidden outcomes already on main; public examples are partial oracles, so this does not show execution evidence is useless. See docs/iid-evidence-results.md and runs/bigcode-iid-evidence-20261022/claim-review.md. No generation; protected sets untouched.
+
+
+## 2026-10-22 caveat on the October15 `original` anchor (wall-censored)
+
+Found while sizing the 8192 comparison, from `runs/bigcode-answer-budget-20261015/recovery-01/generations.jsonl`: 12 of the 16 newly generated `original` calls stopped at the 300 s soft wall after 3,473 to 3,710 tokens (about 12 tokens/s), not at the 4096 cap; 11 of them are `unclosed_thinking` failures and one is `invalid_first_fence`. The 32 cached `original` calls had no wall stop (24 hit the cap). So in P0 (`original` 4/48 vs S2 12/48) and P1, the thinking anchor is limited by the cap for 24 tasks and by wall time for 12 tasks. The P0 conclusion that one 4096-capped thinking call loses to the pool stands as recorded, but "cap-starved" understates it: part of the deficit is a wall-clock artifact. The 8192 card (`runs/bigcode-cap8192-20261022`) uses a 1,500 s wall so that time cannot cut a thinking call unless the speed guard also fires.
+

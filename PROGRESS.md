@@ -452,3 +452,8 @@ Result on dev48 at a 4096 output-token ceiling: S2 12/48 vs reasoning `original`
 ## 2026-10-22 execution-evidence selector on the c1 pool (null)
 
 Card `runs/bigcode-iid-evidence-20261022` (PR #10) ran once in Actions (run 39729887433): every unique eligible c1 program was probed on its task's public docstring examples inside the restricted scorer. E1 13/48 vs S2 12/48 (2 wins, 1 loss; bounds 0.00 to 4.17 pp): null under the frozen rule. E2 (behaviour vote only) 12/48. The oracle stays at 18/48. Per the card, the next choice goes to the owner: model-generated tests on the fixed pool (GPU) or external replication of the P0 result.
+
+
+## 2026-10-22 8192 comparison written and frozen (not launched)
+
+The owner chose option A from `docs/replication-options-20261022.md`: same model, both arms raised to an 8192 output-token ceiling on dev48. Card `runs/bigcode-cap8192-20261022/experiment-card.md`: one thinking call per task with the October15 `original` input and seed at 8192, against the sealed c1 pool continued to 8192 with the same selectors; primary contrast `reasoning8192 − s2_ast_cluster`. Generation runs over at most 5 bounded sessions (about 3 expected) on the Windows host (`scripts/cap8192.py`), task-major, lost calls charged and never reissued, a memory/speed guard for the October17 spill. Scoring and analysis run once in `cap8192-score.yml`. Nothing runs until the owner says to start and approves session 1.

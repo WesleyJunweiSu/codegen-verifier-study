@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-cap8192-20261022",
+  "card": "runs/bigcode-cap8192-20261022/experiment-card.md",
+  "parent_run": "bigcode-budget-development-20261010",
+  "parent_config": "configs/bigcode-budget-development.json",
+  "parent_sha256": {
+    "configs/bigcode-budget-development.json": "5f0981674a2841065b64d42975dbc020bf056c5e2f6035b91071651cc19481a7",
+    "runs/bigcode-budget-development-20261010/inputs.json": "56538e261109327460cc9f287424a1a5df10ca2dd1f0c10bd59da11023e2a785",
+    "runs/bigcode-budget-development-20261010/plan.json": "7bff98b91fd089ca4dafd501200bebacd8d77d7d46876d47f6dfe9fff5caad8b",
+    "runs/bigcode-budget-development-20261010/generations.jsonl": "a81bf4986f8f5d1ba9c3869d7c17e99182b0a6d085bd213ea3b26434e8609842",
+    "runs/bigcode-answer-budget-20261015/development-task-matrix.json": "6baa67dea784f89a90c3e8ed6676660102c3fece5ba1151e2baf933cc7537337",
+    "runs/bigcode-answer-budget-20261015/cached-generations.json": "c141143e2d65be291dd98266c5fcef1f84763cef107ea9fbe6357654f241ca26",
+    "runs/bigcode-answer-budget-20261015/recovery-01/generations.jsonl": "468caeac5043c7314180abe98ea06f8259826a78bd6e3e5ac12c8f9591fdecd8"
+  },
+  "c1": {
+    "run": "runs/bigcode-iid-pool-20261018-c1",
+    "sha256": {
+      "plan.json": "7217af3ca570a08b3570320abde476c3966b27a5763099a0662c4359dc70c7b7",
+      "cached-pool.json": "602ce8de57042c066a30eda1a5946f6d73e28805e4c83a1fe76730949be4c462",
+      "prior-pool.json": "c6877ec73633e76ef3727642703d362d9a44762f1cfdbaf4c97ebc94010576e8",
+      "generations.jsonl": "817a63bef9df3619553498c07937c34a95959351a07e64842974196d3c4eaadd",
+      "decision-freeze.json": "f794e045d30d92a1e473e1107c9f6bd430978040e8871744a53ea4d670983459",
+      "selected-decisions.json": "2ced47ecf6ce61df5eb85ae847b9932564cbad79950846432342ff7739c663ee",
+      "pool-manifest.json": "e7462ad1f23645e6cdbc25c5ad71e1673c60439a04e0ec8fa59d4ad7c41e5ebe",
+      "development-analysis.json": "9286ca9c00c97c5ffc69f4c122ae28d930e4aa133e07ff00443bec36c43bbf2b"
+    }
+  },
+  "seed_namespace": "bigcode-hard-v0.1.4/dev-v1",
+  "model": "Qwen/Qwen3-4B",
+  "model_path": "C:/Users/Asuka/Documents/techblog/models/Qwen3-4B",
+  "fingerprint": "configs/model-fingerprint.json",
+  "dtype": "bfloat16",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643
+  },
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.13.0",
+    "accelerate": "1.14.0",
+    "tokenizers": "0.22.2"
+  },
+  "python": "3.12.14",
+  "limits": {
+    "reasoning_output": 8192,
+    "pool_output_per_task": 8192,
+    "pool_call_output": 4096,
+    "pool_calls_per_task": 64,
+    "c1_output_per_task": 4096,
+    "max_new_calls": 3120,
+    "max_new_output_tokens": 589824,
+    "max_sessions": 5,
+    "session_seconds": 14400,
+    "closing_reserve_seconds": 60,
+    "soft_call_seconds": 1500,
+    "call_hard_grace_seconds": 15,
+    "heartbeat_seconds": 15,
+    "gpu_minimum_free_mib": 9216,
+    "guard_peak_vram_bytes": 12348030976,
+    "guard_min_tokens": 512,
+    "guard_min_tokens_per_second": 6,
+    "context_tokens": 40960,
+    "paid_gpu_api_spend": 0,
+    "automatic_retries": 0
+  },
+  "order": "Task-major in enrollment order: the task's thinking call (October15 original input and seed, cap 8192), then nonthinking calls continuing the sealed c1 pool (next call index, parent seed namespace, per-call cap min(4096, remaining)) until the pool holds 8192 output tokens or 64 calls. Sessions continue the same schedule; a call started but not recorded is charged at its cap and never reissued.",
+  "arms": {
+    "reasoning8192": "one thinking call, answer after the first </think>; unclosed thinking is ineligible (failure)",
+    "pool8192": "c1 pool extended to 8192; the sealed S1/S2/S3 rules unchanged"
+  },
+  "scoring": {
+    "workflow": ".github/workflows/cap8192-score.yml",
+    "script": "scripts/cap8192_score.py",
+    "primary": "reasoning8192 minus s2_ast_cluster at 8192, all 48 tasks, unknowns retained",
+    "frozen": "scorer, workflow and analysis hashes are recorded in every session plan before generation"
+  }
+}
