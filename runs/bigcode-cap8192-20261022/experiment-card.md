@@ -66,3 +66,10 @@ Next authorized action: **merge this card and implementation. Then wait for the 
 - It confirmed these are correct:
   - The thinking call matches October15 `original` except for `max_new_tokens`.
   - Replaying S1/S2/S3 over the c1 prefix reproduces the sealed c1 decisions on all 48 tasks.
+
+## Amendment 1 (2026-10-22, before any probe, plan or session)
+
+- **One approval for the schedule.** The owner may approve the whole schedule once with `scripts/campaign.py approve --by NAME` (spec `configs/campaign-cap8192.json`) instead of once per session. That approval binds this card, the config, the campaign spec and every source this card freezes, plus the campaign runner itself.
+- **How the runner proceeds.** `scripts/campaign.py run`, under `keep_awake`, runs the probe and then sessions 1 to 5 in order. Each session is prepared, verified and preflighted exactly as above and generated through `launch_bounded`. Its method review records `basis` = the hash of the campaign approval.
+- **When it stops.** The runner continues only after a session sealed `time_budget_exhausted`. It stops for the owner on anything else: probe or preflight not ready, guard stop, failure, refusal, an open session, or an owner stop request. It commits and pushes each step's records to main so progress is visible without the host.
+- **What stays.** Per-session approval stays available. Calls, seeds, arms, ceilings, guards, scoring and decisions are unchanged.

@@ -360,14 +360,15 @@ def probe(runner_factory=local_probe_runner, free_mib=free_gpu_mib, root=ROOT):
     return report
 
 
-def approve(k, by, root=ROOT):
+def approve(k, by, root=ROOT, basis=None):
+    """The owner's launch approval for session k; `basis` names the campaign approval it derives from."""
     out = session_dir(k, root)
     path = out / 'method-review.json'
     if path.exists():
         raise ValueError('method_review_exists')
     plan, _, _ = verified(k, False, root)
     review = {'plan_sha256': sha(out / 'plan.json'), 'generation_ready': True, 'reviewed_utc': utc(),
-              'approved_by': by, 'session': k,
+              'approved_by': by, 'session': k, 'basis': basis or 'direct owner approval of this session',
               'review_type': 'Owner launch approval of the experiment card; protocol critique is same-agent and '
                              'nonblind, not independent human peer review',
               'checks': {'task_ids': len(plan['task_ids']), 'first_new_call': plan['first_new_call'],
