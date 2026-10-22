@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "purpose": "Single machine-readable statement of where the project is. Update it in the same commit as any change to runtime ownership, the current run, or the next gate. Narrative history stays in PROGRESS.md; dated rules stay in docs/history/.",
-  "updated_utc": "2026-10-18T23:47:01+00:00",
-  "updated_by": "thread session after the October18 iid pool interruption",
+  "updated_utc": "2026-10-22T05:40:00+00:00",
+  "updated_by": "thread session after c1 scoring import (Actions run 39727660728)",
   "research_question": "When does additional serial reasoning contribute useful information beyond additional computation?",
-  "current_run": "bigcode-iid-pool-20261018-c1",
-  "current_run_status": "Prepared, not launched. Continuation of bigcode-iid-pool-20261018 (interrupted 2026-10-18 by host sleep during call 64; failed_recorded, 64 rows + 33 cached reused as frozen prefix). Awaiting the owner approve record, preflight and one keep_awake + launch_bounded generate on the Windows host.",
+  "current_run": null,
+  "current_run_status": "No run active. bigcode-iid-pool-20261018-c1 sealed (cb18ed2), scored once (iid-pool-score.yml run 39197286956), imported and audited in Actions (run 39727660728, audit_passed true) and closed.",
   "runtime_owner": "Junwei (Windows host terminal, research venv python)",
   "runtime_owner_note": "The owner launches and watches generation in their own terminal. Cloud threads do read-only analysis, scoring export after the committed seal, and new unbound files only.",
-  "next_gate": "Owner runs approve --config configs/iid-pool-development-c1.json --by Junwei, commits, preflight ready:true, then keep_awake + launch_bounded generate. After the committed seal: iid_pool_score.py export, one iid-pool-score.yml dispatch, analysis against the October15 anchors.",
-  "latest_verified_scores": "docs/trace-content-results.md (October17 partial: saved_prefix 11/34/3, filler 2/22/24, empty 2/23/23) and docs/answer-budget-results.md (October15)",
+  "next_gate": "Pre-registered next step from the iid pool card: an execution-evidence selector on the fixed c1 pool (P1, no new generation). Its card, selector code and evidence workflow are frozen before any selector output is joined to the saved hidden outcomes. Any GPU work (external replication, filler probe) needs the owner's explicit go.",
+  "latest_verified_scores": "docs/iid-pool-results.md (c1 iid pool, dev48: original 4/43/1, no_trace 12/35/1, S1 12/35/1, S2 12/35/1, S3 11/36/1, pool oracle 18/29/1) and docs/answer-budget-results.md (October15)",
   "protected": [
     "MBPP reserve78",
     "BigCodeBench final100",
@@ -23,10 +23,10 @@
     "restart or re-seal bigcode-iid-pool-20261018; its rows are reused only through the c1 prior-pool.json"
   ],
   "last_verified_remote": {
-    "commit": "0c21c45",
+    "commit": "a3c82bf",
     "private": true,
     "active_actions": 0,
-    "checked_utc": "2026-10-18T05:05:00+00:00"
+    "checked_utc": "2026-10-22T05:30:00+00:00"
   },
   "heartbeat_automation": {
     "decision": "pause",
@@ -38,7 +38,7 @@
   },
   "task_queue": "docs/research-agent/task-queue.json",
   "how_to_print": "python -B scripts/run_state.py summary",
-  "last_closed_run": "bigcode-trace-content-20261017",
+  "last_closed_run": "bigcode-iid-pool-20261018-c1",
   "interrupted_runs": [
     "bigcode-iid-pool-20261018"
   ]

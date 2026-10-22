@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "enrolled_tasks": 48,
+  "complete_pools": 48,
+  "remaining_calls_exist": false,
+  "sources": {
+    "cached_parent_index0": {
+      "calls": 33,
+      "input_tokens": 14669,
+      "output_tokens": 15194,
+      "recorded_model_seconds": 654.1250000000109,
+      "cap_hits": 0,
+      "soft_wall_stops": 0,
+      "eligible": 33,
+      "peak_vram_bytes": 8943360512
+    },
+    "prior_interrupted_run": {
+      "calls": 64,
+      "input_tokens": 26180,
+      "output_tokens": 28167,
+      "recorded_model_seconds": 43343.09399999998,
+      "cap_hits": 0,
+      "soft_wall_stops": 1,
+      "eligible": 63,
+      "peak_vram_bytes": 8942370816
+    },
+    "new_c1": {
+      "calls": 406,
+      "input_tokens": 154894,
+      "output_tokens": 153247,
+      "recorded_model_seconds": 7655.119999999864,
+      "cap_hits": 48,
+      "soft_wall_stops": 0,
+      "eligible": 360,
+      "peak_vram_bytes": 8942297600
+    }
+  },
+  "pool_total": {
+    "calls": 503,
+    "input_tokens": 195743,
+    "output_tokens": 196608,
+    "recorded_model_seconds": 51652.33899999986,
+    "cap_hits": 48,
+    "soft_wall_stops": 1,
+    "eligible": 456,
+    "peak_vram_bytes": 8943360512
+  },
+  "samples_per_task": {
+    "min": 6,
+    "max": 18,
+    "median": 10
+  },
+  "prefill_plus_decode_tokens": 392351,
+  "prior_sleep_truncated_calls": [
+    {
+      "task_id": "BigCodeBench/199",
+      "call_index": 2,
+      "wall_seconds": 42207.516,
+      "output_tokens": 354
+    }
+  ],
+  "recorded_model_seconds_excluding_sleep": 9444.822999999858,
+  "new_session_seconds": 7696.983999999997,
+  "selector_status": {
+    "s1_first_eligible": {
+      "selected": 48
+    },
+    "s2_ast_cluster": {
+      "selected": 48
+    },
+    "s3_seeded_random": {
+      "selected": 48
+    }
+  },
+  "s2_cluster_size": {
+    "1": 13,
+    "2": 14,
+    "4": 3,
+    "6": 3,
+    "7": 2,
+    "3": 10,
+    "5": 2,
+    "8": 1
+  },
+  "anchor_generation_cost": {
+    "original": {
+      "calls": 48,
+      "input_tokens": 19859,
+      "output_tokens": 176694,
+      "recorded_model_seconds": 10810.201999999987
+    },
+    "no_trace": {
+      "calls": 48,
+      "input_tokens": 20051,
+      "output_tokens": 21520,
+      "recorded_model_seconds": 918.6420000000126
+    }
+  },
+  "paid_gpu_api_spend": 0,
+  "interpretation": "Equal 4096 output-token ceiling per task, not equal realized compute: the pool re-prefills the prompt per call and reasoning decodes one sequence. Model seconds of the prior run include one call stretched by host sleep; see the sleep-excluded total."
+}
