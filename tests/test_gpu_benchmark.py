@@ -9,7 +9,7 @@ from unittest.mock import patch
 import gpu_benchmark as bench
 
 ROOT = Path(__file__).resolve().parents[1]
-GUARD = 11 * 2 ** 30
+LIMITS = dict(json.loads((ROOT / bench.CONFIG).read_text())['limits'], guard_peak_vram_bytes=11 * 2 ** 30)
 
 
 class FakeRunner:
@@ -19,24 +19,30 @@ class FakeRunner:
         self.fail, self.per_sequence_bytes, self.calls = set(fail), per_sequence_bytes, []
 
     def environment(self):
-        return {'gpu': 'fake', 'kv_bytes_per_token': 147456}
+        return {'gpu': 'fake', 'kv_bytes_per_token': 147456, 'prompt_tokens': {'nonthinking': 60, 'long': 1400}}
 
     def forward_step_seconds(self):
         return 0.03
 
-    def generate(self, kind='nonthinking', batch=1, tokens=bench.TOKENS, sample=True, kernel=None, static=False):
-        self.calls.append(dict(kind=kind, batch=batch, tokens=tokens, sample=sample, kernel=kernel, static=static))
+    def generate(self, kind='nonthinking', batch=1, tokens=bench.TOKENS, sample=True, kernel=None, static=False,
+                 wall=bench.TEST_WALL_SECONDS, floor=None):
+        self.calls.append(dict(kind=kind, batch=batch, tokens=tokens, sample=sample, kernel=kernel, static=static,
+                               wall=wall, floor=floor))
         if (kernel or ('static' if static else None)) in self.fail:
             raise RuntimeError('No available kernel')
-        segments, seconds = [], 0.0
+        segments, seconds, stopped, made = [], 0.0, None, 0
         for made in range(bench.SEGMENT, tokens + 1, bench.SEGMENT):
             rate = 20.0 if static or made <= 3328 else 5.0
             seconds += bench.SEGMENT * (1 + 0.5 * (batch - 1)) / rate  # a batch step costs more
             segments.append({'tokens': made, 'seconds': seconds, 'reserved_bytes': 9 * 2 ** 30})
-        row = list(range(tokens)) if not sample else [7] * tokens
+            if floor and rate < floor:
+                stopped = 'floor'
+                break
+        made = made if stopped else tokens
+        row = list(range(made)) if not sample else [7] * made
         if kernel == 'MATH' and not sample:
-            row = row[:100] + [-1] * (tokens - 100)
-        return {'rows': [row] * batch, 'seconds': seconds, 'segments': segments,
+            row = row[:100] + [-1] * (made - 100)
+        return {'rows': [row] * batch, 'seconds': seconds, 'segments': segments, 'stopped': stopped,
                 'peak_bytes': 8 * 2 ** 30 + batch * self.per_sequence_bytes, 'peak_reserved_bytes': 10 * 2 ** 30,
                 'process_gpu_memory': None, 'gpu': None}
 
@@ -50,7 +56,7 @@ class BenchmarkTests(unittest.TestCase):
         self.state.stop()
 
     def run_benchmark(self, runner):
-        return bench.benchmark(runner, GUARD, log=lambda *a: None)
+        return bench.benchmark(runner, LIMITS, log=lambda *a: None)
 
     def test_every_test_runs_once_in_order_and_reports_rates(self):
         runner = FakeRunner(per_sequence_bytes=2 ** 28)
@@ -63,12 +69,17 @@ class BenchmarkTests(unittest.TestCase):
         self.assertAlmostEqual(report['tests']['batch_4']['speedup_vs_baseline'], 4 / 2.5)
         self.assertEqual(report['forward_step_seconds'], 0.03)
         depth = report['tests']['baseline_8192']
-        self.assertEqual(len(depth['segment_tokens_per_second']), bench.DEPTH // bench.SEGMENT)
+        self.assertEqual((depth['stopped'], depth['output_tokens']), ('floor', 3584))  # first slow segment
+        self.assertEqual(depth['segment_tokens_per_second'], [20.0] * 6 + [5.0])
+        self.assertEqual(depth['settings']['wall'], 1500)
         self.assertAlmostEqual(depth['last_to_first_segment'], 0.25)
         self.assertAlmostEqual(report['tests']['static_cache_8192']['last_to_first_segment'], 1.0)
         self.assertFalse(depth['meets_probe_rule'])
         self.assertTrue(report['tests']['static_cache_8192']['meets_probe_rule'])
-        self.assertFalse(depth['stopped_by_wall'])
+        static = report['tests']['static_cache_8192']
+        self.assertEqual((static['stopped'], static['output_tokens']), (None, bench.DEPTH))
+        projected = report['tests']['batch_4']['projected_peak_bytes_pool_shape']
+        self.assertEqual(projected, 8 * 2 ** 30 + 4 * 2 ** 28 + 4 * 147456 * (1369 + 4096 - 60 - 1024))
         self.assertEqual(report['greedy']['kernel_math']['first_divergence'], 100)
         self.assertEqual(report['greedy']['static_cache']['first_divergence'], bench.GREEDY)
         sampled = [c for c in runner.calls if c['sample']]

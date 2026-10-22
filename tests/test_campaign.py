@@ -15,7 +15,7 @@ BIG, SMALL = 10 ** 6, 0
 
 class FakeRepo:
     def __init__(self, root):
-        self.root, self.commits, self.pushes = Path(root), [], 0
+        self.root, self.commits, self.pushes = Path(root), [], []
 
     def committed_sha(self, name):
         return sha(self.root / name)
@@ -24,8 +24,8 @@ class FakeRepo:
         self.commits.append((tuple(paths), message))
         return True
 
-    def push(self):
-        self.pushes += 1
+    def push(self, branch):
+        self.pushes.append(branch)
         return None
 
 
@@ -46,6 +46,7 @@ class CampaignTests(unittest.TestCase):
         self.calls_per_session = BIG
         self.backend = factory()
         self.during_generate = None
+        self.exit_code = 0
         self.patches = [patch.object(script, 'runtime_matches', lambda plan: None),
                         patch.object(script, 'git', lambda root, *args: 'mirror'),
                         patch.object(script, 'preflight', self.preflight),
@@ -81,7 +82,7 @@ class CampaignTests(unittest.TestCase):
         try:
             script.generate(k, backend_factory=self.backend, free_mib=lambda: 12000, require_committed=False,
                             root=root, exit=no_exit)
-            return 0
+            return self.exit_code
         except Exception as exc:  # what launch_bounded records for a crash
             run = script.session_dir(k, root)
             if not (run / 'failure.json').exists():
@@ -110,7 +111,8 @@ class CampaignTests(unittest.TestCase):
         steps = [e['step'] for e in self.log()]
         self.assertEqual(steps[:3], ['start', 'probe_start', 'probe_end'])
         self.assertEqual(steps.count('generate_end'), 2)
-        self.assertGreaterEqual(self.repo.pushes, 5)
+        self.assertGreaterEqual(len(self.repo.pushes), 5)
+        self.assertEqual(set(self.repo.pushes), {'campaign/bigcode-cap8192-20261022'})
         self.assertFalse(any('campaign.lock' in p for paths, _ in self.repo.commits for p in paths))
         spec = campaign.load_spec(self.root)
         self.assertFalse((campaign.campaign_dir(spec, self.root) / 'campaign.lock').exists())
@@ -151,7 +153,7 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual((result['reason'], result['session']), ('owner_stop_requested', 2))
         self.assertEqual(campaign.session_status(script, 1, self.root), 'time_budget_exhausted')
         self.during_generate = None
-        self.assertEqual(self.run_campaign(max_sessions=2)['reason'], 'max_sessions_reached')  # old request ignored
+        self.assertEqual(self.run_campaign(through_session=2)['reason'], 'through_session_reached')  # old request
 
     def test_changed_source_or_missing_approval_refuses_to_start(self):
         with self.assertRaisesRegex(ValueError, 'campaign_not_approved'):
@@ -173,6 +175,51 @@ class CampaignTests(unittest.TestCase):
         (campaign.campaign_dir(spec, self.root) / 'campaign.lock').write_text('123')
         with self.assertRaisesRegex(ValueError, 'campaign_lock_exists'):
             self.run_campaign()
+
+
+    def test_a_nonzero_exit_after_a_seal_stops_the_campaign(self):
+        campaign.approve('owner', self.root)
+        self.calls_per_session = 20
+        self.exit_code = 3
+        result = self.run_campaign()
+        self.assertEqual((result['reason'], result['session'], result['exit_code']), ('session_needs_owner', 1, 3))
+        self.assertFalse(script.session_dir(2, self.root).exists())
+
+    def test_the_owner_can_acknowledge_a_closed_session_and_continue(self):
+        campaign.approve('owner', self.root)
+        self.backend = factory(fail_after=3)
+        self.assertEqual(self.run_campaign()['reason'], 'session_needs_owner')
+        with self.assertRaisesRegex(ValueError, 'nothing_to_acknowledge'):
+            campaign.acknowledge(2, 'owner', self.root)
+        record = campaign.acknowledge(1, 'owner', self.root)
+        self.assertTrue(record['status'].startswith('failure'))
+        self.backend = factory()
+        result = self.run_campaign()
+        self.assertEqual((result['reason'], result['session']), ('schedule_complete', 2))
+        self.assertEqual(campaign.session_status(script, 1, self.root), record['status'])  # untouched
+
+    def test_an_unexpected_error_is_recorded_and_stops(self):
+        campaign.approve('owner', self.root)
+        with patch.object(script, 'prepare', side_effect=OSError('disk full')):
+            result = self.run_campaign()
+        self.assertEqual(result['reason'], 'runner_error')
+        self.assertIn('disk full', result['error'])
+        self.assertEqual(self.log()[-1]['reason'], 'runner_error')
+        spec = campaign.load_spec(self.root)
+        self.assertFalse((campaign.campaign_dir(spec, self.root) / 'campaign.lock').exists())
+
+    def test_a_plan_binding_unapproved_bytes_is_refused_before_launch(self):
+        approval = campaign.approve('owner', self.root)
+        script.prepare(1, self.root)
+        plan_path = script.session_dir(1, self.root) / 'plan.json'
+        plan = json.loads(plan_path.read_text())
+        plan['source_sha256']['scripts/cap8192.py'] = '0' * 64
+        plan_path.write_text(json.dumps(plan))
+        result = self.run_campaign()
+        self.assertEqual(result['reason'], 'runner_error')
+        self.assertIn('plan_binds_unapproved_sources:scripts/cap8192.py', result['error'])
+        self.assertIn('scripts/cap8192.py', approval['source_sha256'])
+        self.assertFalse(script.started(script.session_dir(1, self.root)))
 
 
 if __name__ == '__main__':

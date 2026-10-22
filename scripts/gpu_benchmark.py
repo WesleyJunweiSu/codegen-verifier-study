@@ -7,34 +7,39 @@ Why. Two measured costs bound every long run on the RTX 5070 Ti:
     overhead, sampling several pool samples per step (n copies of one prompt in a batch) recovers it.
   - Long decodes fall off a cliff. October15 thinking calls reached 3,072 tokens at 18 to 21 tok/s, but all 13
     calls that ran past 3,400 tokens ended between 3,473 and 3,710 (11 of them at the 300 s wall), so after
-    3,072 they decoded at about 3 to 4 tok/s, with allocated memory only 8.27 GiB. Reserved but unallocated
-    KV memory pushing the process past what the card had free, and Windows paging the rest to shared system
-    RAM, is the likeliest cause; a preallocated (static) KV cache would remove the growth. The 8192
+    3,072 they decoded at about 3 to 4 tok/s, with allocated memory only 8.27 GiB. The dynamic KV cache of
+    transformers 5.13 grows by torch.cat on every layer at every step; reserved but unallocated memory pushing
+    the process past what the card had free, and Windows paging the rest to shared system RAM, is the
+    likeliest cause. A preallocated (static) KV cache would remove the growth. The 8192
     comparison's thinking arm lives past that point, and its probe requires every 512-token segment of an
     8,192-token decode at 6 tok/s or more, which the October15 backend would fail.
 
-What runs, once, on the host (about 30 minutes; any one test stops at 900 s):
+What runs, once, on the host (about 25 minutes, at most about an hour):
   1. forward_step     64 bare single-token forwards (model time per step, without generate's overhead)
   2. 1,024-token sampling on one prompt: baseline (the settings every run used), each SDPA kernel forced
-     (flash, memory-efficient, math), a static KV cache
+     (flash, memory-efficient, math), a static KV cache (torch.compile off, so only the cache differs).
+     Each stops at 900 s.
   3. batched sampling of n copies of one prompt, n = 2, 4, 8 (stops growing once a peak passes the guard)
   4. greedy agreement with the baseline for each variant (first diverging token, numerics only)
   5. depth: a forced 8,192-token thinking decode after a 1,400-token synthetic prompt (the longest development
-     input is 1,369 tokens), baseline and static cache, timed per 256 tokens
+     input is 1,369 tokens), baseline and static cache, under the probe's own limits: 1,500 s wall, rate per
+     512 tokens, and a stop as soon as one 512-token segment falls below 6 tok/s (the probe would fail there)
 Each test records tokens/s, per-segment rate and reserved memory, peak allocated and reserved bytes,
 GPU clocks, power and temperature, and on Windows this process's dedicated and shared GPU memory (shared
 use is the spill). A failing variant is recorded as data and never retried. Outputs are discarded.
 
 Decision rules, fixed before any number exists (applied by the project, not by this script):
-  - Static cache for the 8192 arms if static_cache_8192 meets the probe's readiness rule (all 8,192 tokens,
-    peak allocation at or under the 11.5 GiB guard, every segment at 6 tok/s or more) and baseline_8192 does
-    not. If both meet it, nothing changes; if neither does, the 8192 card is not feasible on this host as
-    written and goes back to design before any approval.
+  - Static cache for the 8192 arms if static_cache_8192 meets the probe's readiness rule (all 8,192 tokens
+    within 1,500 s, peak allocation at or under the 11.5 GiB guard, every 512-token segment at 6 tok/s or
+    more) and baseline_8192 does not. If both meet it, nothing changes; if neither does, the 8192 card is not
+    feasible on this host as written and goes back to design before any approval.
   - Batched pool sampling at the n maximising speedup x c1 padding efficiency (0.911, 0.795, 0.685 for
     n = 2, 4, 8, from c1 sample lengths grouped in call order), only if that product is at least 1.5 and the
-    peak stays under the guard. The pool records each sample in order and truncates the one that crosses
-    the budget, which leaves the per-call distribution unchanged.
-  - A forced kernel only if it is at least 10% faster than the default at 1,024 and at depth.
+    peak projected to the real pool shape (n x (1,369 input + 4,096 output) tokens of KV cache) is at or under
+    both the guard and the free memory measured before the run minus 1 GiB. Batching draws n samples under one
+    seed, so the frozen per-call seeds cannot be reproduced; each recorded sample keeps its per-call
+    distribution (the pool records samples in order and truncates the one that crosses the budget).
+  - Forced kernels are diagnostic only here; adopting one would need its own depth test.
 Any adopted change lands before the campaign approval, as a dated amendment of the 8192 card.
 """
 from __future__ import annotations
@@ -57,9 +62,9 @@ from verifier_study.journal import read, save, utc  # noqa: E402
 
 CONFIG = 'configs/cap8192-development.json'
 OUT = 'runs/gpu-benchmark-20261022'
-TOKENS, DEPTH, GREEDY, SEGMENT, FORWARD_STEPS = 1024, 8192, 256, 256, 64
+TOKENS, DEPTH, GREEDY, SEGMENT, FORWARD_STEPS = 1024, 8192, 256, 512, 64
 TEST_WALL_SECONDS, SEED = 900, 20261022
-PROBE_MIN_RATE = 6  # cap8192 guard_min_tokens_per_second, the probe's per-segment floor
+POOL_INPUT_TOKENS = 1369  # the longest development input
 BATCHES = (2, 4, 8)
 KERNELS = ('FLASH_ATTENTION', 'EFFICIENT_ATTENTION', 'MATH')
 PROMPTS = {
@@ -94,11 +99,13 @@ def process_gpu_memory(pid=None):
         return None
     command = ("Get-CimInstance Win32_PerfFormattedData_GPUPerformanceCounters_GPUProcessMemory | "
                "Where-Object { $_.Name -like 'pid_%d_*' } | Measure-Object DedicatedUsage,SharedUsage -Sum | "
-               "ForEach-Object { [int64]$_.Sum }" % (pid or os.getpid()))
+               "ForEach-Object { '{0} {1}' -f $_.Count,[int64]$_.Sum }" % (pid or os.getpid()))
     try:
         out = subprocess.run(['powershell', '-NoProfile', '-Command', command], capture_output=True, text=True,
                              timeout=60).stdout.split()
-        return {'dedicated_bytes': int(out[0]), 'shared_bytes': int(out[1])} if len(out) == 2 else None
+        if len(out) != 4 or int(out[0]) == 0:
+            return None  # no counter instance for this process: unknown, not "no spill"
+        return {'dedicated_bytes': int(out[1]), 'shared_bytes': int(out[3])}
     except (OSError, ValueError, subprocess.SubprocessError):
         return None
 
@@ -160,26 +167,32 @@ class Runner:
         return (time.monotonic() - began) / steps
 
     def generate(self, kind='nonthinking', batch=1, tokens=TOKENS, sample=True, kernel=None, static=False,
-                 wall=TEST_WALL_SECONDS):
+                 wall=TEST_WALL_SECONDS, floor=None):
         torch = self.torch
         ids = self.inputs[kind]
         settings = dict(self.cfg['sampling'])
         if not sample:
             settings = {'do_sample': False, 'eos_token_id': settings['eos_token_id'],
                         'pad_token_id': settings['pad_token_id'], 'temperature': None, 'top_p': None, 'top_k': None}
-        if static:
-            settings['cache_implementation'] = 'static'
-        segments, began = [], [0.0]
+        if static:  # 5.13 would otherwise torch.compile a static cache on CUDA, timing the compiler too
+            settings.update(cache_implementation='static', disable_compile=True)
+        segments, began, stopped = [], [0.0], [None]
 
         class Watch(self.criteria):
-            """Per-segment time and memory; also the wall stop. Called once per step, as the run backend's is."""
+            """Per-segment time and memory, the wall, and the rate floor. Called once per step, as the run
+            backend's deadline check is."""
             def __call__(self, current, scores, **kwargs):
                 made = current.shape[1] - ids.shape[1]
                 elapsed = time.monotonic() - began[0]
                 if made % SEGMENT == 0:
+                    last = segments[-1]['seconds'] if segments else 0.0
                     segments.append({'tokens': made, 'seconds': elapsed,
                                      'reserved_bytes': int(torch.cuda.memory_reserved())})
-                return elapsed >= wall
+                    if floor and SEGMENT / max(elapsed - last, 1e-9) < floor:
+                        stopped[0] = 'floor'
+                if elapsed >= wall:
+                    stopped[0] = 'wall'
+                return stopped[0] is not None
 
         rows_in = ids.repeat(batch, 1)  # n copies of one prompt; greedy refuses num_return_sequences > 1
         torch.cuda.empty_cache()
@@ -195,6 +208,7 @@ class Runner:
         torch.cuda.synchronize()
         seconds = time.monotonic() - began[0]
         return {'rows': [row[ids.shape[1]:].tolist() for row in out], 'seconds': seconds, 'segments': segments,
+                'stopped': stopped[0],
                 'peak_bytes': int(torch.cuda.max_memory_allocated()),
                 'peak_reserved_bytes': int(torch.cuda.max_memory_reserved()),
                 'process_gpu_memory': process_gpu_memory(), 'gpu': nvidia_state()}
@@ -217,9 +231,11 @@ def segment_rates(segments):
     return rates
 
 
-def benchmark(runner, guard_bytes, log=print):
+def benchmark(runner, limits, log=print):
     """Every test once, in a fixed order. A failure is data: recorded, never retried, the rest still run."""
+    guard_bytes = limits['guard_peak_vram_bytes']
     environment = runner.environment()
+    kv = environment['kv_bytes_per_token']
     report = {'environment': environment, 'gpu_before': nvidia_state(), 'tests': {}, 'greedy': {}}
     tests = report['tests']
 
@@ -232,6 +248,7 @@ def benchmark(runner, guard_bytes, log=print):
             return None
         made = sum(len(r) for r in result['rows'])
         rates = segment_rates(result['segments'])
+        n, prompt = kw.get('batch', 1), environment['prompt_tokens'][kw.get('kind', 'nonthinking')]
         tests[name] = {'settings': kw, 'output_tokens': made, 'seconds': result['seconds'],
                        'tokens_per_second': made / max(result['seconds'], 1e-9),
                        'segment_tokens_per_second': rates,
@@ -239,7 +256,9 @@ def benchmark(runner, guard_bytes, log=print):
                        'reserved_by_segment': [m['reserved_bytes'] for m in result['segments']],
                        'peak_bytes': result['peak_bytes'], 'peak_reserved_bytes': result['peak_reserved_bytes'],
                        'over_guard': result['peak_bytes'] > guard_bytes,
-                       'stopped_by_wall': made < kw.get('batch', 1) * kw.get('tokens', TOKENS),
+                       'stopped': result['stopped'],
+                       'projected_peak_bytes_pool_shape': result['peak_bytes'] + n * kv * (
+                           POOL_INPUT_TOKENS + limits['pool_call_output'] - prompt - kw.get('tokens', TOKENS)),
                        'process_gpu_memory': result['process_gpu_memory'], 'gpu': result['gpu']}
         log('%-22s %7.1f tok/s  peak %.2f GiB  reserved %.2f GiB' % (
             name, tests[name]['tokens_per_second'], result['peak_bytes'] / 2 ** 30,
@@ -271,14 +290,17 @@ def benchmark(runner, guard_bytes, log=print):
                 report['greedy'][name] = {'error': type(exc).__name__}
     except Exception as exc:
         report['greedy'] = {'error': (type(exc).__name__ + ': ' + str(exc))[:400]}
-    measure('baseline_%d' % DEPTH, kind='long', tokens=DEPTH)
+    depth = dict(kind='long', tokens=DEPTH, wall=limits['soft_call_seconds'],
+                 floor=limits['guard_min_tokens_per_second'])
+    measure('baseline_%d' % DEPTH, **depth)
     if 'error' not in tests['static_cache']:
-        measure('static_cache_%d' % DEPTH, kind='long', tokens=DEPTH, static=True)
+        measure('static_cache_%d' % DEPTH, static=True, **depth)
     for name in ('baseline_%d' % DEPTH, 'static_cache_%d' % DEPTH):
         entry = tests.get(name, {})
         if 'segment_tokens_per_second' in entry:
             entry['meets_probe_rule'] = (entry['output_tokens'] == DEPTH and not entry['over_guard']
-                                         and min(entry['segment_tokens_per_second'], default=0) >= PROBE_MIN_RATE)
+                                         and min(entry['segment_tokens_per_second'], default=0)
+                                         >= limits['guard_min_tokens_per_second'])
     base = tests['baseline'].get('tokens_per_second')
     for entry in tests.values():
         if base and 'tokens_per_second' in entry:
@@ -307,7 +329,7 @@ def run(root=ROOT, runner_factory=Runner, free_mib=free_gpu_mib, log=print):
         raise ValueError('insufficient_free_vram: %d MiB free, guard %d MiB; close other GPU programs' % (
             free, cfg['limits']['gpu_minimum_free_mib']))
     began = utc()
-    report = benchmark(runner_factory(cfg), cfg['limits']['guard_peak_vram_bytes'], log)
+    report = benchmark(runner_factory(cfg), cfg['limits'], log)
     report.update(started_utc=began, finished_utc=utc(), free_mib_before=free, outputs_kept=False,
                   guard_peak_vram_bytes=cfg['limits']['guard_peak_vram_bytes'])
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -328,7 +350,7 @@ def main():
         from campaign import Repo
         repo = Repo(ROOT)
         repo.commit([OUT + '/benchmark.json'], 'GPU throughput benchmark on the host (synthetic prompts)')
-        print('push:', repo.push() or 'ok')
+        print('push:', repo.push('main') or 'ok')  # fast-forward only; if main moved: git pull, then push
     print(json.dumps({name: round(t['tokens_per_second'], 1) if 'tokens_per_second' in t else t.get('error')
                       for name, t in read(path)['tests'].items()}, indent=1))
 
