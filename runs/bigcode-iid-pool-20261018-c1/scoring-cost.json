@@ -1,0 +1,195 @@
+{
+  "batches": [
+    {
+      "batch_index": 0,
+      "recorded_program_runs": 45,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 0,
+        "task_count": 6,
+        "program_runs": 45,
+        "driver_seconds": 139.261621206,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 139.19823347699997,
+      "unique_candidates": 44,
+      "candidate_runs": 40,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 1,
+      "recorded_program_runs": 56,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 1,
+        "task_count": 6,
+        "program_runs": 56,
+        "driver_seconds": 193.997257376,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 193.15412013400007,
+      "unique_candidates": 50,
+      "candidate_runs": 50,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 2,
+      "recorded_program_runs": 43,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 2,
+        "task_count": 6,
+        "program_runs": 43,
+        "driver_seconds": 227.636200649,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 227.57919591199988,
+      "unique_candidates": 37,
+      "candidate_runs": 37,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 3,
+      "recorded_program_runs": 55,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 3,
+        "task_count": 6,
+        "program_runs": 55,
+        "driver_seconds": 210.187096844,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 210.11146649100021,
+      "unique_candidates": 49,
+      "candidate_runs": 49,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 4,
+      "recorded_program_runs": 62,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 4,
+        "task_count": 6,
+        "program_runs": 62,
+        "driver_seconds": 239.99582131900002,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 239.90427030200004,
+      "unique_candidates": 56,
+      "candidate_runs": 56,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 5,
+      "recorded_program_runs": 52,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 5,
+        "task_count": 6,
+        "program_runs": 52,
+        "driver_seconds": 203.76343255799998,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 203.6959914800001,
+      "unique_candidates": 46,
+      "candidate_runs": 46,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 6,
+      "recorded_program_runs": 65,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 6,
+        "task_count": 6,
+        "program_runs": 65,
+        "driver_seconds": 248.39822460300002,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 245.70945149699992,
+      "unique_candidates": 59,
+      "candidate_runs": 59,
+      "build_exit": "0",
+      "container_exit": "0"
+    },
+    {
+      "batch_index": 7,
+      "recorded_program_runs": 58,
+      "unresolved_active_program": null,
+      "driver_summary": {
+        "batch_index": 7,
+        "task_count": 6,
+        "program_runs": 58,
+        "driver_seconds": 200.58072016500003,
+        "max_attempts": 1
+      },
+      "recorded_program_seconds": 199.84567359100006,
+      "unique_candidates": 52,
+      "candidate_runs": 52,
+      "build_exit": "0",
+      "container_exit": "0"
+    }
+  ],
+  "recorded_program_runs": 436,
+  "candidate_runs": 389,
+  "unique_candidates": 393,
+  "summed_completed_driver_seconds": 1663.82037472,
+  "batches_without_driver_summary": [],
+  "workflow_jobs": {
+    "available": true,
+    "jobs": [
+      {
+        "job_id": 117882690275,
+        "conclusion": "success",
+        "span_seconds": 361.0
+      },
+      {
+        "job_id": 117882690397,
+        "conclusion": "success",
+        "span_seconds": 359.0
+      },
+      {
+        "job_id": 117882690418,
+        "conclusion": "success",
+        "span_seconds": 316.0
+      },
+      {
+        "job_id": 117882690426,
+        "conclusion": "success",
+        "span_seconds": 343.0
+      },
+      {
+        "job_id": 117882690434,
+        "conclusion": "success",
+        "span_seconds": 309.0
+      },
+      {
+        "job_id": 117882690446,
+        "conclusion": "success",
+        "span_seconds": 296.0
+      },
+      {
+        "job_id": 117882690463,
+        "conclusion": "success",
+        "span_seconds": 228.0
+      },
+      {
+        "job_id": 117882690528,
+        "conclusion": "success",
+        "span_seconds": 340.0
+      }
+    ],
+    "summed_job_span_seconds": 2552.0,
+    "note": "Sum of parallel job spans, not elapsed wall time or billed minutes; dollar cost unmeasured."
+  },
+  "anchor_program_runs": 0,
+  "cached_invalid_reference_657_retries": 0,
+  "paid_gpu_api_spend": 0
+}
