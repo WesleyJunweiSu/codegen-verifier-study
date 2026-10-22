@@ -87,6 +87,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ "$GITHUB_RUN_ATTEMPT" != "1" ]; then
+            echo "No scoring retries." && exit 2
+          fi
           mkdir -p score-output
           chmod 0777 score-output
           printf '{"run_id":"%s","sha":"%s","run":"%s","attempt":"%s","batch":"%s","image_os":"%s","image_version":"%s"}\n' \

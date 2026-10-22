@@ -92,6 +92,19 @@ class ScheduleTests(unittest.TestCase):
         self.assertTrue(chosen['t/0', 's2_ast_cluster']['pool_complete'])
         self.assertEqual(chosen['t/0', 's2_ast_cluster']['pool_output_tokens'], 12)
 
+    def test_lost_pool_call_makes_s2_s3_unknown_and_keeps_an_earlier_s1(self):
+        prefix = c1_prefix()
+        done = drive(prefix)[:1]
+        lost = plan.lost_entry(CFG, IDS, prefix, done, plan.next_call(CFG, IDS, prefix, done))
+        rest = drive(prefix + done + [lost])
+        chosen = {(d['task_id'], d['selector']): d for d in plan.decisions(CFG, IDS, prefix + done + [lost], rest)}
+        self.assertEqual(chosen['t/0', 's2_ast_cluster']['status'], 'lost_call')
+        self.assertEqual(chosen['t/0', 's3_seeded_random']['status'], 'lost_call')
+        self.assertEqual((chosen['t/0', 's1_first_eligible']['status'], chosen['t/0', 's1_first_eligible']['selected_call_index']),
+                         ('selected', 0))
+        self.assertEqual(chosen['t/0', 's2_ast_cluster']['pool_lost_calls'], 1)
+        self.assertEqual(chosen['t/1', 's2_ast_cluster']['status'], 'selected')
+
     def test_unclosed_thinking_is_a_failure_and_unfinished_tasks_are_incomplete(self):
         prefix = c1_prefix()
         call = plan.next_call(CFG, IDS, prefix, [])
@@ -114,7 +127,11 @@ class ScheduleTests(unittest.TestCase):
 def mirror_root(tmp):
     """A repository view whose only writable run directories are this card's."""
     root = Path(tmp)
-    for name in ('src', 'scripts', 'tests', 'configs', 'docker', '.github'):
+    try:
+        os.symlink(ROOT / 'src', root / 'src')
+    except OSError:  # Windows without symlink rights
+        raise unittest.SkipTest('needs symlinks')
+    for name in ('scripts', 'tests', 'configs', 'docker', '.github'):
         os.symlink(ROOT / name, root / name)
     (root / 'runs').mkdir()
     for name in ('bigcode-iid-pool-20261018-c1', 'bigcode-budget-development-20261010', 'bigcode-answer-budget-20261015'):
@@ -213,6 +230,11 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual((second['first_new_call']['task_id'], second['first_new_call']['arm']), (ids[2], 'reasoning'))
         status = self.generate(2, factory())
         self.assertEqual(status, 'schedule_complete')
+        chosen = {(d['task_id'], d['selector']): d
+                  for d in json.loads((script.session_dir(2, self.root) / 'selected-decisions.json').read_text())}
+        self.assertEqual(chosen[ids[1], 's2_ast_cluster']['status'], 'lost_call')
+        self.assertEqual(chosen[ids[1], 's1_first_eligible']['status'], 'selected')
+        self.assertEqual(chosen[ids[1], 'reasoning8192']['status'], 'selected')
         freeze = json.loads((script.session_dir(2, self.root) / 'decision-freeze.json').read_text())
         self.assertTrue(freeze['schedule_complete'])
         for name in ('execution.lock', 'session-active.json', 'active-call.json', 'heartbeat.json'):
@@ -224,6 +246,52 @@ class GeneratorTests(unittest.TestCase):
         path.write_text(''.join(json.dumps(r) + '\n' for r in lines))
         with self.assertRaisesRegex(ValueError, 'earlier_session'):
             script.verified(2, root=self.root)
+
+    def test_a_call_recorded_just_before_death_is_not_charged_twice(self):
+        script.prepare(1, root=self.root)
+        with self.assertRaises(RuntimeError):
+            self.generate(1, factory(fail_after=5))
+        s1 = script.session_dir(1, self.root)
+        last = json.loads((s1 / 'generations.jsonl').read_text().splitlines()[-1])
+        (s1 / 'active-call.json').write_text(json.dumps({k: last[k] for k in script.CALL_KEYS}))
+        second = script.prepare(2, root=self.root)
+        self.assertIsNone(second['earlier_sessions'][0]['lost_call'])
+        self.assertEqual((second['first_new_call']['task_id'], second['first_new_call']['arm']),
+                         (second['task_ids'][1], 'iid'))
+
+    def test_power_loss_is_closed_only_by_an_owner_reviewed_proposal(self):
+        script.prepare(1, root=self.root)
+        with self.assertRaises(RuntimeError):
+            self.generate(1, factory(fail_after=5))
+        s1 = script.session_dir(1, self.root)
+        (s1 / 'failure.json').unlink()  # what a power loss leaves: journals, no closing record
+        with self.assertRaisesRegex(ValueError, 'earlier_session_not_closed'):
+            script.prepare(2, root=self.root)
+        seal = script.propose_recovery(1, root=self.root)
+        self.assertEqual(seal['rows'], 5)
+        with self.assertRaisesRegex(ValueError, 'already_closed_or_proposed'):
+            script.propose_recovery(1, root=self.root)
+        with self.assertRaisesRegex(ValueError, 'earlier_session_not_closed'):
+            script.prepare(2, root=self.root)
+        review = json.loads((s1 / 'recovery-01' / 'recovery-review.json').read_text())
+        review.update(status='reviewed_interrupted_partial_seal', reviewer='owner', user_authorization='test')
+        (s1 / 'recovery-01' / 'recovery-review.json').write_text(json.dumps(review))
+        second = script.prepare(2, root=self.root)
+        self.assertEqual(second['earlier_sessions'][0]['closed_by'], 'recovery-01/recovery-review.json')
+        self.assertEqual(second['earlier_sessions'][0]['lost_call']['arm'], 'iid')
+
+    def test_refusal_before_start_leaves_no_journal(self):
+        script.prepare(1, root=self.root)
+        status = script.generate(1, backend_factory=factory(), free_mib=lambda: 12000, require_committed=True,
+                                 root=self.root, exit=no_exit)
+        self.assertEqual(status, 'refused_before_start')
+        s1 = script.session_dir(1, self.root)
+        self.assertTrue((s1 / 'refusals.jsonl').exists())
+        self.assertFalse(script.started(s1))
+        with patch('bigcode_budget.fingerprints', lambda: {}):
+            report = script.preflight(1, free_mib=lambda: 12000, root=self.root)
+        self.assertFalse(report['ready'])
+        self.assertNotEqual(report['freeze'], 'ok')
 
     def test_resource_guard_stops_after_the_first_spilling_call(self):
         script.prepare(1, root=self.root)
@@ -263,6 +331,7 @@ class GeneratorTests(unittest.TestCase):
     def test_export_and_analyze_with_fake_scores(self):
         script.prepare(1, root=self.root)
         self.assertEqual(self.generate(1, factory()), 'schedule_complete')
+        script.prepare(2, root=self.root)  # prepared, never started: export skips it
         pack = scoring.export(self.root)
         self.assertEqual(len(pack['payload_sha256']), 8)
         base = self.root / scoring.BASE

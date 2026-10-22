@@ -63,8 +63,11 @@ def final_state(root=ROOT):
     import cap8192 as gen
     root = Path(root)
     n = 0
-    while n < gen.CFG["limits"]["max_sessions"] and (gen.session_dir(n + 1, root) / "plan.json").exists():
+    while n < gen.CFG["limits"]["max_sessions"] and gen.started(gen.session_dir(n + 1, root)):
         n += 1
+    for later in range(n + 1, gen.CFG["limits"]["max_sessions"] + 1):
+        if gen.started(gen.session_dir(later, root)):
+            raise ValueError("session_gap_before_s%d" % later)  # a prepared, never-started session is skipped
     if n == 0:
         raise ValueError("no_session")
     ids = gen.task_ids(root)
@@ -115,6 +118,7 @@ def enrollment(ids, entry_points, chosen, manifest, scored):
             candidates = sorted(unique.values(), key=lambda c: (not c["selected_by"], c["call_indexes"][:1] or [-1]))
             complete = {bykey[tid, s]["pool_complete"] for s in SELECTORS}
             tasks.append({"task_id": tid, "entry_point": entry_points[tid], "pool_complete": complete.pop(),
+                          "pool_lost_calls": bykey[tid, SELECTORS[0]]["pool_lost_calls"],
                           "selected": {s: selected[s] for s in SELECTORS}, "reasoning": selected[REASONING],
                           "candidates": candidates, "preserve_invalid_reference": tid == INVALID_REFERENCE})
         result.append({"batch_index": index, "tasks": tasks, "driver_seconds": DRIVER_SECONDS,
@@ -231,15 +235,20 @@ def analyze(root=ROOT, artifacts=None, report=None):
             outcomes[REASONING] = _state(task["reasoning"], states, valid)
             for name in SELECTORS:
                 outcomes[name] = _state(task["selected"][name], states, valid)
-            pool_states = dict(old.get(tid, {}), **states) if valid else {}
-            diagnostics["reused_c1_states"] += len(set(old.get(tid, {})) - set(states)) if valid else 0
+            # New known states win; a program this run did not reach keeps its known c1 state.
+            pool_states = dict(old.get(tid, {}))
+            pool_states.update({h: v for h, v in states.items() if v != "unknown" or h not in pool_states})
+            if not valid:
+                pool_states = {}
+            diagnostics["reused_c1_states"] += sum(1 for h, v in old.get(tid, {}).items()
+                                                   if valid and v != "unknown" and states.get(h, "unknown") == "unknown")
             values = [pool_states.get(item["code_sha256"], "unknown")
                       for item in manifest if item["task_id"] == tid]
             if not valid:
                 outcomes["pool_oracle"] = "unknown"
             elif "success" in values:
                 outcomes["pool_oracle"] = "success"
-            elif task["pool_complete"] and all(v == "failure" for v in values):
+            elif task["pool_complete"] and not task["pool_lost_calls"] and all(v == "failure" for v in values):
                 outcomes["pool_oracle"] = "failure"
             else:
                 outcomes["pool_oracle"] = "unknown"
@@ -273,7 +282,12 @@ def generation_diagnostics(root=ROOT):
     same_prefix = sum(1 for t, r in think.items() if t in old
                       and r["output_ids"][:len(old[t]["output_ids"])] == old[t]["output_ids"][:len(r["output_ids"])])
     pool = [r for r in extension if r["arm"] == "iid" and not r.get("lost")]
-    return {"reasoning_calls": len(think), "thinking_closed": sum("</think>" in r["raw_output"] for r in think.values()),
+    per_arm = {}
+    for name, found in (("reasoning8192", list(think.values())), ("pool_new_calls", pool)):
+        per_arm[name] = {"calls": len(found), "output_tokens": sum(r["output_tokens"] for r in found),
+                         "wall_seconds": sum(r["wall_seconds"] for r in found),
+                         "max_peak_vram_bytes": max((r["peak_vram_bytes"] for r in found), default=None)}
+    return {"per_arm": per_arm,"reasoning_calls": len(think), "thinking_closed": sum("</think>" in r["raw_output"] for r in think.values()),
             "reasoning_cap_hits": sum(r["cap_hit"] for r in think.values()),
             "reasoning_output_tokens": sum(r["output_tokens"] for r in think.values()),
             "reasoning_repeats_october15_prefix": same_prefix, "pool_new_calls": len(pool),

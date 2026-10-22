@@ -15,7 +15,10 @@ verify    --session K   Check sources, config and frozen files against the plan.
 approve   --session K --by NAME   Owner launch approval bound to the plan hash; commit it before generate.
 preflight --session K   Windows host, read-only: verify plus runtime, checkpoint and free GPU memory.
 generate  --session K   Windows host only: one BoundedSession; stops at the session limit, at the end of
-                        the schedule, or when a call trips the memory/speed guard. No retries.
+                        the schedule, or when a call trips the memory/speed guard. No retries. A refusal
+                        before the session starts exits 0 with status refused_before_start.
+propose-recovery --session K   For a session stopped with no closing record (power loss): write an
+                        interruption proposal under recovery-01/ for the owner to review. Never restarts.
 
 Launch through scripts/keep_awake.py and scripts/launch_bounded.py.
 """
@@ -81,12 +84,39 @@ def _parent_checks(root=ROOT):
             raise ValueError('parent_artifact_changed:' + name)
 
 
+CALL_KEYS = ('task_id', 'arm', 'call_index', 'seed', 'max_new_tokens')
+RECOVERY = 'recovery-01'
+
+
+def closed_by(run):
+    """How a session ended: its seal, a failure record, or an owner-reviewed interruption record; else None."""
+    if (run / 'decision-freeze.json').exists():
+        return 'decision-freeze.json'
+    if (run / 'failure.json').exists():
+        return 'failure.json'
+    review = run / RECOVERY / 'recovery-review.json'
+    if review.exists() and read(review).get('status') == 'reviewed_interrupted_partial_seal':
+        seal = read(run / RECOVERY / 'interruption-seal.json')
+        found = rows(run / 'generations.jsonl')
+        if seal['rows'] != len(found) or seal['generations_sha256'] != (sha(run / 'generations.jsonl') if found else None):
+            raise ValueError('interruption_seal_does_not_match_journal:' + run.name)
+        return RECOVERY + '/recovery-review.json'
+    return None
+
+
+def started(run):
+    """True once a session left any journal; a prepared session that never started is not counted."""
+    return any((run / n).exists() for n in ('generations.jsonl', 'session-active.json', 'execution.lock',
+                                            'failure.json', 'decision-freeze.json', RECOVERY))
+
+
 def _earlier_sessions(k, ids, c1, root=ROOT):
-    """Rows of sessions 1..k-1 in order, each closed (sealed or failure recorded) and replayed."""
+    """Rows of sessions 1..k-1 in order, each closed and replayed; an unrecorded active call is charged once."""
     prefix, record = [], []
     for j in range(1, k):
         run = session_dir(j, root)
-        if not (run / 'decision-freeze.json').exists() and not (run / 'failure.json').exists():
+        closed = closed_by(run)
+        if closed is None:
             raise ValueError('earlier_session_not_closed:s%d' % j)
         plan = read(run / 'plan.json')
         if plan['prefix_sha256'] != digest(prefix):
@@ -96,13 +126,43 @@ def _earlier_sessions(k, ids, c1, root=ROOT):
         prefix = prefix + found
         lost = None
         if (run / 'active-call.json').exists():
-            lost = lost_entry(CFG, ids, c1, prefix, read(run / 'active-call.json'))
-            prefix.append(lost)
+            active = read(run / 'active-call.json')
+            # Death between appending the row and removing active-call.json: the call is recorded, not lost.
+            if not (found and all(found[-1].get(key) == active.get(key) for key in CALL_KEYS)):
+                lost = lost_entry(CFG, ids, c1, prefix, active)
+                prefix.append(lost)
         record.append({'session': j, 'plan_sha256': sha(run / 'plan.json'),
                        'generations_sha256': sha(run / 'generations.jsonl') if found else None, 'rows': len(found),
-                       'closed_by': 'decision-freeze.json' if (run / 'decision-freeze.json').exists() else 'failure.json',
+                       'closed_by': closed,
                        'lost_call': None if lost is None else {k2: lost[k2] for k2 in ('task_id', 'arm', 'call_index')}})
     return prefix, record
+
+
+def propose_recovery(k, root=ROOT):
+    """For a session that stopped with no closing record (power loss, sleep): write a proposal the owner reviews.
+
+    Never restarts, never writes a seal. The owner checks that no worker is alive, then sets
+    recovery-review.json status to `reviewed_interrupted_partial_seal` and fills reviewer and authorization.
+    """
+    run = session_dir(k, root)
+    if closed_by(run) is not None or (run / RECOVERY).exists():
+        raise ValueError('session_already_closed_or_proposed')
+    if not started(run):
+        raise ValueError('session_never_started')
+    found = rows(run / 'generations.jsonl')
+    observed = sorted(p.name for p in run.iterdir() if p.is_file())
+    seal = {'session': k, 'rows': len(found), 'generations_sha256': sha(run / 'generations.jsonl') if found else None,
+            'active_call': read(run / 'active-call.json') if (run / 'active-call.json').exists() else None,
+            'observed_files': observed, 'proposed_utc': utc(),
+            'rule': 'Recorded rows are kept; an unrecorded active call is charged at its cap and never reissued.'}
+    (run / RECOVERY).mkdir()
+    save(run / RECOVERY / 'interruption-seal.json', seal)
+    review = {'status': 'proposed_pending_review', 'reviewer': None, 'user_authorization': None,
+              'interruption_seal_sha256': sha(run / RECOVERY / 'interruption-seal.json'),
+              'owner_checks': ['No python worker for this session is alive (Task Manager)',
+                               'The host was not left generating after the interruption']}
+    save(run / RECOVERY / 'recovery-review.json', review)
+    return seal
 
 
 def prepare(k, root=ROOT):
@@ -239,10 +299,19 @@ def approve(k, by, root=ROOT):
 
 
 def preflight(k, free_mib=free_gpu_mib, root=ROOT):
+    """Every refusal generate would make before its session starts, without writing anything."""
     import bigcode_budget as parent
     out = session_dir(k, root)
     plan, _, _ = verified(k, False, root)
     report = {'run_id': plan['run_id'], 'session': k, 'first_new_call': plan['first_new_call']}
+    try:
+        verified(k, True, root)
+        report['freeze'] = 'ok'
+    except (ValueError, subprocess.CalledProcessError, OSError) as exc:
+        report['freeze'] = type(exc).__name__ + ':' + str(exc)
+    report['restart_guards'] = [n for n in ('execution.lock', 'session-active.json', 'active-call.json', 'failure.json',
+                                            'generations.jsonl', 'sessions.jsonl', 'decision-freeze.json')
+                                if (out / n).exists()]
     try:
         runtime_matches(plan)
         report['runtime'] = 'ok'
@@ -257,7 +326,8 @@ def preflight(k, free_mib=free_gpu_mib, root=ROOT):
     report['guard_mib'] = CFG['limits']['gpu_minimum_free_mib']
     review = out / 'method-review.json'
     report['method_review_ready'] = review.exists() and read(review).get('generation_ready') is True
-    report['ready'] = (report['runtime'] == 'ok' and report['checkpoint'] == 'ok'
+    report['ready'] = (report['runtime'] == 'ok' and report['checkpoint'] == 'ok' and report['freeze'] == 'ok'
+                       and report['method_review_ready'] and not report['restart_guards']
                        and report['free_mib'] >= report['guard_mib'] and plan['first_new_call'] is not None)
     return report
 
@@ -274,8 +344,15 @@ def generate(k, backend_factory=local_backend, free_mib=free_gpu_mib, require_co
              exit=os._exit):
     from verifier_study.bigcode_budget import extract_and_gate
     out = session_dir(k, root)
-    plan, inputs, prefix = verified(k, require_committed, root)
-    runtime_matches(plan)
+    try:
+        plan, inputs, prefix = verified(k, require_committed, root)
+        runtime_matches(plan)
+    except (ValueError, subprocess.CalledProcessError) as exc:
+        # Refused before any session journal: exit 0 so the launcher does not record a failure and the
+        # session number stays usable once the cause is fixed.
+        append(out / 'refusals.jsonl', {'time_utc': utc(), 'pid': os.getpid(), 'error': type(exc).__name__ + ':' + str(exc)})
+        print('REFUSED before start: %s' % exc, flush=True)
+        return 'refused_before_start'
     limits = CFG['limits']
     free = free_mib()
     append(out / 'resource-checks.jsonl', {'time_utc': utc(), 'pid': os.getpid(), 'free_mib': free,
@@ -332,7 +409,7 @@ def generate(k, backend_factory=local_backend, free_mib=free_gpu_mib, require_co
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('operation', choices=['prepare', 'verify', 'approve', 'preflight', 'generate'])
+    parser.add_argument('operation', choices=['prepare', 'verify', 'approve', 'preflight', 'generate', 'propose-recovery'])
     parser.add_argument('--session', type=int, required=True)
     parser.add_argument('--uncommitted', action='store_true', help='verify only: skip HEAD checks and method review')
     parser.add_argument('--by', help='approve only: who approves the launch')
@@ -352,6 +429,8 @@ def main():
         report = preflight(args.session)
         print(json.dumps(report, indent=2))
         raise SystemExit(0 if report['ready'] else 1)
+    elif args.operation == 'propose-recovery':
+        print(json.dumps(propose_recovery(args.session), indent=2))
     else:
         print(json.dumps({'status': generate(args.session)}))
 
