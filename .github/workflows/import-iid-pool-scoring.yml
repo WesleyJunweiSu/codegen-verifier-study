@@ -1,0 +1,96 @@
+name: iid-pool import and analyze scoring artifacts
+
+# Downloads the eight artifacts of the one iid-pool-score.yml run, imports
+# them with scripts/import_artifact.py, runs the saved-only audit and frozen
+# analysis (scripts/analyze_iid_pool.py) and pushes the result to a new branch
+# for review. Nothing here executes task, candidate or test code; it reads
+# JSON. Exists because cloud agent sessions cannot reach the artifact storage
+# host, while the owner's PC can (same commands, run by hand).
+
+on:
+  workflow_dispatch:
+    inputs:
+      scoring_run_id:
+        description: Run id of the single iid-pool-score.yml dispatch
+        required: true
+        type: string
+      input_run:
+        description: Sealed run the scoring belongs to
+        required: true
+        default: bigcode-iid-pool-20261018-c1
+        type: choice
+        options:
+          - bigcode-iid-pool-20261018-c1
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: iid-pool-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SCORING_RUN: ${{ inputs.scoring_run_id }}
+      INPUT_RUN: ${{ inputs.input_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the scoring run and download its eight artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::line $LINENO: $BASH_COMMAND"' ERR
+          repo="$GITHUB_REPOSITORY"
+          gh api "repos/$repo/actions/runs/$SCORING_RUN" > /tmp/run.json
+          jq -e '.path == ".github/workflows/iid-pool-score.yml" and .status == "completed" and .run_attempt == 1' /tmp/run.json
+          source_sha=$(jq -r .head_sha /tmp/run.json)
+          git merge-base --is-ancestor "$source_sha" HEAD
+          echo "SOURCE_SHA=$source_sha" >> "$GITHUB_ENV"
+          run_dir="runs/$INPUT_RUN"
+          test ! -e "$run_dir/scoring-artifacts"
+          test ! -e "$run_dir/result-audit.json"
+          gh api "repos/$repo/actions/runs/$SCORING_RUN/artifacts?per_page=100" > /tmp/artifacts.json
+          gh api "repos/$repo/actions/runs/$SCORING_RUN/jobs?per_page=100" > /tmp/jobs.json
+          mkdir -p data/private/artifacts
+          for i in 0 1 2 3 4 5 6 7; do
+            id=$(jq -r --arg n "iid-pool-$i" '[.artifacts[] | select(.name == $n and (.expired | not))] | if length == 1 then .[0].id else error("missing_or_duplicate_artifact") end' /tmp/artifacts.json)
+            zip="data/private/artifacts/iid-pool-$SCORING_RUN-$i.zip"
+            gh api "repos/$repo/actions/artifacts/$id/zip" > "$zip"
+            test -s "$zip"
+            python -B scripts/import_artifact.py "$zip" "$run_dir/scoring-artifacts/batch$i" --workflow-id "$SCORING_RUN" --commit "$source_sha"
+            sha256sum "$zip"
+          done
+
+      - name: Saved-only audit and frozen analysis
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::line $LINENO: $BASH_COMMAND"' ERR
+          if ! PYTHONPATH=src:scripts python -B scripts/analyze_iid_pool.py \
+              --workflow-id "$SCORING_RUN" --source-commit "$SOURCE_SHA" --report > /tmp/analysis.json 2> /tmp/analysis.err; then
+            echo "::error::analyze_iid_pool: $(tail -n 1 /tmp/analysis.err)"
+            exit 1
+          fi
+          cat /tmp/analysis.json
+          jq -e '.audit_passed == true' /tmp/analysis.json
+
+      - name: Push the imported evidence to a review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::line $LINENO: $BASH_COMMAND"' ERR
+          branch="scoring-import/$INPUT_RUN-$SCORING_RUN"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add "runs/$INPUT_RUN" docs/iid-pool-results.md
+          git commit -m "Import and analyze iid pool scoring run $SCORING_RUN" \
+            -m "Eight artifacts imported by scripts/import_artifact.py; scripts/analyze_iid_pool.py audit passed. Archive hashes are in result-audit.json; the zips are not committed."
+          git push origin "$branch"
