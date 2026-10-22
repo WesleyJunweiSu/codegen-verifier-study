@@ -298,6 +298,8 @@ class GeneratorTests(unittest.TestCase):
         status = self.generate(1, factory(peak=13 * 2 ** 30))
         self.assertEqual(status, 'resource_guard_stop')
         s1 = script.session_dir(1, self.root)
+        chosen = json.loads((s1 / 'selected-decisions.json').read_text())
+        self.assertEqual(chosen[0]['status'], 'resource_limited')  # infrastructure, scored unknown
         self.assertEqual(len((s1 / 'generations.jsonl').read_text().splitlines()), 1)
         self.assertFalse(json.loads((s1 / 'decision-freeze.json').read_text())['schedule_complete'])
         second = script.prepare(2, root=self.root)
@@ -312,6 +314,38 @@ class GeneratorTests(unittest.TestCase):
         s1 = script.session_dir(1, self.root)
         self.assertFalse((s1 / 'generations.jsonl').exists())
         self.assertFalse(json.loads((s1 / 'decision-freeze.json').read_text())['schedule_complete'])
+
+    def test_probe_gates_session_one_and_keeps_no_text(self):
+        def runner_factory(peak=0, rate=12.0, tokens=8192):
+            def run(input_ids, n, wall):
+                segments = [{'tokens': t, 'seconds': t / rate, 'allocated_peak_bytes': peak, 'reserved_bytes': peak}
+                            for t in range(512, tokens + 1, 512)]
+                return {'output_tokens': tokens, 'wall_seconds': tokens / rate, 'peak_vram_bytes': peak,
+                        'segments': segments}
+            return lambda: run
+        self.assertEqual(script.probe(runner_factory(), free_mib=lambda: 8000, root=self.root)['status'],
+                         'deferred_insufficient_vram')
+        report = script.probe(runner_factory(peak=9 * 2 ** 30), free_mib=lambda: 12000, root=self.root)
+        self.assertTrue(report['ready'])
+        self.assertEqual(report['input_tokens'], max(len(i['input_ids']) for i in json.loads(
+            (ROOT / 'runs' / script.CFG['parent_run'] / 'inputs.json').read_text()) if i['arm'] == 'reasoning'))
+        self.assertNotIn('raw_output', report)
+        with self.assertRaisesRegex(ValueError, 'probe_already_ran'):
+            script.probe(runner_factory(), free_mib=lambda: 12000, root=self.root)
+        script.prepare(1, root=self.root)
+        with patch('bigcode_budget.fingerprints', lambda: {}):
+            self.assertTrue(script.preflight(1, free_mib=lambda: 12000, root=self.root)['probe_ready'])
+
+    def test_slow_probe_is_not_ready(self):
+        def factory_slow():
+            def run(input_ids, n, wall):
+                segments = [{'tokens': 512, 'seconds': 40.0, 'allocated_peak_bytes': 0, 'reserved_bytes': 0},
+                            {'tokens': 1024, 'seconds': 400.0, 'allocated_peak_bytes': 0, 'reserved_bytes': 0}]
+                return {'output_tokens': 1024, 'wall_seconds': 1500.0, 'peak_vram_bytes': 0, 'segments': segments}
+            return run
+        report = script.probe(factory_slow, free_mib=lambda: 12000, root=self.root)
+        self.assertFalse(report['ready'])
+        self.assertLess(min(report['segment_tokens_per_second']), 6)
 
     def test_vram_guard_defers_without_a_session(self):
         script.prepare(1, root=self.root)

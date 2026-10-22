@@ -106,6 +106,9 @@ def decisions(cfg, task_ids, prefix, rows):
             entry = {'status': 'generation_incomplete', 'code': None}
         elif think[0].get('lost'):
             entry = {'status': 'lost_call', 'code': None}
+        elif think[0].get('resource_limited'):
+            # Cut by the wall or recorded while memory spilled: an infrastructure outcome, scored unknown.
+            entry = {'status': 'resource_limited', 'code': None}
         elif think[0]['selection']['eligible']:
             entry = {'status': 'selected', 'code': think[0]['selection']['code']}
         else:
@@ -115,13 +118,15 @@ def decisions(cfg, task_ids, prefix, rows):
         spent = sum(r['output_tokens'] for r in samples)
         complete = spent >= limits['pool_output_per_task'] or len(samples) >= limits['pool_calls_per_task']
         chosen = select(cfg, tid, {'samples': samples, 'complete': complete})
-        lost = [r['call_index'] for r in samples if r.get('lost')]
+        lost = [r['call_index'] for r in samples if r.get('lost') or r.get('resource_limited')]
         if lost:
-            # A lost sample could have been chosen: S2/S3 are unknown; S1 only if the loss precedes its pick.
+            # A lost or resource-limited sample could have been chosen: S2/S3 are unknown; S1 only if
+            # the loss precedes its pick.
+            status = 'lost_call' if any(r.get('lost') for r in samples) else 'resource_limited'
             for name in SELECTORS:
                 pick = chosen[name]['selected_call_index']
                 if name != 's1_first_eligible' or pick is None or min(lost) < pick:
-                    chosen[name] = {'status': 'lost_call', 'selected_call_index': None, 'code': None}
+                    chosen[name] = {'status': status, 'selected_call_index': None, 'code': None}
         for name in SELECTORS:
             out.append(dict(chosen[name], task_id=tid, selector=name, pool_complete=complete,
                             pool_samples=len(samples), pool_output_tokens=spent, pool_lost_calls=len(lost)))

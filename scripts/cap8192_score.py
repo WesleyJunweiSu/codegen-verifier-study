@@ -294,6 +294,7 @@ def generation_diagnostics(root=ROOT):
             "pool_new_output_tokens": sum(r["output_tokens"] for r in pool),
             "soft_time_limit_hits": sum(1 for r in extension if r.get("soft_time_limit_reached")),
             "max_peak_vram_bytes": max((r["peak_vram_bytes"] for r in extension if not r.get("lost")), default=None),
+            "resource_limited_calls": sum(1 for r in extension if r.get("resource_limited")),
             "lost_calls": sum(1 for r in extension if r.get("lost"))}
 
 

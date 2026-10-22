@@ -9,6 +9,8 @@ prefix is the sealed c1 pool plus every recorded row of sessions 1..K-1. A call
 an earlier session started but never recorded is charged at its cap and never
 reissued.
 
+probe                  Owner-approved, before session 1 (GPU, about 15 minutes): one forced 8192-token
+                        thinking decode on the longest input; time and memory per 512 tokens only.
 prepare   --session K   Pure JSON: hash-check c1, parent inputs and earlier sessions; freeze plan.json,
                         inputs.json and prefix.json for session K. No model.
 verify    --session K   Check sources, config and frozen files against the plan.
@@ -281,6 +283,83 @@ def local_backend():
     return backend
 
 
+PROBE_SEED, PROBE_SEGMENT = 20261022, 512
+
+
+def probe_dir(root=ROOT):
+    return Path(root) / 'runs' / (CFG['run_id'] + '-probe')
+
+
+def local_probe_runner():
+    """Load the checkpoint once; one forced-length thinking decode with per-segment time and memory."""
+    import time
+    import bigcode_budget as parent
+    parent.fingerprints()
+    os.environ['HF_HUB_OFFLINE'] = '1'
+    os.environ['TRANSFORMERS_OFFLINE'] = '1'
+    from transformers import StoppingCriteria, StoppingCriteriaList
+    from verifier_study.generation import LocalCausalLM
+    model = LocalCausalLM(CFG['model_path'], CFG['model'])
+    torch = model.torch
+
+    def run(input_ids, tokens, wall_seconds):
+        began, segments = time.monotonic(), []
+
+        class Watch(StoppingCriteria):
+            def __call__(self, ids, scores, **kwargs):
+                made = ids.shape[1] - len(input_ids)
+                if made % PROBE_SEGMENT == 0:
+                    segments.append({'tokens': made, 'seconds': time.monotonic() - began,
+                                     'allocated_peak_bytes': int(torch.cuda.max_memory_allocated()),
+                                     'reserved_bytes': int(torch.cuda.memory_reserved())})
+                return time.monotonic() - began >= wall_seconds
+        ids = torch.tensor([input_ids], device='cuda')
+        torch.manual_seed(PROBE_SEED)
+        torch.cuda.manual_seed_all(PROBE_SEED)
+        torch.cuda.reset_peak_memory_stats()
+        with torch.inference_mode():
+            output = model.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=tokens,
+                                          min_new_tokens=tokens, stopping_criteria=StoppingCriteriaList([Watch()]),
+                                          **CFG['sampling'])
+        torch.cuda.synchronize()
+        return {'output_tokens': int(output.shape[1]) - len(input_ids), 'wall_seconds': time.monotonic() - began,
+                'peak_vram_bytes': int(torch.cuda.max_memory_allocated()), 'segments': segments}
+    return run
+
+
+def probe(runner_factory=local_probe_runner, free_mib=free_gpu_mib, root=ROOT):
+    """Owner-approved GPU probe before session 1: can this host decode 8192 thinking tokens without spilling?
+
+    Uses the longest development input, forces the full 8192 tokens (EOS suppressed), keeps only time and
+    memory per 512 tokens. The output text is discarded, never scored or reused. One run; no retry.
+    """
+    out = probe_dir(root)
+    if (out / 'probe.json').exists() or (out / 'probe-started.json').exists():
+        raise ValueError('probe_already_ran')
+    limits = CFG['limits']
+    free = free_mib()
+    if free < limits['gpu_minimum_free_mib']:
+        return {'status': 'deferred_insufficient_vram', 'free_mib': free}
+    inputs = [i for i in read(Path(root) / 'runs' / CFG['parent_run'] / 'inputs.json') if i['arm'] == REASONING]
+    longest = max(inputs, key=lambda i: (len(i['input_ids']), i['task_id']))
+    out.mkdir(parents=True, exist_ok=True)
+    save(out / 'probe-started.json', {'time_utc': utc(), 'free_mib': free, 'input_task': longest['task_id'],
+                                      'input_tokens': len(longest['input_ids'])})
+    result = runner_factory()(longest['input_ids'], limits['reasoning_output'], limits['soft_call_seconds'])
+    rates = []
+    for before, after in zip([{'tokens': 0, 'seconds': 0.0}] + result['segments'], result['segments']):
+        rates.append((after['tokens'] - before['tokens']) / max(after['seconds'] - before['seconds'], 1e-9))
+    report = dict(result, input_task=longest['task_id'], input_tokens=len(longest['input_ids']), free_mib_before=free,
+                  free_mib_after=free_mib(), segment_tokens_per_second=rates,
+                  mean_tokens_per_second=result['output_tokens'] / max(result['wall_seconds'], 1e-9),
+                  output_text_kept=False, time_utc=utc())
+    report['ready'] = (result['output_tokens'] == limits['reasoning_output']
+                       and result['peak_vram_bytes'] <= limits['guard_peak_vram_bytes']
+                       and min(rates, default=0) >= limits['guard_min_tokens_per_second'])
+    save(out / 'probe.json', report)
+    return report
+
+
 def approve(k, by, root=ROOT):
     out = session_dir(k, root)
     path = out / 'method-review.json'
@@ -326,7 +405,10 @@ def preflight(k, free_mib=free_gpu_mib, root=ROOT):
     report['guard_mib'] = CFG['limits']['gpu_minimum_free_mib']
     review = out / 'method-review.json'
     report['method_review_ready'] = review.exists() and read(review).get('generation_ready') is True
+    found = probe_dir(root) / 'probe.json'
+    report['probe_ready'] = found.exists() and read(found).get('ready') is True
     report['ready'] = (report['runtime'] == 'ok' and report['checkpoint'] == 'ok' and report['freeze'] == 'ok'
+                       and report['probe_ready']
                        and report['method_review_ready'] and not report['restart_guards']
                        and report['free_mib'] >= report['guard_mib'] and plan['first_new_call'] is not None)
     return report
@@ -387,6 +469,7 @@ def generate(k, backend_factory=local_backend, free_mib=free_gpu_mib, require_co
                             cap_hit=len(output_ids) == call['max_new_tokens'], eos_seen=output_ids[-1] in eos,
                             selection=extract_and_gate(fields['raw_output'], call['arm'], inp['prelude'], inp['entry_point']))
             record = session.call(call, len(inp['input_ids']), inp['input_ids_sha256'], run)
+            record['resource_limited'] = bool(record['soft_time_limit_reached'] or resource_guard(record))
             session.record(record, validate=lambda new: validate_rows(CFG, ids, prefix, new))
             print('%d %s %s %d tokens=%d %.0fs' % (len(session.records), call['task_id'], call['arm'], call['call_index'],
                                                    record['output_tokens'], record['wall_seconds']), flush=True)
@@ -409,11 +492,20 @@ def generate(k, backend_factory=local_backend, free_mib=free_gpu_mib, require_co
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('operation', choices=['prepare', 'verify', 'approve', 'preflight', 'generate', 'propose-recovery'])
-    parser.add_argument('--session', type=int, required=True)
+    parser.add_argument('operation', choices=['probe', 'prepare', 'verify', 'approve', 'preflight', 'generate',
+                                              'propose-recovery'])
+    parser.add_argument('--session', type=int)
     parser.add_argument('--uncommitted', action='store_true', help='verify only: skip HEAD checks and method review')
     parser.add_argument('--by', help='approve only: who approves the launch')
     args = parser.parse_args()
+    if args.operation == 'probe':
+        report = probe()
+        print(json.dumps({k: report.get(k) for k in ('status', 'ready', 'output_tokens', 'wall_seconds',
+                                                      'mean_tokens_per_second', 'peak_vram_bytes', 'free_mib_after')
+                          if k in report}, indent=2))
+        return
+    if args.session is None:
+        parser.error('--session is required')
     if args.operation == 'prepare':
         plan = prepare(args.session)
         print(json.dumps({k: plan[k] for k in ('run_id', 'session', 'earlier_sessions', 'first_new_call')}, indent=2))
