@@ -170,7 +170,7 @@
     },
     {
       "id": "execution-evidence-selector",
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [
         "next-bounded-experiment"
       ],
@@ -194,7 +194,8 @@
         "dev48 result reported as adaptive development evidence; confirmation needs a fresh frozen set",
         "Preserve protected sets"
       ],
-      "next_decision": "Freeze the selector card and implementation"
+      "next_decision": "Freeze the selector card and implementation",
+      "note_2026_10_22": "Card runs/bigcode-iid-evidence-20261022 frozen with configs/iid-evidence.json; one dispatch of iid-evidence.yml after merge."
     }
   ],
   "state": "state/current.json",
