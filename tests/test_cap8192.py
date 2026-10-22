@@ -408,6 +408,19 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn('Decision under the card', (Path(self.tmp.name) / 'report.md').read_text())
 
 
+class DecisionTests(unittest.TestCase):
+    def test_direction_needs_bounds_and_an_exact_test(self):
+        def primary(wins, losses, unknown=1):
+            known = 48 - unknown
+            return {'known_wins': wins, 'known_losses': losses,
+                    'paired_difference_bounds': [(wins - losses - unknown) / 48, (wins - losses + unknown) / 48]}
+        self.assertEqual(scoring.decide(primary(2, 10))[0], 'pool_ahead')  # P0: p = 0.039
+        self.assertAlmostEqual(scoring.decide(primary(2, 10))[1], 0.0386, places=3)
+        self.assertEqual(scoring.decide(primary(5, 2))[0], 'no_detectable_difference')  # bounds > 0, p = 0.45
+        self.assertEqual(scoring.decide(primary(9, 1))[0], 'reasoning_ahead')
+        self.assertEqual(scoring.decide(primary(0, 0))[0], 'no_detectable_difference')
+
+
 class SmokeTests(unittest.TestCase):
     def test_synthetic_payload_passes_the_container_checks(self):
         import cap8192_smoke as smoke

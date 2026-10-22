@@ -12,6 +12,7 @@ analyze  in the workflow after all batches: join states, keep unknowns, write th
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import signal
 import sys
@@ -255,10 +256,10 @@ def analyze(root=ROOT, artifacts=None, report=None):
             rows.append({"task_id": tid, "outcomes": outcomes})
     ids = [r["task_id"] for r in rows]
     result = aggregate(ids, rows, arms=ARMS, contrasts=CONTRASTS)
-    low, high = result["contrasts"]["_minus_".join(CONTRASTS[0][:2])]["paired_difference_bounds"]
-    decision = "reasoning_ahead" if low > 0 else "pool_ahead" if high < 0 else "no_detectable_difference"
+    decision, exact_p = decide(result["contrasts"]["_minus_".join(CONTRASTS[0][:2])])
     diagnostics.update(generation_diagnostics(root))
     analysis = {"enrollment_sha256": pack["enrollment_sha256"], "aggregate": result, "decision": decision,
+                "primary_exact_mcnemar_p": exact_p,
                 "diagnostics": diagnostics,
                 "limitations": ["Adaptive exposed development48; anchors and the 4096 pool are cached from earlier runs.",
                                 "Equal output-token ceiling, not equal compute.",
@@ -267,6 +268,29 @@ def analyze(root=ROOT, artifacts=None, report=None):
     if report:
         write_report(Path(report), analysis)
     return analysis
+
+
+def mcnemar_p(wins, losses):
+    """Exact two-sided McNemar (binomial) p-value on the known discordant pairs."""
+    n, k = wins + losses, min(wins, losses)
+    if n == 0:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def decide(primary):
+    """The card's frozen rule: a direction needs bounds that exclude 0 and exact McNemar p < 0.05.
+
+    On 48 tasks the bounds alone pick a direction about 60% of the time when there is no true
+    difference (net two known wins), so they route nothing by themselves.
+    """
+    low, high = primary["paired_difference_bounds"]
+    p = mcnemar_p(primary["known_wins"], primary["known_losses"])
+    if low > 0 and p < 0.05:
+        return "reasoning_ahead", p
+    if high < 0 and p < 0.05:
+        return "pool_ahead", p
+    return "no_detectable_difference", p
 
 
 def generation_diagnostics(root=ROOT):
