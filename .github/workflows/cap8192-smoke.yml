@@ -1,0 +1,66 @@
+name: cap8192 scorer smoke test
+# Hand-written programs only: builds the frozen cap8192 scorer image and scores one
+# synthetic six-task payload through the same entrypoint and container limits as
+# cap8192-score.yml. No dataset rows, no generated code, no results branch.
+
+on:
+  pull_request:
+    paths:
+      - docker/cap8192/**
+      - scripts/cap8192_score.py
+      - scripts/cap8192_smoke.py
+      - scripts/iid_pool_score.py
+      - src/verifier_study/iid_pool_scoring.py
+      - .github/workflows/cap8192-smoke.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BCB_BASE: bigcode-assets-base:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_ASSETS: bigcode-scorer-assets:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_IMAGE: cap8192-smoke:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_CONTAINER: cap8192-smoke-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pack the synthetic payload
+        run: |
+          set -euo pipefail
+          python -B scripts/cap8192_smoke.py inputs --out smoke-inputs
+          mkdir -p smoke-output
+          chmod 0777 smoke-output
+      - name: Build the scorer image
+        run: |
+          set -euo pipefail
+          docker build --progress plain -f docker/bigcode-libraries/Dockerfile -t "$BCB_BASE" .
+          docker build --progress plain -f docker/bigcode-assets/Dockerfile --build-arg LIBRARY_IMAGE="$BCB_BASE" -t "$BCB_ASSETS" .
+          docker build --progress plain -f docker/cap8192/Dockerfile --build-arg ASSET_IMAGE="$BCB_ASSETS" -t "$BCB_IMAGE" .
+      - name: Score the synthetic batch in restricted Docker
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=15s 900s \
+            docker run --name "$BCB_CONTAINER" \
+            --init --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 128 --memory 3g --memory-swap 3g --cpus 2 --user 65534:65534 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=512m \
+            -e VERIFIER_ISOLATED_RUN=1 \
+            -v "$PWD/smoke-output:/output:rw" \
+            -v "$PWD/smoke-inputs:/inputs:ro" \
+            "$BCB_IMAGE" --batch 0
+      - name: Check every candidate state
+        run: python -B scripts/cap8192_smoke.py check --output smoke-output --expected smoke-inputs/expected.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cap8192-smoke
+          path: smoke-output/

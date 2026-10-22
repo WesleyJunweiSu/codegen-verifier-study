@@ -374,5 +374,17 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn('Decision under the card', (Path(self.tmp.name) / 'report.md').read_text())
 
 
+class SmokeTests(unittest.TestCase):
+    def test_synthetic_payload_passes_the_container_checks(self):
+        import cap8192_smoke as smoke
+        with tempfile.TemporaryDirectory() as tmp:
+            expected = smoke.inputs(Path(tmp) / 'inputs')
+            batch, hidden = scoring.c1score.load_batch(Path(tmp) / 'inputs', 0)
+        self.assertEqual(len(expected), 6)
+        for task in batch['tasks']:
+            self.assertEqual({c['code_sha256'] for c in task['candidates']}, set(expected[task['task_id']]))
+        self.assertEqual(sum(v == 'success' for e in expected.values() for v in e.values()), 5)
+
+
 if __name__ == '__main__':
     unittest.main()
