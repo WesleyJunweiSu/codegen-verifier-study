@@ -1,0 +1,62 @@
+{
+  "raw_status": "fail",
+  "raw_details": {
+    "test_probe": "Traceback (most recent call last):\n  File \"__test__.py\", line 114, in test_probe\nAssertionError: IID_EVIDENCE_PROBE_V1 [{\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08\", \"status\": \"match\"}]\n"
+  },
+  "worker_wall_seconds": 2.6289672450000126,
+  "native_timeout_seconds": 240.0,
+  "native_arguments": {
+    "max_as_limit": null,
+    "max_data_limit": null,
+    "max_stack_limit": null,
+    "min_time_limit": 10,
+    "gt_time_limit": 60
+  },
+  "environment": {
+    "TZ": "UTC",
+    "OMP_NUM_THREADS": "1",
+    "TF_ENABLE_ONEDNN_OPTS": "0",
+    "PYTHONHASHSEED": "0"
+  },
+  "nltk_original_function_preserved": true,
+  "native_children": [
+    {
+      "joins": [
+        {
+          "requested_timeout_seconds": 242.0,
+          "poll_seconds": 0.1,
+          "elapsed_seconds": 2.598776015999988,
+          "alive": false,
+          "exit_code": 0
+        }
+      ],
+      "termination_requested": false,
+      "exit_code": 0,
+      "alive_after_evaluation": false
+    }
+  ],
+  "suite_counts": {
+    "loaded": 1,
+    "stopped": 1,
+    "suite_completed": true,
+    "tests_run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0
+  },
+  "worker_exit_code": 0,
+  "outer_watchdog_fired": false,
+  "live_group_before_cleanup": [],
+  "live_group_after_cleanup": [],
+  "outer_wall_seconds": 3.6731240340000113,
+  "code_sha256": "5d30e751e8951a6d21138d28179cfa52ac1da28550b5ca3b2b71786bef733207",
+  "test_code_sha256": "898c8c299b71cccde0625ee246d69a75b5fa989f4278aa561b522374d2b313cf",
+  "worker_stdout": "Intercepted command: ['fc-list', '--help']\nIntercepted subprocess run command: (['fc-list', '--help'],)\nIntercepted Popen command: (['fc-list', '--help'],)\nIntercepted command: ['fc-list', '--format=%{file}\\\\n']\nIntercepted subprocess run command: (['fc-list', '--format=%{file}\\\\n'],)\nIntercepted Popen command: (['fc-list', '--format=%{file}\\\\n'],)\n",
+  "worker_stderr": "",
+  "child_validity": "normal",
+  "task_id": "BigCodeBench/401",
+  "program_index": 30,
+  "driver_program_seconds": 3.6736432390000004
+}

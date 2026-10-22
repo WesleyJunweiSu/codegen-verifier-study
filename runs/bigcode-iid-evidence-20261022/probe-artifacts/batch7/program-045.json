@@ -1,0 +1,62 @@
+{
+  "raw_status": "fail",
+  "raw_details": {
+    "test_probe": "Traceback (most recent call last):\n  File \"__test__.py\", line 95, in test_probe\nAssertionError: IID_EVIDENCE_PROBE_V1 [{\"output_sha256\": \"c774341e7e130807709c76ce31bc30160e6c5bd804b6f1fea86957a91deef343\", \"status\": \"match\"}]\n"
+  },
+  "worker_wall_seconds": 2.534586697000009,
+  "native_timeout_seconds": 240.0,
+  "native_arguments": {
+    "max_as_limit": null,
+    "max_data_limit": null,
+    "max_stack_limit": null,
+    "min_time_limit": 10,
+    "gt_time_limit": 60
+  },
+  "environment": {
+    "TZ": "UTC",
+    "OMP_NUM_THREADS": "1",
+    "TF_ENABLE_ONEDNN_OPTS": "0",
+    "PYTHONHASHSEED": "0"
+  },
+  "nltk_original_function_preserved": true,
+  "native_children": [
+    {
+      "joins": [
+        {
+          "requested_timeout_seconds": 242.0,
+          "poll_seconds": 0.1,
+          "elapsed_seconds": 2.50344922000005,
+          "alive": false,
+          "exit_code": 0
+        }
+      ],
+      "termination_requested": false,
+      "exit_code": 0,
+      "alive_after_evaluation": false
+    }
+  ],
+  "suite_counts": {
+    "loaded": 1,
+    "stopped": 1,
+    "suite_completed": true,
+    "tests_run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0
+  },
+  "worker_exit_code": 0,
+  "outer_watchdog_fired": false,
+  "live_group_before_cleanup": [],
+  "live_group_after_cleanup": [],
+  "outer_wall_seconds": 3.5742716479999785,
+  "code_sha256": "681d2687b52af00b324dabec04c3929a3c1285cce3a501da4c52c87519e82a10",
+  "test_code_sha256": "a4b58eebceb84680df6e96b7f3bf946f2c61e2251e30f2a25b4d91a6d7cccf20",
+  "worker_stdout": "Intercepted command: ['fc-list', '--help']\nIntercepted subprocess run command: (['fc-list', '--help'],)\nIntercepted Popen command: (['fc-list', '--help'],)\nIntercepted command: ['fc-list', '--format=%{file}\\\\n']\nIntercepted subprocess run command: (['fc-list', '--format=%{file}\\\\n'],)\nIntercepted Popen command: (['fc-list', '--format=%{file}\\\\n'],)\n",
+  "worker_stderr": "",
+  "child_validity": "normal",
+  "task_id": "BigCodeBench/928",
+  "program_index": 45,
+  "driver_program_seconds": 3.574811396999962
+}

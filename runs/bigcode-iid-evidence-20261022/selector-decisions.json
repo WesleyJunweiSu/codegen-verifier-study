@@ -1,0 +1,1256 @@
+{
+  "run_id": "bigcode-iid-evidence-20261022",
+  "inputs_manifest_sha256": "468665c99b2047973777fec3372571d76b9559a263bddede624a9bd9d4ca81ae",
+  "missing_batches": [],
+  "hidden_outcomes_read": false,
+  "decisions": [
+    {
+      "task_id": "BigCodeBench/199",
+      "s2_ast_cluster": {
+        "code_sha256": "d9b2ad89e5f2fa14e8ef92d485caefa8c3ed7657769ea81d18891dd397e93cad"
+      },
+      "probed_programs": 5,
+      "unique_programs": 5,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 3,
+        "code_sha256": "0d2d1a1e9a48f91cf5c73f855432daecb4fb55e9034a3633098dee93feae0ff4",
+        "candidates_after_wants": 2,
+        "behaviour_groups": 1,
+        "largest_group": 2,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "d9b2ad89e5f2fa14e8ef92d485caefa8c3ed7657769ea81d18891dd397e93cad",
+        "candidates_after_wants": 5,
+        "behaviour_groups": 3,
+        "largest_group": 2,
+        "tied_groups": 2
+      },
+      "distinct_behaviours": 3,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/579",
+      "s2_ast_cluster": {
+        "code_sha256": "c0ed26ddc3a8cf557a41093cc223b16ea6b8274625dd11f01244660426f150ed"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "c0ed26ddc3a8cf557a41093cc223b16ea6b8274625dd11f01244660426f150ed",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "c0ed26ddc3a8cf557a41093cc223b16ea6b8274625dd11f01244660426f150ed",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/341",
+      "s2_ast_cluster": {
+        "code_sha256": "8167905ea15b4debc2c232759ab5e8a02896962443ae2036e29ce15959cbcce5"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "8167905ea15b4debc2c232759ab5e8a02896962443ae2036e29ce15959cbcce5",
+        "candidates_after_wants": 12,
+        "behaviour_groups": 1,
+        "largest_group": 12,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "8167905ea15b4debc2c232759ab5e8a02896962443ae2036e29ce15959cbcce5",
+        "candidates_after_wants": 12,
+        "behaviour_groups": 1,
+        "largest_group": 12,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/19",
+      "s2_ast_cluster": {
+        "code_sha256": "0030dbf0474b3532d799ed13c03196e22f38b9844e6527611465d355775fadbb"
+      },
+      "probed_programs": 10,
+      "unique_programs": 10,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "0030dbf0474b3532d799ed13c03196e22f38b9844e6527611465d355775fadbb",
+        "candidates_after_wants": 16,
+        "behaviour_groups": 1,
+        "largest_group": 16,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "0030dbf0474b3532d799ed13c03196e22f38b9844e6527611465d355775fadbb",
+        "candidates_after_wants": 16,
+        "behaviour_groups": 1,
+        "largest_group": 16,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/845",
+      "s2_ast_cluster": {
+        "code_sha256": "7b5df47762e4ac6778d078d7f9497e75eac8b01925d606bc28d1a10f361d3114"
+      },
+      "probed_programs": 7,
+      "unique_programs": 7,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 3,
+        "code_sha256": "7b5df47762e4ac6778d078d7f9497e75eac8b01925d606bc28d1a10f361d3114",
+        "candidates_after_wants": 5,
+        "behaviour_groups": 1,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 3,
+        "code_sha256": "7b5df47762e4ac6778d078d7f9497e75eac8b01925d606bc28d1a10f361d3114",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 3,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 3,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/657",
+      "s2_ast_cluster": {
+        "code_sha256": "95ff6bee9c67c7a20f0de8d08583aecf2b5de47d9463b8cbc1bfbba6da1d63a0"
+      },
+      "probed_programs": 0,
+      "unique_programs": 4,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "95ff6bee9c67c7a20f0de8d08583aecf2b5de47d9463b8cbc1bfbba6da1d63a0",
+        "candidates_after_wants": 12,
+        "behaviour_groups": 1,
+        "largest_group": 12,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "95ff6bee9c67c7a20f0de8d08583aecf2b5de47d9463b8cbc1bfbba6da1d63a0",
+        "candidates_after_wants": 12,
+        "behaviour_groups": 1,
+        "largest_group": 12,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 0,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "s2_ast_cluster": {
+        "code_sha256": "8c1ab58c6d604de6ffe8866501eb0d099235ba7705efdaa4c733499149058017"
+      },
+      "probed_programs": 12,
+      "unique_programs": 12,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "8c1ab58c6d604de6ffe8866501eb0d099235ba7705efdaa4c733499149058017",
+        "candidates_after_wants": 18,
+        "behaviour_groups": 5,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "8c1ab58c6d604de6ffe8866501eb0d099235ba7705efdaa4c733499149058017",
+        "candidates_after_wants": 18,
+        "behaviour_groups": 5,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 5,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/1039",
+      "s2_ast_cluster": {
+        "code_sha256": "2a4a0c15fec32ee397ad0e6b6e1a72beaa6b832d866cb14600c84b0332be273e"
+      },
+      "probed_programs": 8,
+      "unique_programs": 8,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 6,
+        "code_sha256": "2a4a0c15fec32ee397ad0e6b6e1a72beaa6b832d866cb14600c84b0332be273e",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 6,
+        "code_sha256": "2a4a0c15fec32ee397ad0e6b6e1a72beaa6b832d866cb14600c84b0332be273e",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/945",
+      "s2_ast_cluster": {
+        "code_sha256": "46b70a40792cd8b69e383c3aecd3e0260a9eaeabb23e4b3c1dde8ad979b88818"
+      },
+      "probed_programs": 7,
+      "unique_programs": 7,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "46b70a40792cd8b69e383c3aecd3e0260a9eaeabb23e4b3c1dde8ad979b88818",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 4,
+        "largest_group": 4,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "46b70a40792cd8b69e383c3aecd3e0260a9eaeabb23e4b3c1dde8ad979b88818",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 4,
+        "largest_group": 4,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 4,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/526",
+      "s2_ast_cluster": {
+        "code_sha256": "af348d8b2bb2bb25909781ec5d5a97dbfde375556077c89207cb8dff72e7c6eb"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 2,
+        "code_sha256": "af348d8b2bb2bb25909781ec5d5a97dbfde375556077c89207cb8dff72e7c6eb",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 2,
+        "code_sha256": "af348d8b2bb2bb25909781ec5d5a97dbfde375556077c89207cb8dff72e7c6eb",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/971",
+      "s2_ast_cluster": {
+        "code_sha256": "aa1e3312549c57a3e63403f9ac198d6bb120ab7e2cec17e89b4b8c642cd18225"
+      },
+      "probed_programs": 6,
+      "unique_programs": 6,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "aa1e3312549c57a3e63403f9ac198d6bb120ab7e2cec17e89b4b8c642cd18225",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "aa1e3312549c57a3e63403f9ac198d6bb120ab7e2cec17e89b4b8c642cd18225",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/1129",
+      "s2_ast_cluster": {
+        "code_sha256": "51affee4124da5332380a9d1c8584956b406486bfbf341d614e096f0b6242696"
+      },
+      "probed_programs": 8,
+      "unique_programs": 8,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "51affee4124da5332380a9d1c8584956b406486bfbf341d614e096f0b6242696",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 2,
+        "largest_group": 4,
+        "tied_groups": 2
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "51affee4124da5332380a9d1c8584956b406486bfbf341d614e096f0b6242696",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 2,
+        "largest_group": 4,
+        "tied_groups": 2
+      },
+      "distinct_behaviours": 2,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "s2_ast_cluster": {
+        "code_sha256": "ea01062afcca1778be72d4d136be8f91bf06e5c4e1c50138a3fd1be0d454792b"
+      },
+      "probed_programs": 8,
+      "unique_programs": 8,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "c75d943eecda17e802b78555b887aa9ed42c753d0f32276c7bf36d4b500afe82",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 4,
+        "largest_group": 4,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "c75d943eecda17e802b78555b887aa9ed42c753d0f32276c7bf36d4b500afe82",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 4,
+        "largest_group": 4,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 4,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/999",
+      "s2_ast_cluster": {
+        "code_sha256": "232de3a19c34a690a2849b891ce93ced1e6db8bfbb9633e48ccf3bc0db0b166b"
+      },
+      "probed_programs": 8,
+      "unique_programs": 8,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "4c61d1dd4eed3a724fcaedb494b00d3ca07195ebf73b1fed07e7191aab9a94ab",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 3,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "4c61d1dd4eed3a724fcaedb494b00d3ca07195ebf73b1fed07e7191aab9a94ab",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 3,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 3,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/108",
+      "s2_ast_cluster": {
+        "code_sha256": "518099eecdde180b113de052dc4d5a7fbdbef0bcbea7bdcd5ffc86d3af5d427c"
+      },
+      "probed_programs": 6,
+      "unique_programs": 6,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "518099eecdde180b113de052dc4d5a7fbdbef0bcbea7bdcd5ffc86d3af5d427c",
+        "candidates_after_wants": 6,
+        "behaviour_groups": 1,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "518099eecdde180b113de052dc4d5a7fbdbef0bcbea7bdcd5ffc86d3af5d427c",
+        "candidates_after_wants": 6,
+        "behaviour_groups": 1,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/509",
+      "s2_ast_cluster": {
+        "code_sha256": "c3789c7a9d48cdc55347e6217b34c393cd8ea06ea22c0e01ef306587cc02a050"
+      },
+      "probed_programs": 5,
+      "unique_programs": 5,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "c3789c7a9d48cdc55347e6217b34c393cd8ea06ea22c0e01ef306587cc02a050",
+        "candidates_after_wants": 5,
+        "behaviour_groups": 1,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "c3789c7a9d48cdc55347e6217b34c393cd8ea06ea22c0e01ef306587cc02a050",
+        "candidates_after_wants": 5,
+        "behaviour_groups": 1,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/417",
+      "s2_ast_cluster": {
+        "code_sha256": "881d81ada6fe20c176ea12d06a1107844b20bf8917bd0e500d8128a565d87e95"
+      },
+      "probed_programs": 6,
+      "unique_programs": 6,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "881d81ada6fe20c176ea12d06a1107844b20bf8917bd0e500d8128a565d87e95",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 1,
+        "largest_group": 7,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "881d81ada6fe20c176ea12d06a1107844b20bf8917bd0e500d8128a565d87e95",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 1,
+        "largest_group": 7,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/655",
+      "s2_ast_cluster": {
+        "code_sha256": "6bb78c1d1ab615a979c8a06b140e43af6f166bc9854ae06853e7e31969a1744c"
+      },
+      "probed_programs": 4,
+      "unique_programs": 4,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 2,
+        "code_sha256": "6bb78c1d1ab615a979c8a06b140e43af6f166bc9854ae06853e7e31969a1744c",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 2,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 2,
+        "code_sha256": "6bb78c1d1ab615a979c8a06b140e43af6f166bc9854ae06853e7e31969a1744c",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 2,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 2,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/760",
+      "s2_ast_cluster": {
+        "code_sha256": "c9d185559b16f6840c3468027200414e91755c478756174bd0bf75bca981a7f5"
+      },
+      "probed_programs": 5,
+      "unique_programs": 5,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "c9d185559b16f6840c3468027200414e91755c478756174bd0bf75bca981a7f5",
+        "candidates_after_wants": 5,
+        "behaviour_groups": 1,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "c9d185559b16f6840c3468027200414e91755c478756174bd0bf75bca981a7f5",
+        "candidates_after_wants": 5,
+        "behaviour_groups": 1,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/100",
+      "s2_ast_cluster": {
+        "code_sha256": "8871e5225878e83232d3b4c7a9f2a0c9ea60e696854a94b6c9838e5eccb032e7"
+      },
+      "probed_programs": 5,
+      "unique_programs": 5,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "8871e5225878e83232d3b4c7a9f2a0c9ea60e696854a94b6c9838e5eccb032e7",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "8871e5225878e83232d3b4c7a9f2a0c9ea60e696854a94b6c9838e5eccb032e7",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/1003",
+      "s2_ast_cluster": {
+        "code_sha256": "bcd208aff8b73b26230a5d03b3dc24c35df4e645fd1fe260e886ccef832da9a7"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 5,
+        "code_sha256": "bcd208aff8b73b26230a5d03b3dc24c35df4e645fd1fe260e886ccef832da9a7",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 5,
+        "code_sha256": "bcd208aff8b73b26230a5d03b3dc24c35df4e645fd1fe260e886ccef832da9a7",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/654",
+      "s2_ast_cluster": {
+        "code_sha256": "c93c533e60d5d2c2a7667d403dab86ef161327909d6aed7164c64a616961435f"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "c93c533e60d5d2c2a7667d403dab86ef161327909d6aed7164c64a616961435f",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "c93c533e60d5d2c2a7667d403dab86ef161327909d6aed7164c64a616961435f",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "s2_ast_cluster": {
+        "code_sha256": "ef271132fc1c79c6a6b91ff05acafb06faa7bf1fb98af890929ae662e8e43d11"
+      },
+      "probed_programs": 11,
+      "unique_programs": 11,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "ef271132fc1c79c6a6b91ff05acafb06faa7bf1fb98af890929ae662e8e43d11",
+        "candidates_after_wants": 13,
+        "behaviour_groups": 4,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "ef271132fc1c79c6a6b91ff05acafb06faa7bf1fb98af890929ae662e8e43d11",
+        "candidates_after_wants": 13,
+        "behaviour_groups": 4,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 4,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/267",
+      "s2_ast_cluster": {
+        "code_sha256": "2755e17a7b540c0e731a1ae40c6abc132ef0daef3ab1ef1df9b1670845efc399"
+      },
+      "probed_programs": 10,
+      "unique_programs": 10,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 2,
+        "code_sha256": "2755e17a7b540c0e731a1ae40c6abc132ef0daef3ab1ef1df9b1670845efc399",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 2,
+        "largest_group": 8,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 2,
+        "code_sha256": "2755e17a7b540c0e731a1ae40c6abc132ef0daef3ab1ef1df9b1670845efc399",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 2,
+        "largest_group": 8,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 2,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "s2_ast_cluster": {
+        "code_sha256": "90f0cf2da460b2498960186cad6ae9d343bf519a66a12b1079b8e266dd217c4d"
+      },
+      "probed_programs": 10,
+      "unique_programs": 10,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "90f0cf2da460b2498960186cad6ae9d343bf519a66a12b1079b8e266dd217c4d",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "90f0cf2da460b2498960186cad6ae9d343bf519a66a12b1079b8e266dd217c4d",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/963",
+      "s2_ast_cluster": {
+        "code_sha256": "afdb79cfa6c265c8dd9f164e139a7cc04f48ae334f1a8bd0ec2222d08fd11e6b"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 4,
+        "code_sha256": "afdb79cfa6c265c8dd9f164e139a7cc04f48ae334f1a8bd0ec2222d08fd11e6b",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 4,
+        "code_sha256": "afdb79cfa6c265c8dd9f164e139a7cc04f48ae334f1a8bd0ec2222d08fd11e6b",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "s2_ast_cluster": {
+        "code_sha256": "c315c77e8bfb995aee87e39ffa49508f7103ec482e3061dd139874f24ca6590e"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "c315c77e8bfb995aee87e39ffa49508f7103ec482e3061dd139874f24ca6590e",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "c315c77e8bfb995aee87e39ffa49508f7103ec482e3061dd139874f24ca6590e",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/458",
+      "s2_ast_cluster": {
+        "code_sha256": "f7c1b2b523b57dfc4e0efdabed26bd61f4fa84fd11f3eecfbad979b2c234ac71"
+      },
+      "probed_programs": 11,
+      "unique_programs": 11,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "f7c1b2b523b57dfc4e0efdabed26bd61f4fa84fd11f3eecfbad979b2c234ac71",
+        "candidates_after_wants": 16,
+        "behaviour_groups": 2,
+        "largest_group": 13,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "f7c1b2b523b57dfc4e0efdabed26bd61f4fa84fd11f3eecfbad979b2c234ac71",
+        "candidates_after_wants": 16,
+        "behaviour_groups": 2,
+        "largest_group": 13,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 2,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/302",
+      "s2_ast_cluster": {
+        "code_sha256": "b3382053205a189b06fbc3cf8980eae11486ce05ee64ef7182237d7cfba4b57d"
+      },
+      "probed_programs": 8,
+      "unique_programs": 8,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 3,
+        "code_sha256": "fba35df15764d2ac54c03c9368a4a0143c830ea4dbfa420190ba3a8955373cb3",
+        "candidates_after_wants": 3,
+        "behaviour_groups": 1,
+        "largest_group": 3,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "f3342ecb0ba93b94663e3e6cad1d0bd6de054a9a46776fba8c5de1a1f80feecc",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 3,
+        "largest_group": 3,
+        "tied_groups": 2
+      },
+      "distinct_behaviours": 3,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/1013",
+      "s2_ast_cluster": {
+        "code_sha256": "98246b3272d98730ab96caaf493e8e6ec85c84d60cd665f4e157fe7bc27543af"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 2,
+        "code_sha256": "98246b3272d98730ab96caaf493e8e6ec85c84d60cd665f4e157fe7bc27543af",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 3,
+        "largest_group": 4,
+        "tied_groups": 2
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 2,
+        "code_sha256": "98246b3272d98730ab96caaf493e8e6ec85c84d60cd665f4e157fe7bc27543af",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 3,
+        "largest_group": 4,
+        "tied_groups": 2
+      },
+      "distinct_behaviours": 3,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/409",
+      "s2_ast_cluster": {
+        "code_sha256": "4423c81ca9e49799ad75975ba79829b3f8ba8025e52d2a527a48f74ef43a0304"
+      },
+      "probed_programs": 11,
+      "unique_programs": 11,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 2,
+        "code_sha256": "4423c81ca9e49799ad75975ba79829b3f8ba8025e52d2a527a48f74ef43a0304",
+        "candidates_after_wants": 11,
+        "behaviour_groups": 1,
+        "largest_group": 11,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 2,
+        "code_sha256": "4423c81ca9e49799ad75975ba79829b3f8ba8025e52d2a527a48f74ef43a0304",
+        "candidates_after_wants": 11,
+        "behaviour_groups": 1,
+        "largest_group": 11,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/752",
+      "s2_ast_cluster": {
+        "code_sha256": "77d57f6ee1037a42173293e06313cd366abeb1e14634095a640cdaf8c397afe8"
+      },
+      "probed_programs": 4,
+      "unique_programs": 4,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "77d57f6ee1037a42173293e06313cd366abeb1e14634095a640cdaf8c397afe8",
+        "candidates_after_wants": 4,
+        "behaviour_groups": 1,
+        "largest_group": 4,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "77d57f6ee1037a42173293e06313cd366abeb1e14634095a640cdaf8c397afe8",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 3,
+        "largest_group": 4,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 3,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/530",
+      "s2_ast_cluster": {
+        "code_sha256": "0bc60268e8159b19b7d0e502a80483721121f0aace683e147977cec27836abaf"
+      },
+      "probed_programs": 7,
+      "unique_programs": 7,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 3,
+        "code_sha256": "0bc60268e8159b19b7d0e502a80483721121f0aace683e147977cec27836abaf",
+        "candidates_after_wants": 6,
+        "behaviour_groups": 1,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 3,
+        "code_sha256": "0bc60268e8159b19b7d0e502a80483721121f0aace683e147977cec27836abaf",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 2,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 2,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/82",
+      "s2_ast_cluster": {
+        "code_sha256": "012505af374900796c53bf1cecd3e7ae60880f588a26f0e0eff256680ed8eb70"
+      },
+      "probed_programs": 7,
+      "unique_programs": 7,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "012505af374900796c53bf1cecd3e7ae60880f588a26f0e0eff256680ed8eb70",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 1,
+        "largest_group": 7,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "012505af374900796c53bf1cecd3e7ae60880f588a26f0e0eff256680ed8eb70",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 1,
+        "largest_group": 7,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/592",
+      "s2_ast_cluster": {
+        "code_sha256": "32770c3d14fca78e873b6b6daa1b9832e4e44190ff3baa56a4f450890b5a70f5"
+      },
+      "probed_programs": 8,
+      "unique_programs": 8,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "32770c3d14fca78e873b6b6daa1b9832e4e44190ff3baa56a4f450890b5a70f5",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 1,
+        "largest_group": 8,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "32770c3d14fca78e873b6b6daa1b9832e4e44190ff3baa56a4f450890b5a70f5",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 1,
+        "largest_group": 8,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "s2_ast_cluster": {
+        "code_sha256": "d1cdc02e2ef6c5797d4ead5ef40d000f76aa44ed4471d5d0ad697928584e294e"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "d1cdc02e2ef6c5797d4ead5ef40d000f76aa44ed4471d5d0ad697928584e294e",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 2,
+        "largest_group": 7,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "d1cdc02e2ef6c5797d4ead5ef40d000f76aa44ed4471d5d0ad697928584e294e",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 2,
+        "largest_group": 7,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 2,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/374",
+      "s2_ast_cluster": {
+        "code_sha256": "891a1c2db53fd6066f6c60d43e2ba8c917b638d918a74f0e44526cf14697ede4"
+      },
+      "probed_programs": 11,
+      "unique_programs": 11,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "891a1c2db53fd6066f6c60d43e2ba8c917b638d918a74f0e44526cf14697ede4",
+        "candidates_after_wants": 11,
+        "behaviour_groups": 1,
+        "largest_group": 11,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "891a1c2db53fd6066f6c60d43e2ba8c917b638d918a74f0e44526cf14697ede4",
+        "candidates_after_wants": 11,
+        "behaviour_groups": 1,
+        "largest_group": 11,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/443",
+      "s2_ast_cluster": {
+        "code_sha256": "58b83a0702cbe0f0968dcecd99395690b3dc1a12d6810af014e45ecba1099fee"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "58b83a0702cbe0f0968dcecd99395690b3dc1a12d6810af014e45ecba1099fee",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "58b83a0702cbe0f0968dcecd99395690b3dc1a12d6810af014e45ecba1099fee",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 1,
+        "largest_group": 9,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/274",
+      "s2_ast_cluster": {
+        "code_sha256": "d2775c04a3c14d21222b499861dd61eac0f17804fdc13d01e1e7076fe05555c4"
+      },
+      "probed_programs": 5,
+      "unique_programs": 5,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "d2775c04a3c14d21222b499861dd61eac0f17804fdc13d01e1e7076fe05555c4",
+        "candidates_after_wants": 6,
+        "behaviour_groups": 1,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "d2775c04a3c14d21222b499861dd61eac0f17804fdc13d01e1e7076fe05555c4",
+        "candidates_after_wants": 6,
+        "behaviour_groups": 1,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "s2_ast_cluster": {
+        "code_sha256": "347ed72c1c5ffd398b8298ebd6c5beed9219b55589f1b930d063778c9e6eba32"
+      },
+      "probed_programs": 12,
+      "unique_programs": 12,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "f03c72fa2205a20697f3d4f0e930305e080cafcea2557f724b7b0643616a07c5",
+        "candidates_after_wants": 6,
+        "behaviour_groups": 1,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "347ed72c1c5ffd398b8298ebd6c5beed9219b55589f1b930d063778c9e6eba32",
+        "candidates_after_wants": 12,
+        "behaviour_groups": 2,
+        "largest_group": 6,
+        "tied_groups": 2
+      },
+      "distinct_behaviours": 2,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/765",
+      "s2_ast_cluster": {
+        "code_sha256": "6f49d06142ac2d36450237ecc19a87eea9a3953a260cf63a770fb91df656c977"
+      },
+      "probed_programs": 13,
+      "unique_programs": 13,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "6f49d06142ac2d36450237ecc19a87eea9a3953a260cf63a770fb91df656c977",
+        "candidates_after_wants": 17,
+        "behaviour_groups": 2,
+        "largest_group": 16,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "6f49d06142ac2d36450237ecc19a87eea9a3953a260cf63a770fb91df656c977",
+        "candidates_after_wants": 17,
+        "behaviour_groups": 2,
+        "largest_group": 16,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 2,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/445",
+      "s2_ast_cluster": {
+        "code_sha256": "0b4c513ef0adc30be09b0feeacbd9ed3e166077458509ea1a1aa3594918223fe"
+      },
+      "probed_programs": 9,
+      "unique_programs": 9,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 4,
+        "code_sha256": "0b4c513ef0adc30be09b0feeacbd9ed3e166077458509ea1a1aa3594918223fe",
+        "candidates_after_wants": 6,
+        "behaviour_groups": 1,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 4,
+        "code_sha256": "0b4c513ef0adc30be09b0feeacbd9ed3e166077458509ea1a1aa3594918223fe",
+        "candidates_after_wants": 9,
+        "behaviour_groups": 2,
+        "largest_group": 6,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 2,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/1019",
+      "s2_ast_cluster": {
+        "code_sha256": "38020b43bfee825d5cf371d4ebdec1a9b7b9a5c7a3e602c8ee0ae73c012811ab"
+      },
+      "probed_programs": 10,
+      "unique_programs": 10,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 2,
+        "code_sha256": "38020b43bfee825d5cf371d4ebdec1a9b7b9a5c7a3e602c8ee0ae73c012811ab",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 2,
+        "code_sha256": "38020b43bfee825d5cf371d4ebdec1a9b7b9a5c7a3e602c8ee0ae73c012811ab",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/618",
+      "s2_ast_cluster": {
+        "code_sha256": "eb4646b8171addd3edf2c7f39b3b1ff3e87ac376b26ff3934b6e38e6e19c7dba"
+      },
+      "probed_programs": 8,
+      "unique_programs": 8,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "eb4646b8171addd3edf2c7f39b3b1ff3e87ac376b26ff3934b6e38e6e19c7dba",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 1,
+        "largest_group": 8,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "eb4646b8171addd3edf2c7f39b3b1ff3e87ac376b26ff3934b6e38e6e19c7dba",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 1,
+        "largest_group": 8,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": false
+    },
+    {
+      "task_id": "BigCodeBench/870",
+      "s2_ast_cluster": {
+        "code_sha256": "03699e65c9595c4900676e9f203c6325324e40405644534582b96fcd27199a4d"
+      },
+      "probed_programs": 8,
+      "unique_programs": 8,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 2,
+        "code_sha256": "d7bb658e5bc1e9c7eeed07339380b5dfdf90a540cacbfd9586b7acc31929d561",
+        "candidates_after_wants": 5,
+        "behaviour_groups": 1,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 2,
+        "code_sha256": "d7bb658e5bc1e9c7eeed07339380b5dfdf90a540cacbfd9586b7acc31929d561",
+        "candidates_after_wants": 8,
+        "behaviour_groups": 3,
+        "largest_group": 5,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 3,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/401",
+      "s2_ast_cluster": {
+        "code_sha256": "5d3d7567f52dce869bd9da57c6c308ab81bb61b9bdc9656323febcc0bfa29818"
+      },
+      "probed_programs": 5,
+      "unique_programs": 5,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 0,
+        "code_sha256": "5d3d7567f52dce869bd9da57c6c308ab81bb61b9bdc9656323febcc0bfa29818",
+        "candidates_after_wants": 12,
+        "behaviour_groups": 1,
+        "largest_group": 12,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 0,
+        "code_sha256": "5d3d7567f52dce869bd9da57c6c308ab81bb61b9bdc9656323febcc0bfa29818",
+        "candidates_after_wants": 12,
+        "behaviour_groups": 1,
+        "largest_group": 12,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/399",
+      "s2_ast_cluster": {
+        "code_sha256": "e1b5c303fcd4d2ac7c653aefeea00d358d7da1e692de79df30ba4fa539ee858e"
+      },
+      "probed_programs": 7,
+      "unique_programs": 7,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 1,
+        "code_sha256": "e1b5c303fcd4d2ac7c653aefeea00d358d7da1e692de79df30ba4fa539ee858e",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 1,
+        "code_sha256": "e1b5c303fcd4d2ac7c653aefeea00d358d7da1e692de79df30ba4fa539ee858e",
+        "candidates_after_wants": 10,
+        "behaviour_groups": 1,
+        "largest_group": 10,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 1,
+      "any_match": true
+    },
+    {
+      "task_id": "BigCodeBench/928",
+      "s2_ast_cluster": {
+        "code_sha256": "59fde8ac8e5dfad7434b29a0746f55de9ec5d69e278e6f5bccc41e639a6f18e0"
+      },
+      "probed_programs": 14,
+      "unique_programs": 14,
+      "e1_examples_then_behaviour": {
+        "selected_call_index": 5,
+        "code_sha256": "bf2876e200ec4cf90444dfcb478d2aa15822cd84038eac9b98e6780530479364",
+        "candidates_after_wants": 7,
+        "behaviour_groups": 1,
+        "largest_group": 7,
+        "tied_groups": 1
+      },
+      "e2_behaviour_only": {
+        "selected_call_index": 5,
+        "code_sha256": "bf2876e200ec4cf90444dfcb478d2aa15822cd84038eac9b98e6780530479364",
+        "candidates_after_wants": 15,
+        "behaviour_groups": 3,
+        "largest_group": 7,
+        "tied_groups": 1
+      },
+      "distinct_behaviours": 3,
+      "any_match": true
+    }
+  ]
+}
