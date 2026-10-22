@@ -1,0 +1,62 @@
+{
+  "raw_status": "fail",
+  "raw_details": {
+    "test_probe": "Traceback (most recent call last):\n  File \"__test__.py\", line 134, in test_probe\nAssertionError: IID_EVIDENCE_PROBE_V1 [{\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"da8a9ada2970b7de2fbbe5336f065bc72e75980add820bdb1a4b6e9e2e36f476\", \"status\": \"match\"}, {\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6\", \"status\": \"match\"}]\n"
+  },
+  "worker_wall_seconds": 2.8031502219999993,
+  "native_timeout_seconds": 240.0,
+  "native_arguments": {
+    "max_as_limit": null,
+    "max_data_limit": null,
+    "max_stack_limit": null,
+    "min_time_limit": 10,
+    "gt_time_limit": 60
+  },
+  "environment": {
+    "TZ": "UTC",
+    "OMP_NUM_THREADS": "1",
+    "TF_ENABLE_ONEDNN_OPTS": "0",
+    "PYTHONHASHSEED": "0"
+  },
+  "nltk_original_function_preserved": true,
+  "native_children": [
+    {
+      "joins": [
+        {
+          "requested_timeout_seconds": 242.0,
+          "poll_seconds": 0.1,
+          "elapsed_seconds": 2.7687085390000163,
+          "alive": false,
+          "exit_code": 0
+        }
+      ],
+      "termination_requested": false,
+      "exit_code": 0,
+      "alive_after_evaluation": false
+    }
+  ],
+  "suite_counts": {
+    "loaded": 1,
+    "stopped": 1,
+    "suite_completed": true,
+    "tests_run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0
+  },
+  "worker_exit_code": 0,
+  "outer_watchdog_fired": false,
+  "live_group_before_cleanup": [],
+  "live_group_after_cleanup": [],
+  "outer_wall_seconds": 3.9254787220000082,
+  "code_sha256": "77d57f6ee1037a42173293e06313cd366abeb1e14634095a640cdaf8c397afe8",
+  "test_code_sha256": "5de4b36100a981eef6ea74992389560e2d08008d92011e64ebb2a9aa177aee3a",
+  "worker_stdout": "Intercepted command: ['fc-list', '--help']\nIntercepted subprocess run command: (['fc-list', '--help'],)\nIntercepted Popen command: (['fc-list', '--help'],)\nIntercepted command: ['fc-list', '--format=%{file}\\\\n']\nIntercepted subprocess run command: (['fc-list', '--format=%{file}\\\\n'],)\nIntercepted Popen command: (['fc-list', '--format=%{file}\\\\n'],)\n",
+  "worker_stderr": "",
+  "child_validity": "normal",
+  "task_id": "BigCodeBench/752",
+  "program_index": 12,
+  "driver_program_seconds": 3.9261139930000013
+}

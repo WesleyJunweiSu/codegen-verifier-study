@@ -1,0 +1,62 @@
+{
+  "raw_status": "fail",
+  "raw_details": {
+    "test_probe": "Traceback (most recent call last):\n  File \"__test__.py\", line 104, in test_probe\nAssertionError: IID_EVIDENCE_PROBE_V1 [{\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"status\": \"ran\"}, {\"output_sha256\": \"e60c1608e99ca8507e4e96fec82162770e4d7b0e4eb4e53ea59a8a5b2a3e6eac\", \"status\": \"match\"}, {\"output_sha256\": \"b93c0b4e7f8bdd3af2a88f643c89ebfc27a2346754042c2728c7d8eed50b141e\", \"status\": \"mismatch\"}]\n"
+  },
+  "worker_wall_seconds": 2.759048814000039,
+  "native_timeout_seconds": 240.0,
+  "native_arguments": {
+    "max_as_limit": null,
+    "max_data_limit": null,
+    "max_stack_limit": null,
+    "min_time_limit": 10,
+    "gt_time_limit": 60
+  },
+  "environment": {
+    "TZ": "UTC",
+    "OMP_NUM_THREADS": "1",
+    "TF_ENABLE_ONEDNN_OPTS": "0",
+    "PYTHONHASHSEED": "0"
+  },
+  "nltk_original_function_preserved": true,
+  "native_children": [
+    {
+      "joins": [
+        {
+          "requested_timeout_seconds": 242.0,
+          "poll_seconds": 0.1,
+          "elapsed_seconds": 2.726092233999964,
+          "alive": false,
+          "exit_code": 0
+        }
+      ],
+      "termination_requested": false,
+      "exit_code": 0,
+      "alive_after_evaluation": false
+    }
+  ],
+  "suite_counts": {
+    "loaded": 1,
+    "stopped": 1,
+    "suite_completed": true,
+    "tests_run": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "expected_failures": 0,
+    "unexpected_successes": 0
+  },
+  "worker_exit_code": 0,
+  "outer_watchdog_fired": false,
+  "live_group_before_cleanup": [],
+  "live_group_after_cleanup": [],
+  "outer_wall_seconds": 3.8740253110000253,
+  "code_sha256": "1ddfd45a40032ef57707d2dbe87d19bf769ab2ef13b50fd4143222b5ee7eada2",
+  "test_code_sha256": "8ed1e2029a5b24e34801522e1f29faafb8af9c7de6cfe762445f1e95585abed0",
+  "worker_stdout": "Intercepted command: ['fc-list', '--help']\nIntercepted subprocess run command: (['fc-list', '--help'],)\nIntercepted Popen command: (['fc-list', '--help'],)\nIntercepted command: ['fc-list', '--format=%{file}\\\\n']\nIntercepted subprocess run command: (['fc-list', '--format=%{file}\\\\n'],)\nIntercepted Popen command: (['fc-list', '--format=%{file}\\\\n'],)\n",
+  "worker_stderr": "",
+  "child_validity": "normal",
+  "task_id": "BigCodeBench/458",
+  "program_index": 35,
+  "driver_program_seconds": 3.874588168999992
+}
