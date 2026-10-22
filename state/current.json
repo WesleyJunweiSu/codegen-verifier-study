@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "purpose": "Single machine-readable statement of where the project is. Update it in the same commit as any change to runtime ownership, the current run, or the next gate. Narrative history stays in PROGRESS.md; dated rules stay in docs/history/.",
-  "updated_utc": "2026-10-22T06:05:00+00:00",
-  "updated_by": "thread session after the execution-evidence selector run 39729887433",
+  "updated_utc": "2026-10-22T15:00:00+00:00",
+  "updated_by": "thread session writing the 8192 comparison (option A)",
   "research_question": "When does additional serial reasoning contribute useful information beyond additional computation?",
   "current_run": null,
-  "current_run_status": "No run active. Last closed: bigcode-iid-evidence-20261022 (execution-evidence selectors on the fixed c1 pool; null).",
+  "current_run_status": "No run active. Frozen, not launched: bigcode-cap8192-20261022 (thinking versus the iid pool at 8192). Last closed: bigcode-iid-evidence-20261022 (null).",
   "runtime_owner": "Junwei (Windows host terminal, research venv python)",
   "runtime_owner_note": "The owner launches and watches generation in their own terminal. Cloud threads do read-only analysis, scoring export after the committed seal, and new unbound files only.",
-  "next_gate": "Owner decision after the null P1 result: model-generated tests on the fixed c1 pool (GPU on the owner host) or external replication of the P0 pool-vs-reasoning result (second benchmark or model). Cloud work stays design, scoring and analysis.",
+  "next_gate": "Owner says start: on the Windows host, prepare and approve session 1 of bigcode-cap8192-20261022 (runs/bigcode-cap8192-20261022/experiment-card.md), commit, preflight, then launch through keep_awake and launch_bounded. Nothing runs before that.",
   "latest_verified_scores": "docs/iid-evidence-results.md (E1 13/34/1, E2 12/35/1 on the c1 pool), docs/iid-pool-results.md (c1 iid pool) and docs/answer-budget-results.md (October15)",
   "protected": [
     "MBPP reserve78",

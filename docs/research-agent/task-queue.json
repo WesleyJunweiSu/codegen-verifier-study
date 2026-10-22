@@ -197,8 +197,37 @@
       "next_decision": "Freeze the selector card and implementation",
       "note_2026_10_22": "Card runs/bigcode-iid-evidence-20261022 frozen with configs/iid-evidence.json; one dispatch of iid-evidence.yml after merge.",
       "note_2026_10_22_result": "Run 39729887433: E1 13/48 vs S2 12/48 (2 wins/1 loss, bounds 0.00 to 4.17 pp), null. Owner chooses next: model-generated tests (GPU) or external replication."
+    },
+    {
+      "id": "cap8192-comparison",
+      "status": "frozen_waiting_owner_start",
+      "depends_on": [
+        "execution-evidence-selector"
+      ],
+      "skills": [
+        "codegen-research",
+        "experiment-design",
+        "interruption-recovery",
+        "evidence-review"
+      ],
+      "inputs": [
+        "runs/bigcode-cap8192-20261022/experiment-card.md",
+        "configs/cap8192-development.json",
+        "runs/bigcode-iid-pool-20261018-c1/development-analysis.json"
+      ],
+      "owner_capability": "Owner runs generation sessions on the Windows host; cloud does export, scoring and analysis through cap8192-score.yml",
+      "permitted_edit_scope": "New session run directories runs/bigcode-cap8192-20261022-s<K>; no edits to c1, October15 or parent artifacts",
+      "output": "reasoning8192 versus the c1 pool extended to 8192 with the sealed selectors, dev48",
+      "acceptance": [
+        "Owner says start and signs approve --by Junwei per session",
+        "Sessions closed in order; lost calls charged, never reissued",
+        "One dispatch of cap8192-score.yml after the last session is pushed",
+        "dev48 result reported as adaptive development evidence"
+      ],
+      "next_decision": "Owner says start: prepare and approve session 1 on the host",
+      "note_2026_10_22": "Chosen by the owner (option A) after the null P1 result; written and frozen, not launched."
     }
   ],
   "state": "state/current.json",
-  "updated_utc": "2026-10-18T05:10:00+00:00"
+  "updated_utc": "2026-10-22T15:00:00+00:00"
 }

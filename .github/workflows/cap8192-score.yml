@@ -1,0 +1,174 @@
+name: cap8192 export, score and analyze
+# Card: runs/bigcode-cap8192-20261022/experiment-card.md. One dispatch, after the
+# owner has pushed the last closed generation session from the Windows host.
+# export:  replay every session, freeze final decisions and the pool manifest, pack
+#          eight payloads from the hash-bound c1 hidden rows (no dataset download).
+# score:   restricted scorer container (network none, read-only, nonroot), one
+#          attempt per batch; references and selected programs first.
+# analyze: join states, write the frozen contrasts, push a review branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Frozen comparison; first dispatch only
+        required: true
+        default: bigcode-cap8192-20261022
+        type: choice
+        options:
+          - bigcode-cap8192-20261022
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-linux-eval
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay sessions and pack the frozen payloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::line $LINENO: $BASH_COMMAND"' ERR
+          if [ "$GITHUB_RUN_ATTEMPT" != "1" ]; then
+            echo "No scoring retries." && exit 2
+          fi
+          run_dir="runs/${{ inputs.run_id }}"
+          test -f "$run_dir/experiment-card.md"
+          test ! -e "$run_dir/score-inputs"
+          test ! -e "$run_dir/development-analysis.json"
+          PYTHONPATH=src:scripts python -B scripts/cap8192_score.py export
+          sha256sum "$run_dir"/final-*.json "$run_dir"/score-inputs/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cap8192-inputs
+          path: |
+            runs/${{ inputs.run_id }}/score-inputs/
+            runs/${{ inputs.run_id }}/final-decisions.json
+            runs/${{ inputs.run_id }}/final-pool-manifest.json
+            runs/${{ inputs.run_id }}/scoring-dispatch-intent.json
+          if-no-files-found: error
+
+  score:
+    needs: export
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      BATCH: ${{ matrix.batch }}
+      BCB_BASE: bigcode-assets-base:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_ASSETS: bigcode-scorer-assets:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_IMAGE: cap8192:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_CONTAINER: cap8192-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cap8192-inputs
+          path: runs/${{ inputs.run_id }}
+      - name: Build the fixed scorer image
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p score-output
+          chmod 0777 score-output
+          printf '{"run_id":"%s","sha":"%s","run":"%s","attempt":"%s","batch":"%s","image_os":"%s","image_version":"%s"}\n' \
+            "${{ inputs.run_id }}" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$BATCH" "$ImageOS" "$ImageVersion" \
+            > score-output/job-metadata.json
+          set +e
+          timeout --signal=TERM --kill-after=15s 540s \
+            bash -c 'docker build --progress plain -f docker/bigcode-libraries/Dockerfile -t "$BCB_BASE" . && docker build --progress plain -f docker/bigcode-assets/Dockerfile --build-arg LIBRARY_IMAGE="$BCB_BASE" -t "$BCB_ASSETS" . && docker build --progress plain -f docker/cap8192/Dockerfile --build-arg ASSET_IMAGE="$BCB_ASSETS" -t "$BCB_IMAGE" .' \
+            2>&1 | tee score-output/build.log
+          status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${status[0]}" > score-output/build-exit-code.txt
+          if [ "${status[0]}" -ne 0 ]; then exit "${status[0]}"; fi
+          if [ "${status[1]}" -ne 0 ]; then exit "${status[1]}"; fi
+      - name: Score one batch in restricted Docker
+        shell: bash
+        run: |
+          set -euo pipefail
+          cleanup() {
+            timeout --signal=TERM --kill-after=5s 15s docker rm -f "$BCB_CONTAINER" >> score-output/cleanup.log 2>&1 || true
+          }
+          trap 'code=$?; cleanup; exit "$code"' EXIT
+          set +e
+          timeout --signal=TERM --kill-after=15s 2430s \
+            docker run --name "$BCB_CONTAINER" \
+            --init --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 128 --memory 3g --memory-swap 3g --cpus 2 --user 65534:65534 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=512m \
+            -e VERIFIER_ISOLATED_RUN=1 \
+            -v "$PWD/score-output:/output:rw" \
+            -v "$PWD/runs/${{ inputs.run_id }}/score-inputs:/inputs:ro" \
+            "$BCB_IMAGE" --batch "$BATCH" \
+            2>&1 | tee score-output/run.log
+          status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${status[0]}" > score-output/run-exit-code.txt
+          exit "${status[0]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cap8192-${{ matrix.batch }}
+          path: score-output/
+          if-no-files-found: error
+
+  analyze:
+    needs: [export, score]
+    if: ${{ !cancelled() && needs.export.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: cap8192-inputs
+          path: runs/${{ inputs.run_id }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cap8192-[0-7]
+          path: cap8192-artifacts
+      - name: Join states, write the frozen contrasts and push the results
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::line $LINENO: $BASH_COMMAND"' ERR
+          run_dir="runs/${{ inputs.run_id }}"
+          PYTHONPATH=src:scripts python -B scripts/cap8192_score.py analyze --artifacts cap8192-artifacts --report docs/cap8192-results.md
+          mkdir -p "$run_dir/scoring-artifacts"
+          for i in 0 1 2 3 4 5 6 7; do
+            if [ -d "cap8192-artifacts/cap8192-$i" ]; then
+              cp -r "cap8192-artifacts/cap8192-$i" "$run_dir/scoring-artifacts/batch$i"
+            fi
+          done
+          branch="cap8192-results/${{ inputs.run_id }}-$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add "$run_dir" docs/cap8192-results.md
+          git commit -m "Score the 8192 comparison (run $GITHUB_RUN_ID)" \
+            -m "final-decisions.json and the payloads were frozen in the export job before any program ran."
+          git push origin "$branch"
