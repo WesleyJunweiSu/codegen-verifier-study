@@ -118,7 +118,7 @@
     },
     {
       "id": "next-bounded-experiment",
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "score-existing-partial-evidence",
         "nearest-method-comparison"
@@ -142,7 +142,8 @@
       ],
       "next_decision": "Freeze and implement only the chosen authorized experiment",
       "note_2026_10_18": "Default: P0 budget-matched independent-sampling pool on development48 via BoundedSession. Alternatives: finish the empty arm only under a new run id; redesign filler so prefill cannot hit the soft wall.",
-      "note_2026_10_19": "P0 iid pool chosen. First run bigcode-iid-pool-20261018 interrupted by host sleep (64 rows saved). Continuation run bigcode-iid-pool-20261018-c1 prepared with frozen prior rows; awaiting owner approve/launch. Scoring release re-frozen for c1 before generation."
+      "note_2026_10_19": "P0 iid pool chosen. First run bigcode-iid-pool-20261018 interrupted by host sleep (64 rows saved). Continuation run bigcode-iid-pool-20261018-c1 prepared with frozen prior rows; awaiting owner approve/launch. Scoring release re-frozen for c1 before generation.",
+      "note_2026_10_22": "c1 completed, sealed cb18ed2, scored once (run 39197286956), imported and audited (run 39727660728). Primary original minus S2: 2 wins/10 losses, bounds -18.75 to -14.58 pp. S2 = no_trace (12/48), oracle 18/48. Card rule: execution-evidence selector on the fixed pool next."
     },
     {
       "id": "audited-paper-sections",
@@ -166,6 +167,34 @@
         "Missing evidence labeled explicitly"
       ],
       "next_decision": "Identify the smallest remaining evidence gap for the intended claim"
+    },
+    {
+      "id": "execution-evidence-selector",
+      "status": "todo",
+      "depends_on": [
+        "next-bounded-experiment"
+      ],
+      "skills": [
+        "codegen-research",
+        "experiment-design",
+        "evidence-review"
+      ],
+      "inputs": [
+        "runs/bigcode-iid-pool-20261018-c1/experiment-card.md",
+        "runs/bigcode-iid-pool-20261018-c1/development-task-matrix.json",
+        "docs/iid-pool-results.md"
+      ],
+      "owner_capability": "Research planner; candidate execution only in restricted Docker workflows",
+      "permitted_edit_scope": "New experiment card, new selector code, new evidence workflow; no edits to the c1 seal or scoring release",
+      "output": "One frozen execution-evidence selector evaluated on the fixed c1 pool against S2 and the oracle",
+      "acceptance": [
+        "No new generation",
+        "Selector uses visible task text and candidate behaviour only, never hidden tests or saved hidden outcomes",
+        "Card, code and evidence workflow frozen and hashed before any selector output is joined to saved outcomes",
+        "dev48 result reported as adaptive development evidence; confirmation needs a fresh frozen set",
+        "Preserve protected sets"
+      ],
+      "next_decision": "Freeze the selector card and implementation"
     }
   ],
   "state": "state/current.json",
