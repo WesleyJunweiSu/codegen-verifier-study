@@ -4,7 +4,7 @@
 Why. Two measured costs bound every long run on the RTX 5070 Ti:
   - Short decodes run at about 20 tokens/s at batch 1 (c1 pool: 406 calls, 16.7 to 22.7 tok/s), while a 4B
     BF16 model on this card's memory bandwidth could decode several times faster. If the gap is per-step
-    overhead, sampling several pool samples per step (one prompt, num_return_sequences n) recovers it.
+    overhead, sampling several pool samples per step (n copies of one prompt in a batch) recovers it.
   - Long decodes fall off a cliff. October15 thinking calls reached 3,072 tokens at 18 to 21 tok/s, but all 13
     calls that ran past 3,400 tokens ended between 3,473 and 3,710 (11 of them at the 300 s wall), so after
     3,072 they decoded at about 3 to 4 tok/s, with allocated memory only 8.27 GiB. Reserved but unallocated
@@ -17,7 +17,7 @@ What runs, once, on the host (about 30 minutes; any one test stops at 900 s):
   1. forward_step     64 bare single-token forwards (model time per step, without generate's overhead)
   2. 1,024-token sampling on one prompt: baseline (the settings every run used), each SDPA kernel forced
      (flash, memory-efficient, math), a static KV cache
-  3. batched sampling of one prompt, n = 2, 4, 8 (stops growing once a peak passes the VRAM guard)
+  3. batched sampling of n copies of one prompt, n = 2, 4, 8 (stops growing once a peak passes the guard)
   4. greedy agreement with the baseline for each variant (first diverging token, numerics only)
   5. depth: a forced 8,192-token thinking decode after a 1,400-token synthetic prompt (the longest development
      input is 1,369 tokens), baseline and static cache, timed per 256 tokens
@@ -181,6 +181,7 @@ class Runner:
                                      'reserved_bytes': int(torch.cuda.memory_reserved())})
                 return elapsed >= wall
 
+        rows_in = ids.repeat(batch, 1)  # n copies of one prompt; greedy refuses num_return_sequences > 1
         torch.cuda.empty_cache()
         torch.manual_seed(SEED)
         torch.cuda.manual_seed_all(SEED)
@@ -188,8 +189,8 @@ class Runner:
         torch.cuda.reset_peak_memory_stats()
         began[0] = time.monotonic()
         with torch.inference_mode(), kernel_context(kernel):
-            out = self.lm.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=tokens,
-                                         min_new_tokens=tokens, num_return_sequences=batch,
+            out = self.lm.model.generate(input_ids=rows_in, attention_mask=torch.ones_like(rows_in),
+                                         max_new_tokens=tokens, min_new_tokens=tokens,
                                          stopping_criteria=[Watch()], **settings)
         torch.cuda.synchronize()
         seconds = time.monotonic() - began[0]
