@@ -1,0 +1,428 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "total_bytes": 12792365056,
+    "compute_capability": "12.0",
+    "attn_implementation": "sdpa",
+    "kv_bytes_per_token": 147456,
+    "model_allocated_bytes": 8044971008,
+    "alloc_conf": null,
+    "prompt_tokens": {
+      "nonthinking": 58,
+      "thinking": 73,
+      "long": 1699
+    }
+  },
+  "gpu_before": {
+    "clocks.sm": "1522",
+    "clocks.mem": "14101",
+    "power.draw": "19.80",
+    "temperature.gpu": "53.38",
+    "pstate": "P0",
+    "memory.used": "8793",
+    "memory.free": "3152"
+  },
+  "tests": {
+    "baseline": {
+      "settings": {},
+      "output_tokens": 1024,
+      "seconds": 38.76599999998871,
+      "tokens_per_second": 26.41489965434397,
+      "segment_tokens_per_second": [
+        26.28,
+        26.55
+      ],
+      "last_to_first_segment": 1.0102739726027397,
+      "reserved_by_segment": [
+        8304721920,
+        8394899456
+      ],
+      "peak_bytes": 8281131008,
+      "peak_reserved_bytes": 8394899456,
+      "over_guard": false,
+      "stopped": null,
+      "projected_peak_bytes_pool_shape": 8927430656,
+      "process_gpu_memory": {
+        "dedicated_bytes": 8591597568,
+        "shared_bytes": 85983232
+      },
+      "gpu": {
+        "clocks.sm": "247",
+        "clocks.mem": "14101",
+        "power.draw": "16.34",
+        "temperature.gpu": "60.78",
+        "pstate": "P0",
+        "memory.used": "9173",
+        "memory.free": "2772"
+      },
+      "speedup_vs_baseline": 1.0
+    },
+    "kernel_flash_attention": {
+      "settings": {
+        "kernel": "FLASH_ATTENTION"
+      },
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "kernel_efficient_attention": {
+      "settings": {
+        "kernel": "EFFICIENT_ATTENTION"
+      },
+      "error": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "kernel_math": {
+      "settings": {
+        "kernel": "MATH"
+      },
+      "output_tokens": 1024,
+      "seconds": 41.39100000000326,
+      "tokens_per_second": 24.73967770771229,
+      "segment_tokens_per_second": [
+        26.68,
+        23.08
+      ],
+      "last_to_first_segment": 0.8650674662668665,
+      "reserved_by_segment": [
+        8302624768,
+        8392802304
+      ],
+      "peak_bytes": 8281131008,
+      "peak_reserved_bytes": 8392802304,
+      "over_guard": false,
+      "stopped": null,
+      "projected_peak_bytes_pool_shape": 8927430656,
+      "process_gpu_memory": {
+        "dedicated_bytes": 8589500416,
+        "shared_bytes": 85983232
+      },
+      "gpu": {
+        "clocks.sm": "2062",
+        "clocks.mem": "11101",
+        "power.draw": "96.79",
+        "temperature.gpu": "73.06",
+        "pstate": "P2",
+        "memory.used": "9175",
+        "memory.free": "2770"
+      },
+      "speedup_vs_baseline": 0.9365804160321243
+    },
+    "static_cache": {
+      "settings": {
+        "static": true
+      },
+      "output_tokens": 1024,
+      "seconds": 44.10899999999674,
+      "tokens_per_second": 23.21521684917082,
+      "segment_tokens_per_second": [
+        22.11,
+        24.44
+      ],
+      "last_to_first_segment": 1.1053821800090458,
+      "reserved_by_segment": [
+        8262778880,
+        8262778880
+      ],
+      "peak_bytes": 8240024576,
+      "peak_reserved_bytes": 8262778880,
+      "over_guard": false,
+      "stopped": null,
+      "projected_peak_bytes_pool_shape": 8886324224,
+      "process_gpu_memory": {
+        "dedicated_bytes": 8459476992,
+        "shared_bytes": 85983232
+      },
+      "gpu": {
+        "clocks.sm": "1882",
+        "clocks.mem": "11101",
+        "power.draw": "86.33",
+        "temperature.gpu": "68.38",
+        "pstate": "P2",
+        "memory.used": "9054",
+        "memory.free": "2891"
+      },
+      "speedup_vs_baseline": 0.8788682581784119
+    },
+    "batch_2": {
+      "settings": {
+        "batch": 2
+      },
+      "output_tokens": 2048,
+      "seconds": 47.98399999999674,
+      "tokens_per_second": 42.6808936312133,
+      "segment_tokens_per_second": [
+        20.85,
+        21.87
+      ],
+      "last_to_first_segment": 1.0489208633093525,
+      "reserved_by_segment": [
+        8615100416,
+        9252634624
+      ],
+      "peak_bytes": 8672689664,
+      "peak_reserved_bytes": 9252634624,
+      "over_guard": false,
+      "stopped": null,
+      "projected_peak_bytes_pool_shape": 9965288960,
+      "process_gpu_memory": {
+        "dedicated_bytes": 9451438080,
+        "shared_bytes": 85983232
+      },
+      "gpu": {
+        "clocks.sm": "2700",
+        "clocks.mem": "11101",
+        "power.draw": "99.14",
+        "temperature.gpu": "70.34",
+        "pstate": "P2",
+        "memory.used": "9981",
+        "memory.free": "1964"
+      },
+      "speedup_vs_baseline": 1.615788596198372
+    },
+    "batch_4": {
+      "settings": {
+        "batch": 4
+      },
+      "output_tokens": 4096,
+      "seconds": 54.23399999999674,
+      "tokens_per_second": 75.52457867758687,
+      "segment_tokens_per_second": [
+        23.37,
+        15.85
+      ],
+      "last_to_first_segment": 0.6782199400941378,
+      "reserved_by_segment": [
+        9349103616,
+        12016680960
+      ],
+      "peak_bytes": 9120019968,
+      "peak_reserved_bytes": 12016680960,
+      "over_guard": false,
+      "stopped": null,
+      "projected_peak_bytes_pool_shape": 11705218560,
+      "process_gpu_memory": {
+        "dedicated_bytes": 12083642368,
+        "shared_bytes": 218103808
+      },
+      "gpu": {
+        "clocks.sm": "337",
+        "clocks.mem": "11101",
+        "power.draw": "90.63",
+        "temperature.gpu": "67.81",
+        "pstate": "P2",
+        "memory.used": "11681",
+        "memory.free": "264"
+      },
+      "speedup_vs_baseline": 2.859165836928203
+    },
+    "batch_8": {
+      "settings": {
+        "batch": 8
+      },
+      "output_tokens": 8192,
+      "seconds": 435.625,
+      "tokens_per_second": 18.8051649928264,
+      "segment_tokens_per_second": [
+        11.09,
+        1.32
+      ],
+      "last_to_first_segment": 0.11902614968440037,
+      "reserved_by_segment": [
+        12494831616,
+        23064477696
+      ],
+      "peak_bytes": 10011741184,
+      "peak_reserved_bytes": 23064477696,
+      "over_guard": false,
+      "stopped": null,
+      "projected_peak_bytes_pool_shape": 15182138368,
+      "process_gpu_memory": {
+        "dedicated_bytes": 12276932608,
+        "shared_bytes": 11093934080
+      },
+      "gpu": {
+        "clocks.sm": "405",
+        "clocks.mem": "9001",
+        "power.draw": "33.76",
+        "temperature.gpu": "56.47",
+        "pstate": "P4",
+        "memory.used": "11897",
+        "memory.free": "48"
+      },
+      "speedup_vs_baseline": 0.7119150645622029
+    },
+    "baseline_8192": {
+      "settings": {
+        "kind": "long",
+        "tokens": 8192,
+        "wall": 1500,
+        "floor": 6
+      },
+      "output_tokens": 8192,
+      "seconds": 916.4530000000086,
+      "tokens_per_second": 8.938810828269341,
+      "segment_tokens_per_second": [
+        20.07,
+        18.96,
+        17.5,
+        15.3,
+        14.17,
+        12.98,
+        12.25,
+        11.59,
+        11.25,
+        10.75,
+        10.15,
+        9.61,
+        9.28,
+        8.75,
+        8.2,
+        1.92
+      ],
+      "last_to_first_segment": 0.09566517189835574,
+      "reserved_by_segment": [
+        9575596032,
+        9575596032,
+        9575596032,
+        9577693184,
+        9577693184,
+        9577693184,
+        9577693184,
+        9577693184,
+        9678356480,
+        9785311232,
+        10020192256,
+        10403971072,
+        10945036288,
+        11519655936,
+        12127830016,
+        12769558528
+      ],
+      "peak_bytes": 10249267712,
+      "peak_reserved_bytes": 12769558528,
+      "over_guard": false,
+      "stopped": "floor",
+      "projected_peak_bytes_pool_shape": 9596627456,
+      "process_gpu_memory": {
+        "dedicated_bytes": 11993026560,
+        "shared_bytes": 1063256064
+      },
+      "gpu": {
+        "clocks.sm": "390",
+        "clocks.mem": "9001",
+        "power.draw": "32.27",
+        "temperature.gpu": "59.00",
+        "pstate": "P4",
+        "memory.used": "11872",
+        "memory.free": "73"
+      },
+      "meets_probe_rule": false,
+      "speedup_vs_baseline": 0.33840033258651203
+    },
+    "static_cache_8192": {
+      "settings": {
+        "static": true,
+        "kind": "long",
+        "tokens": 8192,
+        "wall": 1500,
+        "floor": 6
+      },
+      "output_tokens": 8192,
+      "seconds": 662.8120000000054,
+      "tokens_per_second": 12.359462411664143,
+      "segment_tokens_per_second": [
+        12.25,
+        12.47,
+        12.09,
+        12.42,
+        12.19,
+        12.18,
+        11.61,
+        12.49,
+        12.51,
+        12.52,
+        12.51,
+        12.52,
+        12.55,
+        12.5,
+        12.52,
+        12.5
+      ],
+      "last_to_first_segment": 1.0204081632653061,
+      "reserved_by_segment": [
+        10781458432,
+        10781458432,
+        10781458432,
+        10781458432,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584,
+        10783555584
+      ],
+      "peak_bytes": 9805830144,
+      "peak_reserved_bytes": 10783555584,
+      "over_guard": false,
+      "stopped": null,
+      "projected_peak_bytes_pool_shape": 9153189888,
+      "process_gpu_memory": {
+        "dedicated_bytes": 10982371328,
+        "shared_bytes": 85983232
+      },
+      "gpu": {
+        "clocks.sm": "307",
+        "clocks.mem": "11101",
+        "power.draw": "68.52",
+        "temperature.gpu": "67.28",
+        "pstate": "P2",
+        "memory.used": "10917",
+        "memory.free": "1028"
+      },
+      "meets_probe_rule": true,
+      "speedup_vs_baseline": 0.4678973826664381
+    }
+  },
+  "greedy": {
+    "kernel_flash_attention": {
+      "error": "RuntimeError"
+    },
+    "kernel_efficient_attention": {
+      "error": "RuntimeError"
+    },
+    "kernel_math": {
+      "first_divergence": 256,
+      "compared_tokens": 256
+    },
+    "static_cache": {
+      "first_divergence": 147,
+      "compared_tokens": 256
+    },
+    "batch_4_last_row": {
+      "first_divergence": 147,
+      "compared_tokens": 256
+    }
+  },
+  "forward_step_seconds": 0.04051562500012551,
+  "gpu_after": {
+    "clocks.sm": "315",
+    "clocks.mem": "11101",
+    "power.draw": "47.48",
+    "temperature.gpu": "65.88",
+    "pstate": "P2",
+    "memory.used": "10917",
+    "memory.free": "1028"
+  },
+  "started_utc": "2026-10-22T22:45:37.306516+00:00",
+  "finished_utc": "2026-10-22T23:24:20.604456+00:00",
+  "free_mib_before": 10965,
+  "outputs_kept": false,
+  "guard_peak_vram_bytes": 12348030976
+}
