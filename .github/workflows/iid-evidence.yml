@@ -1,0 +1,170 @@
+name: iid-evidence probe, select and analyze
+
+# Card: runs/bigcode-iid-evidence-20261022/experiment-card.md. One dispatch.
+# prepare: pinned public parquet -> 48 development rows, public columns only,
+#          docstring examples -> eight probe batches (no candidate code runs).
+# probe:   one probe per unique eligible c1 program in the restricted scorer
+#          container (network none, read-only, nonroot); public examples only.
+# analyze: E1/E2 decisions written first, then joined with saved c1 candidate
+#          states; results pushed to a review branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Frozen evidence run; first dispatch only
+        required: true
+        default: bigcode-iid-evidence-20261022
+        type: choice
+        options:
+          - bigcode-iid-evidence-20261022
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verifier-linux-eval
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Project public development rows and write probe batches
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::line $LINENO: $BASH_COMMAND"' ERR
+          test ! -e "runs/${{ inputs.run_id }}/selector-decisions.json"
+          python -m pip install --quiet pyarrow==24.0.0
+          PYTHONPATH=src:scripts python -B scripts/iid_evidence.py prepare --out evidence-inputs
+          sha256sum evidence-inputs/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-inputs
+          path: evidence-inputs/
+          if-no-files-found: error
+
+  probe:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      BATCH: ${{ matrix.batch }}
+      BCB_BASE: bigcode-assets-base:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_ASSETS: bigcode-scorer-assets:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_IMAGE: iid-evidence:${{ github.run_id }}-${{ github.run_attempt }}
+      BCB_CONTAINER: iid-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: evidence-inputs
+          path: evidence-inputs
+      - name: Build the fixed scorer image with the probe entrypoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-output
+          chmod 0777 evidence-output
+          printf '{"run_id":"%s","sha":"%s","run":"%s","attempt":"%s","batch":"%s","image_os":"%s","image_version":"%s"}\n' \
+            "${{ inputs.run_id }}" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$BATCH" "$ImageOS" "$ImageVersion" \
+            > evidence-output/job-metadata.json
+          set +e
+          timeout --signal=TERM --kill-after=15s 540s \
+            bash -c 'docker build --progress plain -f docker/bigcode-libraries/Dockerfile -t "$BCB_BASE" . && docker build --progress plain -f docker/bigcode-assets/Dockerfile --build-arg LIBRARY_IMAGE="$BCB_BASE" -t "$BCB_ASSETS" . && docker build --progress plain -f docker/iid-evidence/Dockerfile --build-arg ASSET_IMAGE="$BCB_ASSETS" -t "$BCB_IMAGE" .' \
+            2>&1 | tee evidence-output/build.log
+          status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${status[0]}" > evidence-output/build-exit-code.txt
+          if [ "${status[0]}" -ne 0 ]; then exit "${status[0]}"; fi
+          if [ "${status[1]}" -ne 0 ]; then exit "${status[1]}"; fi
+      - name: Probe one batch in restricted Docker
+        shell: bash
+        run: |
+          set -euo pipefail
+          cleanup() {
+            timeout --signal=TERM --kill-after=5s 15s docker rm -f "$BCB_CONTAINER" >> evidence-output/cleanup.log 2>&1 || true
+          }
+          trap 'code=$?; cleanup; exit "$code"' EXIT
+          set +e
+          timeout --signal=TERM --kill-after=15s 2430s \
+            docker run --name "$BCB_CONTAINER" \
+            --init --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 128 --memory 3g --memory-swap 3g --cpus 2 --user 65534:65534 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=512m \
+            -e VERIFIER_ISOLATED_RUN=1 \
+            -v "$PWD/evidence-output:/output:rw" \
+            -v "$PWD/evidence-inputs:/inputs:ro" \
+            "$BCB_IMAGE" --batch "$BATCH" \
+            2>&1 | tee evidence-output/run.log
+          status=("${PIPESTATUS[@]}")
+          set -e
+          printf '%s\n' "${status[0]}" > evidence-output/run-exit-code.txt
+          exit "${status[0]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence-${{ matrix.batch }}
+          path: evidence-output/
+          if-no-files-found: error
+
+  analyze:
+    needs: [prepare, probe]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: evidence-inputs
+          path: evidence-inputs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: evidence-[0-7]
+          path: evidence-artifacts
+      - name: Select first, then join saved outcomes and push the results
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "::error::line $LINENO: $BASH_COMMAND"' ERR
+          run_dir="runs/${{ inputs.run_id }}"
+          test ! -e "$run_dir/selector-decisions.json"
+          PYTHONPATH=src:scripts python -B scripts/iid_evidence.py select --inputs evidence-inputs --artifacts evidence-artifacts
+          sha256sum "$run_dir/selector-decisions.json"
+          PYTHONPATH=src:scripts python -B scripts/iid_evidence.py analyze --report docs/iid-evidence-results.md
+          mkdir -p "$run_dir/probe-inputs" "$run_dir/probe-artifacts"
+          cp evidence-inputs/* "$run_dir/probe-inputs/"
+          for i in 0 1 2 3 4 5 6 7; do
+            if [ -d "evidence-artifacts/evidence-$i" ]; then
+              cp -r "evidence-artifacts/evidence-$i" "$run_dir/probe-artifacts/batch$i"
+            fi
+          done
+          branch="evidence-results/${{ inputs.run_id }}-$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add "$run_dir" docs/iid-evidence-results.md
+          git commit -m "Execution-evidence selectors on the c1 pool (run $GITHUB_RUN_ID)" \
+            -m "selector-decisions.json was written before saved c1 outcomes were joined."
+          git push origin "$branch"

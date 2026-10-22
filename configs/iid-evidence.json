@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "bigcode-iid-evidence-20261022",
+  "card": "runs/bigcode-iid-evidence-20261022/experiment-card.md",
+  "pool_run": "runs/bigcode-iid-pool-20261018-c1",
+  "scoring_run_id": 39197286956,
+  "source": {
+    "dataset": "bigcode/bigcodebench-hard",
+    "revision": "298d2cc7b96612e15e47313c3603ee124cee0c1f",
+    "version": "v0.1.4",
+    "url": "https://huggingface.co/datasets/bigcode/bigcodebench-hard/resolve/298d2cc7b96612e15e47313c3603ee124cee0c1f/data/v0.1.4-00000-of-00001.parquet",
+    "source_bytes": 551905,
+    "source_sha256": "73a4270b43feb81abefad7bb1b592937c768ea45c3263bedc1cabd30a9a6ce79"
+  },
+  "public_columns": [
+    "task_id",
+    "libs",
+    "complete_prompt",
+    "code_prompt",
+    "entry_point"
+  ],
+  "limits": {
+    "batches": 8,
+    "tasks_per_batch": 6,
+    "max_program_runs": 90,
+    "driver_seconds": 2400,
+    "native_program_seconds": 240,
+    "max_examples_per_task": 32,
+    "dispatches": 1,
+    "retries": 0,
+    "model_calls": 0,
+    "gpu_seconds": 0,
+    "paid_api_calls": 0
+  },
+  "selectors": {
+    "e1_examples_then_behaviour": "most matched public examples, then largest behaviour group, then the S2 rule",
+    "e2_behaviour_only": "largest behaviour group among reported probes, then the S2 rule"
+  },
+  "primary_contrast": "e1_examples_then_behaviour_minus_s2_ast_cluster",
+  "bootstrap": {
+    "seed": 20261018,
+    "replicates": 10000
+  },
+  "bindings": {
+    "runs/bigcode-iid-evidence-20261022/experiment-card.md": "223202bf5dac10bead83177003ec94f1fd8552321e3fac97a11833c57b386689",
+    "src/verifier_study/iid_evidence.py": "db63d17fd58290de0adf218af5e93b44e867739a8d0f78fb03adde31767ba61f",
+    "src/verifier_study/iid_pool.py": "e5e919bff5204021d28db07a77501d8690efb88d62c93e85b69d6d733aeeccb4",
+    "scripts/iid_evidence.py": "688a2f42b374c332d9dbef67840e26e6e3b4c987ff943be1c9aa23cb01a09263",
+    "scripts/bigcode_public.py": "1b9075721279a291a07ef50ac562dd32dc6f4ddba6475d36b73f11506af1504c",
+    "scripts/bigcode_selected_scorer.py": "74f516ecd2a3971a9a6a8ef06cdacff50ad7b992453a5b58d0263896ffd95988",
+    "scripts/bigcode_scoring_runtime.py": "d966be3377a3a9f45abcebce91ccaa29d710456a82065cd7714316a7375a7470",
+    "docker/iid-evidence/Dockerfile": "5251cb2df6d65f98905e7fd0caf287c7a69601f0f53a10532498ae53e672f3f2",
+    ".github/workflows/iid-evidence.yml": "2f277b7c7bc304e432a02b36e15c67a01a98c38c4bc7e3b2e26567f96beb839a",
+    "runs/bigcode-iid-pool-20261018-c1/plan.json": "7217af3ca570a08b3570320abde476c3966b27a5763099a0662c4359dc70c7b7",
+    "runs/bigcode-iid-pool-20261018-c1/pool-manifest.json": "e7462ad1f23645e6cdbc25c5ad71e1673c60439a04e0ec8fa59d4ad7c41e5ebe",
+    "runs/bigcode-iid-pool-20261018-c1/selected-decisions.json": "2ced47ecf6ce61df5eb85ae847b9932564cbad79950846432342ff7739c663ee",
+    "runs/bigcode-iid-pool-20261018-c1/development-analysis.json": "9286ca9c00c97c5ffc69f4c122ae28d930e4aa133e07ff00443bec36c43bbf2b",
+    "runs/bigcode-iid-pool-20261018-c1/scoring-artifacts/batch0/scores/task-results.jsonl": "57813c2dce2c23542eb84dad5ecd60f9ca54ed59907573c18b91c19b03b03910",
+    "runs/bigcode-iid-pool-20261018-c1/scoring-artifacts/batch1/scores/task-results.jsonl": "056476587ac239d3348938210a97d1eef9bb87b6c124948b3ed7406daef03d9c",
+    "runs/bigcode-iid-pool-20261018-c1/scoring-artifacts/batch2/scores/task-results.jsonl": "a0ac556e8c35e621b6d82c4bf0a674c9f3bb5126ae2bcfba30835a238093469b",
+    "runs/bigcode-iid-pool-20261018-c1/scoring-artifacts/batch3/scores/task-results.jsonl": "c4b10f3d4a85cc5f8ded4366fa53e81e5f6277ac7df0c9859cd5ce7909cbc101",
+    "runs/bigcode-iid-pool-20261018-c1/scoring-artifacts/batch4/scores/task-results.jsonl": "2c4d38155d126e9ae35f6cbeb6c7403824e8de605d5b742f49bf50212669e6d5",
+    "runs/bigcode-iid-pool-20261018-c1/scoring-artifacts/batch5/scores/task-results.jsonl": "32e5b094f8648619e7d5b95ce79ace203e141ed160ae04f81bffc42350aa9298",
+    "runs/bigcode-iid-pool-20261018-c1/scoring-artifacts/batch6/scores/task-results.jsonl": "1a7875820abeaf80b793a4200e7c2021033bd74e5709b7ebcdf31a28466f9618",
+    "runs/bigcode-iid-pool-20261018-c1/scoring-artifacts/batch7/scores/task-results.jsonl": "0ece6bd61d4fd8767449c905648ab522ed0fecc41f6c58d80092e975559acef3",
+    "runs/bigcode-public-enrollment-20261007/enrollment.json": "03d0183210b518c51a6174a5c1d6c6664efe9b4c0bb298af7c1f1d25a2ae246a",
+    "runs/bigcode-public-enrollment-20261007/manifest.json": "1dbd2fb4efba951c8071e49ed87fbef0b9c4e889a665a10a419bcb1fb0f24740",
+    "runs/bigcode-public-enrollment-20261007/public-portability-review.json": "9c7f74524d9b6024fa87e4e190874af9ea23c3049a932e9f6ca0929e25e17fc6",
+    "runs/bigcode-answer-budget-20261015/development-task-matrix.json": "6baa67dea784f89a90c3e8ed6676660102c3fece5ba1151e2baf933cc7537337"
+  }
+}
