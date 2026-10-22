@@ -45,6 +45,14 @@ def drive(prefix, tokens=lambda call: call['max_new_tokens']):
 
 
 class ScheduleTests(unittest.TestCase):
+    def test_amendment_2_static_cache_for_thinking_only_and_a_higher_memory_floor(self):
+        self.assertEqual(script.arm_settings('reasoning'), {'cache_implementation': 'static', 'disable_compile': True})
+        self.assertEqual(script.arm_settings('iid'), {})  # the c1 pool backend, unchanged
+        self.assertEqual(script.CFG['limits']['gpu_minimum_free_mib'], 10752)  # raised from 9216, never lowered
+        settings = script.arm_settings('reasoning')
+        settings['cache_implementation'] = 'dynamic'
+        self.assertEqual(script.arm_settings('reasoning')['cache_implementation'], 'static')  # a copy each time
+
     def test_task_major_thinking_first_then_pool_to_the_ceiling(self):
         new = drive(c1_prefix())
         self.assertEqual([(r['task_id'], r['arm'], r['call_index'], r['max_new_tokens']) for r in new],

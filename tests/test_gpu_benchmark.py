@@ -137,7 +137,7 @@ class RunTests(unittest.TestCase):
             self.run_once()
 
     def test_refuses_below_the_free_memory_guard_or_beside_a_campaign(self):
-        with self.assertRaisesRegex(ValueError, 'insufficient_free_vram: 9000 MiB free, guard 9216'):
+        with self.assertRaisesRegex(ValueError, r'insufficient_free_vram: 9000 MiB free, guard \d+ MiB'):
             self.run_once(free=9000)
         lock = self.root / 'runs' / 'x-campaign' / 'campaign.lock'
         lock.parent.mkdir()

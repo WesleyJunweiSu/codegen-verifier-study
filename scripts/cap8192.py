@@ -247,8 +247,15 @@ def free_gpu_mib():
     return int(out.splitlines()[0])
 
 
+def arm_settings(arm):
+    """Per-arm generate() settings (Amendment 2): thinking calls use a preallocated KV cache, which kept an
+    8192-token decode at a flat 12 tok/s on the host where the growing cache fell to 2 tok/s; pool calls keep
+    the c1 backend unchanged."""
+    return dict(CFG['generation_by_arm'][arm])
+
+
 def local_backend():
-    """The c1 backend unchanged: load the fingerprinted checkpoint once; sample one call."""
+    """The c1 backend: load the fingerprinted checkpoint once; sample one call with its arm's settings."""
     import bigcode_budget as parent
     parent.fingerprints()
     os.environ['HF_HUB_OFFLINE'] = '1'
@@ -275,7 +282,7 @@ def local_backend():
             output = model.model.generate(input_ids=ids, attention_mask=mask, max_new_tokens=call['max_new_tokens'],
                                           stopping_criteria=StoppingCriteriaList([Stop(deadline)]),
                                           return_dict_in_generate=False, output_scores=False, output_logits=False,
-                                          **CFG['sampling'])
+                                          **CFG['sampling'], **arm_settings(call['arm']))
         torch.cuda.synchronize()
         output_ids = output[0, len(inp['input_ids']):].tolist()
         return {'output_ids': output_ids, 'raw_output': model.tokenizer.decode(output_ids, skip_special_tokens=False),
@@ -320,7 +327,7 @@ def local_probe_runner():
         with torch.inference_mode():
             output = model.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=tokens,
                                           min_new_tokens=tokens, stopping_criteria=StoppingCriteriaList([Watch()]),
-                                          **CFG['sampling'])
+                                          **CFG['sampling'], **arm_settings(REASONING))
         torch.cuda.synchronize()
         return {'output_tokens': int(output.shape[1]) - len(input_ids), 'wall_seconds': time.monotonic() - began,
                 'peak_vram_bytes': int(torch.cuda.max_memory_allocated()), 'segments': segments}

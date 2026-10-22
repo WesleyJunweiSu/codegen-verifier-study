@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "purpose": "Single machine-readable statement of where the project is. Update it in the same commit as any change to runtime ownership, the current run, or the next gate. Narrative history stays in PROGRESS.md; dated rules stay in docs/history/.",
-  "updated_utc": "2026-10-22T15:00:00+00:00",
-  "updated_by": "thread session writing the 8192 comparison (option A)",
+  "updated_utc": "2026-10-22T23:45:00+00:00",
+  "updated_by": "thread session: campaign runner, GPU benchmark, 8192 Amendment 2",
   "research_question": "When does additional serial reasoning contribute useful information beyond additional computation?",
   "current_run": null,
-  "current_run_status": "No run active. Frozen, not launched: bigcode-cap8192-20261022 (thinking versus the iid pool at 8192). Last closed: bigcode-iid-evidence-20261022 (null).",
+  "current_run_status": "No run active. Frozen, not launched: bigcode-cap8192-20261022 (thinking versus the iid pool at 8192), with Amendments 1 (campaign runner) and 2 (static cache for thinking calls, 10,752 MiB floor). Host GPU benchmark done (docs/gpu-benchmark-20261022.md). Last closed: bigcode-iid-evidence-20261022 (null).",
   "runtime_owner": "Junwei (Windows host terminal, research venv python)",
   "runtime_owner_note": "The owner launches and watches generation in their own terminal. Cloud threads do read-only analysis, scoring export after the committed seal, and new unbound files only.",
-  "next_gate": "Owner says start: on the Windows host, prepare and approve session 1 of bigcode-cap8192-20261022 (runs/bigcode-cap8192-20261022/experiment-card.md), commit, preflight, then launch through keep_awake and launch_bounded. Nothing runs before that.",
+  "next_gate": "Owner signs scripts/campaign.py approve --by Junwei on the Windows host, commits and pushes it, then starts keep_awake -> campaign.py run with at least 10,752 MiB free. The runner does the probe and sessions 1..5; it stops for the owner on anything but a clean time_budget_exhausted.",
   "latest_verified_scores": "docs/iid-evidence-results.md (E1 13/34/1, E2 12/35/1 on the c1 pool), docs/iid-pool-results.md (c1 iid pool) and docs/answer-budget-results.md (October15)",
   "protected": [
     "MBPP reserve78",
