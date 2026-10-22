@@ -66,7 +66,32 @@ Tasks: 48. Unknown cells per arm: empty 23, filler 24, saved_prefix 3.
 
 ## iid-pool-c1
 
-Pending: input not committed yet. Frozen before iid pool c1 scoring. Amendment 2026-10-19 (review pass, still before any c1 scoring): input set to the per-task matrix that scripts/analyze_iid_pool.py (PR #4) writes; contrasts, grid and curves unchanged. Selector cells there carry no unknown reason, so the reason-based curve is skipped for contrasts with selector unknowns. Pending until the committed analysis exists.
+Tasks: 48. Unknown cells per arm: no_trace 1, original 1, s1_first_eligible 1, s2_ast_cluster 1, s3_seeded_random 1.
+
+**original_minus_s2_ast_cluster (primary), curve all_unknown_eligible.** Breakdown lambda: none on the grid.
+
+| lambda | 0.0 | 0.05 | 0.1 | 0.2 | 0.3 | 0.5 | 0.75 | 1.0 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bounds (pp) | -17.0 to -17.0 | -17.0 to -17.0 | -17.0 to -17.0 | -17.0 to -17.0 | -17.0 to -17.0 | -18.6 to -15.1 | -18.6 to -15.1 | -18.8 to -14.6 |
+
+**original_minus_s1_first_eligible (secondary), curve all_unknown_eligible.** Breakdown lambda: none on the grid.
+
+| lambda | 0.0 | 0.05 | 0.1 | 0.2 | 0.3 | 0.5 | 0.75 | 1.0 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bounds (pp) | -17.0 to -17.0 | -17.0 to -17.0 | -17.0 to -17.0 | -17.0 to -17.0 | -17.0 to -17.0 | -18.6 to -15.1 | -18.6 to -15.1 | -18.8 to -14.6 |
+
+**original_minus_s3_seeded_random (secondary), curve all_unknown_eligible.** Breakdown lambda: none on the grid.
+
+| lambda | 0.0 | 0.05 | 0.1 | 0.2 | 0.3 | 0.5 | 0.75 | 1.0 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bounds (pp) | -14.9 to -14.9 | -14.9 to -14.9 | -14.9 to -14.9 | -14.9 to -14.9 | -14.9 to -14.9 | -16.5 to -13.0 | -16.5 to -13.0 | -16.7 to -12.5 |
+
+**no_trace_minus_s2_ast_cluster (secondary), curve all_unknown_eligible.** Breakdown lambda: 0.0.
+
+| lambda | 0.0 | 0.05 | 0.1 | 0.2 | 0.3 | 0.5 | 0.75 | 1.0 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| bounds (pp) | +0.0 to +0.0 | +0.0 to +0.0 | +0.0 to +0.0 | +0.0 to +0.0 | +0.0 to +0.0 | -1.6 to +1.6 | -1.6 to +1.6 | -2.1 to +2.1 |
+
 
 ## Interpretation rules
 

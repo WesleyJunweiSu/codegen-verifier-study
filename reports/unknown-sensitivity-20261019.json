@@ -861,9 +861,488 @@
    }
   },
   {
+   "arm_bounds": {
+    "no_trace": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.2553191489361702,
+      "tasks": 48,
+      "upper": 0.2553191489361702
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.25,
+      "tasks": 48,
+      "upper": 0.2708333333333333
+     }
+    },
+    "original": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.0851063829787234,
+      "tasks": 48,
+      "upper": 0.0851063829787234
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.08333333333333333,
+      "tasks": 48,
+      "upper": 0.10416666666666667
+     }
+    },
+    "s1_first_eligible": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.2553191489361702,
+      "tasks": 48,
+      "upper": 0.2553191489361702
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.25,
+      "tasks": 48,
+      "upper": 0.2708333333333333
+     }
+    },
+    "s2_ast_cluster": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.2553191489361702,
+      "tasks": 48,
+      "upper": 0.2553191489361702
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.25,
+      "tasks": 48,
+      "upper": 0.2708333333333333
+     }
+    },
+    "s3_seeded_random": {
+     "0.0": {
+      "lam": 0.0,
+      "lower": 0.23404255319148937,
+      "tasks": 48,
+      "upper": 0.23404255319148937
+     },
+     "1.0": {
+      "lam": 1.0,
+      "lower": 0.22916666666666666,
+      "tasks": 48,
+      "upper": 0.25
+     }
+    }
+   },
+   "contrasts": [
+    {
+     "curves": {
+      "all_unknown_eligible": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.30434782608695654,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": -0.041666666666666664
+        },
+        "0.2": {
+         "lower_2_5": -0.30434782608695654,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": -0.02685185185185186
+        },
+        "1.0": {
+         "lower_2_5": -0.3333333333333333,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": -9.25185853854297e-18
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.05,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.1,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.2,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.3,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 1,
+         "lam": 0.5,
+         "lower": -0.18572695035460995,
+         "tasks": 48,
+         "upper": -0.15115248226950356
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 1,
+         "lam": 0.75,
+         "lower": -0.18572695035460995,
+         "tasks": 48,
+         "upper": -0.15115248226950356
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 2,
+         "lam": 1.0,
+         "lower": -0.18750000000000003,
+         "tasks": 48,
+         "upper": -0.14583333333333334
+        }
+       ],
+       "breakdown_lambda": null,
+       "role": "primary"
+      },
+      "generation_unknowns_only": {
+       "status": "skipped_missing_reasons"
+      }
+     },
+     "name": "original_minus_s2_ast_cluster",
+     "role": "primary"
+    },
+    {
+     "curves": {
+      "all_unknown_eligible": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.3111111111111111,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": -0.041666666666666664
+        },
+        "0.2": {
+         "lower_2_5": -0.3125,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": -0.041666666666666664
+        },
+        "1.0": {
+         "lower_2_5": -0.3333333333333333,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.0
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.05,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.1,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.2,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.3,
+         "lower": -0.17021276595744683,
+         "tasks": 48,
+         "upper": -0.17021276595744683
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 1,
+         "lam": 0.5,
+         "lower": -0.18572695035460995,
+         "tasks": 48,
+         "upper": -0.15115248226950356
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 1,
+         "lam": 0.75,
+         "lower": -0.18572695035460995,
+         "tasks": 48,
+         "upper": -0.15115248226950356
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 2,
+         "lam": 1.0,
+         "lower": -0.18750000000000003,
+         "tasks": 48,
+         "upper": -0.14583333333333334
+        }
+       ],
+       "breakdown_lambda": null,
+       "role": "primary"
+      },
+      "generation_unknowns_only": {
+       "status": "skipped_missing_reasons"
+      }
+     },
+     "name": "original_minus_s1_first_eligible",
+     "role": "secondary"
+    },
+    {
+     "curves": {
+      "all_unknown_eligible": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.2826086956521739,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": -0.021276595744680844
+        },
+        "0.2": {
+         "lower_2_5": -0.2826086956521739,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": -0.020833333333333332
+        },
+        "1.0": {
+         "lower_2_5": -0.3125,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.02083333333333333
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": -0.14893617021276598,
+         "tasks": 48,
+         "upper": -0.14893617021276598
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.05,
+         "lower": -0.14893617021276598,
+         "tasks": 48,
+         "upper": -0.14893617021276598
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.1,
+         "lower": -0.14893617021276598,
+         "tasks": 48,
+         "upper": -0.14893617021276598
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.2,
+         "lower": -0.14893617021276598,
+         "tasks": 48,
+         "upper": -0.14893617021276598
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.3,
+         "lower": -0.14893617021276598,
+         "tasks": 48,
+         "upper": -0.14893617021276598
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 1,
+         "lam": 0.5,
+         "lower": -0.1648936170212766,
+         "tasks": 48,
+         "upper": -0.1298758865248227
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 1,
+         "lam": 0.75,
+         "lower": -0.1648936170212766,
+         "tasks": 48,
+         "upper": -0.1298758865248227
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 2,
+         "lam": 1.0,
+         "lower": -0.16666666666666666,
+         "tasks": 48,
+         "upper": -0.125
+        }
+       ],
+       "breakdown_lambda": null,
+       "role": "primary"
+      },
+      "generation_unknowns_only": {
+       "status": "skipped_missing_reasons"
+      }
+     },
+     "name": "original_minus_s3_seeded_random",
+     "role": "secondary"
+    },
+    {
+     "curves": {
+      "all_unknown_eligible": {
+       "bootstrap": {
+        "0.0": {
+         "lower_2_5": -0.08510638297872337,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.08510638297872342
+        },
+        "0.2": {
+         "lower_2_5": -0.0851063829787234,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.08510638297872342
+        },
+        "1.0": {
+         "lower_2_5": -0.12499999999999999,
+         "replicates": 2000,
+         "seed": 20261019,
+         "upper_97_5": 0.1041666666666667
+        }
+       },
+       "bounds": [
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.0,
+         "lower": 0.0,
+         "tasks": 48,
+         "upper": 0.0
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.05,
+         "lower": 0.0,
+         "tasks": 48,
+         "upper": 0.0
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.1,
+         "lower": 0.0,
+         "tasks": 48,
+         "upper": 0.0
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.2,
+         "lower": 0.0,
+         "tasks": 48,
+         "upper": 0.0
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 0,
+         "lam": 0.3,
+         "lower": 0.0,
+         "tasks": 48,
+         "upper": 0.0
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 1,
+         "lam": 0.5,
+         "lower": -0.015514184397163122,
+         "tasks": 48,
+         "upper": 0.015514184397163122
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 1,
+         "lam": 0.75,
+         "lower": -0.015514184397163122,
+         "tasks": 48,
+         "upper": 0.015514184397163122
+        },
+        {
+         "eligible_unknown_cells": 2,
+         "informative_cells": 2,
+         "lam": 1.0,
+         "lower": -0.020833333333333332,
+         "tasks": 48,
+         "upper": 0.020833333333333332
+        }
+       ],
+       "breakdown_lambda": 0.0,
+       "role": "primary"
+      },
+      "generation_unknowns_only": {
+       "status": "skipped_missing_reasons"
+      }
+     },
+     "name": "no_trace_minus_s2_ast_cluster",
+     "role": "secondary"
+    }
+   ],
    "id": "iid-pool-c1",
-   "note": "Frozen before iid pool c1 scoring. Amendment 2026-10-19 (review pass, still before any c1 scoring): input set to the per-task matrix that scripts/analyze_iid_pool.py (PR #4) writes; contrasts, grid and curves unchanged. Selector cells there carry no unknown reason, so the reason-based curve is skipped for contrasts with selector unknowns. Pending until the committed analysis exists.",
-   "status": "pending_input"
+   "input": "runs/bigcode-iid-pool-20261018-c1/development-task-matrix.json",
+   "input_sha256": "d01a9684ce0ed088cf36b2536ec33a49281bb1b0bdf510d9117a143fb7dcff88",
+   "status": "analysed",
+   "tasks": 48,
+   "unknown_cells": {
+    "no_trace": 1,
+    "original": 1,
+    "s1_first_eligible": 1,
+    "s2_ast_cluster": 1,
+    "s3_seeded_random": 1
+   }
   }
  ],
  "config": "configs/unknown-sensitivity.json",

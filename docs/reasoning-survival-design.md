@@ -42,6 +42,10 @@ Findings that change the phase-2 design:
 - **Disclosed adaptivity.** t = 1024 was chosen after phase 1 showed closure counts, but no correctness label. Everything in the config is fixed before any c1 score is read.
 - **Expected information.** Phase 1 suggests roughly 10 tasks switch at 1024, so the contrast can move on at most those tasks. A null result is inconclusive, not a refutation.
 
+### Phase 2 result (run once 2026-10-22 on the scored c1 pool)
+
+Report [stop-or-switch-phase2.md](stop-or-switch-phase2.md); review [stop-or-switch-phase2-review.md](stop-or-switch-phase2-review.md). At t = 1024 the rule switched 10 of 48 tasks. Policy 15 success / 30 failure / 3 unknown against `reserved` 11 / 34 / 3: 4 known wins, 0 losses, worst-case bounds +6.25 to +10.42 pp, exact McNemar p = 0.125. At t = 2048 nothing switched, so the policy equals `reserved`. A post-hoc check, not prespecified: switching every task gives a net of only +1, and a random 10-task switch gains 4 or more in 0.6% of draws, so the gain comes from which tasks the rule picks. Development candidate only. The next informative step is the frozen rule on independent tasks (owner's decision, needs GPU), not phase 3 alone.
+
 ## Phase 3 (conditional design; needs the owner's GPU)
 
 Only if phase 2 is promising but has too few switched tasks. Default: more seeds per task in the reasoning template at the already measured 4096 cap, which also needs answer scoring in the restricted Docker scorer. An 8192 cap would identify the tail beyond 4096, a different estimand from the stop-or-switch decision; it needs a memory measurement first and roughly doubles the cost. Example ceiling: 2 seeds x 48 tasks x 4096 tokens is about 393k output tokens, roughly 4.5 h at about 24 tokens/s, in bounded sessions of at most 4 h, `BoundedSession` and `launch_bounded.py`, no automatic retry, zero paid compute.

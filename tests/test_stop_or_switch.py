@@ -68,11 +68,16 @@ class StopOrSwitchTests(unittest.TestCase):
         self.assertEqual(primary['worst_case_bounds'], [1 / 3, 1 / 3])
         self.assertEqual(result['switched_tasks'], 1)
 
-    def test_runner_reports_pending_without_c1_artifacts(self):
-        from stop_or_switch import analyse
+    def test_runner_pending_or_saved_report_matches(self):
+        from stop_or_switch import OUT_JSON, analyse
         result = analyse()
         if result['status'] == 'pending_input':
             self.assertTrue(result['missing'])
+            return
+        self.assertEqual((ROOT / OUT_JSON).read_text(encoding='utf-8'), json.dumps(result, indent=1, sort_keys=True) + '\n')
+        primary = [r for r in result['results'] if r['primary']][0]
+        self.assertEqual(primary['decision_time'], 1024)
+        self.assertEqual(sum(primary['accuracy']['policy'].values()), 48)
 
 
 if __name__ == '__main__':
