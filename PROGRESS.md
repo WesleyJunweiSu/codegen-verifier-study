@@ -447,3 +447,8 @@ saved_prefix: 11 success/34 failure/3 unknown; filler: 2 success/22 failure/24 u
 Run `bigcode-iid-pool-20261018-c1` sealed by the owner (cb18ed2), scored once (iid-pool-score.yml run 39197286956: 436 programs, 1,663.8 driver seconds, 389 of 393 unique candidates ran). The cloud session could not reach the artifact store, so `.github/workflows/import-iid-pool-scoring.yml` (PR #8) imported the 8 batches, ran `scripts/analyze_iid_pool.py` and pushed the results (run 39727660728, audit passed); a local re-audit reproduced the aggregate. Scoring release re-frozen beforehand to bind the c1 config and card (PR #7).
 
 Result on dev48 at a 4096 output-token ceiling: S2 12/48 vs reasoning `original` 4/48 (2 wins, 10 losses); S2 = S1 = single-shot `no_trace` (12/48); oracle 18/48. Per the card's frozen rule, the value is in the pool and non-executing selection cannot reach it, so the next step is an execution-evidence selector on the fixed pool with no new generation. Caveat: reasoning is cap-starved at 4096 and the October15 `reserved` arm (11/48) is close to the pool. Claims and verdicts: runs/bigcode-iid-pool-20261018-c1/claim-review.md.
+
+
+## 2026-10-22 execution-evidence selector on the c1 pool (null)
+
+Card `runs/bigcode-iid-evidence-20261022` (PR #10) ran once in Actions (run 39729887433): every unique eligible c1 program was probed on its task's public docstring examples inside the restricted scorer. E1 13/48 vs S2 12/48 (2 wins, 1 loss; bounds 0.00 to 4.17 pp): null under the frozen rule. E2 (behaviour vote only) 12/48. The oracle stays at 18/48. Per the card, the next choice goes to the owner: model-generated tests on the fixed pool (GPU) or external replication of the P0 result.
