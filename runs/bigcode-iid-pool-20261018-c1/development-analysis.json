@@ -1,0 +1,878 @@
+{
+  "generation": {
+    "status": "complete",
+    "enrolled_tasks": 48,
+    "complete_pools": 48,
+    "remaining_calls_exist": false,
+    "sources": {
+      "cached_parent_index0": {
+        "calls": 33,
+        "input_tokens": 14669,
+        "output_tokens": 15194,
+        "recorded_model_seconds": 654.1250000000109,
+        "cap_hits": 0,
+        "soft_wall_stops": 0,
+        "eligible": 33,
+        "peak_vram_bytes": 8943360512
+      },
+      "prior_interrupted_run": {
+        "calls": 64,
+        "input_tokens": 26180,
+        "output_tokens": 28167,
+        "recorded_model_seconds": 43343.09399999998,
+        "cap_hits": 0,
+        "soft_wall_stops": 1,
+        "eligible": 63,
+        "peak_vram_bytes": 8942370816
+      },
+      "new_c1": {
+        "calls": 406,
+        "input_tokens": 154894,
+        "output_tokens": 153247,
+        "recorded_model_seconds": 7655.119999999864,
+        "cap_hits": 48,
+        "soft_wall_stops": 0,
+        "eligible": 360,
+        "peak_vram_bytes": 8942297600
+      }
+    },
+    "pool_total": {
+      "calls": 503,
+      "input_tokens": 195743,
+      "output_tokens": 196608,
+      "recorded_model_seconds": 51652.33899999986,
+      "cap_hits": 48,
+      "soft_wall_stops": 1,
+      "eligible": 456,
+      "peak_vram_bytes": 8943360512
+    },
+    "samples_per_task": {
+      "min": 6,
+      "max": 18,
+      "median": 10
+    },
+    "prefill_plus_decode_tokens": 392351,
+    "prior_sleep_truncated_calls": [
+      {
+        "task_id": "BigCodeBench/199",
+        "call_index": 2,
+        "wall_seconds": 42207.516,
+        "output_tokens": 354
+      }
+    ],
+    "recorded_model_seconds_excluding_sleep": 9444.822999999858,
+    "new_session_seconds": 7696.983999999997,
+    "selector_status": {
+      "s1_first_eligible": {
+        "selected": 48
+      },
+      "s2_ast_cluster": {
+        "selected": 48
+      },
+      "s3_seeded_random": {
+        "selected": 48
+      }
+    },
+    "s2_cluster_size": {
+      "1": 13,
+      "2": 14,
+      "4": 3,
+      "6": 3,
+      "7": 2,
+      "3": 10,
+      "5": 2,
+      "8": 1
+    },
+    "anchor_generation_cost": {
+      "original": {
+        "calls": 48,
+        "input_tokens": 19859,
+        "output_tokens": 176694,
+        "recorded_model_seconds": 10810.201999999987
+      },
+      "no_trace": {
+        "calls": 48,
+        "input_tokens": 20051,
+        "output_tokens": 21520,
+        "recorded_model_seconds": 918.6420000000126
+      }
+    },
+    "paid_gpu_api_spend": 0,
+    "interpretation": "Equal 4096 output-token ceiling per task, not equal realized compute: the pool re-prefills the prompt per call and reasoning decodes one sequence. Model seconds of the prior run include one call stretched by host sleep; see the sleep-excluded total."
+  },
+  "aggregate": {
+    "denominator": 48,
+    "received_rows": 48,
+    "accuracy": {
+      "original": {
+        "success": 4,
+        "failure": 43,
+        "unknown": 1,
+        "bounds": [
+          0.08333333333333333,
+          0.10416666666666667
+        ]
+      },
+      "no_trace": {
+        "success": 12,
+        "failure": 35,
+        "unknown": 1,
+        "bounds": [
+          0.25,
+          0.2708333333333333
+        ]
+      },
+      "s1_first_eligible": {
+        "success": 12,
+        "failure": 35,
+        "unknown": 1,
+        "bounds": [
+          0.25,
+          0.2708333333333333
+        ]
+      },
+      "s2_ast_cluster": {
+        "success": 12,
+        "failure": 35,
+        "unknown": 1,
+        "bounds": [
+          0.25,
+          0.2708333333333333
+        ]
+      },
+      "s3_seeded_random": {
+        "success": 11,
+        "failure": 36,
+        "unknown": 1,
+        "bounds": [
+          0.22916666666666666,
+          0.25
+        ]
+      },
+      "pool_oracle": {
+        "success": 18,
+        "failure": 29,
+        "unknown": 1,
+        "bounds": [
+          0.375,
+          0.3958333333333333
+        ],
+        "role": "diagnostic only; not a selected accuracy"
+      }
+    },
+    "contrasts": {
+      "original_minus_s2_ast_cluster": {
+        "role": "primary",
+        "matrix_rows": "original",
+        "matrix_columns": "s2_ast_cluster",
+        "matrix": {
+          "success": {
+            "success": 2,
+            "failure": 2,
+            "unknown": 0
+          },
+          "failure": {
+            "success": 10,
+            "failure": 33,
+            "unknown": 0
+          },
+          "unknown": {
+            "success": 0,
+            "failure": 0,
+            "unknown": 1
+          }
+        },
+        "known_wins": 2,
+        "known_losses": 10,
+        "known_pairs": 47,
+        "paired_difference_bounds": [
+          -0.1875,
+          -0.14583333333333334
+        ],
+        "paired_point_estimate": null,
+        "bootstrap": {
+          "seed": 20261018,
+          "replicates": 10000,
+          "lower_endpoint_95": [
+            -0.3333333333333333,
+            -0.041666666666666664
+          ],
+          "upper_endpoint_95": [
+            -0.2916666666666667,
+            0.0
+          ],
+          "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence-set coverage claim"
+        }
+      },
+      "original_minus_s1_first_eligible": {
+        "role": "secondary",
+        "matrix_rows": "original",
+        "matrix_columns": "s1_first_eligible",
+        "matrix": {
+          "success": {
+            "success": 2,
+            "failure": 2,
+            "unknown": 0
+          },
+          "failure": {
+            "success": 10,
+            "failure": 33,
+            "unknown": 0
+          },
+          "unknown": {
+            "success": 0,
+            "failure": 0,
+            "unknown": 1
+          }
+        },
+        "known_wins": 2,
+        "known_losses": 10,
+        "known_pairs": 47,
+        "paired_difference_bounds": [
+          -0.1875,
+          -0.14583333333333334
+        ],
+        "paired_point_estimate": null,
+        "bootstrap": {
+          "seed": 20261018,
+          "replicates": 10000,
+          "lower_endpoint_95": [
+            -0.3333333333333333,
+            -0.041666666666666664
+          ],
+          "upper_endpoint_95": [
+            -0.2916666666666667,
+            0.0
+          ],
+          "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence-set coverage claim"
+        }
+      },
+      "original_minus_s3_seeded_random": {
+        "role": "secondary",
+        "matrix_rows": "original",
+        "matrix_columns": "s3_seeded_random",
+        "matrix": {
+          "success": {
+            "success": 2,
+            "failure": 2,
+            "unknown": 0
+          },
+          "failure": {
+            "success": 9,
+            "failure": 34,
+            "unknown": 0
+          },
+          "unknown": {
+            "success": 0,
+            "failure": 0,
+            "unknown": 1
+          }
+        },
+        "known_wins": 2,
+        "known_losses": 9,
+        "known_pairs": 47,
+        "paired_difference_bounds": [
+          -0.16666666666666666,
+          -0.125
+        ],
+        "paired_point_estimate": null,
+        "bootstrap": {
+          "seed": 20261018,
+          "replicates": 10000,
+          "lower_endpoint_95": [
+            -0.3125,
+            -0.041666666666666664
+          ],
+          "upper_endpoint_95": [
+            -0.2708333333333333,
+            0.0
+          ],
+          "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence-set coverage claim"
+        }
+      },
+      "no_trace_minus_s2_ast_cluster": {
+        "role": "secondary",
+        "matrix_rows": "no_trace",
+        "matrix_columns": "s2_ast_cluster",
+        "matrix": {
+          "success": {
+            "success": 10,
+            "failure": 2,
+            "unknown": 0
+          },
+          "failure": {
+            "success": 2,
+            "failure": 33,
+            "unknown": 0
+          },
+          "unknown": {
+            "success": 0,
+            "failure": 0,
+            "unknown": 1
+          }
+        },
+        "known_wins": 2,
+        "known_losses": 2,
+        "known_pairs": 47,
+        "paired_difference_bounds": [
+          -0.020833333333333332,
+          0.020833333333333332
+        ],
+        "paired_point_estimate": null,
+        "bootstrap": {
+          "seed": 20261018,
+          "replicates": 10000,
+          "lower_endpoint_95": [
+            -0.10416666666666667,
+            0.0625
+          ],
+          "upper_endpoint_95": [
+            -0.0625,
+            0.10416666666666667
+          ],
+          "interpretation": "descriptive endpoint sensitivity; no missing-at-random estimate or confidence-set coverage claim"
+        }
+      }
+    },
+    "task_results": [
+      {
+        "task_id": "BigCodeBench/199",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/579",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/341",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/19",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/845",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/657",
+        "outcomes": {
+          "original": "unknown",
+          "no_trace": "unknown",
+          "s1_first_eligible": "unknown",
+          "s2_ast_cluster": "unknown",
+          "s3_seeded_random": "unknown",
+          "pool_oracle": "unknown"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/324",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1039",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/945",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/526",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/971",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1129",
+        "outcomes": {
+          "original": "success",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/942",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/999",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/108",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/509",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/417",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/655",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/760",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/100",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1003",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/654",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/723",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/267",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/916",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/963",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1124",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/458",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/302",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1013",
+        "outcomes": {
+          "original": "success",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/409",
+        "outcomes": {
+          "original": "success",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/752",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/530",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/82",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/592",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/528",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/374",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/443",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/274",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/857",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/765",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/445",
+        "outcomes": {
+          "original": "success",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/1019",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/618",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/870",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/401",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "success",
+          "s1_first_eligible": "success",
+          "s2_ast_cluster": "success",
+          "s3_seeded_random": "success",
+          "pool_oracle": "success"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/399",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      },
+      {
+        "task_id": "BigCodeBench/928",
+        "outcomes": {
+          "original": "failure",
+          "no_trace": "failure",
+          "s1_first_eligible": "failure",
+          "s2_ast_cluster": "failure",
+          "s3_seeded_random": "failure",
+          "pool_oracle": "failure"
+        }
+      }
+    ],
+    "scope": "adaptive exposed development; anchors cached from October15; equal output-token ceiling, not equal FLOPs"
+  },
+  "all_scoring_rows_received": true,
+  "unscored_candidates": 4,
+  "limitations": [
+    "Adaptive exposed48; cached October15 anchors are not a new independent replication.",
+    "Equal output-token ceiling, not equal compute; reasoning was cap-starved at 4096 in the parent run.",
+    "Pool oracle is a coverage diagnostic, not a selected accuracy.",
+    "Anchors and pool differ in run date; runtime pins were checked at launch.",
+    "Bounds retain unknowns; bootstrap endpoint sensitivity does not establish coverage."
+  ]
+}

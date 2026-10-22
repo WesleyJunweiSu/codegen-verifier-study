@@ -1,0 +1,2222 @@
+[
+  {
+    "task_id": "BigCodeBench/199",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 4
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 7,
+    "eligible_samples": 5,
+    "unique_candidate_states": {
+      "failure": 3,
+      "success": 2
+    }
+  },
+  {
+    "task_id": "BigCodeBench/579",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 3
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "success": 6,
+      "failure": 3
+    }
+  },
+  {
+    "task_id": "BigCodeBench/341",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 6
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 13,
+    "eligible_samples": 12,
+    "unique_candidate_states": {
+      "failure": 9
+    }
+  },
+  {
+    "task_id": "BigCodeBench/19",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "invalid_first_fence"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 11
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 17,
+    "eligible_samples": 16,
+    "unique_candidate_states": {
+      "failure": 4,
+      "success": 6
+    }
+  },
+  {
+    "task_id": "BigCodeBench/845",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 3
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 8,
+    "eligible_samples": 7,
+    "unique_candidate_states": {
+      "success": 2,
+      "failure": 5
+    }
+  },
+  {
+    "task_id": "BigCodeBench/657",
+    "arms": {
+      "original": {
+        "outcome": "unknown",
+        "reason": "invalid_reference",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "unknown",
+        "reason": "invalid_reference",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "unknown",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "unknown",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "unknown",
+        "status": "selected",
+        "selected_call_index": 8
+      },
+      "pool_oracle": {
+        "outcome": "unknown",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 13,
+    "eligible_samples": 12,
+    "unique_candidate_states": {
+      "unknown": 4
+    }
+  },
+  {
+    "task_id": "BigCodeBench/324",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 8
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 18,
+    "eligible_samples": 18,
+    "unique_candidate_states": {
+      "failure": 12
+    }
+  },
+  {
+    "task_id": "BigCodeBench/1039",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 6
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "failure": 8
+    }
+  },
+  {
+    "task_id": "BigCodeBench/945",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 8,
+    "eligible_samples": 7,
+    "unique_candidate_states": {
+      "failure": 7
+    }
+  },
+  {
+    "task_id": "BigCodeBench/526",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 5
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "failure": 9
+    }
+  },
+  {
+    "task_id": "BigCodeBench/971",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 7
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "success": 6
+    }
+  },
+  {
+    "task_id": "BigCodeBench/1129",
+    "arms": {
+      "original": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 7
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 9,
+    "eligible_samples": 8,
+    "unique_candidate_states": {
+      "failure": 8
+    }
+  },
+  {
+    "task_id": "BigCodeBench/942",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 9,
+    "eligible_samples": 8,
+    "unique_candidate_states": {
+      "failure": 8
+    }
+  },
+  {
+    "task_id": "BigCodeBench/999",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 5
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 9,
+    "eligible_samples": 8,
+    "unique_candidate_states": {
+      "success": 2,
+      "failure": 6
+    }
+  },
+  {
+    "task_id": "BigCodeBench/108",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 4
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 7,
+    "eligible_samples": 6,
+    "unique_candidate_states": {
+      "failure": 6
+    }
+  },
+  {
+    "task_id": "BigCodeBench/509",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 3
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 6,
+    "eligible_samples": 5,
+    "unique_candidate_states": {
+      "failure": 5
+    }
+  },
+  {
+    "task_id": "BigCodeBench/417",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 8,
+    "eligible_samples": 7,
+    "unique_candidate_states": {
+      "success": 2,
+      "failure": 4
+    }
+  },
+  {
+    "task_id": "BigCodeBench/655",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 8,
+    "eligible_samples": 7,
+    "unique_candidate_states": {
+      "failure": 4
+    }
+  },
+  {
+    "task_id": "BigCodeBench/760",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 6,
+    "eligible_samples": 5,
+    "unique_candidate_states": {
+      "failure": 5
+    }
+  },
+  {
+    "task_id": "BigCodeBench/100",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 11,
+    "eligible_samples": 10,
+    "unique_candidate_states": {
+      "failure": 5
+    }
+  },
+  {
+    "task_id": "BigCodeBench/1003",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 5
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 5
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "failure": 9
+    }
+  },
+  {
+    "task_id": "BigCodeBench/654",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "failure": 9
+    }
+  },
+  {
+    "task_id": "BigCodeBench/723",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 9
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 14,
+    "eligible_samples": 13,
+    "unique_candidate_states": {
+      "failure": 11
+    }
+  },
+  {
+    "task_id": "BigCodeBench/267",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 5
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 11,
+    "eligible_samples": 10,
+    "unique_candidate_states": {
+      "failure": 10
+    }
+  },
+  {
+    "task_id": "BigCodeBench/916",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 7
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 11,
+    "eligible_samples": 10,
+    "unique_candidate_states": {
+      "success": 10
+    }
+  },
+  {
+    "task_id": "BigCodeBench/963",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 4
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 5
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "failure": 7,
+      "success": 2
+    }
+  },
+  {
+    "task_id": "BigCodeBench/1124",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 7
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 11,
+    "eligible_samples": 10,
+    "unique_candidate_states": {
+      "success": 9
+    }
+  },
+  {
+    "task_id": "BigCodeBench/458",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 17,
+    "eligible_samples": 16,
+    "unique_candidate_states": {
+      "failure": 11
+    }
+  },
+  {
+    "task_id": "BigCodeBench/302",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "invalid_first_fence"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 9,
+    "eligible_samples": 8,
+    "unique_candidate_states": {
+      "failure": 7,
+      "success": 1
+    }
+  },
+  {
+    "task_id": "BigCodeBench/1013",
+    "arms": {
+      "original": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "success": 9
+    }
+  },
+  {
+    "task_id": "BigCodeBench/409",
+    "arms": {
+      "original": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 6
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 12,
+    "eligible_samples": 11,
+    "unique_candidate_states": {
+      "failure": 11
+    }
+  },
+  {
+    "task_id": "BigCodeBench/752",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "invalid_first_fence"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 3
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 8,
+    "eligible_samples": 7,
+    "unique_candidate_states": {
+      "failure": 4
+    }
+  },
+  {
+    "task_id": "BigCodeBench/530",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 3
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 8,
+    "eligible_samples": 7,
+    "unique_candidate_states": {
+      "success": 6,
+      "failure": 1
+    }
+  },
+  {
+    "task_id": "BigCodeBench/82",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 4
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 8,
+    "eligible_samples": 7,
+    "unique_candidate_states": {
+      "failure": 7
+    }
+  },
+  {
+    "task_id": "BigCodeBench/592",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 7
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 9,
+    "eligible_samples": 8,
+    "unique_candidate_states": {
+      "success": 8
+    }
+  },
+  {
+    "task_id": "BigCodeBench/528",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 4
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "failure": 9
+    }
+  },
+  {
+    "task_id": "BigCodeBench/374",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 7
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 12,
+    "eligible_samples": 11,
+    "unique_candidate_states": {
+      "failure": 11
+    }
+  },
+  {
+    "task_id": "BigCodeBench/443",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 4
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "failure": 9
+    }
+  },
+  {
+    "task_id": "BigCodeBench/274",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 7,
+    "eligible_samples": 6,
+    "unique_candidate_states": {
+      "failure": 5
+    }
+  },
+  {
+    "task_id": "BigCodeBench/857",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 9
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 13,
+    "eligible_samples": 12,
+    "unique_candidate_states": {
+      "failure": 12
+    }
+  },
+  {
+    "task_id": "BigCodeBench/765",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 17,
+    "eligible_samples": 17,
+    "unique_candidate_states": {
+      "failure": 8,
+      "success": 5
+    }
+  },
+  {
+    "task_id": "BigCodeBench/445",
+    "arms": {
+      "original": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 4
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 7
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 10,
+    "eligible_samples": 9,
+    "unique_candidate_states": {
+      "success": 6,
+      "failure": 3
+    }
+  },
+  {
+    "task_id": "BigCodeBench/1019",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 2
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 5
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 11,
+    "eligible_samples": 10,
+    "unique_candidate_states": {
+      "failure": 10
+    }
+  },
+  {
+    "task_id": "BigCodeBench/618",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 4
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 9,
+    "eligible_samples": 8,
+    "unique_candidate_states": {
+      "failure": 8
+    }
+  },
+  {
+    "task_id": "BigCodeBench/870",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 3
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 9,
+    "eligible_samples": 8,
+    "unique_candidate_states": {
+      "failure": 5,
+      "success": 3
+    }
+  },
+  {
+    "task_id": "BigCodeBench/401",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "invalid_first_fence"
+      },
+      "no_trace": {
+        "outcome": "success",
+        "reason": "valid_pass",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s3_seeded_random": {
+        "outcome": "success",
+        "status": "selected",
+        "selected_call_index": 10
+      },
+      "pool_oracle": {
+        "outcome": "success",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 13,
+    "eligible_samples": 12,
+    "unique_candidate_states": {
+      "success": 5
+    }
+  },
+  {
+    "task_id": "BigCodeBench/399",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 9
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 11,
+    "eligible_samples": 10,
+    "unique_candidate_states": {
+      "failure": 7
+    }
+  },
+  {
+    "task_id": "BigCodeBench/928",
+    "arms": {
+      "original": {
+        "outcome": "failure",
+        "reason": "no_selection_complete",
+        "source": "cached_parent_score",
+        "selected": false,
+        "generation_complete": true,
+        "selection_reason": "unclosed_thinking"
+      },
+      "no_trace": {
+        "outcome": "failure",
+        "reason": "candidate_fail",
+        "source": "cached_parent_score",
+        "selected": true,
+        "generation_complete": true,
+        "selection_reason": "eligible"
+      },
+      "s1_first_eligible": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 0
+      },
+      "s2_ast_cluster": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 1
+      },
+      "s3_seeded_random": {
+        "outcome": "failure",
+        "status": "selected",
+        "selected_call_index": 14
+      },
+      "pool_oracle": {
+        "outcome": "failure",
+        "role": "diagnostic"
+      }
+    },
+    "scored": true,
+    "pool_samples": 16,
+    "eligible_samples": 15,
+    "unique_candidate_states": {
+      "failure": 14
+    }
+  }
+]

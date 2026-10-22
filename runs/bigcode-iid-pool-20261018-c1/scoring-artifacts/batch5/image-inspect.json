@@ -1,0 +1,113 @@
+[
+    {
+        "Id": "sha256:38cfff65ffc75c8e6a2df8b45d24a4d473b6ffe9b4456d6742358ab779b8927c",
+        "RepoTags": [
+            "bigcode-scorer:39197286956-1"
+        ],
+        "RepoDigests": [],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-19T04:06:33.69494293Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "65534:65534",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D",
+                "PYTHON_VERSION=3.10.22",
+                "PYTHON_SHA256=c61fe9b1a1a7ec2a0b0388e664187c378a5325a89e3606d220abf5bdfccb2543",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PIP_DISABLE_PIP_VERSION_CHECK=1",
+                "PIP_DEFAULT_TIMEOUT=30",
+                "PIP_RETRIES=1",
+                "OPENBLAS_NUM_THREADS=1",
+                "OMP_NUM_THREADS=1",
+                "MKL_NUM_THREADS=1",
+                "NUMEXPR_NUM_THREADS=1",
+                "TF_NUM_INTRAOP_THREADS=1",
+                "TF_NUM_INTEROP_THREADS=1",
+                "CUDA_VISIBLE_DEVICES=-1",
+                "MPLBACKEND=Agg",
+                "HOME=/tmp/home",
+                "XDG_CACHE_HOME=/tmp/cache",
+                "MPLCONFIGDIR=/tmp/matplotlib",
+                "KERAS_HOME=/tmp/keras",
+                "NLTK_DATA=/opt/nltk_data",
+                "TESSDATA_PREFIX=/usr/share/tesseract-ocr/5/tessdata",
+                "PYTHONPATH=/app/vendor/bigcodebench:/app/src",
+                "TZ=UTC",
+                "TF_ENABLE_ONEDNN_OPTS=0",
+                "TF_CPP_MIN_LOG_LEVEL=3",
+                "PYTHONHASHSEED=0"
+            ],
+            "Cmd": null,
+            "ArgsEscaped": true,
+            "Image": "",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": [
+                "python",
+                "/app/iid_pool_score.py",
+                "run",
+                "--inputs",
+                "/inputs",
+                "--output",
+                "/output"
+            ],
+            "OnBuild": null,
+            "Labels": null
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 1758424391,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/nik1vnaaooerjidxejjvd9cfj/diff:/var/lib/docker/overlay2/owqlh7t6zsjw0byb430r6wyz1/diff:/var/lib/docker/overlay2/52ocuzoe5nh7i2rd8jaie62fp/diff:/var/lib/docker/overlay2/g3jjivrqsg5ij1e16voqcj7r4/diff:/var/lib/docker/overlay2/z90ifi9gjodavezaek3ooa5j1/diff:/var/lib/docker/overlay2/nxg9sc1tbyxrermd0lyprs8b5/diff:/var/lib/docker/overlay2/vpsjfelk80j8metmg9d5nym9j/diff:/var/lib/docker/overlay2/mlcekmc7waxi1os4z1qvyjsvx/diff:/var/lib/docker/overlay2/xxu3q98ti4kvckf4ext5pe2jz/diff:/var/lib/docker/overlay2/zrre9kns786g1gsk1x0zw8nc1/diff:/var/lib/docker/overlay2/k244cvjahnfaqa55lv5od3zqo/diff:/var/lib/docker/overlay2/me3vwcrvgzdf71wkjhjieicqq/diff:/var/lib/docker/overlay2/zcf0sxrqj2l8syarn6m3y4qnc/diff:/var/lib/docker/overlay2/yevqgbh7l269e6nte2tvx05jk/diff:/var/lib/docker/overlay2/2x7q30pqw5u8wl8gneapw5ph1/diff:/var/lib/docker/overlay2/zgmh98ctsphmljbvi4ye92lx9/diff:/var/lib/docker/overlay2/30029296ae61679087c113938ba79fb5b6b68a5bec35eae1cc4a21c65679ad57/diff:/var/lib/docker/overlay2/9103a04929853b358e1132f36d89131efda004aad393f6f99e380962994b84c6/diff:/var/lib/docker/overlay2/0ca5d3054f08b71ccbc4823156010c3e8c91152b575e8a58d8cb6363b090df9e/diff:/var/lib/docker/overlay2/1d89b815dbc5a4b7d6ddb5979c9799944172ac31bb1776e8742fee1f992730c2/diff",
+                "MergedDir": "/var/lib/docker/overlay2/y54tfa4n6wu2iyyllypdsbqaw/merged",
+                "UpperDir": "/var/lib/docker/overlay2/y54tfa4n6wu2iyyllypdsbqaw/diff",
+                "WorkDir": "/var/lib/docker/overlay2/y54tfa4n6wu2iyyllypdsbqaw/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:e58989146fcec76699871403b9897b5c014af1ccd85f5a9300a215e7975525d7",
+                "sha256:3c19f04e7db6642e808e1ad229c0d877d42865f2cb1af1ddc9f9bd10217113b6",
+                "sha256:09b830de5fb0a5a54f1050a5c4cd5f9ac999b4692506df84ba85c925f1a8a0fd",
+                "sha256:a403b3f684d654bd6ccba458f4e7d1aa7b3ca642fb8297c07b913f83fa4b809a",
+                "sha256:cae6f348ce4196c10c59ba1bfd248d7f5698ef7c632ab70f23e41b7f89fa9b4b",
+                "sha256:11baa9b40b46d5c1c4e3de620f1b2cd62165df695ed6064d91ae7fe0386f3b8b",
+                "sha256:9da366fac61dfbd3aafd458799591a9ee9f2cd30202efce25ced2a89e25d8435",
+                "sha256:f05ed2259f7d30f28cc029572e45d43410f9444098c8d6faaf563230383782d7",
+                "sha256:2f4a866ba19a179c79f75fc73949964641bdad3d58ee9c0e9c2983bbbee2adec",
+                "sha256:552cb4f758d693767d6bf7d768a9f1a17a71719b156ab0d4d4f37afd154470e1",
+                "sha256:2fd5d1a09fc9241cf673ed2df53ab9a6bbff363af3cd709c260407c1f0a701c9",
+                "sha256:c3f01cf0420e8f2840dc7111c18247d1d37e4c123d18102e83c1b5aed61f5ffb",
+                "sha256:643c3abd14df96fbfa65810e3f06d02fa5716e52f22657faaab18810b2597cf0",
+                "sha256:40f732f1e9d24c199a717fe32a051828174ada52084143c61988e7e2465d8f9f",
+                "sha256:64ff88865ee221ef818f78df7c8ff513fe66e354cb000b803c27e581c2515d25",
+                "sha256:81d62f68ae3d971f581e67aa3daf904deb5f0bb8ce7d0c950daf969d4ab48321",
+                "sha256:b28e523b73201dbbca51aceef44c3c05f73c41ec097536fd848832c35fceb96a",
+                "sha256:9da08e54c2d57d78d96badc46e212db8bad86eea63738cd671cdfab8b9e3f762",
+                "sha256:9fcea85eecf4c5961f3c2e17c52cd51cd8e6c2866299da7c4792b6a1baa8440d",
+                "sha256:175de4a7aaf23664904ccdd8a4fea35211a279800b1a4aeef1c4774f4e86883f",
+                "sha256:33c68e85ad62c610d4935e76f85964fcca9ddc8cb4d242382af745a06987626a"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-19T04:06:36.313828864Z"
+        }
+    }
+]
