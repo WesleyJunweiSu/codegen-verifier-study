@@ -19,10 +19,12 @@ class FakeRunner:
     """Static decodes at 12 tok/s, graph decodes at 30 after a slow first segment (prefill and capture).
 
     `drift` makes graph rows diverge at that token, `fail_graph` makes capture fail, `cut` stops the second
-    graph depth run on the floor, `unrouted` makes graph_path a no-op."""
+    graph depth run on the floor, `unrouted` makes graph_path a no-op, `unstable` makes the last static
+    run of each group differ from the first."""
 
-    def __init__(self, cfg=None, drift=None, fail_graph=False, cut=False, unrouted=False):
+    def __init__(self, cfg=None, drift=None, fail_graph=False, cut=False, unrouted=False, unstable=False):
         self.drift, self.fail_graph, self.cut, self.unrouted = drift, fail_graph, cut, unrouted
+        self.unstable = unstable
         self.graph, self.calls, self.graph_calls = False, [], []
 
     def environment(self):
@@ -46,6 +48,8 @@ class FakeRunner:
         row = list(range(made))
         if self.graph and self.drift is not None:
             row[self.drift:] = [-1] * (made - self.drift)
+        if self.unstable and not self.graph and len(self.calls) in (6, 10):
+            row[50:] = [-2] * (made - 50)
         rate, marks, seconds = (30.0 if self.graph else 12.0), [], 0.0
         for t in range(512, made + 1, 512):
             seconds += 512 / (rate / 2 if t == 512 else rate)
@@ -100,6 +104,16 @@ class GraphBenchmarkTests(unittest.TestCase):
         report = bench(FakeRunner(unrouted=True))
         self.assertEqual({v['verdict'] for v in report['identity'].values()}, {'undecided'})
         self.assertEqual(report['tests']['graph_1024_a']['graph_calls_on_cuda'], 0)
+
+    def test_a_static_reference_that_does_not_reproduce_leaves_the_group_undecided(self):
+        report = bench(FakeRunner(unstable=True))
+        depth = report['identity']['depth']
+        self.assertEqual(depth['runs']['static_8192_b']['verdict'], 'reference_not_reproducible')
+        self.assertEqual(depth['runs']['graph_8192_a']['verdict'], 'identical')
+        self.assertEqual(depth['verdict'], 'undecided')
+        report = bench(FakeRunner(unstable=True, drift=147))  # a divergence cannot be pinned on the graph path
+        self.assertEqual(report['identity']['depth']['runs']['graph_8192_a']['verdict'], 'diverged')
+        self.assertEqual(report['identity']['depth']['verdict'], 'undecided')
 
     def test_a_capture_failure_is_data_and_leaves_no_speedup(self):
         report = bench(FakeRunner(fail_graph=True))

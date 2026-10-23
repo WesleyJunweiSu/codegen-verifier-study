@@ -163,6 +163,14 @@ class ReportTests(unittest.TestCase):
         self.assertEqual((r['tasks']['thinking_done'], r['tasks']['thinking_lost']), (done, 1))
         self.assertEqual(r['estimate']['thinking_calls_left'], 48 - done - 1)
 
+    def test_an_unstarted_session_is_read_from_file_names_only(self):
+        self.run_campaign(through_session=1)
+        run = script.session_dir(2, self.root)
+        script.prepare(2, root=self.root)
+        self.assertEqual(self.report()['sessions'][1]['status'], 'prepared')
+        (run / 'progress.json').write_bytes(b'{"status": "deferred_insuff')  # mid-replace: never parsed
+        self.assertEqual(self.report()['sessions'][1]['status'], 'deferred_insufficient_vram')
+
     def test_a_lock_left_by_a_dead_runner_is_flagged(self):
         self.run_campaign(through_session=1)
         spec = campaign.load_spec(self.root)

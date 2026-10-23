@@ -24,9 +24,10 @@ graph_sample on CUDA. A failing run (a capture error, say) is recorded as data a
 Decision rules, fixed before any number exists (applied by the project, not by this script):
   - Identity, per group. Identical means every run of the group finished all its tokens (stopped by
     nothing) and matches the group's first static run token for token. A run that was cut, errored or
-    did not go through graph_sample leaves the group undecided, which is not adoptable. A complete run that
-    diverges makes the graph path a numerics change, which needs its own card amendment recording the
-    divergence, as Amendment 2 did for the static cache.
+    did not go through graph_sample leaves the group undecided, which is not adoptable, and so does a
+    second static run that differs from the first (the reference itself is not reproducible). Otherwise a complete
+    graph run that diverges makes the graph path a numerics change, which needs its own card amendment
+    recording the divergence, as Amendment 2 did for the static cache.
   - Thinking calls (they already use the static cache) may switch to graph_sample in a later card only if
     the depth group is identical, both graph depth runs meet the probe rule (all 8,192 tokens within the
     wall, every segment at 6 tok/s or more, peak at or under the guard), the depth speedup (mean steady
@@ -144,13 +145,14 @@ def benchmark(runner, limits, log=print):
             diverges = first_divergence(rows[reference], rows[name])
             complete = entry['complete'] and tests[reference]['complete']
             routed = not entry['graph'] or entry.get('graph_calls_on_cuda') == 1
+            differs = 'diverged' if entry['graph'] else 'reference_not_reproducible'
             entries[name] = {'first_divergence': diverges, 'compared_tokens': min(len(rows[reference]),
                                                                                  len(rows[name])),
                              'verdict': ('undecided' if not (complete and routed) else
-                                         'identical' if rows[reference] == rows[name] else 'diverged')}
+                                         'identical' if rows[reference] == rows[name] else differs)}
         verdicts = {e['verdict'] for e in entries.values()}
-        report['identity'][group] = {'runs': entries, 'verdict': 'diverged' if 'diverged' in verdicts else
-                                     'undecided' if 'undecided' in verdicts else 'identical'}
+        report['identity'][group] = {'runs': entries, 'verdict': 'identical' if verdicts == {'identical'} else
+                                     'undecided' if verdicts - {'identical', 'diverged'} else 'diverged'}
         steady = {n: tests[n].get('steady_tokens_per_second') for n in names}
         if group != 'greedy' and None not in steady.values():  # every run of the group, or no speedup
             report['speedup'][group] = (statistics.mean(v for n, v in steady.items() if 'graph' in n)

@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import campaign  # noqa: E402
 import cap8192 as exp  # noqa: E402
 from verifier_study.cap8192 import POOL, REASONING, next_call  # noqa: E402
-from verifier_study.journal import pid_alive, read  # noqa: E402
+from verifier_study.journal import pid_alive, process_image, read  # noqa: E402
 
 BENCHMARK = 'runs/gpu-benchmark-20261022/benchmark.json'
 STALE_HEARTBEATS = 4  # missed beats before a live session is flagged
@@ -75,6 +75,26 @@ def rate(found):
     return sum(r['output_tokens'] for r in timed) / seconds if seconds else None
 
 
+def session_status(k, run, root):
+    """campaign.session_status, except that a session which has not started is read from file names only:
+    the deferral path replaces that session's progress.json when it defers again."""
+    if exp.started(run) or (run / 'failure.json').exists() or (run / 'decision-freeze.json').exists():
+        return campaign.session_status(exp, k, root)
+    if (run / 'progress.json').exists():
+        return 'deferred_insufficient_vram'  # the only writer of progress.json before a session starts
+    if (run / 'refusals.jsonl').exists():
+        return 'refused_before_start:' + live_rows(run / 'refusals.jsonl')[-1]['error']
+    return 'prepared' if (run / 'plan.json').exists() else 'absent'
+
+
+def runner_alive(pid):
+    """As release-lock decides: alive, and not a different program that reused the number."""
+    if pid_alive(pid) is False:
+        return False
+    image = process_image(pid)
+    return image is None or 'python' in image.lower()
+
+
 def runner_state(out, log):
     """From the log, plus the lock's existence and the logging pid on the host. The lock is not committed,
     so on a progress-branch checkout a running runner and one that died without a stop record look alike."""
@@ -85,7 +105,7 @@ def runner_state(out, log):
     if stops:
         return 'stopped:' + stops[-1]['reason']
     if (out / 'campaign.lock').exists():
-        return 'running' if pid_alive(log[-1].get('pid')) is not False else 'lock_without_live_runner'
+        return 'running' if runner_alive(log[-1].get('pid')) else 'lock_without_live_runner'
     return 'started_no_stop_logged'
 
 
@@ -105,7 +125,7 @@ def report(root=ROOT, now=None):
         if not run.exists():
             continue
         found = live_rows(run / 'generations.jsonl')
-        entry = {'session': k, 'status': campaign.session_status(exp, k, root), 'calls': len(found),
+        entry = {'session': k, 'status': session_status(k, run, root), 'calls': len(found),
                  'output_tokens': sum(r['output_tokens'] for r in found)}
         try:
             closed = exp.closed_by(run)

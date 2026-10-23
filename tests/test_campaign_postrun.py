@@ -44,9 +44,10 @@ class PostRunTests(unittest.TestCase):
             script.generate(k, backend_factory=self.backend, free_mib=lambda: 12000, require_committed=False,
                             root=root, exit=no_exit)
             return 0
-        except Exception as exc:
-            script.save(script.session_dir(k, root) / 'failure.json', {'type': 'WorkerExitedWithoutRecord',
-                                                                       'error': str(exc)})
+        except Exception as exc:  # launch_bounded keeps a record the worker wrote itself
+            if not (script.session_dir(k, root) / 'failure.json').exists():
+                script.save(script.session_dir(k, root) / 'failure.json', {'type': 'WorkerExitedWithoutRecord',
+                                                                           'error': str(exc)})
             return 1
 
     def run_campaign(self):
@@ -82,6 +83,28 @@ class PostRunTests(unittest.TestCase):
         self.assertIsNotNone(first['lost_call'])
         with self.assertRaisesRegex(ValueError, 'export_exists'):
             scoring.export(self.root)
+
+    def test_a_power_loss_closed_by_a_reviewed_recovery_exports(self):
+        campaign.approve('owner', self.root)
+        self.backend = factory(fail_after=5)
+        self.assertEqual(self.run_campaign()['reason'], 'session_needs_owner')
+        s1 = script.session_dir(1, self.root)
+        (s1 / 'failure.json').unlink()  # what a power loss leaves: journals, no closing record
+        self.assertEqual(campaign.session_status(script, 1, self.root), 'open_without_closing_record')
+        script.propose_recovery(1, root=self.root)
+        review_path = s1 / 'recovery-01' / 'recovery-review.json'
+        review = json.loads(review_path.read_text())
+        review.update(status='reviewed_interrupted_partial_seal', reviewer='owner', user_authorization='test')
+        review_path.write_text(json.dumps(review))
+        self.assertEqual(campaign.session_status(script, 1, self.root), 'interrupted_reviewed')
+        campaign.acknowledge(1, 'owner', self.root)
+        self.backend = factory()
+        self.assertEqual(self.run_campaign()['reason'], 'schedule_complete')
+        pack, enroll = self.export()
+        self.assertEqual(len(pack['payload_sha256']), 8)
+        first = enroll['sessions'][0]
+        self.assertEqual((first['closed_by'], first['rows']), ('recovery-01/recovery-review.json', 5))
+        self.assertIsNotNone(first['lost_call'])
 
     def test_export_refuses_while_the_last_session_is_open(self):
         campaign.approve('owner', self.root)
