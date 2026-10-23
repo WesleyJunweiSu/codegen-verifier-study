@@ -1,0 +1,42 @@
+name: Fast decode identity (CPU)
+# fast_decode.graph_sample against HF generate() token for token, on a tiny random Qwen3 with the host's
+# pinned torch and transformers versions (CPU builds). No checkpoint download, no task data, no GPU.
+
+on:
+  pull_request:
+    paths:
+      - src/verifier_study/fast_decode.py
+      - tests/test_fast_decode.py
+      - scripts/gpu_benchmark_graph.py
+      - .github/workflows/fast-decode.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fast-decode-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  identity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pinned CPU stack
+        run: |
+          set -euo pipefail
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0
+          python -m pip install transformers==5.13.0 tokenizers==0.22.2 accelerate==1.14.0
+      - name: Token identity tests
+        run: |
+          set -euo pipefail
+          python -c "import torch, transformers; print(torch.__version__, transformers.__version__)"
+          python -B scripts/run_tests.py fast_decode 2>&1 | tee fast-decode.log
+          if grep -q "skipped" fast-decode.log; then echo "identity tests were skipped"; exit 1; fi
