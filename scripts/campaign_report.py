@@ -9,10 +9,18 @@ Never writes, never loads the model, never runs git. The runner pushes to the pr
 prepares or closes a session, so a report built from that branch is current to the last session boundary;
 only the host sees the running session's journals.
 
+Safe beside a live session on Windows. Python's open() there refuses delete sharing, so a reader holding a
+file the session is about to replace or delete would make that write fail and end the session. The live
+session replaces heartbeat.json every few seconds and deletes active-call.json after every call, and the
+runner deletes campaign.lock when it stops: the report only stats those (age from the modification time)
+and opens nothing but append-only journals and files no live process changes. The running call is the
+schedule's next call after the recorded rows, which is what the session is running.
+
 The estimate is generation time only. Thinking calls use the mean wall time of this campaign's thinking
-calls once there are at least three, before that the cap at the 2026-10-22 static-cache rate (an upper
-bound). Pool calls use this campaign's pool rate, before any pool row the rate of c1's own 406 calls (its
-inherited rows include one call that spanned the October18 sleep).
+calls once there are at least three; before that, every call running to the cap at the 2026-10-22
+static-cache rate (pessimistic, not a bound: a call can also run to the 1,500 s wall). Pool calls use this
+campaign's pool rate; before any pool row, the rate of c1's own 406 calls (its inherited rows include one
+call that spanned the October18 sleep).
 """
 from __future__ import annotations
 
@@ -29,8 +37,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 import campaign  # noqa: E402
 import cap8192 as exp  # noqa: E402
-from verifier_study.cap8192 import POOL, REASONING  # noqa: E402
-from verifier_study.journal import read  # noqa: E402
+from verifier_study.cap8192 import POOL, REASONING, next_call  # noqa: E402
+from verifier_study.journal import pid_alive, read  # noqa: E402
 
 BENCHMARK = 'runs/gpu-benchmark-20261022/benchmark.json'
 STALE_HEARTBEATS = 4  # missed beats before a live session is flagged
@@ -38,7 +46,7 @@ MIN_THINKING_SAMPLE = 3
 
 
 def live_rows(path):
-    """Journal rows, ignoring an unfinished last line of a file that is still being appended to."""
+    """Rows of an append-only journal, ignoring an unfinished last line that is still being written."""
     path = Path(path)
     if not path.exists():
         return []
@@ -53,8 +61,12 @@ def live_rows(path):
     return found
 
 
-def seconds_since(stamp, now):
-    return (now - datetime.fromisoformat(stamp.replace('Z', '+00:00'))).total_seconds()
+def age(path, now):
+    """Seconds since the file was last written, from stat only (never opened); None if it is gone."""
+    try:
+        return round(now.timestamp() - Path(path).stat().st_mtime)
+    except FileNotFoundError:
+        return None
 
 
 def rate(found):
@@ -63,10 +75,25 @@ def rate(found):
     return sum(r['output_tokens'] for r in timed) / seconds if seconds else None
 
 
+def runner_state(out, log):
+    """From the log, plus the lock's existence and the logging pid on the host. The lock is not committed,
+    so on a progress-branch checkout a running runner and one that died without a stop record look alike."""
+    starts = [i for i, e in enumerate(log) if e.get('step') == 'start']
+    if not starts:
+        return 'not_started'
+    stops = [e for e in log[starts[-1]:] if e.get('step') == 'stop']
+    if stops:
+        return 'stopped:' + stops[-1]['reason']
+    if (out / 'campaign.lock').exists():
+        return 'running' if pid_alive(log[-1].get('pid')) is not False else 'lock_without_live_runner'
+    return 'started_no_stop_logged'
+
+
 def report(root=ROOT, now=None):
     root = Path(root)
     now = now or datetime.now(timezone.utc)
     limits = exp.CFG['limits']
+    beat_limit = STALE_HEARTBEATS * limits['heartbeat_seconds']
     spec = campaign.load_spec(root)
     out = campaign.campaign_dir(spec, root)
     log = live_rows(out / 'campaign-log.jsonl')
@@ -84,23 +111,28 @@ def report(root=ROOT, now=None):
             closed = exp.closed_by(run)
         except ValueError as exc:
             closed = 'invalid:' + str(exc)
-        if not closed and (run / 'session-active.json').exists():
-            entry['status'] = 'running'  # session_status reads only closing records
-        active = read(run / 'active-call.json') if (run / 'active-call.json').exists() else None
-        recorded = bool(active and found and all(found[-1].get(key) == active.get(key) for key in exp.CALL_KEYS))
-        if active and closed and not recorded:
-            lost.append(active)
-            anomalies.append('lost_call:s%d:%s:%s' % (k, active['task_id'], active['arm']))
-        elif active and not closed:
-            entry['active_call'] = {key: active[key] for key in ('task_id', 'arm', 'call_index', 'max_new_tokens')}
-            entry['active_call']['running_seconds'] = round(seconds_since(active['started_utc'], now))
-            if entry['active_call']['running_seconds'] > limits['soft_call_seconds'] + limits['call_hard_grace_seconds']:
-                anomalies.append('call_past_its_wall:s%d' % k)
-        if (run / 'heartbeat.json').exists() and not closed:
-            beat = read(run / 'heartbeat.json')
-            entry['heartbeat_age_seconds'] = round(seconds_since(beat['time_utc'], now))
-            if entry['heartbeat_age_seconds'] > STALE_HEARTBEATS * beat.get('interval_seconds', 15):
+        entry['closed'] = bool(closed)
+        if closed and (run / 'active-call.json').exists():  # nothing writes a closed session's call record
+            active = read(run / 'active-call.json')
+            if not (found and all(found[-1].get(key) == active.get(key) for key in exp.CALL_KEYS)):
+                try:
+                    lost.append(exp.lost_entry(exp.CFG, ids, c1 + new + lost, found, active))
+                    anomalies.append('lost_call:s%d:%s:%s' % (k, active['task_id'], active['arm']))
+                except ValueError as exc:
+                    anomalies.append('%s:s%d' % (exc, k))
+        elif not closed and (run / 'session-active.json').exists():
+            entry['heartbeat_age_seconds'] = age(run / 'heartbeat.json', now)
+            if entry['heartbeat_age_seconds'] is not None and entry['heartbeat_age_seconds'] <= beat_limit:
+                entry['status'] = 'running'
+            else:
                 anomalies.append('heartbeat_stale:s%d' % k)
+            running = age(run / 'active-call.json', now)
+            call = next_call(exp.CFG, ids, c1 + new + lost, found)
+            if running is not None and call is not None:
+                entry['active_call'] = {key: call[key] for key in ('task_id', 'arm', 'call_index', 'max_new_tokens')}
+                entry['active_call']['running_seconds'] = running
+                if running > limits['soft_call_seconds'] + limits['call_hard_grace_seconds']:
+                    anomalies.append('call_past_its_wall:s%d' % k)
         if (run / 'failure.json').exists():
             anomalies.append('failure:s%d:%s' % (k, read(run / 'failure.json').get('type')))
         for r in found:
@@ -115,11 +147,12 @@ def report(root=ROOT, now=None):
         new.extend(found)
         sessions.append(entry)
 
-    thinking = {r['task_id'] for r in new + lost if r['arm'] == REASONING}
+    thinking = {r['task_id'] for r in new if r['arm'] == REASONING}
+    thinking_lost = {r['task_id'] for r in lost if r['arm'] == REASONING}  # charged, never reissued
     spent, calls = dict.fromkeys(ids, 0), dict.fromkeys(ids, 0)
     for r in c1 + new + lost:
         if r['arm'] == POOL:
-            spent[r['task_id']] += r['max_new_tokens'] if r in lost else r['output_tokens']
+            spent[r['task_id']] += r['output_tokens']  # a lost entry carries its cap
             calls[r['task_id']] += 1
     open_pool = {t: limits['pool_output_per_task'] - spent[t] for t in ids
                  if spent[t] < limits['pool_output_per_task'] and calls[t] < limits['pool_calls_per_task']}
@@ -128,50 +161,57 @@ def report(root=ROOT, now=None):
         think_seconds, think_basis = sum(r['wall_seconds'] for r in think_rows) / len(think_rows), 'campaign_mean'
     else:
         bench = read(root / BENCHMARK)['tests']['static_cache_8192']['tokens_per_second']
-        think_seconds, think_basis = limits['reasoning_output'] / bench, 'cap_at_benchmark_rate_upper_bound'
+        think_seconds, think_basis = limits['reasoning_output'] / bench, 'every_call_to_the_cap_at_benchmark_rate'
     pool_rate = rate([r for r in new if r['arm'] == POOL])
     pool_basis = 'campaign' if pool_rate else 'c1'
     pool_rate = pool_rate or rate(live_rows(root / exp.CFG['c1']['run'] / 'generations.jsonl'))
-    remaining = (len(ids) - len(thinking)) * think_seconds + sum(open_pool.values()) / pool_rate
+    thinking_left = len(ids) - len(thinking | thinking_lost)
+    remaining = thinking_left * think_seconds + sum(open_pool.values()) / pool_rate
     session_hours = (limits['session_seconds'] - limits['closing_reserve_seconds']) / 3600
-    stop = next((e for e in reversed(log) if e.get('step') == 'stop'), None)
-    started = next((e for e in reversed(log) if e.get('step') == 'start'), None)
-    if stop and started and log.index(stop) > log.index(started) and stop.get('reason') != 'schedule_complete':
-        anomalies.append('stopped:' + stop['reason'])
-    anomalies += ['push_failed:%s' % e['time_utc'] for e in log if e.get('step') == 'push_failed']
+    sessions_left = math.ceil(remaining / 3600 / session_hours)
+    approval = out / 'campaign-approval.json'
+    approved = min(read(approval)['max_sessions'], limits['max_sessions']) if approval.exists() else None
+    if approved is not None and remaining and sum(s['closed'] for s in sessions) + sessions_left > approved:
+        anomalies.append('estimate_needs_more_sessions_than_approved:%d' % approved)
+    runner = runner_state(out, log)
+    if runner == 'lock_without_live_runner' or (runner.startswith('stopped:')
+                                                and runner != 'stopped:schedule_complete'):
+        anomalies.append(runner)
+    anomalies += ['%s:%s' % (e['step'], e['time_utc']) for e in log if e.get('step') in ('push_failed', 'commit_failed')]
     probe = exp.probe_dir(root) / 'probe.json'
-    return {'campaign_id': spec['campaign_id'], 'generated_utc': now.isoformat(),
-            'runner_lock': (out / 'campaign.lock').exists(),
+    return {'campaign_id': spec['campaign_id'], 'generated_utc': now.isoformat(), 'runner': runner,
             'last_log': log[-1] if log else None,
             'probe': read(probe).get('ready') if probe.exists() else None,
+            'approved_sessions': approved,
             'sessions': sessions,
-            'tasks': {'total': len(ids), 'thinking_done': len(thinking),
+            'tasks': {'total': len(ids), 'thinking_done': len(thinking), 'thinking_lost': len(thinking_lost),
                       'pool_done': len(ids) - len(open_pool),
-                      'both_done': sum(1 for t in ids if t in thinking and t not in open_pool)},
+                      'both_done': sum(1 for t in ids if t in thinking | thinking_lost and t not in open_pool)},
             'new_output_tokens': {arm: sum(r['output_tokens'] for r in new if r['arm'] == arm) for arm in (REASONING, POOL)},
             'tokens_per_second': {REASONING: rate([r for r in new if r['arm'] == REASONING]), POOL: rate([r for r in new if r['arm'] == POOL])},
-            'estimate': {'thinking_calls_left': len(ids) - len(thinking), 'thinking_seconds_each': round(think_seconds),
+            'estimate': {'thinking_calls_left': thinking_left, 'thinking_seconds_each': round(think_seconds),
                          'thinking_basis': think_basis, 'pool_tokens_left': sum(open_pool.values()),
                          'pool_tokens_per_second': round(pool_rate, 2), 'pool_basis': pool_basis,
                          'generation_hours_left': round(remaining / 3600, 2),
-                         'sessions_left_at_least': math.ceil(remaining / 3600 / session_hours)},
+                         'sessions_left_at_least': sessions_left},
             'lost_calls': len(lost), 'anomalies': anomalies}
 
 
 def text(r):
     est, tasks, rates = r['estimate'], r['tasks'], r['tokens_per_second']
-    lines = ['campaign %s  runner %s  probe %s' % (r['campaign_id'], 'running' if r['runner_lock'] else 'not running',
+    lines = ['campaign %s  runner %s  probe %s' % (r['campaign_id'], r['runner'],
                                                   {True: 'ready', False: 'NOT READY', None: 'not run'}[r['probe']])]
     for s in r['sessions']:
         line = 'session %d: %s, %d calls, %d tokens' % (s['session'], s['status'], s['calls'], s['output_tokens'])
         if 'active_call' in s:
             a = s['active_call']
-            line += '; now %s %s call %d for %d s' % (a['task_id'], a['arm'], a['call_index'], a['running_seconds'])
-        if 'heartbeat_age_seconds' in s:
+            line += '; on %s %s call %d for %d s' % (a['task_id'], a['arm'], a['call_index'], a['running_seconds'])
+        if s.get('heartbeat_age_seconds') is not None:
             line += '; heartbeat %d s ago' % s['heartbeat_age_seconds']
         lines.append(line)
-    lines.append('tasks: thinking %d/%d, pool %d/%d, both %d/%d' % (
-        tasks['thinking_done'], tasks['total'], tasks['pool_done'], tasks['total'], tasks['both_done'], tasks['total']))
+    lines.append('tasks: thinking %d/%d (%d lost), pool %d/%d, both %d/%d' % (
+        tasks['thinking_done'], tasks['total'], tasks['thinking_lost'], tasks['pool_done'], tasks['total'],
+        tasks['both_done'], tasks['total']))
     lines.append('new tokens: thinking %d (%s tok/s), pool %d (%s tok/s)' % (
         r['new_output_tokens'][REASONING], '%.1f' % rates[REASONING] if rates[REASONING] else '-',
         r['new_output_tokens'][POOL], '%.1f' % rates[POOL] if rates[POOL] else '-'))

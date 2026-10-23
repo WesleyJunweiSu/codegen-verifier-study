@@ -1,10 +1,14 @@
 """Batch-1 sampling whose decode forward replays one CUDA graph. Offline speed path: no frozen run uses it.
 
-Why. The 2026-10-22 host benchmark measured a bare single-token forward of Qwen3-4B at 40.5 ms, about all
-of the 37.9 ms per token that generate() takes. At batch 1 that time is mostly hundreds of small kernel
-launches per step under Windows, not arithmetic. A CUDA graph records one decode forward's kernels once
-and replays them with a single launch. torch.compile's reduce-overhead mode does the same but needs Triton
-on Windows; torch.cuda.CUDAGraph needs nothing beyond the pinned torch.
+Why. The 2026-10-22 host benchmark measured a bare single-token forward of Qwen3-4B at 40.5 ms (dynamic
+cache, 58-token prompt), about all of the 37.9 ms per token that generate() takes at short context. Hundreds
+of small kernel launches per step under Windows are the likeliest share of that. A CUDA graph records one
+decode forward's kernels once and replays them with a single launch. torch.compile's reduce-overhead mode
+does the same but needs Triton on Windows; torch.cuda.CUDAGraph needs nothing beyond the pinned torch.
+What a graph cannot remove: with a static cache, HF passes a 4D mask, which turns off SDPA's GQA path, so
+every layer expands K and V over the whole cache length every step. The same benchmark's static decode
+took 43.1 ms per token on a 1,081-slot cache and 80.9 ms on a 9,890-slot one, so at least 38 ms of a deep
+step grows with the cache and stays. The gain is therefore largest at short context.
 
 What changes, and what does not. `graph_sample` is a `custom_generate` callable for transformers 5.13
 `generate(..., cache_implementation='static', disable_compile=True)`. generate() still prepares the
@@ -20,8 +24,9 @@ position. Capture needs warm-up forwards on a side stream first; each would adva
 warm-up runs at the real first decode position with the real first token and is rewound afterwards. The
 slot it wrote holds what the first replay writes again before anything reads it.
 
-Limits: batch 1, unpadded input, static cache, no streamer, sequences only (no scores or dict output).
-Any other use raises rather than falling back, so a caller never gets a silently different path.
+Limits: batch 1, unpadded input_ids (no inputs_embeds), static cache, sequences only (no scores or dict
+output). These raise rather than fall back. generate() itself does not hand a callable custom_generate the
+streamer or synced_gpus arguments: they are dropped silently, so do not pass them.
 """
 from __future__ import annotations
 
@@ -102,6 +107,8 @@ def graph_sample(model, input_ids, logits_processor, stopping_criteria, generati
     mask = model_kwargs.get('attention_mask')
     if mask is not None and not bool(mask.all()):
         raise ValueError('graph_sample_needs_unpadded_input')
+    if model_kwargs.get('inputs_embeds') is not None:
+        raise ValueError('graph_sample_needs_input_ids')  # positions below come from input_ids
     if use_graph is None:
         use_graph = input_ids.device.type == 'cuda'
     pad_token_id = generation_config._pad_token_tensor
@@ -110,6 +117,8 @@ def graph_sample(model, input_ids, logits_processor, stopping_criteria, generati
     has_eos_stopping_criteria = any(hasattr(criteria, 'eos_token_id') for criteria in stopping_criteria)
     unfinished_sequences = torch.ones(1, dtype=torch.long, device=input_ids.device)
     logits = model._prefill(input_ids, generation_config, model_kwargs, is_first_iteration=True).logits
+    if int(static_layers(cache)[0].cumulative_length) != input_ids.shape[1]:
+        raise ValueError('graph_sample_prefill_did_not_fill_the_prompt')  # the cache's slot is the position
     step = None
     with model._optimize_model_for_decode():
         while True:

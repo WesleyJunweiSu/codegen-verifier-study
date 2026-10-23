@@ -11,20 +11,26 @@ import gpu_benchmark_graph as gbench
 
 ROOT = Path(__file__).resolve().parents[1]
 LIMITS = json.loads((ROOT / gbench.CONFIG).read_text())['limits']
+ORDER = ['greedy_static', 'greedy_graph', 'static_1024_a', 'graph_1024_a', 'graph_1024_b', 'static_1024_b',
+         'static_8192_a', 'graph_8192_a', 'graph_8192_b', 'static_8192_b']
 
 
 class FakeRunner:
-    """Static decodes at 12 tok/s, graph decodes at 30; `drift` makes the graph path diverge at that token."""
+    """Static decodes at 12 tok/s, graph decodes at 30 after a slow first segment (prefill and capture).
 
-    def __init__(self, cfg=None, drift=None, fail_graph=False):
-        self.drift, self.fail_graph, self.graph, self.calls = drift, fail_graph, False, []
+    `drift` makes graph rows diverge at that token, `fail_graph` makes capture fail, `cut` stops the second
+    graph depth run on the floor, `unrouted` makes graph_path a no-op."""
+
+    def __init__(self, cfg=None, drift=None, fail_graph=False, cut=False, unrouted=False):
+        self.drift, self.fail_graph, self.cut, self.unrouted = drift, fail_graph, cut, unrouted
+        self.graph, self.calls, self.graph_calls = False, [], []
 
     def environment(self):
         return {'gpu': 'fake'}
 
     @contextlib.contextmanager
     def graph_path(self):
-        self.graph = True
+        self.graph, self.graph_calls = not self.unrouted, []
         try:
             yield
         finally:
@@ -32,16 +38,25 @@ class FakeRunner:
 
     def generate(self, kind='nonthinking', tokens=1024, sample=True, static=False, wall=900, floor=None):
         self.calls.append(dict(kind=kind, tokens=tokens, sample=sample, static=static, graph=self.graph))
-        if self.graph and self.fail_graph:
-            raise RuntimeError('operation not permitted when stream is capturing')
-        rate = 30.0 if self.graph else 12.0
-        row = list(range(tokens))
+        if self.graph:
+            self.graph_calls.append('cuda')
+            if self.fail_graph:
+                raise RuntimeError('operation not permitted when stream is capturing')
+        made = tokens // 2 if self.graph and self.cut and tokens == 8192 and len(self.calls) == 9 else tokens
+        row = list(range(made))
         if self.graph and self.drift is not None:
-            row[self.drift:] = [-1] * (tokens - self.drift)
-        marks = [{'tokens': t, 'seconds': t / rate, 'reserved_bytes': 0} for t in range(512, tokens + 1, 512)]
-        return {'rows': [row], 'seconds': tokens / rate, 'segments': marks, 'stopped': None,
+            row[self.drift:] = [-1] * (made - self.drift)
+        rate, marks, seconds = (30.0 if self.graph else 12.0), [], 0.0
+        for t in range(512, made + 1, 512):
+            seconds += 512 / (rate / 2 if t == 512 else rate)
+            marks.append({'tokens': t, 'seconds': seconds, 'reserved_bytes': 0})
+        return {'rows': [row], 'seconds': seconds, 'segments': marks, 'stopped': 'floor' if made < tokens else None,
                 'peak_bytes': 9 * 2 ** 30, 'peak_reserved_bytes': 10 * 2 ** 30, 'process_gpu_memory': None,
                 'gpu': None}
+
+
+def bench(runner):
+    return gbench.benchmark(runner, LIMITS, log=lambda *a: None)
 
 
 class GraphBenchmarkTests(unittest.TestCase):
@@ -52,29 +67,46 @@ class GraphBenchmarkTests(unittest.TestCase):
     def tearDown(self):
         self.state.stop()
 
-    def test_pairs_run_static_then_graph_and_report_identity_and_speed(self):
+    def test_groups_run_in_abba_order_and_report_identity_and_steady_speedup(self):
         runner = FakeRunner()
-        report = gbench.benchmark(runner, LIMITS, log=lambda *a: None)
-        self.assertEqual(list(report['tests']), ['greedy_static', 'greedy_graph', 'static_1024', 'graph_1024',
-                                                 'static_8192', 'graph_8192'])
-        self.assertEqual([c['graph'] for c in runner.calls], [False, True] * 3)
+        report = bench(runner)
+        self.assertEqual(list(report['tests']), ORDER)
+        self.assertEqual([c['graph'] for c in runner.calls], [False, True] + [False, True, True, False] * 2)
         self.assertTrue(all(c['static'] for c in runner.calls))
-        self.assertEqual([c['sample'] for c in runner.calls], [False, False] + [True] * 4)
         self.assertEqual(runner.calls[-1]['kind'], 'long')
-        self.assertEqual(report['identity']['depth'],
-                         {'identical': True, 'first_divergence': 8192, 'compared_tokens': 8192})
-        self.assertAlmostEqual(report['tests']['graph_8192']['speedup_vs_static'], 2.5)
-        self.assertTrue(report['tests']['graph_8192']['meets_probe_rule'])
-        self.assertEqual(report['tests']['static_8192']['settings']['wall'], LIMITS['soft_call_seconds'])
+        self.assertEqual({g: v['verdict'] for g, v in report['identity'].items()},
+                         {'greedy': 'identical', 'short': 'identical', 'depth': 'identical'})
+        self.assertAlmostEqual(report['speedup']['depth'], 2.5)  # steady rates: the first segment is left out
+        self.assertAlmostEqual(report['speedup']['short'], 2.5)
+        self.assertNotIn('greedy', report['speedup'])
+        graph = report['tests']['graph_8192_a']
+        self.assertEqual((graph['steady_tokens_per_second'], graph['graph_calls_on_cuda']), (30.0, 1))
+        self.assertLess(graph['tokens_per_second'], 30.0)
+        self.assertTrue(graph['meets_probe_rule'])
+        self.assertEqual(report['tests']['static_8192_b']['settings']['wall'], LIMITS['soft_call_seconds'])
 
-    def test_divergence_and_capture_failure_are_data(self):
-        report = gbench.benchmark(FakeRunner(drift=147), LIMITS, log=lambda *a: None)
-        self.assertEqual(report['identity']['greedy'],
-                         {'identical': False, 'first_divergence': 147, 'compared_tokens': 256})
-        report = gbench.benchmark(FakeRunner(fail_graph=True), LIMITS, log=lambda *a: None)
-        self.assertIn('stream is capturing', report['tests']['graph_8192']['error'])
-        self.assertIn('tokens_per_second', report['tests']['static_8192'])
-        self.assertEqual(report['identity'], {})
+    def test_a_divergence_is_a_numerics_change(self):
+        report = bench(FakeRunner(drift=147))
+        self.assertEqual(report['identity']['greedy']['verdict'], 'diverged')
+        self.assertEqual(report['identity']['greedy']['runs']['greedy_graph']['first_divergence'], 147)
+        self.assertEqual(report['identity']['depth']['runs']['static_8192_b']['verdict'], 'identical')
+
+    def test_a_cut_or_unrouted_run_leaves_the_group_undecided(self):
+        report = bench(FakeRunner(cut=True))
+        self.assertEqual(report['identity']['depth']['runs']['graph_8192_b']['verdict'], 'undecided')
+        self.assertEqual(report['identity']['depth']['verdict'], 'undecided')
+        self.assertFalse(report['tests']['graph_8192_b']['meets_probe_rule'])
+        self.assertEqual(report['identity']['short']['verdict'], 'identical')
+        report = bench(FakeRunner(unrouted=True))
+        self.assertEqual({v['verdict'] for v in report['identity'].values()}, {'undecided'})
+        self.assertEqual(report['tests']['graph_1024_a']['graph_calls_on_cuda'], 0)
+
+    def test_a_capture_failure_is_data_and_leaves_no_speedup(self):
+        report = bench(FakeRunner(fail_graph=True))
+        self.assertIn('stream is capturing', report['tests']['graph_8192_a']['error'])
+        self.assertIn('tokens_per_second', report['tests']['static_8192_b'])
+        self.assertEqual(report['identity']['depth']['verdict'], 'undecided')
+        self.assertEqual(report['speedup'], {})
 
 
 class RunTests(unittest.TestCase):

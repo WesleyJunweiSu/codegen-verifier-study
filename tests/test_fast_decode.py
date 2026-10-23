@@ -38,6 +38,7 @@ class GraphSampleTests(unittest.TestCase):
             settings.update(custom_generate=self.graph_sample, use_graph=False)
         else:
             settings.pop('warmup', None)
+        vars(self.model).pop('_cache', None)  # generate() would reuse a larger static cache from an earlier call
         torch.manual_seed(seed)
         with torch.inference_mode():
             out = self.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=tokens,
@@ -80,7 +81,7 @@ class GraphSampleTests(unittest.TestCase):
         reference = self.generate(ids, 7, fast=False, stopping_criteria=[AtTwenty()])
         fast = self.generate(ids, 7, fast=True, stopping_criteria=[AtTwenty()], warmup=3)
         self.assertEqual((len(fast), fast), (20, reference))
-        for tokens in (1, 2):  # warm-up rewinds, so it never writes past the cache's last slot
+        for tokens in (1, 2):  # with 2, the one decode writes the last slot of a fresh 38-slot cache
             self.assertEqual(self.generate(ids, 7, fast=True, tokens=tokens, warmup=3),
                              self.generate(ids, 7, fast=False, tokens=tokens))
 
@@ -127,6 +128,35 @@ class GraphSampleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'graph_sample_returns_sequences_only'):
                 self.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), return_dict_in_generate=True,
                                     **fast, **STATIC)
+            embeds = self.model.get_input_embeddings()(ids)
+            with self.assertRaisesRegex(ValueError, 'graph_sample_needs_input_ids'):
+                self.model.generate(inputs_embeds=embeds, attention_mask=torch.ones_like(ids), **fast, **STATIC)
+
+    def test_the_benchmark_runner_routes_through_graph_sample_and_restores_generate(self):
+        import types
+        from unittest.mock import patch
+        from transformers import StoppingCriteria
+        import gpu_benchmark
+        import gpu_benchmark_graph
+        torch = self.torch
+        runner = object.__new__(gpu_benchmark_graph.GraphRunner)
+        runner.cfg = json.loads((ROOT / gpu_benchmark.CONFIG).read_text())
+        runner.lm = types.SimpleNamespace(model=self.model, torch=torch, tokenizer=None)
+        runner.torch, runner.criteria = torch, StoppingCriteria
+        runner.inputs = {'nonthinking': self.prompts[1]}
+        no_cuda = {name: (lambda *a, **k: 0) for name in ('synchronize', 'reset_peak_memory_stats', 'empty_cache',
+                                                          'max_memory_allocated', 'max_memory_reserved',
+                                                          'memory_reserved', 'manual_seed_all')}
+        with patch.multiple(torch.cuda, **no_cuda), patch.object(gpu_benchmark, 'nvidia_state', lambda: None):
+            vars(self.model).pop('_cache', None)
+            plain = runner.generate(tokens=40, static=True)['rows'][0]
+            with runner.graph_path():
+                routed = runner.generate(tokens=40, static=True)['rows'][0]
+            self.assertEqual(runner.graph_calls, ['cpu'])
+            self.assertNotIn('generate', vars(self.model))
+            runner.generate(tokens=8, static=True)
+            self.assertEqual(runner.graph_calls, ['cpu'])  # outside graph_path nothing is routed
+        self.assertEqual((len(routed), routed), (40, plain))
 
 
 if __name__ == '__main__':
