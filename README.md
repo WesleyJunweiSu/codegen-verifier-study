@@ -1,7 +1,5 @@
 # Reasoning Content and Computation in Code Generation
 
-**Agent handoff:** [Chinese research handoff](HANDOFF.zh-CN.md), [portable project skill](skills/codegen-research/SKILL.md), and [all current skill entrypoint snapshots](docs/agent-handoff/skills-catalog.md). October17's content-control run is interrupted at51/96 saved calls, with no seal or new scores; the old running flag is stale and its original deadline has passed. Review partial sealing/missingness before any scoring; do not restart the old generator/helper. Latest completed accuracy remains the October15 comparison below. [Observed status](docs/agent-handoff/status-20261017.json).
-
 **Motivating evidence: frozen 180-task confirmation complete.** Conditional reasoning resampling reaches **118/180 (65.56%)**, versus **107/180 (59.44%)** for selected baseline and nonthinking resampling: **+6.11 percentage points, 11 rescues and zero observed regressions**. The prespecified exact paired test gives p=0.0009766; bootstrap 95% interval [2.78, 10.00] points. Both extension arms make 41 calls, with substantially different token costs. Small development routing, cap and prompt ablations are underpowered and inconclusive; no additional gain was established. See [report v0.9](reports/technical-report-v0.9.md) for matrices, costs and limitations.
 
 **Research question:** when does additional serial reasoning contribute useful information beyond additional computation?
@@ -41,8 +39,6 @@ The historical audit found **7/134 different labels** between the old Windows ev
 
 ## Read and reproduce
 
-- [Use this research project from Mac or iPhone through the Windows host](docs/remote-access.zh.md)
-- [Project instructions for Codex on any device](AGENTS.md)
 - [Technical report v0.8: completed confirmation and routing ablation](reports/technical-report-v0.8.md)
 - [Technical report v0.7: transferred gain and final confirmation freeze](reports/technical-report-v0.7.md)
 - [Final 180-task confirmation protocol](configs/confirmation-protocol.json)
@@ -57,7 +53,6 @@ The historical audit found **7/134 different labels** between the old Windows ev
 - [Checkpoint and next experiment](PROGRESS.md)
 - [Research protocol](docs/pilot-protocol.md) and [frozen splits](configs/split-manifest.json)
 - [Related work](docs/related-work.md) and [claim ledger](docs/claim-ledger.md)
-- [中文面试讲解与简历表述](docs/interview-notes.zh.md)
 - [Environment and source provenance](docs/provenance.md)
 
 Analysis needs Python 3.12; plots additionally require Matplotlib. From the repository root:
@@ -83,13 +78,7 @@ The latest diagnostic reproduces queue-order false timeouts in two cases and an 
 
 **September 7 follow-up:** raising only temperature to 1.0 produces 32 distinct source programs versus 30, but the oracle remains 12/20. Fixed execution consensus falls to 10/20 and public-first consensus to 11/20. The initial composition gain is therefore not stable across these two generation conditions. See report v0.4 and `python scripts/compare_temperature.py` for the paired evidence.
 
-To resume local generation using the existing environment:
-
-```powershell
-& 'C:/Users/Asuka/Documents/techblog/.venv/Scripts/python.exe' -u scripts/generate_batch.py --model-path 'C:/Users/Asuka/Documents/techblog/models/Qwen3-4B'
-```
-
-Recorded candidate keys are skipped. This resumes the pilot; it does not silently expand to confirmation data. Full model/tokenizer checksums are in `configs/model-fingerprint.json`. Weight files and hidden benchmark data are excluded from Git.
+Full model/tokenizer checksums are in `configs/model-fingerprint.json`. Weight files and hidden benchmark data are excluded from Git.
 
 ## Scope and limitations
 
@@ -104,8 +93,6 @@ See [v0.9](reports/technical-report-v0.9.md): completed reasoning11 rescues/15 a
 [Split v2](configs/split-manifest-v2.json) reassigns former calibration60 to development:120 total, primary100 plus legacy pilot20. Original confirmation180 and reserve78 are unchanged. [Current research design](docs/research-direction-v3.md) prioritizes external replication and paired reasoning-content interventions. The development budget control is complete; external replication and paired trace interventions remain pending.
 
 ## Latest development budget control
-
-For autonomous continuation, read [program.md](program.md) and its [research-automation reference mapping](docs/autoresearch-methods.md). These instructions adapt bounded experiment loops and evidence review to this project's protected evaluation protocol.
 
 The [completed output-budget comparison](docs/matched-budget-development-results.md) gives reasoning77/100 versus baseline and independent nonthinking sampling72/100, with5 rescues and0 regressions on14 triggered tasks. Nonthinking used879 calls and28672 output tokens; reasoning14 calls and18241 output tokens. Identical output ceilings do not equal realized compute. This is adaptive development evidence, not independent confirmation or a causal-faithfulness result.
 
